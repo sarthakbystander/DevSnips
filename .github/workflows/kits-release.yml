@@ -1,0 +1,49 @@
+name: Kits Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "kits/**"
+      - "library/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kits-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-and-publish:
+    name: Validate and publish kit archives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository and kit validation
+        run: |
+          python scripts/tooling/validators/validate.py
+          python scripts/kits/validate_kits.py
+
+      - name: Build deterministic kit archives
+        run: |
+          python scripts/kits/build_kits.py --out-dir build/kits --write-index --with-sha256
+          cp kits-index.json build/kits/kits-index.json
+
+      - name: Publish assets to stable 'kits' release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view kits > /dev/null 2>&1; then
+            gh release create kits \
+              --title "DevSnips Kits" \
+              --notes "Automated release of deterministic DevSnips kit archives. Do not commit .zip files to git." \
+              --target "${{ github.sha }}"
+          fi
+          gh release upload kits build/kits/*.zip build/kits/kits-index.json build/kits/SHA256SUMS.txt --clobber

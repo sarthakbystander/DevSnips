@@ -10,9 +10,11 @@ const { stripTrailingSlash } = require('../utils/paths.js');
 const { httpGetText } = require('../utils/http.js');
 
 const DEFAULT_REGISTRY_URL = 'https://raw.githubusercontent.com/sarthakbystander/DevSnips/main/snippets-index.json';
+const DEFAULT_KITS_INDEX_URL = 'https://raw.githubusercontent.com/sarthakbystander/DevSnips/main/kits-index.json';
 const DEFAULT_RAW_BASE = 'https://raw.githubusercontent.com/sarthakbystander/DevSnips/main/';
 
 let cachedRegistry = null;
+let cachedKitsIndex = null;
 
 /**
  * Registry index URL. Overridable for tests, mirrors, and offline use via
@@ -22,6 +24,16 @@ let cachedRegistry = null;
  */
 function getRegistryUrl() {
   return process.env.DEVSNIPS_REGISTRY_URL || DEFAULT_REGISTRY_URL;
+}
+
+/**
+ * Kits index URL. Overridable for tests, mirrors, and offline use via
+ * the DEVSNIPS_KITS_INDEX_URL environment variable.
+ *
+ * @returns {string} - The kits index URL
+ */
+function getKitsIndexUrl() {
+  return process.env.DEVSNIPS_KITS_INDEX_URL || DEFAULT_KITS_INDEX_URL;
 }
 
 /**
@@ -169,12 +181,58 @@ function findSimilarPaths(partialPath, registry) {
   return similar.slice(0, 5);
 }
 
+/**
+ * Fetch the kits index from GitHub.
+ *
+ * @returns {Promise<object>} - The kits index object
+ */
+async function fetchKitsIndex() {
+  if (cachedKitsIndex) {
+    return cachedKitsIndex;
+  }
+
+  try {
+    const kitsIndex = await fetchJSON(getKitsIndexUrl());
+
+    if (!kitsIndex || typeof kitsIndex !== 'object' || !Array.isArray(kitsIndex.kits)) {
+      throw new Error('Invalid kits-index format');
+    }
+
+    cachedKitsIndex = kitsIndex;
+    return kitsIndex;
+  } catch (error) {
+    if (error.code === 'ENOTFOUND' || error.code === 'ECONNRESET' || error.code === 'ETIMEDOUT') {
+      exitWithNetworkError('Could not reach DevSnips kits index');
+    }
+    exitWithNetworkError(`Failed to fetch kits index: ${error.message}`);
+  }
+}
+
+/**
+ * Resolve a kit slug against the kits index (case-insensitive).
+ *
+ * @param {string} slug - Kit slug
+ * @param {object} kitsIndex - Parsed kits-index.json
+ * @returns {object|null} - Matching kit entry or null
+ */
+function resolveKit(slug, kitsIndex) {
+  if (!slug || !kitsIndex || !Array.isArray(kitsIndex.kits)) {
+    return null;
+  }
+  const target = String(slug).trim().toLowerCase();
+  return kitsIndex.kits.find(k => k && typeof k.slug === 'string' && k.slug.toLowerCase() === target) || null;
+}
+
 module.exports = {
   fetchRegistry,
+  fetchKitsIndex,
   resolveComponent,
+  resolveKit,
   findSimilarPaths,
   getRegistryUrl,
+  getKitsIndexUrl,
   getRawBase,
   DEFAULT_REGISTRY_URL,
+  DEFAULT_KITS_INDEX_URL,
   DEFAULT_RAW_BASE
 };

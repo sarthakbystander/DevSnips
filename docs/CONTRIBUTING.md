@@ -95,6 +95,10 @@ Do not submit a pull request with a stale index or broken validation output. The
 
 If a validator exposes a pre-existing issue that your change does not introduce, mention it clearly in the pull request instead of silently changing unrelated content.
 
+## Adding a kit
+
+Kits are curated, free (`tier: "free"`, `license: "MIT"`) bundles under `kits/<slug>/` that reference existing `library/` resource IDs without duplicating source files. See the [Kits overview](kits/overview.md) and [Authoring a Kit](kits/authoring.md) for the `kit.json` schema, index regeneration (`python scripts/kits/build_kits.py --index-only`), and validation steps.
+
 ## Git workflow
 
 A typical contribution looks like:

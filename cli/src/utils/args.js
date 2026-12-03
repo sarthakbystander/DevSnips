@@ -14,11 +14,18 @@
 function parseAddCommand(args) {
   const force = args.includes('--force');
   const dryRun = args.includes('--dry-run');
-  const componentPath = args.find(a => a !== 'add' && a !== '--force' && a !== '--dry-run');
-  if (!componentPath) {
+  const positional = args.filter(a => a !== 'add' && a !== '--force' && a !== '--dry-run');
+  if (positional.length === 0) {
     return { error: 'missing-path' };
   }
-  return { componentPath, force, dryRun };
+  if (positional[0] === 'kit') {
+    const kitSlug = positional[1];
+    if (!kitSlug) {
+      return { error: 'missing-kit-slug' };
+    }
+    return { mode: 'kit', kitSlug, force, dryRun };
+  }
+  return { componentPath: positional[0], force, dryRun };
 }
 
 module.exports = {

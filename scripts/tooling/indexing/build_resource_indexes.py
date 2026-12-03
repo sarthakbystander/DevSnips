@@ -71,7 +71,7 @@ def make_variant_entry(variant):
     files = variant.get("files", [])
     if files:
         entry["files"] = files
-    for key in ("tags", "features", "styles"):
+    for key in ("tags", "features", "styles", "partnership"):
         val = variant.get(key)
         if val:
             entry[key] = val
