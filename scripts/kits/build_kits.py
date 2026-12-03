@@ -87,6 +87,7 @@ def build_kits_index_data(
     manifests: list[tuple[Path, dict]],
     library_commit: str,
     sha256_by_slug: dict[str, str] | None = None,
+    include_library_commit: bool = False,
 ) -> dict:
     """Build the kits-index.json payload deterministically."""
     existing_sha: dict[str, str] = {}
@@ -129,12 +130,17 @@ def build_kits_index_data(
             entry["partnership"] = kit["partnership"]
         kits_list.append(entry)
 
-    return {
+    # HEAD is self-referential: a commit cannot contain its own SHA, so the
+    # committed index must stay deterministic from kits/ alone. Only the
+    # release asset records the commit the archives were built from.
+    index: dict = {
         "version": 1,
         "generatedAt": generated_at,
-        "libraryCommit": library_commit,
-        "kits": kits_list,
     }
+    if include_library_commit:
+        index["libraryCommit"] = library_commit
+    index["kits"] = kits_list
+    return index
 
 
 def _should_skip(path: Path) -> bool:
@@ -279,6 +285,7 @@ def build_all(out_dir: Path, index_only: bool, write_index: bool, with_sha256: b
             manifests,
             library_commit,
             sha256_by_slug if with_sha256 else None,
+            include_library_commit=with_sha256,
         )
         KITS_INDEX.write_text(json.dumps(index_data, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {KITS_INDEX.relative_to(ROOT).as_posix()}")

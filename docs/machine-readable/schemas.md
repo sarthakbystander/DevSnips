@@ -84,7 +84,7 @@ Written and maintained by the CLI in user projects. Schema version 1:
 
 Generated at the repository root by `scripts/kits/build_kits.py` from `kits/*/kit.json` (validated against `kits/_schema.json`) and `snippets-index.json`.
 
-- **Top-level fields:** `version` (`1`), `generatedAt`, `libraryCommit`, `kits[]`.
+- **Top-level fields:** `version` (`1`), `generatedAt`, `kits[]`. The committed file is deterministic; the release asset additionally carries `libraryCommit` (the commit the archives were built from).
 - **Kit entry fields:** `id`, `slug`, `name`, `version`, `tier` (`"free"`), `technology`, `outcome`, `groups[]`, `resources[]`, `install` (`npx devsnips add kit <slug>`), `zip` (stable `kits` release URL), `sha256`, `partnership?` (optional `{ partner, url?, type?, contract? }`).
 - **Validation:** `python scripts/kits/validate_kits.py` (also wired into `python scripts/tooling/validators/validate.py`).
 
