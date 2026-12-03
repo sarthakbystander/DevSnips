@@ -295,6 +295,10 @@ def build_index():
             v["styles"] = style if isinstance(style, list) else [style]
         elif ov.get("styles"):
             v["styles"] = ov["styles"]
+        if meta.get("partnership"):
+            v["partnership"] = meta["partnership"]
+        elif ov.get("partnership"):
+            v["partnership"] = ov["partnership"]
         # Build the file manifest. Vanilla templates keep their code files in a
         # `pages/` sub-folder (so the root holds only preview.html +
         # metadata.json + README.md); include those one level deep, prefixed

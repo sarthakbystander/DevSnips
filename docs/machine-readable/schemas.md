@@ -43,6 +43,7 @@ Variant entry (only fields backed by real data; empty optionals are omitted enti
 | `description` | Optional. |
 | `files` | Optional. The manifest. |
 | `tags` / `features` / `styles` | Optional. |
+| `partnership` | Optional `{ partner, url?, type?, contract? }` object when the resource is co-branded or partner-integrated. |
 | `install` | The exact `npx devsnips add <id>` command — present only when the CLI would find installable files. **No `install` field = nothing installable.** |
 
 Path convention is identical to the master (tech-first, no `library/` prefix).
@@ -78,6 +79,14 @@ Written and maintained by the CLI in user projects. Schema version 1:
 | `resources[].path` | Canonical registry path of the installed resource. | Stable identity. |
 | `resources[].technology` | Registry technology string. | Stable. |
 | `resources[].installedAt` | ISO-8601 install timestamp. | Set once at install. |
+
+## Kits index — `kits-index.json`
+
+Generated at the repository root by `scripts/kits/build_kits.py` from `kits/*/kit.json` (validated against `kits/_schema.json`) and `snippets-index.json`.
+
+- **Top-level fields:** `version` (`1`), `generatedAt`, `libraryCommit`, `kits[]`.
+- **Kit entry fields:** `id`, `slug`, `name`, `version`, `tier` (`"free"`), `technology`, `outcome`, `groups[]`, `resources[]`, `install` (`npx devsnips add kit <slug>`), `zip` (stable `kits` release URL), `sha256`, `partnership?` (optional `{ partner, url?, type?, contract? }`).
+- **Validation:** `python scripts/kits/validate_kits.py` (also wired into `python scripts/tooling/validators/validate.py`).
 
 CLI-managed: atomically written, never destructively replaced, records de-duplicated, records written only after files are on disk. Full contract: [Configuration](../cli/configuration.md).
 

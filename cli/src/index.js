@@ -9,7 +9,7 @@
  *   npx devsnips --help
  */
 
-const { runAddCommand } = require('./commands/add.js');
+const { runAddCommand, runAddKitCommand } = require('./commands/add.js');
 const { runInitCommand } = require('./commands/init.js');
 const { showHelp, printVersion } = require('./utils/errors.js');
 const { parseAddCommand } = require('./utils/args.js');
@@ -45,16 +45,28 @@ switch (command) {
       console.error('');
       console.error('Usage:');
       console.error('  npx devsnips add <component-path> [--force] [--dry-run]');
+      console.error('  npx devsnips add kit <slug> [--force] [--dry-run]');
       console.error('');
       console.error('Example:');
       console.error('  npx devsnips add Tailwind/Sections/AI-Product/agent-workflow/vercel');
+      console.error('  npx devsnips add kit vanilla-starter');
       process.exit(1);
     }
+    if (parsed.error === 'missing-kit-slug') {
+      console.error('Error: Missing kit slug');
+      console.error('');
+      console.error('Usage:');
+      console.error('  npx devsnips add kit <slug> [--force] [--dry-run]');
+      console.error('');
+      console.error('Example:');
+      console.error('  npx devsnips add kit vanilla-starter');
+      process.exit(1);
+    }
+    const runner = parsed.mode === 'kit'
+      ? runAddKitCommand(parsed.kitSlug, { force: parsed.force, dryRun: parsed.dryRun })
+      : runAddCommand(parsed.componentPath, { force: parsed.force, dryRun: parsed.dryRun });
     // Properly handle the async command so rejections surface cleanly
-    runAddCommand(parsed.componentPath, {
-      force: parsed.force,
-      dryRun: parsed.dryRun
-    }).catch((err) => {
+    runner.catch((err) => {
       console.error('');
       console.error('✗ Unexpected error');
       console.error('');

@@ -12,13 +12,15 @@ Usage:
   npx devsnips <command> [options]
 
 Commands:
-  add <path>    Install a component/resource from DevSnips
-  init          Initialize the DevSnips project context
+  add <path>        Install a component/resource from DevSnips
+  add kit <slug>    Install a curated DevSnips kit bundle
+  init              Initialize the DevSnips project context
 
 Examples:
   npx devsnips add Tailwind/Sections/AI-Product/agent-workflow/vercel
   npx devsnips add React/Components/Buttons/solid-button
   npx devsnips add Vanilla/Components/Buttons/split-button
+  npx devsnips add kit vanilla-starter
   npx devsnips init
 
 Path format:

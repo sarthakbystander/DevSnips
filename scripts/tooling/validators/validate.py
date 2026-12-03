@@ -186,6 +186,37 @@ def check_metadata_validity():
                             isinstance(t, str) and t.strip() for t in tags):
                         problems.append(
                             "%s metadata missing/empty `tags`: %s" % (td, mf))
+                partnership = meta.get("partnership")
+                if partnership is not None:
+                    if not isinstance(partnership, dict):
+                        problems.append(
+                            "%s metadata `partnership` must be an object: %s" % (td, mf))
+                    else:
+                        allowed_p_keys = {"partner", "url", "type", "contract"}
+                        for pk in partnership:
+                            if pk not in allowed_p_keys:
+                                problems.append(
+                                    "%s metadata `partnership` unexpected key `%s`: %s"
+                                    % (td, pk, mf))
+                        partner_name = partnership.get("partner")
+                        if not isinstance(partner_name, str) or not partner_name.strip():
+                            problems.append(
+                                "%s metadata `partnership.partner` must be a non-empty string: %s"
+                                % (td, mf))
+                        p_url = partnership.get("url")
+                        if p_url is not None and (
+                            not isinstance(p_url, str) or not re.match(r"^https?://.+", p_url)
+                        ):
+                            problems.append(
+                                "%s metadata `partnership.url` must be an http(s) URL: %s"
+                                % (td, mf))
+                        p_type = partnership.get("type")
+                        if p_type is not None and p_type not in (
+                            "co-branded", "integration", "official"
+                        ):
+                            problems.append(
+                                "%s metadata `partnership.type` must be co-branded, integration, or official: %s"
+                                % (td, mf))
                 mid = meta.get("id") or meta.get("slug")
                 if mid:
                     sub = (meta.get("subcategory") or "").lower()
@@ -347,6 +378,8 @@ def main():
     # `deep_check.py` run; its findings now merge into this single gate so a
     # contributor cannot pass `validate.py` while failing the stricter layer.
     _run_deep_check()
+    # Kits manifest, schema, resource-reference, and index freshness checks.
+    _run_kits_check()
     # Quality-bar scan (Vanilla components). Non-fatal warnings are fine; only
     # required-check failures fail validation, so the bar is enforced in CI.
     qa_failures = _run_qa()
@@ -381,6 +414,23 @@ def _run_deep_check():
     problems.extend(dc_problems)
     for w in dc_warnings:
         print("  deep-check warning: %s" % w)
+
+
+def _run_kits_check():
+    """Merge kits/ validation into the primary validation gate."""
+    import importlib.util
+    kits_val = ROOT / "scripts" / "kits" / "validate_kits.py"
+    if not kits_val.exists():
+        problems.append(
+            "Kits validator missing (expected %s)" % kits_val.relative_to(ROOT))
+        return
+    spec = importlib.util.spec_from_file_location("validate_kits", kits_val)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    k_problems, k_warnings = module.collect()
+    problems.extend(k_problems)
+    for w in k_warnings:
+        print("  kits warning: %s" % w)
 
 
 def _run_qa():

@@ -4,6 +4,8 @@
 
 Production-ready **components**, **sections**, and full **multi-page templates** for Vanilla HTML/CSS/JS, Tailwind CSS, and React. Free, open source, and designed so both developers and AI agents can discover, install, and adapt UI without starting from a blank file.
 
+**Kits:** Curated, installable multi-resource bundles for shipping a complete site or unified visual style in one command — see [docs/kits/](docs/kits/overview.md).
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/sarthakbystander/DevSnips/actions/workflows/ci.yml/badge.svg)](https://github.com/sarthakbystander/DevSnips/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/sarthakbystander/DevSnips?style=social)](https://github.com/sarthakbystander/DevSnips/stargazers)
