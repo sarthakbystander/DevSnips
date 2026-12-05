@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Avatar Toast — DevSnips React</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "ds-bg": "var(--ds-color-background)",
+          "ds-fg": "var(--ds-color-foreground)",
+          "ds-surface": "var(--ds-color-surface)",
+          "ds-subtle": "var(--ds-color-surface-subtle)",
+          "ds-hover": "var(--ds-color-surface-hover)",
+          "ds-active": "var(--ds-color-surface-active)",
+          "ds-muted": "var(--ds-color-muted-foreground)",
+          "ds-border": "var(--ds-color-border)",
+          "ds-border-strong": "var(--ds-color-border-strong)",
+          "ds-primary": "var(--ds-color-primary)",
+          "ds-primary-fg": "var(--ds-color-primary-foreground)",
+          "ds-accent": "var(--ds-color-accent)",
+          "ds-destructive": "var(--ds-color-destructive)",
+          "ds-success": "var(--ds-color-success)",
+          "ds-link": "var(--ds-color-link)",
+          "ds-focus": "var(--ds-color-focus-ring)",
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          mono: ['ui-monospace', 'SF Mono', 'Menlo', 'Consolas', 'monospace'],
+        },
+      },
+    },
+  };
+  // Apply token CSS variables before paint to avoid a flash in dark mode.
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --ds-color-background: #FAFAFA;
+    --ds-color-foreground: #171717;
+    --ds-color-surface: #FFFFFF;
+    --ds-color-surface-subtle: #F5F5F5;
+    --ds-color-surface-elevated: #FFFFFF;
+    --ds-color-surface-hover: #F5F5F5;
+    --ds-color-surface-active: #E5E5E5;
+    --ds-color-surface-selected: #F5F5F5;
+    --ds-color-muted: #F5F5F5;
+    --ds-color-muted-foreground: #737373;
+    --ds-color-border: #E5E5E5;
+    --ds-color-border-subtle: #EFEFEF;
+    --ds-color-border-strong: #D4D4D4;
+    --ds-color-input: #FFFFFF;
+    --ds-color-primary: #171717;
+    --ds-color-primary-foreground: #FFFFFF;
+    --ds-color-secondary: #F5F5F5;
+    --ds-color-secondary-foreground: #171717;
+    --ds-color-accent: #2563EB;
+    --ds-color-accent-foreground: #FFFFFF;
+    --ds-color-accent-soft: rgba(37, 99, 235, 0.10);
+    --ds-color-destructive: #C2261B;
+    --ds-color-destructive-foreground: #FFFFFF;
+    --ds-color-destructive-soft: rgba(194, 38, 27, 0.10);
+    --ds-color-success: #15803D;
+    --ds-color-success-foreground: #FFFFFF;
+    --ds-color-success-soft: rgba(21, 128, 61, 0.12);
+    --ds-color-warning: #B45309;
+    --ds-color-warning-foreground: #FFFFFF;
+    --ds-color-info: #2563EB;
+    --ds-color-info-foreground: #FFFFFF;
+    --ds-color-link: #2563EB;
+    --ds-color-link-hover: #1D4ED8;
+    --ds-color-focus-ring: #2563EB;
+    --ds-color-overlay: rgba(10, 10, 10, 0.50);
+    --ds-radius-none: 0;
+    --ds-radius-xs: 3px;
+    --ds-radius-sm: 5px;
+    --ds-radius-md: 8px;
+    --ds-radius-lg: 12px;
+    --ds-radius-xl: 16px;
+    --ds-radius-full: 9999px;
+    --ds-shadow-xs: 0 1px 2px rgba(10, 10, 10, 0.04);
+    --ds-shadow-sm: 0 1px 3px rgba(10, 10, 10, 0.08), 0 1px 2px rgba(10, 10, 10, 0.04);
+    --ds-shadow-md: 0 4px 12px rgba(10, 10, 10, 0.10), 0 2px 4px rgba(10, 10, 10, 0.06);
+    --ds-shadow-lg: 0 12px 32px rgba(10, 10, 10, 0.14), 0 4px 8px rgba(10, 10, 10, 0.08);
+    --ds-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --ds-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --ds-color-background: #0A0A0A;
+    --ds-color-foreground: #FAFAFA;
+    --ds-color-surface: #171717;
+    --ds-color-surface-subtle: #1F1F1F;
+    --ds-color-surface-elevated: #1F1F1F;
+    --ds-color-surface-hover: #1F1F1F;
+    --ds-color-surface-active: #2A2A2A;
+    --ds-color-surface-selected: #1F1F1F;
+    --ds-color-muted: #1F1F1F;
+    --ds-color-muted-foreground: #A3A3A3;
+    --ds-color-border: #2A2A2A;
+    --ds-color-border-subtle: #1F1F1F;
+    --ds-color-border-strong: #404040;
+    --ds-color-input: #171717;
+    --ds-color-primary: #FAFAFA;
+    --ds-color-primary-foreground: #0A0A0A;
+    --ds-color-secondary: #1F1F1F;
+    --ds-color-secondary-foreground: #FAFAFA;
+    --ds-color-accent: #3B82F6;
+    --ds-color-accent-foreground: #FFFFFF;
+    --ds-color-accent-soft: rgba(59, 130, 246, 0.16);
+    --ds-color-destructive: #F1635A;
+    --ds-color-destructive-foreground: #0A0A0A;
+    --ds-color-destructive-soft: rgba(241, 99, 90, 0.16);
+    --ds-color-success: #4ADE80;
+    --ds-color-success-foreground: #052E16;
+    --ds-color-success-soft: rgba(74, 222, 128, 0.18);
+    --ds-color-warning: #FBBF24;
+    --ds-color-warning-foreground: #1A1206;
+    --ds-color-info: #3B82F6;
+    --ds-color-info-foreground: #FFFFFF;
+    --ds-color-link: #60A5FA;
+    --ds-color-link-hover: #93C5FD;
+    --ds-color-focus-ring: #3B82F6;
+    --ds-color-overlay: rgba(0, 0, 0, 0.65);
+    --ds-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.40);
+    --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.40);
+    --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.45);
+    --ds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.65), 0 4px 8px rgba(0, 0, 0, 0.50);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ds-color-background: #0A0A0A;
+      --ds-color-foreground: #FAFAFA;
+      --ds-color-surface: #171717;
+      --ds-color-surface-subtle: #1F1F1F;
+      --ds-color-surface-elevated: #1F1F1F;
+      --ds-color-surface-hover: #1F1F1F;
+      --ds-color-surface-active: #2A2A2A;
+      --ds-color-surface-selected: #1F1F1F;
+      --ds-color-muted: #1F1F1F;
+      --ds-color-muted-foreground: #A3A3A3;
+      --ds-color-border: #2A2A2A;
+      --ds-color-border-subtle: #1F1F1F;
+      --ds-color-border-strong: #404040;
+      --ds-color-input: #171717;
+      --ds-color-primary: #FAFAFA;
+      --ds-color-primary-foreground: #0A0A0A;
+      --ds-color-secondary: #1F1F1F;
+      --ds-color-secondary-foreground: #FAFAFA;
+      --ds-color-accent: #3B82F6;
+      --ds-color-accent-foreground: #FFFFFF;
+      --ds-color-accent-soft: rgba(59, 130, 246, 0.16);
+      --ds-color-destructive: #F1635A;
+      --ds-color-destructive-foreground: #0A0A0A;
+      --ds-color-destructive-soft: rgba(241, 99, 90, 0.16);
+      --ds-color-success: #4ADE80;
+      --ds-color-success-foreground: #052E16;
+      --ds-color-success-soft: rgba(74, 222, 128, 0.18);
+      --ds-color-warning: #FBBF24;
+      --ds-color-warning-foreground: #1A1206;
+      --ds-color-info: #3B82F6;
+      --ds-color-info-foreground: #FFFFFF;
+      --ds-color-link: #60A5FA;
+      --ds-color-link-hover: #93C5FD;
+      --ds-color-focus-ring: #3B82F6;
+      --ds-color-overlay: rgba(0, 0, 0, 0.65);
+      --ds-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.40);
+      --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.40);
+      --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.45);
+      --ds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.65), 0 4px 8px rgba(0, 0, 0, 0.50);
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{font-family:var(--ds-font-sans);background:var(--ds-color-background);color:var(--ds-color-foreground);}
+  .ds-page{min-height:100vh;}
+  .ds-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 24px;background:color-mix(in srgb,var(--ds-color-surface) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ds-color-border);}
+  .ds-brand{display:flex;align-items:center;gap:8px;font:500 13px/1.4 var(--ds-font-sans);}
+  .ds-mark{width:18px;height:18px;border:1.5px solid var(--ds-color-foreground);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 var(--ds-font-sans);}
+  .ds-crumb{color:var(--ds-color-muted-foreground);font:400 13px/1.45 var(--ds-font-sans);}
+  .ds-crumb b{color:var(--ds-color-foreground);font-weight:500;}
+  .ds-theme-toggle{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;font:500 12px/1.35 var(--ds-font-sans);color:var(--ds-color-foreground);background:var(--ds-color-surface);border:1px solid var(--ds-color-border);border-radius:var(--ds-radius-sm);cursor:pointer;}
+  .ds-theme-toggle:hover{background:var(--ds-color-surface-hover);}
+  .ds-theme-toggle:focus-visible{outline:2px solid var(--ds-color-focus-ring);outline-offset:2px;}
+  .ds-main{max-width:980px;margin:0 auto;padding:32px 24px 64px;}
+  .ds-eyebrow{font:600 11px/1.3 var(--ds-font-sans);letter-spacing:0.06em;text-transform:uppercase;color:var(--ds-color-muted-foreground);margin:0 0 8px;}
+  .ds-title{font:600 18px/1.35 var(--ds-font-sans);letter-spacing:-0.01em;margin:0 0 8px;}
+  .ds-lede{color:var(--ds-color-muted-foreground);font:400 14px/1.5 var(--ds-font-sans);margin:0 0 32px;max-width:60ch;}
+  .ds-section{margin-top:32px;}
+  .ds-section-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--ds-color-border-subtle);}
+  .ds-section-h h2{font:600 16px/1.4 var(--ds-font-sans);margin:0;letter-spacing:-0.01em;}
+  .ds-section-h .ds-note{font:400 12px/1.4 var(--ds-font-sans);color:var(--ds-color-muted-foreground);}
+  .ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;}
+  .ds-stack{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+  .ds-label{font:500 12px/1.35 var(--ds-font-sans);color:var(--ds-color-muted-foreground);margin:0 0 8px;text-transform:uppercase;letter-spacing:0.04em;}
+  .ds-card{background:var(--ds-color-surface);border:1px solid var(--ds-color-border);border-radius:var(--ds-radius-md);padding:20px;}
+  .ds-canvas{background:var(--ds-color-surface);border:1px solid var(--ds-color-border);border-radius:var(--ds-radius-md);padding:20px;}
+  .ds-pos-wrap{position:relative;}
+  .ds-footer{border-top:1px solid var(--ds-color-border);padding:24px;text-align:center;font:400 12px/1.4 var(--ds-font-sans);color:var(--ds-color-muted-foreground);}
+  .ds-footer code{font-family:var(--ds-font-mono);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+
+  @keyframes dsToastIn { from { opacity: 0; transform: translateX(32px) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
+  @keyframes dsBounce { 0%,100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-6px) scale(1.08); } 60% { transform: translateY(2px) scale(0.98); } }
+  @keyframes dsWiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } 75% { transform: rotate(-5deg); } }
+  @keyframes dsProgress { from { width: 100%; } to { width: 0%; } }
+  .ds-toast-in { animation: dsToastIn 0.2s ease-out forwards; }
+  .ds-emo-bounce { animation: dsBounce 0.45s ease-out; }
+  .ds-emo-wiggle { animation: dsWiggle 0.5s ease-in-out; }
+
+</style>
+</head>
+<body>
+<div class="ds-page">
+  <header class="ds-topbar">
+    <div class="ds-brand"><span class="ds-mark" aria-hidden="true">D</span><span>DevSnips</span><span class="ds-crumb" aria-hidden="true">/ <b>React</b> / Toasts / avatar-toast</span></div>
+    <button class="ds-theme-toggle" id="ds-theme-toggle" type="button" aria-pressed="false">
+      <span id="ds-theme-label">Dark</span>
+    </button>
+  </header>
+  <main class="ds-main">
+    <p class="ds-eyebrow">React Component</p>
+    <h1 class="ds-title">Avatar Toast</h1>
+    <p class="ds-lede">An event-driven toast notification system with an animated avatar/photo, light/dark token support, independent accent & underglow colors, pause-on-hover progress bar, and inline text formatting.</p>
+    <div id="ds-root" class="ds-pos-wrap"></div>
+  </main>
+  <footer class="ds-footer">DevSnips React · Toasts · <code>avatar-toast</code> · preview demonstration of code.tsx</footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  function apply(t){ root.setAttribute("data-theme", t); try{ localStorage.setItem("ds-react-theme", t); }catch(e){} var b=document.getElementById("ds-theme-toggle"); var l=document.getElementById("ds-theme-label"); if(b){b.setAttribute("aria-pressed", t==="dark"?"true":"false");} if(l){l.textContent = t==="dark"?"Light":"Dark";} }
+  var saved = null; try{ saved = localStorage.getItem("ds-react-theme"); }catch(e){}
+  if(!saved){ saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"; }
+  apply(saved);
+  document.getElementById("ds-theme-toggle").addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
+})();
+</script>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useEffect, useRef, useState } = React;
+const AnimatePresence = ({ children }) => <>{children}</>;
+const useReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motion = {
+  div: ({ children, initial, animate, exit, transition, variants, className = "", style = {}, ...rest }) => {
+    const isTimer = className.includes("h-full") && transition?.duration;
+    const isEmo = variants && typeof animate === "string" && (animate === "bounce" || animate === "happy" || animate === "wiggle" || animate === "surprise");
+    const extraCls = isEmo ? (animate === "wiggle" ? "ds-emo-wiggle" : "ds-emo-bounce") : (initial && initial.x ? "ds-toast-in" : "");
+    const extraStyle = isTimer ? { ...style, animation: `dsProgress ${transition.duration}s linear forwards`, animationPlayState: animate?.width === undefined ? "paused" : "running" } : style;
+    return <div className={`${className} ${extraCls}`} style={extraStyle} {...rest}>{children}</div>;
+  }
+};
+
+const TOAST_EVENT = "devsnips:avatar-toast";
+
+/** Dispatch an avatar toast notification from anywhere in the app. */
+function showToast(message, options) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent(TOAST_EVENT, {
+      detail: {
+        id: Math.random().toString(36).substring(2, 9),
+        message,
+        title: options?.title,
+        type: options?.type ?? "info",
+        duration: options?.duration ?? 3500,
+        emotion: options?.emotion,
+        avatarSrc: options?.avatarSrc,
+        accentColor: options?.accentColor,
+        glowColor: options?.glowColor,
+      },
+    })
+  );
+}
+
+const emotionVariants = {
+  idle: { y: 0, rotate: 0, scale: 1 },
+  bounce: {
+    y: [0, -6, 2, -3, 0],
+    scale: [1, 1.08, 0.98, 1],
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+  wiggle: {
+    rotate: [0, -9, 9, -5, 5, 0],
+    transition: { duration: 0.5, ease: "easeInOut" },
+  },
+  surprise: {
+    scale: [1, 1.2, 0.95, 1.05, 1],
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+  nod: {
+    y: [0, 4, -2, 3, 0],
+    transition: { duration: 0.4, ease: "easeInOut" },
+  },
+  happy: {
+    y: [0, -5, 0, -4, 0],
+    rotate: [0, 6, -6, 0],
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+  thinking: {
+    rotate: [0, 12, 10, 0],
+    scale: [1, 0.96, 1],
+    transition: { duration: 0.6, ease: "easeInOut" },
+  },
+};
+
+function parseText(text, accentColor) {
+  const regex = /(\*\*.*?\*\*|\*.*?\*|==.*?==|`.*?`)/g;
+  return text.split(regex).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={index} className="font-semibold text-[var(--ds-color-foreground,#FFFFFF)]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return (
+        <em key={index} className="italic text-[var(--ds-color-muted-foreground,#D4D4D8)]">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    if (part.startsWith("==") && part.endsWith("==")) {
+      return (
+        <span
+          key={index}
+          className="font-medium text-[#8B5CF6]"
+          style={accentColor ? { color: accentColor } : undefined}
+        >
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code
+          key={index}
+          className="inline-flex items-center rounded-md border border-[var(--ds-color-border-strong,#3F3F46)] bg-[var(--ds-color-surface-subtle,rgba(0,0,0,0.28))] px-1.5 py-0.5 font-mono text-[0.85em] text-[var(--ds-color-foreground,#E5DFD5)]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={index}>{part}</span>;
+  });
+}
+
+function getTypeMeta(type = "info", explicitEmotion) {
+  switch (type) {
+    case "win":
+      return { defaultTitle: "Victory!", defaultEmotion: explicitEmotion ?? "happy", color: "#F59E0B" };
+    case "reward":
+      return { defaultTitle: "Reward Unlocked", defaultEmotion: explicitEmotion ?? "bounce", color: "#8B5CF6" };
+    case "buff":
+      return { defaultTitle: "Buff Active", defaultEmotion: explicitEmotion ?? "bounce", color: "#10B981" };
+    case "warning":
+      return { defaultTitle: "Warning", defaultEmotion: explicitEmotion ?? "wiggle", color: "#F43F5E" };
+    case "debuff":
+      return { defaultTitle: "Debuff Applied", defaultEmotion: explicitEmotion ?? "surprise", color: "#EF4444" };
+    case "info":
+    default:
+      return { defaultTitle: "Notice", defaultEmotion: explicitEmotion ?? "nod", color: "#0EA5E9" };
+  }
+}
+
+function ToastCard({
+  toast,
+  onDismiss,
+  avatarSrc,
+  fallbackInitial = "!",
+  defaultAccentColor,
+  defaultGlowColor,
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const meta = getTypeMeta(toast.type, toast.emotion);
+  const [currentEmotion, setCurrentEmotion] = useState(meta.defaultEmotion);
+  const duration = Math.max(1500, Math.min(toast.duration ?? 3500, 10000));
+  const startTimeRef = useRef(Date.now());
+  const remainingTimeRef = useRef(duration);
+  const timerRef = useRef(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setCurrentEmotion("idle");
+      return;
+    }
+    setCurrentEmotion(meta.defaultEmotion);
+    const midWave = setTimeout(() => {
+      const altEmotions = ["wiggle", "bounce", "nod"];
+      setCurrentEmotion(altEmotions[Math.floor(Math.random() * altEmotions.length)]);
+      setTimeout(() => setCurrentEmotion("idle"), 600);
+    }, Math.min(duration * 0.4, 2000));
+    return () => clearTimeout(midWave);
+  }, [meta.defaultEmotion, duration, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (isPaused) {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      return;
+    }
+
+    startTimeRef.current = Date.now();
+    timerRef.current = setTimeout(() => onDismiss(toast.id), remainingTimeRef.current);
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [isPaused, toast.id, onDismiss]);
+
+  const resolvedAvatar = toast.avatarSrc || avatarSrc;
+  const accent = toast.accentColor || defaultAccentColor || meta.color;
+  const glow = toast.glowColor || defaultGlowColor || accent;
+
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 40, scale: 0.94 }}
+      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0, scale: 1 }}
+      exit={
+        prefersReducedMotion
+          ? { opacity: 0 }
+          : { opacity: 0, x: 50, scale: 0.92, transition: { duration: 0.18, ease: "easeIn" } }
+      }
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      onClick={() => onDismiss(toast.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+          e.preventDefault();
+          onDismiss(toast.id);
+        }
+      }}
+      onMouseEnter={() => {
+        setIsPaused(true);
+        const elapsed = Date.now() - startTimeRef.current;
+        remainingTimeRef.current = Math.max(0, remainingTimeRef.current - elapsed);
+        if (!prefersReducedMotion) setCurrentEmotion("wiggle");
+      }}
+      onMouseLeave={() => setIsPaused(false)}
+      tabIndex={0}
+      role="alert"
+      aria-live="polite"
+      style={{
+        borderColor: `${accent}55`,
+        boxShadow: `0 12px 30px -8px ${glow}55, 0 2px 6px rgba(0, 0, 0, 0.12)`,
+      }}
+      className="group relative flex cursor-pointer select-none items-start gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl bg-[var(--ds-color-surface,#1A1A1E)]/95 p-2.5 sm:p-3 pr-3 sm:pr-4 text-[var(--ds-color-foreground,#F5F1E8)] border transition-transform motion-reduce:transition-none hover:scale-[1.01] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring,#8B5CF6)] overflow-hidden max-w-[340px] sm:max-w-md w-full backdrop-blur-md"
+      title="Click to dismiss"
+    >
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-[var(--ds-color-border,rgba(255,255,255,0.08))] overflow-hidden">
+        <motion.div
+          initial={{ width: "100%" }}
+          animate={{ width: isPaused ? undefined : "0%" }}
+          transition={{ duration: remainingTimeRef.current / 1000, ease: "linear" }}
+          className="h-full"
+          style={{ backgroundColor: accent }}
+        />
+      </div>
+
+      <div className="relative shrink-0 flex items-center justify-center mt-0.5">
+        <motion.div
+          variants={emotionVariants}
+          animate={prefersReducedMotion ? "idle" : currentEmotion}
+          className="relative flex items-center justify-center rounded-full"
+        >
+          {resolvedAvatar ? (
+            <img
+              src={resolvedAvatar}
+              alt=""
+              width={36}
+              height={36}
+              className="h-8 w-8 sm:h-11 sm:w-11 rounded-full object-cover select-none pointer-events-none ring-1 sm:ring-2 ring-[var(--ds-color-border,rgba(255,255,255,0.12))] shadow-md"
+            />
+          ) : (
+            <div className="h-8 w-8 sm:h-11 sm:w-11 rounded-full bg-[var(--ds-color-surface-subtle,#141416)] flex items-center justify-center border border-[var(--ds-color-border,rgba(255,255,255,0.15))] text-xs font-mono font-bold text-[var(--ds-color-foreground,#D4D4D8)] shadow-md">
+              {fallbackInitial}
+            </div>
+          )}
+        </motion.div>
+      </div>
+
+      <div className="flex-1 flex flex-col min-w-0 pr-1 sm:pr-2">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span
+            className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border"
+            style={{
+              borderColor: `${accent}66`,
+              backgroundColor: `${accent}1F`,
+              color: accent,
+            }}
+          >
+            {toast.title || meta.defaultTitle}
+          </span>
+          <span className="text-[9px] sm:text-[10px] text-[var(--ds-color-muted-foreground,#A1A1AA)] font-mono ml-auto opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+            tap to close ✕
+          </span>
+        </div>
+
+        <div className="mt-1 text-xs sm:text-sm text-[var(--ds-color-foreground,#F5F1E8)] leading-snug sm:leading-relaxed break-words">
+          {parseText(toast.message, accent)}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+const POSITION_CLASSES = {
+  "top-right": "top-16 right-3 left-3 sm:left-auto sm:top-16 sm:right-6 items-end",
+  "bottom-right": "bottom-4 right-3 left-3 sm:left-auto sm:bottom-6 sm:right-6 items-end",
+  "top-left": "top-16 left-3 right-3 sm:right-auto sm:top-16 sm:left-6 items-start",
+  "bottom-left": "bottom-4 left-3 right-3 sm:right-auto sm:bottom-6 sm:left-6 items-start",
+};
+
+function ToastContainer({
+  avatarSrc,
+  fallbackInitial = "!",
+  defaultDuration = 3500,
+  maxToasts = 2,
+  position = "top-right",
+  accentColor,
+  glowColor,
+}) {
+  const [toasts, setToasts] = useState([]);
+
+  const removeToast = (id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  useEffect(() => {
+    const handleToastEvent = (e) => {
+      if (!e.detail) return;
+
+      const newToast = {
+        ...e.detail,
+        id: e.detail.id || Math.random().toString(36).substring(2, 9),
+        duration: e.detail.duration ?? defaultDuration,
+      };
+
+      setToasts((prev) => [newToast, ...prev].slice(0, maxToasts));
+    };
+
+    window.addEventListener(TOAST_EVENT, handleToastEvent);
+    return () => window.removeEventListener(TOAST_EVENT, handleToastEvent);
+  }, [defaultDuration, maxToasts]);
+
+  const alignClass = position.endsWith("left") ? "justify-start" : "justify-end";
+
+  return (
+    <div
+      role="region"
+      aria-label="Notifications"
+      className={`fixed z-[999] flex flex-col gap-2.5 sm:gap-3 pointer-events-none sm:max-w-md ${POSITION_CLASSES[position]}`}
+    >
+      <AnimatePresence>
+        {toasts.map((toast) => (
+          <div key={toast.id} className={`pointer-events-auto w-full flex ${alignClass}`}>
+            <ToastCard
+              toast={toast}
+              onDismiss={removeToast}
+              avatarSrc={avatarSrc}
+              fallbackInitial={fallbackInitial}
+              defaultAccentColor={accentColor}
+              defaultGlowColor={glowColor}
+            />
+          </div>
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function useCopyText(resetMs = 1800) {
+  const [copied, setCopied] = React.useState(false);
+  const timer = React.useRef(null);
+  const copy = React.useCallback(async (text) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), resetMs);
+    } catch {}
+  }, [resetMs]);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  return [copied, copy];
+}
+
+function CopyBar({ codeSnippet, aiPrompt }) {
+  const [copiedCode, copyCode] = useCopyText(1800);
+  const [copiedPrompt, copyPrompt] = useCopyText(1800);
+  return (
+    <section className="ds-section">
+      <div className="ds-section-h">
+        <h2>Use Your Customized Config</h2>
+        <span className="ds-note">Updates live as you change options above</span>
+      </div>
+      <div className="ds-card ds-stack" style={{ alignItems: "stretch" }}>
+        <pre className="p-3 rounded-lg bg-[var(--ds-color-surface-subtle)] border border-[var(--ds-color-border)] text-xs font-mono text-[var(--ds-color-foreground)] overflow-x-auto whitespace-pre-wrap">{codeSnippet}</pre>
+        <div className="ds-row">
+          <button type="button" onClick={() => copyCode(codeSnippet)} className="h-8 px-3.5 rounded-md bg-[var(--ds-color-primary)] text-[var(--ds-color-primary-foreground)] text-xs font-medium cursor-pointer">
+            {copiedCode ? "Copied TSX!" : "Copy TSX Props"}
+          </button>
+          <button type="button" onClick={() => copyPrompt(aiPrompt)} className="h-8 px-3.5 rounded-md border border-[var(--ds-color-border)] bg-[var(--ds-color-surface)] text-xs font-medium text-[var(--ds-color-foreground)] hover:bg-[var(--ds-color-surface-hover)] cursor-pointer">
+            {copiedPrompt ? "Copied Prompt!" : "Copy AI Agent Prompt"}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const TOAST_TYPES = [
+  { id: "reward", label: "Reward", color: "#8B5CF6", sample: "You unlocked **Dark Mode** ==+50 XP==!" },
+  { id: "buff", label: "Buff", color: "#10B981", sample: "**Speed Boost** active for *30s* (`+25%`)." },
+  { id: "win", label: "Win", color: "#F59E0B", sample: "Stage cleared with ==S-Rank==!" },
+  { id: "info", label: "Info", color: "#0EA5E9", sample: "Check your `config.json` before pushing." },
+  { id: "debuff", label: "Debuff", color: "#EF4444", sample: "Shield *depleted* — take cover!" },
+  { id: "warning", label: "Warning", color: "#F43F5E", sample: "Rate limit exceeded — slow down!" },
+];
+const COLOR_PRESETS = ["#8B5CF6", "#10B981", "#F59E0B", "#0EA5E9", "#EF4444", "#F43F5E"];
+
+const SAMPLE_AVATAR = "https://avatars.githubusercontent.com/u/583231?v=4";
+function Showcase() {
+  const [selectedType, setSelectedType] = useState("reward");
+  const [position, setPosition] = useState("top-right");
+  const [accent, setAccent] = useState("");
+  const [glow, setGlow] = useState("");
+  const [emotion, setEmotion] = useState("bounce");
+  const [customMsg, setCustomMsg] = useState("You unlocked **Avatar Reactions** ==+100 XP==!");
+  const activeMeta = TOAST_TYPES.find((t) => t.id === selectedType) || TOAST_TYPES[0];
+  const propsParts = [`avatarSrc="/avatar.png"`, `position="${position}"`];
+  if (accent) propsParts.push(`accentColor="${accent}"`);
+  if (glow) propsParts.push(`glowColor="${glow}"`);
+  const safeMsg = customMsg.replace(/"/g, '\\"');
+  const codeSnippet = `<ToastContainer ${propsParts.join(" ")} />\n// Trigger:\nshowToast("${safeMsg}", { type: "${selectedType}", emotion: "${emotion}" });`;
+  const aiPrompt = `Install DevSnips React/Components/Toasts/avatar-toast (npx devsnips add React/Components/Toasts/avatar-toast) and render <ToastContainer ${propsParts.join(" ")} /> with showToast(..., { type: "${selectedType}", emotion: "${emotion}" }).`;
+  return (
+    <div className="ds-stack" style={{ alignItems: "stretch" }}>
+      <ToastContainer avatarSrc={SAMPLE_AVATAR} fallbackInitial="S" position={position} maxToasts={4} accentColor={accent || undefined} glowColor={glow || undefined} />
+      <section className="ds-section">
+        <div className="ds-section-h">
+          <h2>Select &amp; Trigger Toast Type</h2>
+          <span className="ds-note">Use the radio button above each type to select it, or click the button to preview</span>
+        </div>
+        <div className="ds-card grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          {TOAST_TYPES.map((t) => {
+            const isSelected = selectedType === t.id;
+            return (
+              <div key={t.id} className="flex flex-col items-center gap-2">
+                <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ds-color-muted-foreground)] cursor-pointer select-none">
+                  <input type="radio" name="toast-type" checked={isSelected} onChange={() => setSelectedType(t.id)} style={{ accentColor: t.color }} className="cursor-pointer" />
+                  <span style={isSelected ? { color: t.color, fontWeight: 600 } : undefined}>{t.label}</span>
+                </label>
+                <button type="button" onClick={() => { setSelectedType(t.id); showToast(t.sample, { type: t.id, emotion }); }} style={{ borderColor: `${t.color}80`, backgroundColor: `${t.color}1F`, color: t.color }} className="w-full h-9 px-3 rounded-lg border text-xs font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
+                  {t.label}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+      <section className="ds-section">
+        <div className="ds-section-h">
+          <h2>Emotion, Color &amp; Underglow Controls</h2>
+          <span className="ds-note">Selected: {activeMeta.label} · supports Light &amp; Dark mode</span>
+        </div>
+        <div className="ds-card ds-stack">
+          <div className="ds-row">
+            {["bounce", "wiggle", "surprise", "nod", "happy", "thinking"].map((em) => (
+              <button key={em} type="button" onClick={() => setEmotion(em)} className={`h-8 px-3 rounded-md text-xs font-medium border cursor-pointer ${emotion === em ? "bg-[#8B5CF6] text-white border-transparent" : "border-[var(--ds-color-border)] text-[var(--ds-color-foreground)]"}`}>{em}</button>
+            ))}
+          </div>
+          <div className="ds-row" style={{ gap: "20px" }}>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--ds-color-border)] px-3 py-1.5">
+              <span className="text-[11px] font-medium text-[var(--ds-color-muted-foreground)]">Color:</span>
+              <button type="button" onClick={() => setAccent("")} className={`text-[11px] px-1.5 py-0.5 rounded cursor-pointer ${!accent ? "bg-[var(--ds-color-primary)] text-[var(--ds-color-primary-foreground)]" : "text-[var(--ds-color-muted-foreground)]"}`}>Auto</button>
+              {COLOR_PRESETS.map((hex) => (
+                <button key={`a-${hex}`} type="button" onClick={() => setAccent(hex)} className={`w-3.5 h-3.5 rounded-full cursor-pointer ${accent === hex ? "scale-125 ring-2 ring-[var(--ds-color-foreground)]" : "opacity-80"}`} style={{ backgroundColor: hex }} aria-label={`Accent ${hex}`} />
+              ))}
+              <label className="relative w-4 h-4 rounded-full overflow-hidden cursor-pointer border border-white/25" style={{ background: "conic-gradient(#f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #f43f5e)" }} title="Custom color wheel">
+                <input type="color" value={accent || activeMeta.color} onChange={(e) => setAccent(e.target.value)} className="opacity-0 absolute inset-0 w-full h-full cursor-pointer" aria-label="Custom accent color" />
+              </label>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--ds-color-border)] px-3 py-1.5">
+              <span className="text-[11px] font-medium text-[var(--ds-color-muted-foreground)]">Underglow:</span>
+              <button type="button" onClick={() => setGlow("")} className={`text-[11px] px-1.5 py-0.5 rounded cursor-pointer ${!glow ? "bg-[var(--ds-color-primary)] text-[var(--ds-color-primary-foreground)]" : "text-[var(--ds-color-muted-foreground)]"}`}>Auto</button>
+              {COLOR_PRESETS.map((hex) => (
+                <button key={`g-${hex}`} type="button" onClick={() => setGlow(hex)} className={`w-3.5 h-3.5 rounded-full cursor-pointer ${glow === hex ? "scale-125 ring-2 ring-[var(--ds-color-foreground)]" : "opacity-80"}`} style={{ backgroundColor: hex }} aria-label={`Underglow ${hex}`} />
+              ))}
+              <label className="relative w-4 h-4 rounded-full overflow-hidden cursor-pointer border border-white/25" style={{ background: "conic-gradient(#f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #f43f5e)" }} title="Custom underglow wheel">
+                <input type="color" value={glow || accent || activeMeta.color} onChange={(e) => setGlow(e.target.value)} className="opacity-0 absolute inset-0 w-full h-full cursor-pointer" aria-label="Custom underglow color" />
+              </label>
+            </div>
+          </div>
+          <div className="ds-row">
+            {["top-right", "bottom-right", "top-left", "bottom-left"].map((pos) => (
+              <button key={pos} type="button" onClick={() => setPosition(pos)} className={`h-8 px-3 rounded-md text-xs font-medium border cursor-pointer ${position === pos ? "bg-[var(--ds-color-primary)] text-[var(--ds-color-primary-foreground)] border-transparent" : "border-[var(--ds-color-border)] text-[var(--ds-color-foreground)]"}`}>{pos}</button>
+            ))}
+          </div>
+          <div className="ds-row" style={{ width: "100%" }}>
+            <input type="text" value={customMsg} onChange={(e) => setCustomMsg(e.target.value)} aria-label="Custom toast message" className="flex-1 min-w-[220px] h-9 px-3 rounded-md border border-[var(--ds-color-border)] bg-[var(--ds-color-input)] text-xs text-[var(--ds-color-foreground)]" />
+            <button type="button" onClick={() => showToast(customMsg, { type: selectedType, emotion })} style={{ backgroundColor: accent || activeMeta.color }} className="h-9 px-4 rounded-md text-white text-xs font-semibold cursor-pointer">
+              Trigger {activeMeta.label} Toast
+            </button>
+          </div>
+        </div>
+      </section>
+      <CopyBar codeSnippet={codeSnippet} aiPrompt={aiPrompt} />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("ds-root")).render(<Showcase />);
+</script>
+</body>
+</html>
