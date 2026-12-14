@@ -48,6 +48,7 @@ Every kit is published as a deterministic `<slug>.zip` on the stable [`kits` Git
 - `https://github.com/sarthakbystander/DevSnips/releases/download/kits/vanilla-starter.zip`
 - `https://github.com/sarthakbystander/DevSnips/releases/download/kits/tailwind-starter.zip`
 - `https://github.com/sarthakbystander/DevSnips/releases/download/kits/monochrome-style.zip`
+- `https://github.com/sarthakbystander/DevSnips/releases/download/kits/mailient-reports.zip`
 
 Each archive unpacks to `<slug>-v<version>/` and includes `kit.json`, `README.md`, `AGENTS.md`, `INSTALL.md`, `manifest.json`, and `resources/<canonical-id>/...`. An `all-kits.zip` archive and `SHA256SUMS.txt` are also published on the same release for offline and agent use.
 

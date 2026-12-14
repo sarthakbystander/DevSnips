@@ -10,6 +10,7 @@ Start here based on what you are doing:
 | A developer evaluating DevSnips | [What is DevSnips](introduction/what-is-devsnips.md) → [Architecture](introduction/architecture.md) → [Resources](resources/overview.md) |
 | A contributor adding a resource | [Resource model](resources/overview.md) → [Creating resources](contributing/creating-resources.md) → [Validation](contributing/validation.md) |
 | An integrator consuming the registry programmatically | [Machine-readable overview](machine-readable/overview.md) → [Registry schema](machine-readable/registry.md) |
+| Shipping a complete page or a unified style from curated bundles | [Kits overview](kits/overview.md) → [Authoring a kit](kits/authoring.md) |
 | An AI coding agent (or developer) connecting DevSnips to an MCP client | [DevSnips MCP](mcp/overview.md) |
 | New to DevSnips and want a guided path | [Tutorials](tutorials/getting-started.md) |
 | Theming a project or adapting a resource | [Theming](theming.md) |
@@ -51,6 +52,9 @@ docs/
 │   └── schemas.md
 ├── mcp/                 The devsnips-mcp server: install, configure, connect, use
 │   └── overview.md
+├── kits/                Kits: curated bundles, kit.json contract, release archives
+│   ├── overview.md
+│   └── authoring.md
 ├── tooling/             scripts/tooling/: validators, indexing, generators, utilities
 │   └── overview.md
 ├── qa/                  The QA surface: validators, quality bars, browser harnesses
@@ -81,7 +85,8 @@ These documentation pages explain the system. The following are the authoritativ
 
 1. `library/` and each resource's `metadata.json` — what actually exists.
 2. `snippets-index.json` — the generated machine-readable registry. Never quote resource counts from documentation; read them from the registry.
-3. `AGENTS.md` (repository root) — the entry point for AI agents working *on this repository*.
+3. `kits/` and each kit's `kit.json` — what a kit bundles; `kits-index.json` is its generated registry.
+4. `AGENTS.md` (repository root) — the entry point for AI agents working *on this repository*.
 
 ## Related entry points
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-13
+
+### Added — Kits: curated installable bundles (`kits/`, `kits-index.json`, `npx devsnips add kit`)
+- **A new `kits/` layer** that packages existing `library/` resources around a single outcome by canonical ID. **Zero source duplication:** each `kits/<slug>/kit.json` only references IDs that already exist in `snippets-index.json`; no resource source lives under `kits/`.
+- **Manifest contract** `kits/_schema.json` (JSON Schema 2020-12, `additionalProperties: false`): `id` (`kit-<slug>`), `slug`, SemVer `version`, `technology` ∈ `react`/`tailwind`/`vanilla`, `outcome`, `description`, ISO `updated`, `groups[].resources` constrained to `^(React|Tailwind|Vanilla)/(Components|Sections|Templates)/`, kebab-case `tags`, optional `extras` and `partnership`. `tier` and `license` are `const` (`free` / `MIT`), so a paid kit cannot validate in this MIT repository.
+- **Four kits shipped**, each with its own `README.md` and `AGENTS.md`: `vanilla-starter` (11 Vanilla sections → zero-dependency landing page), `tailwind-starter` (11 Tailwind sections → Vercel-inspired SaaS page), `monochrome-style` (10 Tailwind sections sharing one high-contrast monochrome language), `mailient-reports` (6 Vanilla email/print-ready report templates).
+- **Tooling** in `scripts/kits/`: `validate_kits.py` (schema validation against `kits/_schema.json`, `snippets-index.json` ID resolution, `kits-index.json` consistency, `.zip` tracking rules) and `build_kits.py` (deterministic archives — sorted entries, `FIXED_ZIP_TIME` timestamps, per-file SHA-256 `manifest.json`, `all-kits.zip` + `SHA256SUMS.txt` with `--with-sha256`; regenerates `kits-index.json` with `--write-index`).
+- **CLI**: `npx devsnips add kit <slug>` resolves the kit through `kits-index.json` and installs every referenced resource through the existing per-resource installer, printing the group/resource install plan and honoring `--dry-run` and `--force`; covered by `cli/test/kit.test.js`.
+- **Publishing**: `.github/workflows/kits-release.yml` runs `validate.py` + `validate_kits.py`, builds the archives, and uploads them (plus `kits-index.json` and `SHA256SUMS.txt`) to a stable `kits` GitHub Release on `kits/**` or `library/**` pushes to `main`; archives are never committed.
+- **Docs**: `docs/kits/overview.md` (concepts, consumption paths, kit table), `docs/kits/authoring.md`, `kits/README.md`, plus root `AGENTS.md` and `docs/index.md` routing so agents and humans can find the feature.
+- **Verified**: `python scripts/kits/validate_kits.py` → `KITS VALIDATION PASSED - kits/, schema, and kits-index.json all consistent.`; `python scripts/tooling/validators/validate.py` → `VALIDATION PASSED`; `node --test` in `cli/` → 107 tests passing; `rebuild_index.py --check` up to date; `validate_indexes.py` → 1025 resources consistent.
+
+### Released — `devsnips` CLI v1.3.0 on npm (`add kit`)
+- **`npx devsnips@1.3.0 add kit <slug>` is live on the npm registry** (`latest` now 1.3.0, up from 1.2.0). The published tarball contains the kit resolver/installer path (`cli/src/commands/add.js`, `cli/src/registry/resolver.js`, `cli/src/utils/args.js`) that ships with this release.
+- **Version bumped in both manifests**: `cli/package.json` 1.2.0 → 1.3.0, and `cli/package-lock.json` 1.1.0 → 1.3.0 (the lockfile had drifted at 1.1.0 through the previous release). `--version` reads the manifest at runtime, so no separate version constant to update.
+- **`cli/README.md` (the npm package page) now documents kits**: `add kit` in the usage block and examples, a "Install a kit" section with the four slugs and what each ships, plus corrected `--force` / `--dry-run` notes (the page previously claimed files are never overwritten).
+- **Verified against the live registry after publish**: `npx --yes devsnips@1.3.0 --version` → `1.3.0`; `add kit vanilla-starter --dry-run` resolved the kit from `kits-index.json` and printed the full 11-resource plan while writing nothing; a real `add kit mailient-reports` install wrote 6 resource directories under `./devsnips/vanilla/templates/mailient/` and recorded 6 entries in `devsnips/config.json`.
+- **Note:** npm propagation lagged ~1 minute before `npm view devsnips version` reported 1.3.0; the publish itself succeeded immediately (tarball `devsnips-1.3.0.tgz`, 16 files, 16.5 kB).
+
 ## 2026-11-18
 
 ### Changed — CLI v1.2.0 release & test suite expansion
