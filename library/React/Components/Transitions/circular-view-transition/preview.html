@@ -391,7 +391,7 @@ function CircularViewTransition({ delay = 0, className } = {}) {
       >
         {/* Base Layer (holds OLD theme during the wipe) */}
         <div style={{ position: 'relative', zIndex: 1, padding: 26, background: baseTheme.bg, color: baseTheme.text }}>
-          <PreviewInner theme={baseTheme} themeKey={baseThemeKey} shape={shape} />
+          <PreviewInner theme={baseTheme} themeKey={baseThemeKey} shape={shape} animDelay={animDelay} setAnimDelay={setAnimDelay} />
         </div>
 
         {/* Expanding New-Theme Wipe Layer */}
@@ -412,7 +412,7 @@ function CircularViewTransition({ delay = 0, className } = {}) {
               zIndex: 2,
             }}
           >
-            <PreviewInner theme={activeTheme} themeKey={themeKey} shape={shape} />
+            <PreviewInner theme={activeTheme} themeKey={themeKey} shape={shape} animDelay={animDelay} setAnimDelay={setAnimDelay} />
           </div>
         )}
       </div>
@@ -471,7 +471,7 @@ function CircularViewTransition({ delay = 0, className } = {}) {
   )
 }
 
-function PreviewInner({ theme, themeKey, shape }) {
+function PreviewInner({ theme, themeKey, shape, animDelay, setAnimDelay }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
