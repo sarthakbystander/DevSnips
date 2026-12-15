@@ -1,11 +1,24 @@
 import { useCallback, useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 
-let sharedAudioCtx = null;
+ | null;
+  /** Called when the iris has fully closed to black */
+  onComplete: () => void;
+  /** Whether to play the subtle Web Audio felt-piano iris-out motif */
+  playPianoSfx?: boolean;
+  /** Direction/character of the piano motif */
+  pianoMotif?: PianoMotif;
+  /** Optional border style around the closing iris aperture */
+  borderStyle?: IrisBorderStyle;
+}
+
+let sharedAudioCtx: AudioContext | null = null;
 
 function getOrCreateAudioCtx() {
   if (typeof window === "undefined") return null;
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const AudioCtx =
+    window.AudioContext ||
+    window.webkitAudioContext;
   if (!AudioCtx) return null;
   if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
     sharedAudioCtx = new AudioCtx();
@@ -28,7 +41,7 @@ export function unlockIrisAudio() {
 /**
  * Synthesizes a subtle felt-piano motif timed to the two-beat iris-out transition.
  */
-export function playPianoIrisOut(volume = 0.35, motif = "descending") {
+export function playPianoIrisOut(volume = 0.35, motif: PianoMotif = "descending") {
   if (volume <= 0) return;
   try {
     const ctx = getOrCreateAudioCtx();
@@ -185,6 +198,7 @@ export function IrisTransition({
               cy={origin.y}
               r={currentRadius}
               fill="black"
+              className="motion-reduce:transition-none"
               style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
             />
           </mask>
@@ -192,13 +206,13 @@ export function IrisTransition({
             <feGaussianBlur stdDeviation="6" result="blur" />
           </filter>
           <radialGradient id={spotId} cx="50%" cy="50%" r="50%">
-            <stop offset="82%" stopColor="#FFFFFF" stopOpacity="0" />
-            <stop offset="96%" stopColor="#FFFFFF" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.16" />
+            <stop offset="82%" stopColor="var(--ds-color-surface)" stopOpacity="0" />
+            <stop offset="96%" stopColor="var(--ds-color-surface)" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="var(--ds-color-accent)" stopOpacity="0.16" />
           </radialGradient>
         </defs>
 
-        <rect x="0" y="0" width={vw} height={vh} fill="#000000" mask={`url(#${maskId})`} />
+        <rect x="0" y="0" width={vw} height={vh} fill="black" mask={`url(#${maskId})`} />
 
         {borderStyle === "violet-glow" && (
           <circle
@@ -206,9 +220,10 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#8B5CF6"
+            stroke="var(--ds-color-accent)"
             strokeWidth={4}
             strokeOpacity={0.75}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -219,9 +234,10 @@ export function IrisTransition({
               cy={origin.y}
               r={currentRadius}
               fill="none"
-              stroke="#F5F1E8"
+              stroke="var(--ds-color-surface)"
               strokeWidth={3}
               strokeOpacity={0.8}
+              className="motion-reduce:transition-none"
               style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
             />
             <circle
@@ -229,9 +245,10 @@ export function IrisTransition({
               cy={origin.y}
               r={currentRadius + 8}
               fill="none"
-              stroke="#8B5CF6"
+              stroke="var(--ds-color-accent)"
               strokeWidth={2}
               strokeOpacity={0.6}
+              className="motion-reduce:transition-none"
               style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
             />
           </>
@@ -242,9 +259,10 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#F59E0B"
+            stroke="var(--ds-color-warning, var(--ds-color-accent))"
             strokeWidth={4}
             strokeOpacity={0.85}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -254,10 +272,11 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#8B5CF6"
+            stroke="var(--ds-color-accent)"
             strokeWidth={3}
             strokeDasharray="14 10"
             strokeOpacity={0.7}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -267,10 +286,11 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#8B5CF6"
+            stroke="var(--ds-color-accent)"
             strokeWidth={6}
             strokeOpacity={0.45}
             filter={`url(#${glowId})`}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -280,6 +300,7 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill={`url(#${spotId})`}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -289,9 +310,10 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#F5F1E8"
+            stroke="var(--ds-color-surface)"
             strokeWidth={1}
             strokeOpacity={0.28}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -318,7 +340,7 @@ export function IrisLink({
   const [irisOrigin, setIrisOrigin] = useState(null);
 
   useEffect(() => {
-    const handlePageShow = (e) => {
+    const handlePageShow = (e: PageTransitionEvent) => {
       if (e.persisted) setIrisOrigin(null);
     };
     window.addEventListener("pageshow", handlePageShow);
@@ -348,7 +370,7 @@ export function IrisLink({
         }}
         aria-label={ariaLabel}
         title={title}
-        className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring,#8B5CF6)] ${className}`}
+        className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-accent)] ${className}`}
       >
         {children}
       </a>
