@@ -4,41 +4,12 @@ import { useRef, useState } from "react";
  * Light & dark mode aware with configurable delay.
  */
 
-export interface CircularViewTransitionProps {
-  delay?: number;
-  className?: string;
-}
-
 const THEME_KEYS = ['obsidian', 'paper', 'blueprint']
 
 const THEMES = {
-  obsidian: {
-    label: 'Obsidian',
-    bg: '#0b0b0d',
-    card: '#141418',
-    border: '#27272e',
-    text: '#f4efe6',
-    muted: '#98938b',
-    accent: '#ff4d24',
-  },
-  paper: {
-    label: 'Paper',
-    bg: '#f4efe6',
-    card: '#ffffff',
-    border: '#dad2c2',
-    text: '#161412',
-    muted: '#5c574e',
-    accent: '#d93814',
-  },
-  blueprint: {
-    label: 'Blueprint',
-    bg: '#071221',
-    card: '#0c1c33',
-    border: '#1a365d',
-    text: '#e2eeff',
-    muted: '#8db4e0',
-    accent: '#2ee59d',
-  },
+  obsidian,
+  paper,
+  blueprint,
 }
 
 const SHAPES = ['circle', 'diamond', 'hexagon', 'star']
@@ -120,7 +91,7 @@ export function CircularViewTransition({ delay = 0, className }: CircularViewTra
   const [animDelay, setAnimDelay] = useState(delay);
 
   return (
-    <div className={className} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <div className={`flex flex-col gap-3.5 ${className ?? ''}`}>
       <style>{`
         @keyframes cvt-shape-wipe {
           from { clip-path: var(--from-clip); }
@@ -140,21 +111,16 @@ export function CircularViewTransition({ delay = 0, className }: CircularViewTra
             triggerReveal(getNextThemeKey(themeKey), null)
           }
         }}
+        className="relative overflow-hidden rounded-[12px] min-h-[270px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
         style={{
-          position: 'relative',
-          overflow: 'hidden',
-          borderRadius: 12,
           border: `1px solid ${activeTheme.border}`,
           background: baseTheme.bg,
           color: baseTheme.text,
-          minHeight: 270,
-          cursor: 'pointer',
-          userSelect: 'none',
         }}
       >
         {/* Base Layer (holds OLD theme during the wipe) */}
-        <div style={{ position: 'relative', zIndex: 1, padding: 26, background: baseTheme.bg, color: baseTheme.text }}>
-          <PreviewInner theme={baseTheme} themeKey={baseThemeKey} shape={shape} />
+        <div className="relative z-[1] p-[26px]" style={{ background: baseTheme.bg, color: baseTheme.text }}>
+          <PreviewInner theme={baseTheme} themeKey={baseThemeKey} shape={shape} animDelay={animDelay} setAnimDelay={setAnimDelay} />
         </div>
 
         {/* Expanding New-Theme Wipe Layer */}
@@ -162,27 +128,23 @@ export function CircularViewTransition({ delay = 0, className }: CircularViewTra
           <div
             key={wipe.key}
             onAnimationEnd={() => setWipe(null)}
+            className="absolute inset-0 pointer-events-none p-[26px] z-[2] motion-reduce:animate-none"
             style={{
-              position: 'absolute',
-              inset: 0,
-              pointerEvents: 'none',
               background: activeTheme.bg,
               color: activeTheme.text,
-              padding: 26,
               '--from-clip': wipe.fromClip,
               '--to-clip': wipe.toClip,
-              animation: `cvt-shape-wipe 620ms ${shape === 'star' ? 'cubic-bezier(0.25, 0.8, 0.25, 1)' : 'cubic-bezier(0.22, 1, 0.36, 1)'} forwards`,
-              zIndex: 2,
+              animation: `cvt-shape-wipe 620ms ${animDelay}ms ${shape === 'star' ? 'cubic-bezier(0.25, 0.8, 0.25, 1)' : 'cubic-bezier(0.22, 1, 0.36, 1)'} forwards`,
             }}
           >
-            <PreviewInner theme={activeTheme} themeKey={themeKey} shape={shape} />
+            <PreviewInner theme={activeTheme} themeKey={themeKey} shape={shape} animDelay={animDelay} setAnimDelay={setAnimDelay} />
           </div>
         )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-        <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="mono" style={{ fontSize: 11, color: 'var(--ds-color-muted-foreground)', marginRight: 4 }}>
+      <div className="flex items-center justify-between flex-wrap gap-2.5">
+        <div className="flex gap-1.5 items-center flex-wrap">
+          <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)] mr-1">
             Shape:
           </span>
           {SHAPES.map((s) => (
@@ -193,37 +155,28 @@ export function CircularViewTransition({ delay = 0, className }: CircularViewTra
                 setShape(s)
                 triggerReveal(getNextThemeKey(themeKey), null, s)
               }}
-              className="mono"
-              style={{
-                padding: '5px 10px',
-                fontSize: 11,
-                borderRadius: 6,
-                border: `1px solid ${shape === s ? 'var(--ds-color-accent)' : 'var(--ds-color-border)'}`,
-                background: shape === s ? 'var(--ds-color-accent-soft)' : 'var(--ds-color-surface-subtle)',
-                color: shape === s ? 'var(--ds-color-foreground)' : 'var(--ds-color-muted-foreground)',
-                textTransform: 'capitalize',
-              }}
+              className={`mono px-2.5 py-[5px] text-[11px] rounded-[6px] border capitalize transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                shape === s
+                  ? 'border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)]'
+                  : 'border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-muted-foreground)]'
+              }`}
             >
               {s}
             </button>
           ))}
         </div>
 
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div className="flex gap-1.5">
           {Object.entries(THEMES).map(([key, t]) => (
             <button
               key={key}
               type="button"
               onClick={(e) => triggerReveal(key, e)}
-              className="mono"
-              style={{
-                padding: '5px 10px',
-                fontSize: 11,
-                borderRadius: 6,
-                border: `1px solid ${themeKey === key ? 'var(--ds-color-accent)' : 'var(--ds-color-border)'}`,
-                background: themeKey === key ? 'var(--ds-color-accent-soft)' : 'var(--ds-color-surface-subtle)',
-                color: themeKey === key ? 'var(--ds-color-foreground)' : 'var(--ds-color-muted-foreground)',
-              }}
+              className={`mono px-2.5 py-[5px] text-[11px] rounded-[6px] border transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                themeKey === key
+                  ? 'border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)]'
+                  : 'border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-muted-foreground)]'
+              }`}
             >
               {t.label}
             </button>
@@ -234,16 +187,13 @@ export function CircularViewTransition({ delay = 0, className }: CircularViewTra
   )
 }
 
-function PreviewInner({ theme, themeKey, shape }) {
+function PreviewInner({ theme, themeKey, shape, animDelay, setAnimDelay }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div className="flex flex-col gap-[18px]">
+      <div className="flex justify-between items-center">
         <span
-          className="mono"
+          className="mono text-[11px] px-2.5 py-1 rounded-full"
           style={{
-            fontSize: 11,
-            padding: '4px 10px',
-            borderRadius: 999,
             border: `1px solid ${theme.border}`,
             background: theme.card,
             color: theme.accent,
@@ -251,42 +201,46 @@ function PreviewInner({ theme, themeKey, shape }) {
         >
           {themeKey.toUpperCase()} // {shape.toUpperCase()}
         </span>
-        <span className="mono" style={{ fontSize: 11, color: theme.muted }}>
+        <span className="mono text-[11px]" style={{ color: theme.muted }}>
           Click canvas anywhere
         </span>
       </div>
 
       <div>
-        <h3 style={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 6 }}>
+        <h3 className="text-[22px] font-bold tracking-[-0.02em] mb-1.5">
           Coordinate-Aware Polygon &amp; Iris Reveal
         </h3>
-        <p style={{ fontSize: 14, color: theme.muted, maxWidth: 480, lineHeight: 1.55 }}>
+        <p className="text-[14px] max-w-[480px] leading-[1.55]" style={{ color: theme.muted }}>
           Origin-locked clip-path wipe expanding smoothly from your exact click coordinates over the previous state.
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
+      <div className="grid grid-cols-3 gap-2.5">
         {['01 / Exact Origin', '02 / 4 Shapes', '03 / Zero Deps'].map((item) => (
           <div
             key={item}
-            className="mono"
+            className="mono px-3 py-[11px] rounded-[8px] text-[12px] font-medium"
             style={{
-              padding: '11px 12px',
-              borderRadius: 8,
               border: `1px solid ${theme.border}`,
               background: theme.card,
-              fontSize: 12,
-              fontWeight: 500,
             }}
           >
             {item}
           </div>
         ))}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <label className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--ds-color-muted-foreground)' }}>
+      <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+        <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
           Delay {animDelay}ms
-          <input type="range" min={0} max={800} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 85 }} />
+          <input
+            type="range"
+            min={0}
+            max={800}
+            step={50}
+            value={animDelay}
+            onChange={(e) => setAnimDelay(Number(e.target.value))}
+            className="w-[85px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+          />
         </label>
       </div>
     </div>

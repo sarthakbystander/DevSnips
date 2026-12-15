@@ -4,11 +4,6 @@ import { useId, useState } from "react";
  * Sharp liquid pill indicator with dynamic white/black text contrast flip and droplet switch.
  */
 
-export interface GooeyMetaballMenuProps {
-  delay?: number;
-  className?: string;
-}
-
 const TABS = ["Overview", "Motion", "Tokens", "Export"];
 
 export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuProps = {}) {
@@ -21,8 +16,8 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
   const rightPct = ((TABS.length - 1 - activeTab) / TABS.length) * 100;
 
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+    <div className={`flex flex-col gap-4 ${className ?? ""}`}>
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <filter id={filterId}>
             <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
@@ -37,56 +32,28 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
         </defs>
       </svg>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3.5">
         {/* 1. Sharp Liquid Tab Bar with White <-> Black text contrast flip */}
-        <div
-          style={{
-            padding: 22,
-            borderRadius: 12,
-            border: "1px solid var(--ds-color-border)",
-            background: "var(--ds-color-surface-subtle)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 18,
-            minHeight: 168,
-          }}
-        >
-          <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+        <div className="p-[22px] rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center justify-between gap-[18px] min-h-[168px]">
+          <div className="w-full flex justify-between items-center">
+            <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
               01 / LIQUID TAB BAR
             </span>
-            <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-accent)", fontWeight: 600 }}>
+            <span className="mono text-[11px] text-[var(--ds-color-accent)] font-semibold">
               {TABS[activeTab]}
             </span>
           </div>
 
-          <div
-            style={{
-              position: "relative",
-              padding: 4,
-              borderRadius: 999,
-              background: "var(--ds-color-surface)",
-              border: "1px solid var(--ds-color-border-strong)",
-            }}
-          >
+          <div className="relative p-1 rounded-full bg-[var(--ds-color-surface)] border border-[var(--ds-color-border-strong)]">
             {/* Gooey pill background layer */}
             <div
               aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 4,
-                filter: `url(#${filterId})`,
-                pointerEvents: "none",
-              }}
+              className="absolute inset-1 pointer-events-none"
+              style={{ filter: `url(#${filterId})` }}
             >
               <div
+                className="w-[74px] h-[32px] rounded-full bg-[var(--ds-color-primary)] motion-reduce:transition-none"
                 style={{
-                  width: 74,
-                  height: 32,
-                  borderRadius: 999,
-                  background: "var(--ds-color-primary)",
                   transform: `translateX(${activeTab * 76}px)`,
                   transition: `transform 460ms ${animDelay}ms cubic-bezier(0.34, 1.45, 0.64, 1)`,
                 }}
@@ -94,7 +61,7 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
             </div>
 
             {/* Base sharp text layer */}
-            <div role="tablist" aria-label="Liquid tab selector" style={{ position: "relative", display: "flex", gap: 2, zIndex: 1 }}>
+            <div role="tablist" aria-label="Liquid tab selector" className="relative flex gap-0.5 z-[1]">
               {TABS.map((tab, idx) => (
                 <button
                   key={tab}
@@ -102,17 +69,7 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
                   role="tab"
                   aria-selected={activeTab === idx}
                   onClick={() => setActiveTab(idx)}
-                  style={{
-                    width: 74,
-                    height: 32,
-                    border: "none",
-                    background: "transparent",
-                    borderRadius: 999,
-                    fontSize: 12,
-                    fontWeight: 600,
-                    color: "var(--ds-color-foreground)",
-                    WebkitFontSmoothing: "antialiased",
-                  }}
+                  className="w-[74px] h-[32px] border-0 bg-transparent rounded-full text-[12px] font-semibold text-[var(--ds-color-foreground)] antialiased focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
                 >
                   {tab}
                 </button>
@@ -122,13 +79,8 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
             {/* Clipped high-contrast inverse text layer that sweeps across as the pill moves */}
             <div
               aria-hidden="true"
+              className="absolute inset-1 flex gap-0.5 z-[2] pointer-events-none motion-reduce:transition-none"
               style={{
-                position: "absolute",
-                inset: 4,
-                display: "flex",
-                gap: 2,
-                zIndex: 2,
-                pointerEvents: "none",
                 clipPath: `inset(0 ${rightPct}% 0 ${leftPct}% round 999px)`,
                 transition: `clip-path 460ms ${animDelay}ms cubic-bezier(0.34, 1.45, 0.64, 1)`,
               }}
@@ -136,16 +88,7 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
               {TABS.map((tab) => (
                 <span
                   key={tab}
-                  style={{
-                    width: 74,
-                    height: 32,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 12,
-                    fontWeight: 600,
-                    color: "var(--ds-color-primary-foreground)",
-                  }}
+                  className="w-[74px] h-[32px] inline-flex items-center justify-center text-[12px] font-semibold text-[var(--ds-color-primary-foreground)]"
                 >
                   {tab}
                 </span>
@@ -153,31 +96,22 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
             </div>
           </div>
 
-          <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+          <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
             Crisp text contrast flip on pill pass
           </span>
         </div>
 
         {/* 2. Minimalist Droplet Switch */}
-        <div
-          style={{
-            padding: 22,
-            borderRadius: 12,
-            border: "1px solid var(--ds-color-border)",
-            background: "var(--ds-color-surface-subtle)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 18,
-            minHeight: 168,
-          }}
-        >
-          <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+        <div className="p-[22px] rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center justify-between gap-[18px] min-h-[168px]">
+          <div className="w-full flex justify-between items-center">
+            <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
               02 / DROPLET SWITCH
             </span>
-            <span className="mono" style={{ fontSize: 11, color: toggleOn ? "var(--ds-color-accent)" : "var(--ds-color-muted-foreground)", fontWeight: 600 }}>
+            <span
+              className={`mono text-[11px] font-semibold ${
+                toggleOn ? "text-[var(--ds-color-accent)]" : "text-[var(--ds-color-muted-foreground)]"
+              }`}
+            >
               {toggleOn ? "DETACHED" : "MERGED"}
             </span>
           </div>
@@ -188,40 +122,22 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
             aria-checked={toggleOn}
             aria-label="Gooey droplet switch"
             onClick={() => setToggleOn((v) => !v)}
-            style={{
-              position: "relative",
-              width: 104,
-              height: 44,
-              borderRadius: 999,
-              border: "1px solid var(--ds-color-border-strong)",
-              background: "var(--ds-color-surface)",
-              padding: 5,
-              display: "flex",
-              alignItems: "center",
-            }}
+            className="relative w-[104px] h-[44px] rounded-full border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface)] p-[5px] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
           >
-            <div style={{ position: "relative", width: "100%", height: "100%", filter: `url(#${filterId})` }}>
+            <div className="relative w-full h-full" style={{ filter: `url(#${filterId})` }}>
               <span
+                className={`absolute left-[3px] top-[3px] w-[26px] h-[26px] rounded-full motion-reduce:transition-none ${
+                  toggleOn ? "bg-[var(--ds-color-accent)]" : "bg-[var(--ds-color-border-strong)]"
+                }`}
                 style={{
-                  position: "absolute",
-                  left: 3,
-                  top: 3,
-                  width: 26,
-                  height: 26,
-                  borderRadius: "50%",
-                  background: toggleOn ? "var(--ds-color-accent)" : "var(--ds-color-border-strong)",
                   transition: `background 280ms ${animDelay}ms ease`,
                 }}
               />
               <span
+                className={`absolute left-[3px] top-[3px] w-[26px] h-[26px] rounded-full motion-reduce:transition-none ${
+                  toggleOn ? "bg-[var(--ds-color-accent)]" : "bg-[var(--ds-color-primary)]"
+                }`}
                 style={{
-                  position: "absolute",
-                  left: 3,
-                  top: 3,
-                  width: 26,
-                  height: 26,
-                  borderRadius: "50%",
-                  background: toggleOn ? "var(--ds-color-accent)" : "var(--ds-color-primary)",
                   transform: `translateX(${toggleOn ? 58 : 0}px)`,
                   transition: `transform 440ms ${animDelay}ms cubic-bezier(0.34, 1.45, 0.64, 1), background 280ms ${animDelay}ms ease`,
                 }}
@@ -229,16 +145,24 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
             </div>
           </button>
 
-          <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+          <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
             Single feColorMatrix bridge
           </span>
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "flex-end" }}>
-        <label className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+      <div className="flex justify-end">
+        <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
           Delay {animDelay}ms
-          <input type="range" min={0} max={800} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 90 }} />
+          <input
+            type="range"
+            min={0}
+            max={800}
+            step={50}
+            value={animDelay}
+            onChange={(e) => setAnimDelay(Number(e.target.value))}
+            className="w-[90px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+          />
         </label>
       </div>
     </div>

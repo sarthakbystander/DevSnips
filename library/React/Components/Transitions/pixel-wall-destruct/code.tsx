@@ -1,28 +1,7 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 
-export type WallBorderStyle =
-  | "none"
-  | "pixel-brick"
-  | "neon-violet"
-  | "retro-bevel"
-  | "cracked-stone";
-
-export interface WallDestructOverlayProps {
-  /** Controls whether the wall transition is active */
-  active: boolean;
-  /** "fill" builds the wall bottom-to-top; "destruct" collapses it */
-  mode?: "fill" | "destruct";
-  /** Visual style for each brick */
-  borderStyle?: WallBorderStyle;
-  /** Total transition duration in seconds */
-  durationSeconds?: number;
-  /** Custom brick color palette (defaults to 32-bit red brick shades) */
-  palette?: string[];
-  /** Play built-in Web Audio synthesized brick SFX when sfxUrls are not provided */
-  playSfx?: boolean;
-  /** Optional sound effect URLs for fill/destruct (overrides synthesized SFX) */
-  sfxUrls?: { fill?: string; destruct?: string };
+;
   /** Volume from 0 to 1 */
   sfxVolume?: number;
   /** Fired when the wall animation finishes */
@@ -30,28 +9,34 @@ export interface WallDestructOverlayProps {
 }
 
 interface WallBlock {
-  id: number;
-  col: number;
-  row: number;
-  delay: number;
-  duration: number;
-  fallY: number;
-  fallX: number;
-  rot: number;
-  shade: string;
+  id;
+  col;
+  row;
+  delay;
+  duration;
+  fallY;
+  fallX;
+  rot;
+  shade;
 }
 
-const DEFAULT_PALETTE = ["#8B261D", "#A43025", "#B83B2E", "#741E17", "#962B21"];
+const DEFAULT_PALETTE = [
+  "var(--ds-color-accent)",
+  "color-mix(in srgb, var(--ds-color-accent) 85%, var(--ds-color-foreground))",
+  "color-mix(in srgb, var(--ds-color-accent) 70%, var(--ds-color-foreground))",
+  "color-mix(in srgb, var(--ds-color-accent) 90%, var(--ds-color-surface))",
+  "color-mix(in srgb, var(--ds-color-accent) 78%, var(--ds-color-foreground))",
+];
 const TARGET_BRICK_W = 72;
 const TARGET_BRICK_H = 36;
 
 let sharedWallAudioCtx: AudioContext | null = null;
 
-function getOrCreateWallAudioCtx(): AudioContext | null {
+function getOrCreateWallAudioCtx() {
   if (typeof window === "undefined") return null;
   const AudioCtx =
     window.AudioContext ||
-    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    window.webkitAudioContext;
   if (!AudioCtx) return null;
   if (!sharedWallAudioCtx || sharedWallAudioCtx.state === "closed") {
     sharedWallAudioCtx = new AudioCtx();
@@ -63,7 +48,7 @@ function getOrCreateWallAudioCtx(): AudioContext | null {
 }
 
 /** Call synchronously inside a user click handler to unlock Web Audio. */
-export function unlockWallAudio(): void {
+export function unlockWallAudio() {
   try {
     getOrCreateWallAudioCtx();
   } catch {
@@ -72,7 +57,7 @@ export function unlockWallAudio(): void {
 }
 
 /** Synthesizes staggered brick thuds (fill) or crumbling collapse (destruct) via Web Audio. */
-export function playBrickSfx(mode: "fill" | "destruct", volume = 0.6, durationSeconds = 1.2): void {
+export function playBrickSfx(mode: "fill" | "destruct", volume = 0.6, durationSeconds = 1.2) {
   if (volume <= 0 || typeof window === "undefined") return;
   try {
     const ctx = getOrCreateWallAudioCtx();
@@ -145,7 +130,7 @@ export function playBrickSfx(mode: "fill" | "destruct", volume = 0.6, durationSe
 
 function getBlockBorderCss(
   borderStyle: WallBorderStyle,
-  row: number,
+  row,
   col: number
 ): CSSProperties {
   switch (borderStyle) {
@@ -192,8 +177,8 @@ export function WallDestructOverlay({
   sfxVolume = 0.6,
   onComplete,
 }: WallDestructOverlayProps) {
-  const [phase, setPhase] = useState<"idle" | "running" | "done">("idle");
-  const [grid, setGrid] = useState<{ cols: number; rows: number }>(() => {
+  const [phase, setPhase] = useState("idle");
+  const [grid, setGrid] = useState(() => {
     if (typeof window === "undefined") return { cols: 6, rows: 16 };
     return {
       cols: Math.max(4, Math.round(window.innerWidth / TARGET_BRICK_W)),
@@ -308,15 +293,13 @@ export function WallDestructOverlay({
         return (
           <div
             key={b.id}
+            className="absolute box-border will-change-[transform,opacity] motion-reduce:transition-none"
             style={{
-              position: "absolute",
               left: `${(b.col / cols) * 100 + offsetPct}%`,
               top: `${(b.row / rows) * 100}%`,
               width: `${100 / cols + 0.25}%`,
               height: `${100 / rows + 0.25}%`,
               backgroundColor: b.shade,
-              boxSizing: "border-box",
-              willChange: "transform, opacity",
               ...getBlockBorderCss(borderStyle, b.row, b.col),
               opacity: atTarget ? 1 : 0,
               transform: atTarget

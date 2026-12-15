@@ -1,21 +1,7 @@
-import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 
-export type IrisBorderStyle =
-  | "none"
-  | "violet-glow"
-  | "double-retro"
-  | "gold-arcade"
-  | "dashed-rifling"
-  | "soft-rim-glow"
-  | "spotlight-edge"
-  | "hairline-subtle";
-
-export type PianoMotif = "descending" | "ascending";
-
-export interface IrisTransitionProps {
-  /** Screen coordinates of the target button/link center */
-  origin: { x: number; y: number } | null;
+ | null;
   /** Called when the iris has fully closed to black */
   onComplete: () => void;
   /** Whether to play the subtle Web Audio felt-piano iris-out motif */
@@ -26,26 +12,13 @@ export interface IrisTransitionProps {
   borderStyle?: IrisBorderStyle;
 }
 
-export interface IrisLinkProps {
-  href: string;
-  className?: string;
-  ariaLabel?: string;
-  title?: string;
-  playPianoSfx?: boolean;
-  pianoMotif?: PianoMotif;
-  borderStyle?: IrisBorderStyle;
-  /** Optional callback fired right before navigating (e.g. to set sessionStorage flags) */
-  onBeforeNavigate?: () => void;
-  children: ReactNode;
-}
-
 let sharedAudioCtx: AudioContext | null = null;
 
-function getOrCreateAudioCtx(): AudioContext | null {
+function getOrCreateAudioCtx() {
   if (typeof window === "undefined") return null;
   const AudioCtx =
     window.AudioContext ||
-    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    window.webkitAudioContext;
   if (!AudioCtx) return null;
   if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
     sharedAudioCtx = new AudioCtx();
@@ -57,7 +30,7 @@ function getOrCreateAudioCtx(): AudioContext | null {
 }
 
 /** Call synchronously inside a user click handler to unlock Web Audio. */
-export function unlockIrisAudio(): void {
+export function unlockIrisAudio() {
   try {
     getOrCreateAudioCtx();
   } catch {
@@ -68,7 +41,7 @@ export function unlockIrisAudio(): void {
 /**
  * Synthesizes a subtle felt-piano motif timed to the two-beat iris-out transition.
  */
-export function playPianoIrisOut(volume = 0.35, motif: PianoMotif = "descending"): void {
+export function playPianoIrisOut(volume = 0.35, motif: PianoMotif = "descending") {
   if (volume <= 0) return;
   try {
     const ctx = getOrCreateAudioCtx();
@@ -150,7 +123,7 @@ export function IrisTransition({
   const maskId = `ds-iris-mask-${uid}`;
   const glowId = `ds-iris-glow-${uid}`;
   const spotId = `ds-iris-spot-${uid}`;
-  const [phase, setPhase] = useState<"init" | "dip" | "closing" | "closed">("init");
+  const [phase, setPhase] = useState("init");
 
   useEffect(() => {
     if (!origin) {
@@ -164,7 +137,7 @@ export function IrisTransition({
     }
 
     setPhase("init");
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    const timers = [];
 
     if (playPianoSfx) {
       const raf = requestAnimationFrame(() => {
@@ -225,6 +198,7 @@ export function IrisTransition({
               cy={origin.y}
               r={currentRadius}
               fill="black"
+              className="motion-reduce:transition-none"
               style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
             />
           </mask>
@@ -232,13 +206,13 @@ export function IrisTransition({
             <feGaussianBlur stdDeviation="6" result="blur" />
           </filter>
           <radialGradient id={spotId} cx="50%" cy="50%" r="50%">
-            <stop offset="82%" stopColor="#FFFFFF" stopOpacity="0" />
-            <stop offset="96%" stopColor="#FFFFFF" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.16" />
+            <stop offset="82%" stopColor="var(--ds-color-surface)" stopOpacity="0" />
+            <stop offset="96%" stopColor="var(--ds-color-surface)" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="var(--ds-color-accent)" stopOpacity="0.16" />
           </radialGradient>
         </defs>
 
-        <rect x="0" y="0" width={vw} height={vh} fill="#000000" mask={`url(#${maskId})`} />
+        <rect x="0" y="0" width={vw} height={vh} fill="black" mask={`url(#${maskId})`} />
 
         {borderStyle === "violet-glow" && (
           <circle
@@ -246,9 +220,10 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#8B5CF6"
+            stroke="var(--ds-color-accent)"
             strokeWidth={4}
             strokeOpacity={0.75}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -259,9 +234,10 @@ export function IrisTransition({
               cy={origin.y}
               r={currentRadius}
               fill="none"
-              stroke="#F5F1E8"
+              stroke="var(--ds-color-surface)"
               strokeWidth={3}
               strokeOpacity={0.8}
+              className="motion-reduce:transition-none"
               style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
             />
             <circle
@@ -269,9 +245,10 @@ export function IrisTransition({
               cy={origin.y}
               r={currentRadius + 8}
               fill="none"
-              stroke="#8B5CF6"
+              stroke="var(--ds-color-accent)"
               strokeWidth={2}
               strokeOpacity={0.6}
+              className="motion-reduce:transition-none"
               style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
             />
           </>
@@ -282,9 +259,10 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#F59E0B"
+            stroke="var(--ds-color-warning, var(--ds-color-accent))"
             strokeWidth={4}
             strokeOpacity={0.85}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -294,10 +272,11 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#8B5CF6"
+            stroke="var(--ds-color-accent)"
             strokeWidth={3}
             strokeDasharray="14 10"
             strokeOpacity={0.7}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -307,10 +286,11 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#8B5CF6"
+            stroke="var(--ds-color-accent)"
             strokeWidth={6}
             strokeOpacity={0.45}
             filter={`url(#${glowId})`}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -320,6 +300,7 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill={`url(#${spotId})`}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -329,9 +310,10 @@ export function IrisTransition({
             cy={origin.y}
             r={currentRadius}
             fill="none"
-            stroke="#F5F1E8"
+            stroke="var(--ds-color-surface)"
             strokeWidth={1}
             strokeOpacity={0.28}
+            className="motion-reduce:transition-none"
             style={{ transition: `r ${activeDuration}ms ${activeEasing}` }}
           />
         )}
@@ -355,7 +337,7 @@ export function IrisLink({
   onBeforeNavigate,
   children,
 }: IrisLinkProps) {
-  const [irisOrigin, setIrisOrigin] = useState<{ x: number; y: number } | null>(null);
+  const [irisOrigin, setIrisOrigin] = useState(null);
 
   useEffect(() => {
     const handlePageShow = (e: PageTransitionEvent) => {
@@ -388,7 +370,7 @@ export function IrisLink({
         }}
         aria-label={ariaLabel}
         title={title}
-        className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring,#8B5CF6)] ${className}`}
+        className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-accent)] ${className}`}
       >
         {children}
       </a>

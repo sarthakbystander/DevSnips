@@ -4,11 +4,6 @@ import { useEffect, useRef, useState } from "react";
  * Light & dark mode aware with configurable delay.
  */
 
-export interface KineticSvgPathProps {
-  delay?: number;
-  className?: string;
-}
-
 // --- Inlined UI Icons ---
 function IconRotateCcw({ size = 14, className = '' }) {
   return (
@@ -52,7 +47,7 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
   const [animDelay, setAnimDelay] = useState(delay);
 
   return (
-    <div className={className} ref={stageRef} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div className={`flex flex-col gap-4 ${className ?? ''}`} ref={stageRef}>
       <style>{`
         @keyframes ksp-draw {
           from { stroke-dashoffset: 1; }
@@ -119,32 +114,17 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
 
       <div
         key={replayKey}
-        style={{
-          padding: 28,
-          borderRadius: 12,
-          border: '1px solid var(--ds-color-border)',
-          background: 'var(--ds-color-surface-subtle)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 24,
-        }}
+        className="p-7 rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col gap-6"
       >
-        <p style={{ fontSize: 22, lineHeight: 1.9, fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--ds-color-foreground)' }}>
+        <p className="text-[22px] leading-[1.9] font-medium tracking-[-0.015em] text-[var(--ds-color-foreground)]">
           Build{' '}
-          <span style={{ position: 'relative', display: 'inline-block', color: 'var(--ds-color-foreground)' }}>
+          <span className="relative inline-block text-[var(--ds-color-foreground)]">
             zero-dependency
             <svg
               viewBox="0 0 180 14"
               fill="none"
               aria-hidden="true"
-              style={{
-                position: 'absolute',
-                left: 0,
-                bottom: -3,
-                width: '100%',
-                height: 11,
-                overflow: 'visible',
-              }}
+              className="absolute left-0 -bottom-[3px] w-full h-[11px] overflow-visible"
             >
               <path
                 pathLength={1}
@@ -152,22 +132,15 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
                 stroke="var(--ds-color-accent)"
                 strokeWidth="3"
                 strokeLinecap="round"
-                className={`ksp-draw-path ${inView ? 'is-active' : ''}`}
+                className={`ksp-draw-path motion-reduce:animate-none ${inView ? 'is-active' : ''}`}
               />
             </svg>
           </span>{' '}
           interfaces with{' '}
-          <span style={{ position: 'relative', display: 'inline-block', padding: '0 6px', zIndex: 1, color: 'var(--ds-color-foreground)' }}>
+          <span className="relative inline-block px-1.5 z-[1] text-[var(--ds-color-foreground)]">
             <span
               aria-hidden="true"
-              className={`ksp-marker-highlight ${inView ? 'is-active' : ''}`}
-              style={{
-                position: 'absolute',
-                inset: '3px 0',
-                background: 'color-mix(in oklab, var(--ds-color-accent) 28%, transparent)',
-                borderRadius: 4,
-                zIndex: -1,
-              }}
+              className={`ksp-marker-highlight motion-reduce:animate-none absolute inset-y-[3px] inset-x-0 bg-[color-mix(in_oklab,var(--ds-color-accent)_28%,transparent)] rounded-[4px] -z-[1] ${inView ? 'is-active' : ''}`}
             />
             marker sweep
           </span>{' '}
@@ -176,38 +149,22 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
             type="button"
             data-pinned={circlePinned}
             onClick={() => setCirclePinned((v) => !v)}
-            className="ksp-trigger"
-            style={{
-              position: 'relative',
-              display: 'inline-block',
-              padding: '0 8px',
-              background: 'none',
-              border: 'none',
-              fontSize: 'inherit',
-              fontWeight: 'inherit',
-              color: 'var(--ds-color-foreground)',
-            }}
+            className="ksp-trigger relative inline-block px-2 bg-transparent border-0 text-[length:inherit] font-[inherit] text-[var(--ds-color-foreground)] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
           >
             tactile
             <svg
               viewBox="0 0 100 44"
               fill="none"
               aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: '-4px -8px',
-                width: 'calc(100% + 16px)',
-                height: 'calc(100% + 8px)',
-                pointerEvents: 'none',
-              }}
+              className="absolute -inset-y-1 -inset-x-2 w-[calc(100%+16px)] h-[calc(100%+8px)] pointer-events-none"
             >
               <path
                 pathLength={1}
                 d="M14 26 C 8 10, 40 4, 72 8 C 96 11, 96 34, 68 38 C 36 42, 6 35, 18 16"
-                stroke="#f59e0b"
+                stroke="var(--ds-color-warning, var(--ds-color-accent))"
                 strokeWidth="2.4"
                 strokeLinecap="round"
-                className="ksp-hover-path"
+                className="ksp-hover-path motion-reduce:transition-none"
               />
             </svg>
           </button>{' '}
@@ -216,31 +173,14 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
             type="button"
             data-pinned={strikePinned}
             onClick={() => setStrikePinned((v) => !v)}
-            className="ksp-trigger"
-            style={{
-              position: 'relative',
-              display: 'inline-block',
-              background: 'none',
-              border: 'none',
-              fontSize: 'inherit',
-              fontWeight: 'inherit',
-              color: '#9c968c',
-            }}
+            className="ksp-trigger relative inline-block bg-transparent border-0 text-[length:inherit] font-[inherit] text-[var(--ds-color-muted-foreground)] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
           >
             generic templates
             <svg
               viewBox="0 0 190 24"
               fill="none"
               aria-hidden="true"
-              style={{
-                position: 'absolute',
-                left: 0,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '100%',
-                height: 20,
-                pointerEvents: 'none',
-              }}
+              className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-5 pointer-events-none"
             >
               <path
                 pathLength={1}
@@ -248,7 +188,7 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
                 stroke="var(--ds-color-accent)"
                 strokeWidth="2.4"
                 strokeLinecap="round"
-                className="ksp-hover-path"
+                className="ksp-hover-path motion-reduce:transition-none"
               />
               <path
                 pathLength={1}
@@ -256,15 +196,15 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
                 stroke="var(--ds-color-accent)"
                 strokeWidth="2.2"
                 strokeLinecap="round"
-                className="ksp-hover-path-delayed"
+                className="ksp-hover-path-delayed motion-reduce:transition-none"
               />
             </svg>
           </button>
           .
         </p>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-2.5">
             <svg width="46" height="24" viewBox="0 0 46 24" fill="none" aria-hidden="true">
               <path
                 pathLength={1}
@@ -273,10 +213,10 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`ksp-arrow-path ${inView ? 'is-active' : ''}`}
+                className={`ksp-arrow-path motion-reduce:animate-none ${inView ? 'is-active' : ''}`}
               />
             </svg>
-            <span className="mono" style={{ fontSize: 12, color: '#9c968c' }}>
+            <span className="mono text-[12px] text-[var(--ds-color-muted-foreground)]">
               Hover or click &ldquo;tactile&rdquo; / &ldquo;generic templates&rdquo; to draw
             </span>
           </div>
@@ -284,27 +224,25 @@ export function KineticSvgPath({ delay = 0, className }: KineticSvgPathProps = {
           <button
             type="button"
             onClick={handleReplay}
-            className="mono"
-            style={{
-              padding: '7px 14px',
-              fontSize: 12,
-              borderRadius: 6,
-              border: '1px solid var(--ds-color-border-strong)',
-              background: 'var(--ds-color-surface-subtle)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-            }}
+            className="mono px-3.5 py-[7px] text-[12px] rounded-[6px] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface-subtle)] inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
           >
             <IconRotateCcw size={13} />
             Replay Sequence
           </button>
         </div>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <label className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--ds-color-muted-foreground)' }}>
+      <div className="flex justify-end">
+        <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
           Delay {animDelay}ms
-          <input type="range" min={0} max={800} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 85 }} />
+          <input
+            type="range"
+            min={0}
+            max={800}
+            step={50}
+            value={animDelay}
+            onChange={(e) => setAnimDelay(Number(e.target.value))}
+            className="w-[85px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+          />
         </label>
       </div>
     </div>

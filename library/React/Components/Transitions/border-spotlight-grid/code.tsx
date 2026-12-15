@@ -4,11 +4,6 @@ import { useRef, useState } from "react";
  * Light & dark mode aware with configurable delay.
  */
 
-export interface BorderSpotlightGridProps {
-  delay?: number;
-  className?: string;
-}
-
 const ITEMS = [
   { id: '01', title: 'Border Mask', desc: '1px border-box radial glow clipped cleanly to cell edges.' },
   { id: '02', title: 'Reticle Lock', desc: 'Corner crosshairs track the active cell in a single accent.' },
@@ -57,7 +52,7 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
   const [animDelay, setAnimDelay] = useState(delay);
 
   return (
-    <div className={className} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div className={`flex flex-col gap-3 ${className ?? ''}`}>
       <style>{`
         @keyframes bs-beam-spin {
           from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -73,12 +68,12 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
         }
       `}</style>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <span className="mono" style={{ fontSize: 11, color: 'var(--ds-color-muted-foreground)' }}>
+      <div className="flex justify-between items-center flex-wrap gap-2">
+        <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
           {pointer.active ? `PTR [ ${pointer.x}px, ${pointer.y}px ]` : 'HOVER CELLS TO TRACK'}
         </span>
 
-        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <div className="flex gap-1.5 items-center">
           {[
             ['single', '1-Color'],
             ['dual', '2-Tone'],
@@ -87,15 +82,11 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
               key={k}
               type="button"
               onClick={() => setToneMode(k)}
-              className="mono"
-              style={{
-                padding: '5px 10px',
-                fontSize: 11,
-                borderRadius: 6,
-                border: `1px solid ${toneMode === k ? 'var(--ds-color-accent)' : 'var(--ds-color-border)'}`,
-                background: toneMode === k ? 'var(--ds-color-accent-soft)' : 'var(--ds-color-surface-subtle)',
-                color: toneMode === k ? 'var(--ds-color-foreground)' : 'var(--ds-color-muted-foreground)',
-              }}
+              className={`mono px-2.5 py-[5px] text-[11px] rounded-[6px] border transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                toneMode === k
+                  ? 'border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)]'
+                  : 'border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-muted-foreground)]'
+              }`}
             >
               {label}
             </button>
@@ -104,15 +95,11 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
           <button
             type="button"
             onClick={() => setBeamOn((b) => !b)}
-            className="mono"
-            style={{
-              padding: '5px 10px',
-              fontSize: 11,
-              borderRadius: 6,
-              border: `1px solid ${beamOn ? 'var(--ds-color-accent)' : 'var(--ds-color-border)'}`,
-              background: beamOn ? 'var(--ds-color-accent-soft)' : 'var(--ds-color-surface-subtle)',
-              color: beamOn ? 'var(--ds-color-foreground)' : 'var(--ds-color-muted-foreground)',
-            }}
+            className={`mono px-2.5 py-[5px] text-[11px] rounded-[6px] border transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+              beamOn
+                ? 'border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)]'
+                : 'border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-muted-foreground)]'
+            }`}
           >
             Beam: {beamOn ? 'ON' : 'OFF'}
           </button>
@@ -127,49 +114,30 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
           setLockBox(null)
           setActiveIdx(null)
         }}
-        style={{
-          position: 'relative',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: 10,
-          padding: 10,
-          borderRadius: 12,
-          background: 'var(--ds-color-surface-subtle)',
-          border: '1px solid var(--ds-color-border)',
-        }}
+        className="relative grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5 p-2.5 rounded-[12px] bg-[var(--ds-color-surface-subtle)] border border-[var(--ds-color-border)]"
       >
         {/* Corner Reticle Overlay (cohesive accent color) */}
         <div
           aria-hidden="true"
+          className={`absolute pointer-events-none z-[5] transition-[left,top,width,height,opacity] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            lockBox ? 'opacity-100' : 'opacity-0'
+          }`}
           style={{
-            position: 'absolute',
-            pointerEvents: 'none',
-            zIndex: 5,
             left: lockBox ? lockBox.x : 10,
             top: lockBox ? lockBox.y : 10,
             width: lockBox ? lockBox.w : 120,
             height: lockBox ? lockBox.h : 80,
-            opacity: lockBox ? 1 : 0,
-            transition:
-              'left 260ms cubic-bezier(0.22, 1, 0.36, 1), top 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease',
           }}
         >
           {[
-            { top: -6, left: -4 },
-            { top: -6, right: -4 },
-            { bottom: -6, left: -4 },
-            { bottom: -6, right: -4 },
-          ].map((pos, i) => (
+            '-top-1.5 -left-1',
+            '-top-1.5 -right-1',
+            '-bottom-1.5 -left-1',
+            '-bottom-1.5 -right-1',
+          ].map((posClass, i) => (
             <span
               key={i}
-              className="mono"
-              style={{
-                position: 'absolute',
-                ...pos,
-                fontSize: 13,
-                lineHeight: 1,
-                color: primaryColor,
-              }}
+              className={`mono absolute ${posClass} text-[13px] leading-none text-[var(--ds-color-accent)]`}
             >
               +
             </span>
@@ -187,11 +155,8 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
               key={item.id}
               ref={(el) => (cardRefs.current[idx] = el)}
               onMouseEnter={() => lockToCard(idx)}
+              className="relative rounded-[9px] p-px overflow-hidden"
               style={{
-                position: 'relative',
-                borderRadius: 9,
-                padding: 1,
-                overflow: 'hidden',
                 background: pointer.active
                   ? `radial-gradient(240px circle at ${localX}px ${localY}px, ${primaryColor}, ${secondaryColor} 28%, var(--ds-color-border) 64%)`
                   : 'var(--ds-color-border)',
@@ -201,72 +166,47 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
               {beamOn && isFocused && (
                 <div
                   aria-hidden="true"
+                  className="absolute inset-0 rounded-[9px] p-px pointer-events-none overflow-hidden"
                   style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 9,
-                    padding: 1,
-                    mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                    WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                    mask: 'linear-gradient(rgb(255 255 255) 0 0) content-box, linear-gradient(rgb(255 255 255) 0 0)',
+                    WebkitMask: 'linear-gradient(rgb(255 255 255) 0 0) content-box, linear-gradient(rgb(255 255 255) 0 0)',
                     maskComposite: 'exclude',
                     WebkitMaskComposite: 'xor',
-                    pointerEvents: 'none',
-                    overflow: 'hidden',
                   }}
                 >
                   <div
-                    className="bs-beam-spinner"
+                    className="bs-beam-spinner absolute left-1/2 top-1/2 w-[210%] aspect-square"
                     style={{
-                      position: 'absolute',
-                      left: '50%',
-                      top: '50%',
-                      width: '210%',
-                      aspectRatio: '1',
                       background: `conic-gradient(from 0deg, transparent 0 285deg, ${secondaryColor} 325deg, ${primaryColor} 360deg)`,
                     }}
                   />
                 </div>
               )}
 
-              <div
-                style={{
-                  position: 'relative',
-                  borderRadius: 8,
-                  background: 'var(--ds-color-surface)',
-                  padding: 18,
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 7,
-                  zIndex: 1,
-                  overflow: 'hidden',
-                }}
-              >
+              <div className="relative rounded-[8px] bg-[var(--ds-color-surface)] p-[18px] h-full flex flex-col gap-[7px] z-[1] overflow-hidden">
                 {/* Soft Surface Radial Wash */}
                 <div
                   aria-hidden="true"
+                  className={`absolute inset-0 pointer-events-none transition-opacity duration-[220ms] ease-in-out motion-reduce:transition-none ${
+                    isFocused ? 'opacity-100' : 'opacity-0'
+                  }`}
                   style={{
-                    position: 'absolute',
-                    inset: 0,
-                    pointerEvents: 'none',
-                    opacity: isFocused ? 1 : 0,
-                    transition: 'opacity 220ms ease',
                     background: `radial-gradient(220px circle at ${localX}px ${localY}px, color-mix(in oklab, var(--ds-color-accent) 12%, transparent), transparent 70%)`,
                   }}
                 />
 
-                <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="mono" style={{ fontSize: 11, color: 'var(--ds-color-accent)' }}>
+                <div className="relative flex justify-between items-center">
+                  <span className="mono text-[11px] text-[var(--ds-color-accent)]">
                     {item.id}
                   </span>
-                  <span className="mono" style={{ fontSize: 10, color: 'var(--ds-color-muted-foreground)' }}>
+                  <span className="mono text-[10px] text-[var(--ds-color-muted-foreground)]">
                     1PX BORDER
                   </span>
                 </div>
-                <div style={{ position: 'relative', fontSize: 16, fontWeight: 600, color: 'var(--ds-color-foreground)' }}>
+                <div className="relative text-[16px] font-semibold text-[var(--ds-color-foreground)]">
                   {item.title}
                 </div>
-                <p style={{ position: 'relative', fontSize: 13, color: 'var(--ds-color-muted-foreground)', lineHeight: 1.5 }}>
+                <p className="relative text-[13px] text-[var(--ds-color-muted-foreground)] leading-normal">
                   {item.desc}
                 </p>
               </div>
@@ -274,10 +214,18 @@ export function BorderSpotlightGrid({ delay = 0, className }: BorderSpotlightGri
           )
         })}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <label className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--ds-color-muted-foreground)' }}>
+      <div className="flex justify-end">
+        <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
           Delay {animDelay}ms
-          <input type="range" min={0} max={800} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 85 }} />
+          <input
+            type="range"
+            min={0}
+            max={800}
+            step={50}
+            value={animDelay}
+            onChange={(e) => setAnimDelay(Number(e.target.value))}
+            className="w-[85px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] rounded"
+          />
         </label>
       </div>
     </div>

@@ -4,14 +4,10 @@ import { useRef, useState } from "react";
  * Light & dark mode aware fanned card deck.
  */
 
-export interface FannedCardStackProps {
-  className?: string;
-}
-
 const CARDS = [
-  { id: 1, tag: "01 / ROUTE", title: "View Transitions", color: "#ff4d24", desc: "Circular origin wipe & shared-element route morph." },
-  { id: 2, tag: "02 / SVG", title: "Metaball Morph", color: "#10b981", desc: "Liquid droplet bridges via feColorMatrix." },
-  { id: 3, tag: "03 / MASK", title: "Scroll Iris", color: "#f59e0b", desc: "Scroll-bound clip-path geometry without lag." },
+  { id: 1, tag: "01 / ROUTE", title: "View Transitions", color: "var(--ds-color-accent)", desc: "Circular origin wipe & shared-element route morph." },
+  { id: 2, tag: "02 / SVG", title: "Metaball Morph", color: "color-mix(in srgb, var(--ds-color-accent) 70%, var(--ds-color-foreground))", desc: "Liquid droplet bridges via feColorMatrix." },
+  { id: 3, tag: "03 / MASK", title: "Scroll Iris", color: "color-mix(in srgb, var(--ds-color-accent) 45%, var(--ds-color-foreground))", desc: "Scroll-bound clip-path geometry without lag." },
   { id: 4, tag: "04 / POINTER", title: "Velocity Tilt", color: "var(--ds-color-accent)", desc: "Tactile stickers & cards that react to drag speed." },
 ];
 
@@ -19,18 +15,18 @@ export function FannedCardStack({ className }: FannedCardStackProps = {}) {
   const [order, setOrder] = useState([0, 1, 2, 3]);
   const [fanned, setFanned] = useState(false);
   const [dragX, setDragX] = useState(0);
-  const dragStartRef = useRef<number | null>(null);
+  const dragStartRef = useRef(null);
 
   const cycleTop = () => {
     setOrder((prev) => [...prev.slice(1), prev[0]]);
   };
 
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (e) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     dragStartRef.current = e.clientX;
   };
 
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (e) => {
     if (dragStartRef.current === null) return;
     setDragX(e.clientX - dragStartRef.current);
   };
@@ -45,24 +41,13 @@ export function FannedCardStack({ className }: FannedCardStackProps = {}) {
   };
 
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <div
         onMouseEnter={() => setFanned(true)}
         onMouseLeave={() => setFanned(false)}
-        style={{
-          position: "relative",
-          height: 270,
-          borderRadius: 12,
-          border: "1px solid var(--ds-color-border)",
-          background: "var(--ds-color-surface-subtle)",
-          display: "grid",
-          placeItems: "center",
-          overflow: "hidden",
-          userSelect: "none",
-          touchAction: "none",
-        }}
+        className="relative h-[270px] rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] grid place-items-center overflow-hidden select-none touch-none"
       >
-        <div style={{ position: "relative", width: 256, height: 176 }}>
+        <div className="relative w-64 h-44">
           {order.map((cardIndex, stackPos) => {
             const card = CARDS[cardIndex];
             const isTop = stackPos === 0;
@@ -82,19 +67,11 @@ export function FannedCardStack({ className }: FannedCardStackProps = {}) {
                 onPointerMove={isTop ? onPointerMove : undefined}
                 onPointerUp={isTop ? onPointerUp : undefined}
                 onPointerCancel={isTop ? onPointerUp : undefined}
+                className={`absolute inset-0 rounded-[12px] p-[18px] bg-[var(--ds-color-surface)] text-[var(--ds-color-foreground)] shadow-[var(--ds-shadow-md)] flex flex-col justify-between motion-reduce:transition-none ${
+                  isTop ? "cursor-grab" : "cursor-default"
+                }`}
                 style={{
-                  position: "absolute",
-                  inset: 0,
-                  borderRadius: 12,
-                  padding: 18,
-                  background: "var(--ds-color-surface)",
-                  color: "var(--ds-color-foreground)",
                   border: `1.5px solid ${isTop ? card.color : "var(--ds-color-border-strong)"}`,
-                  boxShadow: "var(--ds-shadow-md)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  cursor: isTop ? "grab" : "default",
                   transform: `translate3d(${tx}px, ${baseTy}px, 0) rotate(${rotate}deg) scale(${scale})`,
                   zIndex: CARDS.length - stackPos,
                   transition:
@@ -103,12 +80,12 @@ export function FannedCardStack({ className }: FannedCardStackProps = {}) {
                       : "transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 200ms ease",
                 }}
               >
-                <span className="mono" style={{ fontSize: 11, fontWeight: 600, color: card.color }}>
+                <span className="mono text-[11px] font-semibold" style={{ color: card.color }}>
                   {card.tag}
                 </span>
                 <div>
-                  <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 4, color: "var(--ds-color-foreground)" }}>{card.title}</div>
-                  <div style={{ fontSize: 12, color: "var(--ds-color-muted-foreground)", lineHeight: 1.45 }}>{card.desc}</div>
+                  <div className="text-[18px] font-bold mb-1 text-[var(--ds-color-foreground)]">{card.title}</div>
+                  <div className="text-[12px] text-[var(--ds-color-muted-foreground)] leading-[1.45]">{card.desc}</div>
                 </div>
               </div>
             );
@@ -116,22 +93,14 @@ export function FannedCardStack({ className }: FannedCardStackProps = {}) {
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-        <span className="mono" style={{ fontSize: 12, color: "var(--ds-color-muted-foreground)" }}>
+      <div className="flex justify-between items-center flex-wrap gap-2.5">
+        <span className="mono text-[12px] text-[var(--ds-color-muted-foreground)]">
           Hover to fan · Drag or click top card to flick
         </span>
         <button
           type="button"
           onClick={cycleTop}
-          className="mono"
-          style={{
-            padding: "6px 12px",
-            fontSize: 12,
-            borderRadius: 6,
-            border: "1px solid var(--ds-color-border-strong)",
-            background: "var(--ds-color-surface-subtle)",
-            color: "var(--ds-color-foreground)",
-          }}
+          className="mono px-3 py-1.5 text-[12px] rounded-[6px] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-foreground)] transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
         >
           Flick Top →
         </button>
