@@ -1,15 +1,30 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 
-const DEFAULT_PALETTE = ["#8B261D", "#A43025", "#B83B2E", "#741E17", "#962B21"];
+;
+  /** Volume from 0 to 1 */
+  sfxVolume?: number;
+  /** Fired when the wall animation finishes */
+  onComplete?: () => void;
+}
+
+const DEFAULT_PALETTE = [
+  "var(--ds-color-accent)",
+  "color-mix(in srgb, var(--ds-color-accent) 85%, var(--ds-color-foreground))",
+  "color-mix(in srgb, var(--ds-color-accent) 70%, var(--ds-color-foreground))",
+  "color-mix(in srgb, var(--ds-color-accent) 90%, var(--ds-color-surface))",
+  "color-mix(in srgb, var(--ds-color-accent) 78%, var(--ds-color-foreground))",
+];
 const TARGET_BRICK_W = 72;
 const TARGET_BRICK_H = 36;
 
-let sharedWallAudioCtx = null;
+let sharedWallAudioCtx: AudioContext | null = null;
 
 function getOrCreateWallAudioCtx() {
   if (typeof window === "undefined") return null;
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const AudioCtx =
+    window.AudioContext ||
+    window.webkitAudioContext;
   if (!AudioCtx) return null;
   if (!sharedWallAudioCtx || sharedWallAudioCtx.state === "closed") {
     sharedWallAudioCtx = new AudioCtx();
@@ -30,7 +45,7 @@ export function unlockWallAudio() {
 }
 
 /** Synthesizes staggered brick thuds (fill) or crumbling collapse (destruct) via Web Audio. */
-export function playBrickSfx(mode, volume = 0.6, durationSeconds = 1.2) {
+export function playBrickSfx(mode: "fill" | "destruct", volume = 0.6, durationSeconds = 1.2) {
   if (volume <= 0 || typeof window === "undefined") return;
   try {
     const ctx = getOrCreateWallAudioCtx();
@@ -41,6 +56,7 @@ export function playBrickSfx(mode, volume = 0.6, durationSeconds = 1.2) {
       const totalSpan = Math.max(0.25, Math.min(1.6, durationSeconds * 0.72));
       const hitCount = mode === "fill" ? 10 : 12;
 
+      // Pre-build a short noise buffer for gritty stone/brick texture
       const noiseLen = Math.floor(ctx.sampleRate * 0.09);
       const noiseBuffer = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
       const data = noiseBuffer.getChannelData(0);
@@ -52,6 +68,7 @@ export function playBrickSfx(mode, volume = 0.6, durationSeconds = 1.2) {
         const progress = i / (hitCount - 1);
         const start = now + progress * totalSpan * 0.75 + (i % 2) * 0.012;
 
+        // Low-end brick thud
         const osc = ctx.createOscillator();
         const thudGain = ctx.createGain();
         osc.type = mode === "fill" ? "triangle" : "sine";
@@ -69,6 +86,7 @@ export function playBrickSfx(mode, volume = 0.6, durationSeconds = 1.2) {
         osc.start(start);
         osc.stop(start + 0.095);
 
+        // Gritty stone click/clatter
         const noise = ctx.createBufferSource();
         noise.buffer = noiseBuffer;
         const filter = ctx.createBiquadFilter();
@@ -98,7 +116,11 @@ export function playBrickSfx(mode, volume = 0.6, durationSeconds = 1.2) {
   }
 }
 
-function getBlockBorderCss(borderStyle, row, col) {
+function getBlockBorderCss(
+  borderStyle: WallBorderStyle,
+  row,
+  col: number
+): CSSProperties {
   switch (borderStyle) {
     case "pixel-brick":
       return {
@@ -209,9 +231,9 @@ export function WallDestructOverlay({
 
   const { cols, rows } = grid;
 
-  const blocks = useMemo(() => {
+  const blocks = useMemo<WallBlock[]>(() => {
     const shades = palette.length > 0 ? palette : DEFAULT_PALETTE;
-    const list = [];
+    const list: WallBlock[] = [];
     const scale = totalMs / 1000;
 
     for (let r = 0; r < rows; r++) {
@@ -259,15 +281,13 @@ export function WallDestructOverlay({
         return (
           <div
             key={b.id}
+            className="absolute box-border will-change-[transform,opacity] motion-reduce:transition-none"
             style={{
-              position: "absolute",
               left: `${(b.col / cols) * 100 + offsetPct}%`,
               top: `${(b.row / rows) * 100}%`,
               width: `${100 / cols + 0.25}%`,
               height: `${100 / rows + 0.25}%`,
               backgroundColor: b.shade,
-              boxSizing: "border-box",
-              willChange: "transform, opacity",
               ...getBlockBorderCss(borderStyle, b.row, b.col),
               opacity: atTarget ? 1 : 0,
               transform: atTarget

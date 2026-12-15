@@ -17,45 +17,71 @@ function IconArrowLeftRight({ size = 16, className = "" }) {
 
 function CompareSurface({ variant, clipRightPct }) {
   const isDark = variant === "dark";
-  const bg = isDark ? "#09090b" : "#fafaf9";
-  const fg = isDark ? "#fafaf9" : "#09090b";
-  const muted = isDark ? "#a1a1aa" : "#52525b";
-  const badgeBg = isDark ? "#18181b" : "#e4e4e7";
 
   return (
     <div
+      className={`absolute inset-0 p-7 flex flex-col justify-between pointer-events-none ${
+        isDark
+          ? "bg-[var(--ds-color-foreground)] text-[var(--ds-color-surface)]"
+          : "bg-[var(--ds-color-surface)] text-[var(--ds-color-foreground)]"
+      }`}
       style={{
-        position: "absolute",
-        inset: 0,
-        background: bg,
-        color: fg,
-        padding: 28,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
         clipPath: clipRightPct !== undefined ? `inset(0 ${clipRightPct}% 0 0)` : undefined,
-        pointerEvents: "none",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span className="mono" style={{ fontSize: 11, padding: "4px 9px", borderRadius: 5, background: badgeBg, color: fg, fontWeight: 600 }}>
-          WHITE TEXT // BLACK
+      <div className="flex justify-between items-center">
+        <span
+          className={`mono text-[11px] px-[9px] py-1 rounded-[5px] font-semibold ${
+            isDark
+              ? "bg-[color-mix(in_srgb,var(--ds-color-surface)_14%,var(--ds-color-foreground))] text-[var(--ds-color-surface)]"
+              : "bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-foreground)]"
+          }`}
+        >
+          INVERSE // DARK
         </span>
-        <span className="mono" style={{ fontSize: 11, padding: "4px 9px", borderRadius: 5, background: badgeBg, color: fg, fontWeight: 600 }}>
-          BLACK TEXT // WHITE
+        <span
+          className={`mono text-[11px] px-[9px] py-1 rounded-[5px] font-semibold ${
+            isDark
+              ? "bg-[color-mix(in_srgb,var(--ds-color-surface)_14%,var(--ds-color-foreground))] text-[var(--ds-color-surface)]"
+              : "bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-foreground)]"
+          }`}
+        >
+          SURFACE // LIGHT
         </span>
       </div>
-      <div style={{ textAlign: "center", margin: "auto 0" }}>
-        <div style={{ fontSize: "clamp(28px, 4.8vw, 44px)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.05, textTransform: "uppercase" }}>
+      <div className="text-center my-auto">
+        <div className="text-[clamp(28px,4.8vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.05] uppercase">
           Black &amp; White Contrast
         </div>
-        <p style={{ fontSize: 13, color: muted, marginTop: 10 }}>
+        <p
+          className={`text-[13px] mt-2.5 ${
+            isDark
+              ? "text-[color-mix(in_srgb,var(--ds-color-surface)_65%,var(--ds-color-foreground))]"
+              : "text-[var(--ds-color-muted-foreground)]"
+          }`}
+        >
           Drag all the way from 0% to 100% for full closure.
         </p>
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span className="mono" style={{ fontSize: 11, color: muted }}>#FAFAF9 ON #09090B</span>
-        <span className="mono" style={{ fontSize: 11, color: muted }}>#09090B ON #FAFAF9</span>
+      <div className="flex justify-between items-center">
+        <span
+          className={`mono text-[11px] ${
+            isDark
+              ? "text-[color-mix(in_srgb,var(--ds-color-surface)_65%,var(--ds-color-foreground))]"
+              : "text-[var(--ds-color-muted-foreground)]"
+          }`}
+        >
+          FOREGROUND SURFACE
+        </span>
+        <span
+          className={`mono text-[11px] ${
+            isDark
+              ? "text-[color-mix(in_srgb,var(--ds-color-surface)_65%,var(--ds-color-foreground))]"
+              : "text-[var(--ds-color-muted-foreground)]"
+          }`}
+        >
+          BASE SURFACE
+        </span>
       </div>
     </div>
   );
@@ -84,7 +110,7 @@ export function CornerPeelCompare({ className } = {}) {
   };
 
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <div
         ref={boxRef}
         role="slider"
@@ -108,74 +134,42 @@ export function CornerPeelCompare({ className } = {}) {
         onPointerMove={(e) => { if (draggingRef.current) updateFromClientX(e.clientX); }}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        style={{
-          position: "relative",
-          height: 256,
-          borderRadius: 12,
-          border: "1px solid var(--ds-color-border-strong)",
-          overflow: "hidden",
-          cursor: "ew-resize",
-          userSelect: "none",
-          touchAction: "none",
-        }}
+        className="relative h-64 rounded-[12px] border border-[var(--ds-color-border-strong)] overflow-hidden cursor-ew-resize select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
       >
         <CompareSurface variant="light" />
         <CompareSurface variant="dark" clipRightPct={100 - split} />
 
         <div
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: `${split}%`,
-            width: 2,
-            transform: "translateX(-50%)",
-            background: "var(--ds-color-accent)",
-            pointerEvents: "none",
-            transition: isDragging ? "none" : "left 220ms cubic-bezier(0.22, 1, 0.36, 1)",
-          }}
+          className={`absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-[var(--ds-color-accent)] pointer-events-none motion-reduce:transition-none ${
+            isDragging ? "transition-none" : "transition-[left] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          }`}
+          style={{ left: `${split}%` }}
         >
           <div
-            style={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: isDragging ? "translate(-50%, -50%) scale(1.06)" : "translate(-50%, -50%) scale(1)",
-              width: 34,
-              height: 34,
-              borderRadius: "50%",
-              background: "var(--ds-color-accent)",
-              color: "#ffffff",
-              display: "grid",
-              placeItems: "center",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.45)",
-              transition: "transform 160ms ease",
-            }}
+            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34px] h-[34px] rounded-full bg-[var(--ds-color-accent)] text-[var(--ds-color-accent-foreground)] grid place-items-center shadow-[0_4px_16px_rgba(0,0,0,0.45)] transition-transform duration-150 ease-in-out motion-reduce:transition-none ${
+              isDragging ? "scale-[1.06]" : "scale-100"
+            }`}
           >
             <IconArrowLeftRight size={15} />
           </div>
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-        <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+      <div className="flex justify-between items-center flex-wrap gap-2.5">
+        <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
           SPLIT: {Math.round(split)}%
         </span>
-        <div style={{ display: "flex", gap: 6 }}>
+        <div className="flex gap-1.5">
           {[0, 25, 50, 75, 100].map((v) => (
             <button
               key={v}
               type="button"
               onClick={() => setSplit(v)}
-              className="mono"
-              style={{
-                padding: "5px 9px",
-                fontSize: 11,
-                borderRadius: 6,
-                border: `1px solid ${Math.round(split) === v ? "var(--ds-color-accent)" : "var(--ds-color-border)"}`,
-                background: Math.round(split) === v ? "var(--ds-color-accent-soft)" : "var(--ds-color-surface-subtle)",
-                color: "var(--ds-color-foreground)",
-              }}
+              className={`mono px-[9px] py-[5px] text-[11px] rounded-[6px] border text-[var(--ds-color-foreground)] transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                Math.round(split) === v
+                  ? "border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)]"
+                  : "border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)]"
+              }`}
             >
               {v}%
             </button>

@@ -23,27 +23,9 @@ function IconPlay({ size = 14, className = "" }) {
 
 const ROUTE_KEYS = ["home", "work", "lab"];
 const ROUTES = {
-  home: {
-    path: "/index",
-    tag: "ROUTE 01",
-    title: "Editorial Index",
-    summary: "Primary landing view. Pick any transition mode above or click a card to switch routes.",
-    cards: ["Architecture", "Tokens", "Motion Specs"],
-  },
-  work: {
-    path: "/work/koozy",
-    tag: "ROUTE 02",
-    title: "Case Study // Koozy",
-    summary: "Real-time multiplayer platform. Route switches animate across the full viewport frame.",
-    cards: ["WebSockets", "Realtime Sync", "60fps UI"],
-  },
-  lab: {
-    path: "/lab/benchmarks",
-    tag: "ROUTE 03",
-    title: "Lab Benchmarks",
-    summary: "Zero runtime dependencies. Pure CSS clip-paths, blinds, and GPU compositor transforms.",
-    cards: ["0kb Bundle", "Reduced Motion", "Keyboard Ready"],
-  },
+  home,
+  work,
+  lab,
 };
 
 const TRANSITION_MODES = [
@@ -58,59 +40,34 @@ const TRANSITION_MODES = [
 
 function RouteView({ route, onNext }) {
   return (
-    <div
-      style={{
-        padding: 24,
-        flex: 1,
-        height: "100%",
-        background: "var(--ds-color-surface)",
-        color: "var(--ds-color-foreground)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        gap: 20,
-      }}
-    >
+    <div className="p-6 flex-1 h-full bg-[var(--ds-color-surface)] text-[var(--ds-color-foreground)] flex flex-col justify-between gap-5">
       <div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-          <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-accent)", fontWeight: 600 }}>
+        <div className="flex justify-between items-center gap-3">
+          <span className="mono text-[11px] text-[var(--ds-color-accent)] font-semibold">
             {route.tag}
           </span>
-          <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+          <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
             {route.path}
           </span>
         </div>
-        <h3 style={{ fontSize: 24, fontWeight: 700, marginTop: 6, letterSpacing: "-0.02em", color: "var(--ds-color-foreground)" }}>
+        <h3 className="text-[24px] font-bold mt-1.5 tracking-[-0.02em] text-[var(--ds-color-foreground)]">
           {route.title}
         </h3>
-        <p style={{ fontSize: 13, color: "var(--ds-color-muted-foreground)", marginTop: 6, maxWidth: 480, lineHeight: 1.55 }}>
+        <p className="text-[13px] text-[var(--ds-color-muted-foreground)] mt-1.5 max-w-[480px] leading-[1.55]">
           {route.summary}
         </p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 10 }}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-2.5">
         {route.cards.map((c) => (
           <button
             key={c}
             type="button"
             onClick={onNext}
-            className="mono"
-            style={{
-              padding: "12px 14px",
-              borderRadius: 8,
-              border: "1px solid var(--ds-color-border)",
-              background: "var(--ds-color-surface-subtle)",
-              color: "var(--ds-color-foreground)",
-              fontSize: 12,
-              textAlign: "left",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 6,
-            }}
+            className="mono px-3.5 py-3 rounded-[8px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-foreground)] text-[12px] text-left flex items-center justify-between gap-1.5 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
           >
             <span>{c}</span>
-            <span style={{ color: "var(--ds-color-accent)", display: "inline-flex" }}>
+            <span className="text-[var(--ds-color-accent)] inline-flex">
               <IconArrowRight size={12} />
             </span>
           </button>
@@ -129,7 +86,7 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
   const [animKey, setAnimKey] = useState(0);
   const [animDelay, setAnimDelay] = useState(delay);
   const [isDark, setIsDark] = useState(() => document.documentElement.getAttribute("data-theme") === "dark");
-  const timersRef = useRef([]);
+  const timersRef = useRef[]>([]);
 
   useEffect(() => {
     const check = () => setIsDark(document.documentElement.getAttribute("data-theme") === "dark");
@@ -148,7 +105,7 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
     timersRef.current = [];
   };
 
-  const getNextRouteKey = (fromKey = routeKey) => {
+  const getNextRouteKey = (fromKey: RouteKey = routeKey): RouteKey => {
     const idx = ROUTE_KEYS.indexOf(fromKey);
     return ROUTE_KEYS[(idx + 1) % ROUTE_KEYS.length];
   };
@@ -209,14 +166,8 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
     navigateTo(getNextRouteKey(routeKey), nextMode);
   };
 
-  const current = ROUTES[routeKey];
-  const outgoing = outgoingKey ? ROUTES[outgoingKey] : null;
-  // Opposite-polarity Curtain Sweep: Light bg + Dark text in Dark mode; Dark bg + Light text in Light mode
-  const curtainBg = isDark ? "#FAFAFA" : "#0A0A0A";
-  const curtainFg = isDark ? "#0A0A0A" : "#FAFAFA";
-
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <style>{`
         @keyframes rts-blind-in { from { transform: scaleY(0); transform-origin: top; } to { transform: scaleY(1); transform-origin: top; } }
         @keyframes rts-blind-out { from { transform: scaleY(1); transform-origin: bottom; } to { transform: scaleY(0); transform-origin: bottom; } }
@@ -234,48 +185,41 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
         @keyframes rts-flip-new { from { transform: perspective(900px) rotateY(90deg); opacity: 0; } to { transform: perspective(900px) rotateY(0deg); opacity: 1; } }
       `}</style>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+      <div className="flex justify-between items-center flex-wrap gap-2">
+        <div className="flex gap-1.5 flex-wrap">
           {TRANSITION_MODES.map((m) => (
             <button
               key={m.id}
               type="button"
               onClick={() => handleSelectMode(m.id)}
-              className="mono"
-              style={{
-                padding: "6px 10px",
-                fontSize: 11,
-                borderRadius: 6,
-                border: `1px solid ${mode === m.id ? "var(--ds-color-accent)" : "var(--ds-color-border)"}`,
-                background: mode === m.id ? "var(--ds-color-accent-soft)" : "var(--ds-color-surface-subtle)",
-                color: mode === m.id ? "var(--ds-color-foreground)" : "var(--ds-color-muted-foreground)",
-              }}
+              className={`mono px-2.5 py-1.5 text-[11px] rounded-[6px] border transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                mode === m.id
+                  ? "border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)]"
+                  : "border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-muted-foreground)]"
+              }`}
             >
               {m.label}
             </button>
           ))}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <label className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+        <div className="flex items-center gap-2.5">
+          <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
             Delay {animDelay}ms
-            <input type="range" min={0} max={1000} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 80 }} />
+            <input
+              type="range"
+              min={0}
+              max={1000}
+              step={50}
+              value={animDelay}
+              onChange={(e) => setAnimDelay(Number(e.target.value))}
+              className="w-[80px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+            />
           </label>
           <button
             type="button"
             onClick={() => navigateTo(getNextRouteKey(routeKey))}
-            className="mono"
-            style={{
-              padding: "6px 12px",
-              fontSize: 11,
-              borderRadius: 6,
-              border: "1px solid var(--ds-color-accent)",
-              background: "var(--ds-color-accent-soft)",
-              color: "var(--ds-color-foreground)",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-            }}
+            className="mono px-3 py-1.5 text-[11px] rounded-[6px] border border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)] inline-flex items-center gap-1.5 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
           >
             <IconPlay size={11} />
             Next Route
@@ -283,49 +227,22 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
         </div>
       </div>
 
-      <div
-        style={{
-          position: "relative",
-          borderRadius: 12,
-          border: "1px solid var(--ds-color-border-strong)",
-          background: "var(--ds-color-surface)",
-          overflow: "hidden",
-          minHeight: 284,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        <div
-          style={{
-            padding: "10px 16px",
-            borderBottom: "1px solid var(--ds-color-border)",
-            background: "var(--ds-color-surface-subtle)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: 8,
-            zIndex: 10,
-          }}
-        >
-          <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-accent)", fontWeight: 600 }}>
-            MINI ROUTER // {current.path}
+      <div className="relative rounded-[12px] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface)] overflow-hidden min-h-[284px] flex flex-col">
+        <div className="px-4 py-2.5 border-b border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex items-center justify-between flex-wrap gap-2 z-10">
+          <span className="mono text-[11px] text-[var(--ds-color-accent)] font-semibold">
+            MINI ROUTER // {ROUTES[routeKey].path}
           </span>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <div className="flex gap-1.5 flex-wrap">
             {ROUTE_KEYS.map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => navigateTo(key)}
-                className="mono"
-                style={{
-                  padding: "5px 10px",
-                  fontSize: 11,
-                  borderRadius: 6,
-                  border: `1px solid ${routeKey === key ? "var(--ds-color-accent)" : "var(--ds-color-border)"}`,
-                  background: routeKey === key ? "var(--ds-color-accent-soft)" : "transparent",
-                  color: routeKey === key ? "var(--ds-color-foreground)" : "var(--ds-color-muted-foreground)",
-                }}
+                className={`mono px-2.5 py-[5px] text-[11px] rounded-[6px] border transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                  routeKey === key
+                    ? "border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)]"
+                    : "border-[var(--ds-color-border)] bg-transparent text-[var(--ds-color-muted-foreground)]"
+                }`}
               >
                 {ROUTES[key].path}
               </button>
@@ -333,41 +250,42 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
           </div>
         </div>
 
-        <div style={{ position: "relative", flex: 1, overflow: "hidden", display: "grid" }}>
-          {(mode === "depth" || mode === "flip") && phase !== "idle" && outgoing ? (
+        <div className="relative flex-1 overflow-hidden grid">
+          {(mode === "depth" || mode === "flip") && phase !== "idle" && outgoingKey ? (
             <>
               <div
                 key={`out-${animKey}`}
+                className="[grid-area:1/1] z-[1] pointer-events-none motion-reduce:animate-none"
                 style={{
-                  gridArea: "1 / 1",
-                  zIndex: 1,
                   animation: `${mode === "flip" ? "rts-flip-old" : "rts-depth-old"} 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards`,
-                  pointerEvents: "none",
                 }}
               >
-                <RouteView route={outgoing} onNext={() => {}} />
+                <RouteView route={ROUTES[outgoingKey]} onNext={() => {}} />
               </div>
               <div
                 key={`in-${animKey}`}
+                className="[grid-area:1/1] z-[2] motion-reduce:animate-none"
                 style={{
-                  gridArea: "1 / 1",
-                  zIndex: 2,
                   animation: `${mode === "flip" ? "rts-flip-new" : "rts-depth-new"} 460ms cubic-bezier(0.22, 1, 0.36, 1) both`,
                 }}
               >
-                <RouteView route={current} onNext={() => navigateTo(getNextRouteKey(routeKey))} />
+                <RouteView route={ROUTES[routeKey]} onNext={() => navigateTo(getNextRouteKey(routeKey))} />
               </div>
             </>
           ) : (
-            <div style={{ gridArea: "1 / 1" }}>
-              <RouteView route={current} onNext={() => navigateTo(getNextRouteKey(routeKey))} />
+            <div className="[grid-area:1/1]">
+              <RouteView route={ROUTES[routeKey]} onNext={() => navigateTo(getNextRouteKey(routeKey))} />
             </div>
           )}
 
           {phase !== "idle" && mode === "blinds" && (
-            <div key={`blinds-${animKey}-${phase}`} style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "repeat(5, 1fr)", pointerEvents: "none", zIndex: 20 }}>
+            <div key={`blinds-${animKey}-${phase}`} className="absolute inset-0 grid grid-cols-5 pointer-events-none z-20">
               {[0, 1, 2, 3, 4].map((col) => (
-                <div key={col} style={{ background: "var(--ds-color-accent)", animation: `${phase === "covering" ? "rts-blind-in" : "rts-blind-out"} 260ms ${col * 36}ms cubic-bezier(0.77, 0, 0.175, 1) both` }} />
+                <div
+                  key={col}
+                  className="bg-[var(--ds-color-accent)] motion-reduce:animate-none"
+                  style={{ animation: `${phase === "covering" ? "rts-blind-in" : "rts-blind-out"} 260ms ${col * 36}ms cubic-bezier(0.77, 0, 0.175, 1) both` }}
+                />
               ))}
             </div>
           )}
@@ -375,21 +293,12 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
           {phase !== "idle" && mode === "curtain" && (
             <div
               key={`curtain-${animKey}-${phase}`}
+              className="absolute inset-0 bg-[var(--ds-color-foreground)] text-[var(--ds-color-surface)] border-x-[3px] border-[var(--ds-color-accent)] grid place-items-center pointer-events-none z-20 motion-reduce:animate-none"
               style={{
-                position: "absolute",
-                inset: 0,
-                background: curtainBg,
-                color: curtainFg,
-                borderLeft: "3px solid var(--ds-color-accent)",
-                borderRight: "3px solid var(--ds-color-accent)",
-                display: "grid",
-                placeItems: "center",
-                pointerEvents: "none",
-                zIndex: 20,
                 animation: `${phase === "covering" ? "rts-curtain-in" : "rts-curtain-out"} 320ms cubic-bezier(0.77, 0, 0.175, 1) both`,
               }}
             >
-              <span className="mono" style={{ fontSize: 14, fontWeight: 700, color: curtainFg, letterSpacing: "0.14em" }}>
+              <span className="mono text-[14px] font-bold text-[var(--ds-color-surface)] tracking-[0.14em]">
                 NAVIGATING → {ROUTES[pendingRoute || routeKey].path.toUpperCase()}
               </span>
             </div>
@@ -398,19 +307,12 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
           {phase !== "idle" && mode === "slide" && (
             <div
               key={`slide-${animKey}-${phase}`}
+              className="absolute inset-0 bg-[var(--ds-color-primary)] text-[var(--ds-color-primary-foreground)] grid place-items-center pointer-events-none z-20 motion-reduce:animate-none"
               style={{
-                position: "absolute",
-                inset: 0,
-                background: "var(--ds-color-primary)",
-                color: "var(--ds-color-primary-foreground)",
-                display: "grid",
-                placeItems: "center",
-                pointerEvents: "none",
-                zIndex: 20,
                 animation: `${phase === "covering" ? "rts-slide-in" : "rts-slide-out"} 320ms cubic-bezier(0.77, 0, 0.175, 1) both`,
               }}
             >
-              <span className="mono" style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.12em" }}>
+              <span className="mono text-[13px] font-bold tracking-[0.12em]">
                 {ROUTES[pendingRoute || routeKey].tag}
               </span>
             </div>
@@ -419,19 +321,12 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
           {phase !== "idle" && mode === "iris" && (
             <div
               key={`iris-${animKey}-${phase}`}
+              className="absolute inset-0 bg-[var(--ds-color-accent)] text-[var(--ds-color-accent-foreground)] grid place-items-center pointer-events-none z-20 motion-reduce:animate-none"
               style={{
-                position: "absolute",
-                inset: 0,
-                background: "var(--ds-color-accent)",
-                color: "#ffffff",
-                display: "grid",
-                placeItems: "center",
-                pointerEvents: "none",
-                zIndex: 20,
                 animation: `${phase === "covering" ? "rts-iris-in" : "rts-iris-out"} 330ms cubic-bezier(0.22, 1, 0.36, 1) both`,
               }}
             >
-              <span className="mono" style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em" }}>
+              <span className="mono text-[12px] font-bold tracking-[0.12em]">
                 {ROUTES[pendingRoute || routeKey].tag}
               </span>
             </div>
@@ -440,19 +335,12 @@ export function RouteTransitionShowcase({ delay = 0, className } = {}) {
           {phase !== "idle" && mode === "portal" && (
             <div
               key={`portal-${animKey}-${phase}`}
+              className="absolute inset-0 bg-[var(--ds-color-accent)] text-[var(--ds-color-accent-foreground)] grid place-items-center pointer-events-none z-20 motion-reduce:animate-none"
               style={{
-                position: "absolute",
-                inset: 0,
-                background: "var(--ds-color-accent)",
-                color: "#ffffff",
-                display: "grid",
-                placeItems: "center",
-                pointerEvents: "none",
-                zIndex: 20,
                 animation: `${phase === "covering" ? "rts-portal-in" : "rts-portal-out"} 330ms cubic-bezier(0.22, 1, 0.36, 1) both`,
               }}
             >
-              <span className="mono" style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.12em" }}>
+              <span className="mono text-[12px] font-bold tracking-[0.12em]">
                 {ROUTES[pendingRoute || routeKey].tag}
               </span>
             </div>

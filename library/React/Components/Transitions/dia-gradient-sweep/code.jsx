@@ -6,13 +6,19 @@ import { useEffect, useRef, useState } from "react";
 
 const PHRASES = ["Ship Kinetic UI.", "Zero Dependencies.", "Pure GPU Motion."];
 
-function buildSweepGradient(pos, isDark) {
+function buildSweepGradient(pos) {
   const half = 18;
   const start = pos - half;
   const end = pos + half;
-  const solid = isDark ? "#f4efe6" : "#171717";
-  const unlit = isDark ? "rgba(244,239,230,0.16)" : "rgba(23,23,23,0.16)";
-  const bandColors = ["#ff4d24", "#f59e0b", "#10b981", solid, "#ff4d24"];
+  const solid = "var(--ds-color-foreground)";
+  const unlit = "color-mix(in srgb, var(--ds-color-foreground) 16%, transparent)";
+  const bandColors = [
+    "var(--ds-color-accent)",
+    "color-mix(in srgb, var(--ds-color-accent) 70%, var(--ds-color-foreground))",
+    "color-mix(in srgb, var(--ds-color-accent) 40%, var(--ds-color-foreground))",
+    solid,
+    "var(--ds-color-accent)",
+  ];
 
   if (start >= 100) {
     return `linear-gradient(90deg, ${solid}, ${solid})`;
@@ -83,70 +89,56 @@ export function DiaGradientSweep({ delay = 0, className } = {}) {
   };
 
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <div
         onClick={triggerNext}
-        style={{
-          padding: "44px 28px",
-          borderRadius: 12,
-          border: "1px solid var(--ds-color-border)",
-          background: "var(--ds-color-surface-subtle)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 14,
-          cursor: "pointer",
-          userSelect: "none",
-        }}
+        className="px-7 py-11 rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center justify-center gap-3.5 cursor-pointer select-none"
       >
-        <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+        <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
           CHROMATIC BAND SWEEP // CLICK TO CYCLE
         </span>
         <h2
+          className="text-[clamp(28px,5vw,44px)] font-bold tracking-[-0.035em] leading-[1.1] text-transparent bg-clip-text text-center"
           style={{
-            fontSize: "clamp(28px, 5vw, 44px)",
-            fontWeight: 700,
-            letterSpacing: "-0.035em",
-            lineHeight: 1.1,
-            color: "transparent",
-            backgroundClip: "text",
             WebkitBackgroundClip: "text",
-            backgroundImage: buildSweepGradient(pos, isDark),
-            textAlign: "center",
+            backgroundImage: buildSweepGradient(pos),
           }}
         >
           {PHRASES[idx]}
         </h2>
-        <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-accent)" }}>
+        <span className="mono text-[11px] text-[var(--ds-color-accent)]">
           Zero-motion-library rAF gradient sweep
         </span>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div className="flex justify-between items-center flex-wrap gap-2.5">
+        <div className="flex gap-2 flex-wrap">
           {PHRASES.map((phrase, i) => (
             <button
               key={phrase}
               type="button"
               onClick={() => { setIdx(i); setRunId((r) => r + 1); }}
-              className="mono"
-              style={{
-                padding: "6px 12px",
-                fontSize: 11,
-                borderRadius: 6,
-                border: `1px solid ${idx === i ? "var(--ds-color-accent)" : "var(--ds-color-border)"}`,
-                background: idx === i ? "var(--ds-color-accent-soft)" : "var(--ds-color-surface-subtle)",
-                color: idx === i ? "var(--ds-color-foreground)" : "var(--ds-color-muted-foreground)",
-              }}
+              className={`mono px-3 py-1.5 text-[11px] rounded-[6px] border transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                idx === i
+                  ? "border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)] text-[var(--ds-color-foreground)]"
+                  : "border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-muted-foreground)]"
+              }`}
             >
               {phrase}
             </button>
           ))}
         </div>
-        <label className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+        <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
           Delay {animDelay}ms
-          <input type="range" min={0} max={1000} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 90 }} />
+          <input
+            type="range"
+            min={0}
+            max={1000}
+            step={50}
+            value={animDelay}
+            onChange={(e) => setAnimDelay(Number(e.target.value))}
+            className="w-[90px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+          />
         </label>
       </div>
     </div>

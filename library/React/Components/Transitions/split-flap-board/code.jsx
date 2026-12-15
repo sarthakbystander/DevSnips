@@ -20,9 +20,14 @@ function FlapCell({
 
   useEffect(() => {
     if (current === target) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setPrev(current);
+      setCurrent(target);
+      return;
+    }
     let step = 0;
     const maxSteps = 5;
-    let timer;
+    let timer: ReturnType<typeof setTimeout>;
 
     const startTimer = setTimeout(() => {
       const tick = () => {
@@ -54,47 +59,21 @@ function FlapCell({
 
   return (
     <div
+      className="relative bg-[var(--ds-color-surface)] border border-[var(--ds-color-border-strong)] [perspective:320px] overflow-hidden shadow-[var(--ds-shadow-sm)] transition-[width,height] duration-[180ms] ease-in-out motion-reduce:transition-none"
       style={{
-        position: "relative",
         width: cellW,
         height: cellH,
         borderRadius: Math.max(4, Math.round(cellW * 0.16)),
-        background: "var(--ds-color-surface)",
-        border: "1px solid var(--ds-color-border-strong)",
-        perspective: 320,
-        overflow: "hidden",
-        boxShadow: "var(--ds-shadow-sm)",
-        transition: "width 180ms ease, height 180ms ease",
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          inset: "0 0 50% 0",
-          overflow: "hidden",
-          background: "var(--ds-color-surface-subtle)",
-          display: "flex",
-          alignItems: "flex-end",
-          justifyContent: "center",
-        }}
-      >
-        <span className="mono" style={{ fontSize: fontPx, fontWeight: 700, lineHeight: 1, transform: "translateY(50%)", color: "var(--ds-color-foreground)" }}>
+      <div className="absolute inset-x-0 top-0 bottom-1/2 overflow-hidden bg-[var(--ds-color-surface-subtle)] flex items-end justify-center">
+        <span className="mono font-bold leading-none translate-y-1/2 text-[var(--ds-color-foreground)]" style={{ fontSize: fontPx }}>
           {current}
         </span>
       </div>
 
-      <div
-        style={{
-          position: "absolute",
-          inset: "50% 0 0 0",
-          overflow: "hidden",
-          background: "var(--ds-color-surface)",
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "center",
-        }}
-      >
-        <span className="mono" style={{ fontSize: fontPx, fontWeight: 700, lineHeight: 1, transform: "translateY(-50%)", color: "var(--ds-color-foreground)" }}>
+      <div className="absolute inset-x-0 top-1/2 bottom-0 overflow-hidden bg-[var(--ds-color-surface)] flex items-start justify-center">
+        <span className="mono font-bold leading-none -translate-y-1/2 text-[var(--ds-color-foreground)]" style={{ fontSize: fontPx }}>
           {current}
         </span>
       </div>
@@ -102,26 +81,18 @@ function FlapCell({
       {flipKey > 0 && (
         <div
           key={flipKey}
+          className="absolute inset-x-0 top-0 bottom-1/2 overflow-hidden bg-[var(--ds-color-surface-hover)] flex items-end justify-center origin-bottom [backface-visibility:hidden] motion-reduce:animate-none"
           style={{
-            position: "absolute",
-            inset: "0 0 50% 0",
-            overflow: "hidden",
-            background: "var(--ds-color-surface-hover)",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            transformOrigin: "bottom center",
             animation: "flap-fold 120ms ease-in forwards",
-            backfaceVisibility: "hidden",
           }}
         >
-          <span className="mono" style={{ fontSize: fontPx, fontWeight: 700, lineHeight: 1, transform: "translateY(50%)", color: "var(--ds-color-accent)" }}>
+          <span className="mono font-bold leading-none translate-y-1/2 text-[var(--ds-color-accent)]" style={{ fontSize: fontPx }}>
             {prev}
           </span>
         </div>
       )}
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 2, background: "var(--ds-color-border-strong)", zIndex: 4 }} />
+      <div className="absolute inset-x-0 top-1/2 h-0.5 bg-[var(--ds-color-border-strong)] z-[4]" />
     </div>
   );
 }
@@ -140,7 +111,7 @@ export function SplitFlapBoard({ defaultText = "DEVSNIPS", delay = 0, className 
   const fontPx = Math.round(cellW * 0.62);
 
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className={`flex flex-col gap-4 ${className ?? ""}`}>
       <style>{`
         @keyframes flap-fold {
           0% { transform: rotateX(0deg); opacity: 1; }
@@ -148,25 +119,14 @@ export function SplitFlapBoard({ defaultText = "DEVSNIPS", delay = 0, className 
         }
       `}</style>
 
-      <div
-        style={{
-          padding: 24,
-          borderRadius: 12,
-          border: "1px solid var(--ds-color-border)",
-          background: "var(--ds-color-surface-subtle)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 18,
-        }}
-      >
-        <div style={{ display: "flex", gap: length > 14 ? 4 : 6, flexWrap: "wrap", justifyContent: "center", maxWidth: "100%" }}>
+      <div className="p-6 rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center gap-[18px]">
+        <div className={`flex flex-wrap justify-center max-w-full ${length > 14 ? "gap-1" : "gap-1.5"}`}>
           {boardWord.split("").map((ch, idx) => (
             <FlapCell key={idx} target={ch} delay={animDelay + idx * 35} cellW={cellW} cellH={cellH} fontPx={fontPx} />
           ))}
         </div>
 
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", alignItems: "center", width: "100%" }}>
+        <div className="flex gap-2 flex-wrap justify-center items-center w-full">
           <input
             type="text"
             maxLength={24}
@@ -174,31 +134,18 @@ export function SplitFlapBoard({ defaultText = "DEVSNIPS", delay = 0, className 
             onChange={(e) => setText(e.target.value)}
             placeholder="Type up to 24 chars..."
             aria-label="Custom split-flap text"
-            className="mono"
-            style={{
-              padding: "6px 12px",
-              fontSize: 12,
-              borderRadius: 6,
-              border: "1px solid var(--ds-color-border-strong)",
-              background: "var(--ds-color-surface)",
-              color: "var(--ds-color-foreground)",
-              width: 220,
-            }}
+            className="mono px-3 py-1.5 text-[12px] rounded-[6px] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface)] text-[var(--ds-color-foreground)] w-[220px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
           />
           {WORDS.map((w) => (
             <button
               key={w}
               type="button"
               onClick={() => setText(w)}
-              className="mono"
-              style={{
-                padding: "6px 10px",
-                fontSize: 11,
-                borderRadius: 6,
-                border: `1px solid ${text.toUpperCase() === w ? "var(--ds-color-accent)" : "var(--ds-color-border)"}`,
-                background: text.toUpperCase() === w ? "var(--ds-color-accent-soft)" : "var(--ds-color-surface)",
-                color: "var(--ds-color-foreground)",
-              }}
+              className={`mono px-2.5 py-1.5 text-[11px] rounded-[6px] border text-[var(--ds-color-foreground)] transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                text.toUpperCase() === w
+                  ? "border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)]"
+                  : "border-[var(--ds-color-border)] bg-[var(--ds-color-surface)]"
+              }`}
             >
               {w}
             </button>
@@ -206,13 +153,21 @@ export function SplitFlapBoard({ defaultText = "DEVSNIPS", delay = 0, className 
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-        <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+      <div className="flex justify-between items-center flex-wrap gap-2.5">
+        <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
           {length} cells · Auto-sizing ({cellW}×{cellH}px)
         </span>
-        <label className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+        <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
           Delay {animDelay}ms
-          <input type="range" min={0} max={800} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 80 }} />
+          <input
+            type="range"
+            min={0}
+            max={800}
+            step={50}
+            value={animDelay}
+            onChange={(e) => setAnimDelay(Number(e.target.value))}
+            className="w-[80px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+          />
         </label>
       </div>
     </div>

@@ -104,9 +104,12 @@ export function GlyphMatrixReveal({ delay = 0, className } = {}) {
       raf = requestAnimationFrame(tick);
     };
 
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     resize();
     draw();
-    raf = requestAnimationFrame(tick);
+    if (!reducedMotion) {
+      raf = requestAnimationFrame(tick);
+    }
 
     const ro = new ResizeObserver(() => {
       resize();
@@ -130,7 +133,7 @@ export function GlyphMatrixReveal({ delay = 0, className } = {}) {
   };
 
   return (
-    <div className={className} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <div
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
@@ -138,77 +141,41 @@ export function GlyphMatrixReveal({ delay = 0, className } = {}) {
         }}
         onMouseLeave={() => { pointerRef.current.active = false; }}
         onClick={handleToggleLock}
-        style={{
-          position: "relative",
-          height: 240,
-          borderRadius: 12,
-          border: "1px solid var(--ds-color-border)",
-          background: "var(--ds-color-surface-subtle)",
-          overflow: "hidden",
-          cursor: "pointer",
-          userSelect: "none",
-        }}
+        className="relative h-60 rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] overflow-hidden cursor-pointer select-none"
       >
-        <canvas ref={canvasRef} style={{ width: "100%", height: "100%", display: "block" }} />
+        <canvas ref={canvasRef} className="w-full h-full block" />
         <div
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none"
           style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 8,
-            pointerEvents: "none",
             background: isDark
               ? "radial-gradient(circle, rgba(10,10,10,0.82) 15%, transparent 72%)"
               : "radial-gradient(circle, rgba(255,255,255,0.86) 15%, transparent 72%)",
           }}
         >
           <span
-            className="mono"
+            className="mono text-[11px] px-2.5 py-1 rounded-full border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface)] font-semibold"
             style={{
-              fontSize: 11,
-              padding: "4px 10px",
-              borderRadius: 99,
-              border: "1px solid var(--ds-color-border-strong)",
-              background: "var(--ds-color-surface)",
               color: unlocked ? "var(--ds-color-success)" : glyphColor,
-              fontWeight: 600,
             }}
           >
             {unlocked ? "SIGNAL LOCKED // 200 OK" : "HOVER FIELD · CLICK TO LOCK"}
           </span>
-          <div style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.02em", color: "var(--ds-color-foreground)" }}>
+          <div className="text-[24px] font-bold tracking-[-0.02em] text-[var(--ds-color-foreground)]">
             {unlocked ? "Payload Decrypted" : "Interactive Glyph Matrix"}
           </div>
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <label
-            className="mono"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "4px 10px",
-              fontSize: 11,
-              borderRadius: 6,
-              border: "1px solid var(--ds-color-border-strong)",
-              background: "var(--ds-color-surface-subtle)",
-              color: "var(--ds-color-foreground)",
-              cursor: "pointer",
-            }}
-          >
+      <div className="flex justify-between items-center flex-wrap gap-2.5">
+        <div className="flex items-center gap-2 flex-wrap">
+          <label className="mono inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] rounded-[6px] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface-subtle)] text-[var(--ds-color-foreground)] cursor-pointer">
             <span>Color</span>
             <input
               type="color"
               aria-label="Choose glyph color"
               value={glyphColor}
               onChange={(e) => setGlyphColor(e.target.value)}
-              style={{ width: 22, height: 22, border: "none", padding: 0, background: "transparent", cursor: "pointer" }}
+              className="w-[22px] h-[22px] border-0 p-0 bg-transparent cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
             />
             <span>{glyphColor.toUpperCase()}</span>
           </label>
@@ -218,20 +185,27 @@ export function GlyphMatrixReveal({ delay = 0, className } = {}) {
               type="button"
               aria-label={`Select color ${sw}`}
               onClick={() => setGlyphColor(sw)}
-              style={{
-                width: 22,
-                height: 22,
-                borderRadius: "50%",
-                background: sw,
-                border: glyphColor.toLowerCase() === sw ? "2px solid var(--ds-color-foreground)" : "1px solid var(--ds-color-border-strong)",
-              }}
+              className={`w-[22px] h-[22px] rounded-full transition-transform motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+                glyphColor.toLowerCase() === sw
+                  ? "border-2 border-[var(--ds-color-foreground)]"
+                  : "border border-[var(--ds-color-border-strong)]"
+              }`}
+              style={{ background: sw }}
             />
           ))}
         </div>
 
-        <label className="mono" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
+        <label className="mono inline-flex items-center gap-1.5 text-[11px] text-[var(--ds-color-muted-foreground)]">
           Delay {animDelay}ms
-          <input type="range" min={0} max={800} step={50} value={animDelay} onChange={(e) => setAnimDelay(Number(e.target.value))} style={{ width: 80 }} />
+          <input
+            type="range"
+            min={0}
+            max={800}
+            step={50}
+            value={animDelay}
+            onChange={(e) => setAnimDelay(Number(e.target.value))}
+            className="w-[80px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+          />
         </label>
       </div>
     </div>
