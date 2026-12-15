@@ -26,7 +26,9 @@ Argument parsing is deliberately minimal — `process.argv.slice(2)`, no parser 
 | `--help` / `-h` | `showHelp()` then `exit(0)` |
 | `--version` / `-v` | `printVersion()` then `exit(0)` |
 | `add <path>` | `runAddCommand(args[1])` from `cli/src/commands/add.js` |
+| `add kit <slug>` | `runAddKitCommand(kitSlug, { force, dryRun })` — `parseAddCommand` returns `{ mode: 'kit', kitSlug, force, dryRun }` |
 | `add` with no path | prints usage + example, `exit(1)` |
+| `add kit` with no slug | `missing-kit-slug` → usage + example, `exit(1)` |
 | `init` | `runInitCommand()` from `cli/src/commands/init.js` |
 | anything else | "Unknown command", lists `add`/`init`, `exit(1)` |
 
@@ -63,6 +65,34 @@ Behavior, in order:
    If this step fails, the CLI exits `1` and reports that files exist but were not recorded in
    `devsnips/config.json`.
 8. **Report** — destination directory and the written file names.
+
+## `add kit`
+
+Implementation: `cli/src/commands/add.js` (`runAddKitCommand`), resolution in
+`cli/src/registry/resolver.js` (`fetchKitsIndex`, `resolveKit`).
+
+Tests: `cli/test/kit.test.js` (slug resolution + command flow against a local fixture server).
+
+Behavior, in order:
+
+1. **Fetch the kits index** — `fetchKitsIndex()` downloads
+   `https://raw.githubusercontent.com/sarthakbystander/DevSnips/main/kits-index.json`
+   (memoized per process; override with `DEVSNIPS_KITS_INDEX_URL`). The payload must contain a
+   `kits` array or the command exits with a network error.
+2. **Resolve the slug** — `resolveKit()` matches `kits[].slug` case-insensitively. No match →
+   "Kit not found" listing every available `slug (name)`, `exit(1)`.
+3. **Print the plan** — `Kit: <name> (<slug> v<version>)`, `Outcome: …`, then
+   `Install plan (N resources):` grouped by `groups[].name`, before any write.
+4. **Fetch the registry** — `fetchRegistry()` (the same memoized `snippets-index.json`).
+5. **Install serially** — for each entry in the kit's flattened `resources[]`, call
+   `installResource(resId, registry, options)` — the exact `add` pipeline above, so each resource
+   is resolved, filtered, downloaded, written, and recorded in `devsnips/config.json`
+   individually. `--force`/`--dry-run` are passed through unchanged.
+6. **Report** — `--dry-run`: `✓ Dry run complete for kit '<slug>' — no files were written` plus
+   `Would install N resource(s)`; otherwise `✓ Kit '<slug>' installed successfully (N resources)`.
+
+Not atomic: a failure on resource *k* stops the run and leaves resources 1…*k−1* installed and
+recorded. Nothing in `kits-index.json` is source code — every path resolves through the registry.
 
 ## Path handling and installation output
 

@@ -42,6 +42,7 @@ docs/
 ├── cli/                 The `devsnips` CLI: add, init, project context, troubleshooting
 │   ├── overview.md
 │   ├── add.md
+│   ├── add-kit.md
 │   ├── init.md
 │   ├── configuration.md
 │   └── troubleshooting.md
