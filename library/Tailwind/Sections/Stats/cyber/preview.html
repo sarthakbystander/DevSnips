@@ -1,32 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Premium Stats — Cyber | DevSnips</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stats (Tailwind) (Premium Stats — Cyber) — Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-      .f-sans{font-family:'Chakra',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Chakra',sans-serif}
-      .cy-grid{background-image:linear-gradient(rgba(57,255,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,20,.06) 1px,transparent 1px);background-size:32px 32px}
-      .cy-glow{box-shadow:0 0 0 1px rgba(57,255,20,.3),0 0 24px -6px rgba(57,255,20,.4)}
-      .cy-clip{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0b;
+      color: #fafafa;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#0a0e0a] text-[#c8ffd0] antialiased antialiased">
-<div class="cy-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-  <!--
-Snippet Name: Premium Stats — Cyber
-Description: Cyber stats layout: Premium stat panel.
+<body>
+<!--
+Snippet Name: Stats — Cyber
+Description: Concentric dark metrics grid with tabular-nums alignment and subtle 1px specular highlights.
 Author: DevSnips Contributors
-Usage Example: Drop this stats section into any page using Tailwind CSS.
 -->
-<section class="relative w-full py-20 sm:py-28 text-[#c8ffd0]" data-section="cyber">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 border border-[#39ff14]/40 bg-[#39ff14]/10 px-3 py-1 f-mono text-[11px] font-bold uppercase tracking-wider text-[#39ff14]"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> Stats</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Numbers that matter</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-[#5a8c5e]">Real performance, measured every single day.</p></div><div class="bg-[#0d130d]/80 border border-[#39ff14]/25 cy-clip cy-glow p-8 sm:p-12"><div class="grid grid-cols-2 gap-8 lg:grid-cols-4"><div class="text-center"><div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><p class="f-disp text-3xl sm:text-4xl font-bold">128k</p><p class="mt-1 text-sm text-[#5a8c5e]">Users</p></div><div class="text-center"><div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></div><p class="f-disp text-3xl sm:text-4xl font-bold">$4.2M</p><p class="mt-1 text-sm text-[#5a8c5e]">ARR</p></div><div class="text-center"><div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><p class="f-disp text-3xl sm:text-4xl font-bold">99.9%</p><p class="mt-1 text-sm text-[#5a8c5e]">Uptime</p></div><div class="text-center"><div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><p class="f-disp text-3xl sm:text-4xl font-bold">72</p><p class="mt-1 text-sm text-[#5a8c5e]">NPS</p></div></div></div>
-</div>
+<style>
+  :root {
+    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ds-fast: 250ms;
+    --ds-slow: 400ms;
+  }
+  @keyframes ds-cyber-scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(420%); opacity: 0; }
+  }
+  @keyframes ds-cyber-reveal {
+    from { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  @keyframes ds-matrix-pulse {
+    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  [data-section="cyber"] .ds-motion-root {
+    position: relative;
+    overflow: hidden;
+    animation: ds-cyber-reveal var(--ds-slow) var(--ds-ease) both;
+  }
+  [data-section="cyber"] .ds-scan-beam {
+    pointer-events: none;
+    position: absolute;
+    inset-x: 0;
+    top: 0;
+    height: 64px;
+    background: linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.12), rgba(52, 211, 153, 0.35) 98%, transparent);
+    animation: ds-cyber-scan 2.4s var(--ds-ease) 120ms 1 both;
+  }
+  [data-section="cyber"] .ds-matrix-dot {
+    animation: ds-matrix-pulse 1.6s ease-in-out infinite;
+  }
+  [data-section="cyber"] .ds-matrix-dot:nth-child(2) { animation-delay: 160ms; }
+  [data-section="cyber"] .ds-matrix-dot:nth-child(3) { animation-delay: 320ms; }
+  [data-section="cyber"] .ds-matrix-dot:nth-child(4) { animation-delay: 480ms; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-section="cyber"] .ds-motion-root,
+    [data-section="cyber"] .ds-scan-beam,
+    [data-section="cyber"] .ds-matrix-dot {
+      animation: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    [data-section="cyber"] .ds-scan-beam { display: none; }
+  }
+</style>
+<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="cyber">
+  <div class="mx-auto max-w-6xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400"><span class="inline-grid grid-cols-2 gap-0.5 mr-2 align-middle" aria-hidden="true"><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span></span>Telemetry</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Built for production scale</h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-zinc-400">Real-time operational benchmarks sampled over the last 90 days across customer workloads.</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] ds-motion-root p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div class="ds-scan-beam" aria-hidden="true"></div>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <div class="rounded-xl border border-white/10 bg-[#141418] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">API uptime</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">99.98%</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">Measured across 18 global edge regions</p></div><div class="rounded-xl border border-white/10 bg-[#141418] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Median latency</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">42 ms</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">P50 response time from nearest PoP</p></div><div class="rounded-xl border border-white/10 bg-[#141418] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Monthly events</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">1.4B+</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">Processed without dropped webhooks</p></div><div class="rounded-xl border border-white/10 bg-[#141418] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Faster deploys</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">4.8x</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">Compared to manual CI pipelines</p></div>
+      </dl>
+    </div>
+  </div>
 </section>
 </body>
 </html>

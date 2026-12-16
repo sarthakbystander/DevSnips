@@ -62,6 +62,10 @@ Read the authoritative list from `library/Vanilla/Components/DESIGN_TOKENS.md`; 
 
 Token-driven components get dark mode from the `prefers-color-scheme: dark` override in `tokens.css`. When you adapt a resource, keep that media query (and the token references) intact — stripping it silently drops dark mode. The Vanilla quality bar checks for this; see [QA](qa/overview.md).
 
+Across live showcases and standalone previews:
+- **Vanilla & Tailwind**: Showcases support explicit Light/Dark toggling (`prefers-color-scheme` + `.dark` class), while intentionally dark-canvas Tailwind styles (`vercel`, `bento-grid`, `dark-premium`, `cyber`, `futuristic`, `edge-glassmorphism`, `gradient-mesh`, `sharp-glassmorphism`, `elegant-luxury`) pin their canvas to `#0a0a0b` so light typography preserves contrast.
+- **React**: Standalone previews and showcases toggle `data-theme="light" | "dark"` on `<html>` (persisted in `ds-react-theme`).
+
 ## Go deeper
 
 - [Install & customize](tutorials/install-and-customize.md) — adapting tokens in a project.

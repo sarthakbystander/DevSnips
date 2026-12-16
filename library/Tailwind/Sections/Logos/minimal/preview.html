@@ -1,29 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brand Wall — Minimal | DevSnips</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logos (Tailwind) (Brand Wall — Minimal) — Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-      .f-sans{font-family:'Inter',sans-serif}.f-mono{font-family:'Inter',sans-serif}.f-disp{font-family:'Inter',sans-serif}
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fafafa;
+      color: #09090b;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  </style>
+  <script>
+    (function () {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function sync() {
+        document.documentElement.classList.toggle('dark', mq.matches);
+        if (document.body) {
+          document.body.style.background = mq.matches ? '#0a0a0b' : '#fafafa';
+          document.body.style.color = mq.matches ? '#fafafa' : '#09090b';
+        }
+      }
+      sync();
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+    })();
+  </script>
 </head>
-<body class="min-h-screen bg-white text-neutral-900 antialiased antialiased">
-
-  <!--
-Snippet Name: Brand Wall — Minimal
-Description: Minimal logos layout: Brand wall.
+<body>
+<!--
+Snippet Name: Logos — Minimal
+Description: Responsive customer logo grid with clean vector marks and zero horizontal overflow.
 Author: DevSnips Contributors
-Usage Example: Drop this logos section into any page using Tailwind CSS.
 -->
-<section class="relative w-full py-20 sm:py-28 text-neutral-900" data-section="minimal">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-neutral-600"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg> Logos</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Trusted by the best</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-neutral-500">Teams at category-defining companies build on our platform.</p></div><div class="bg-white border border-neutral-200 rounded-xl transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 p-8 sm:p-12"><div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6"><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Vercel"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 2 19h20L12 2z"/></svg><span class="font-semibold tracking-tight text-base">Vercel</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Linear"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/></svg><span class="font-semibold tracking-tight text-base">Linear</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Stripe"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span class="font-semibold tracking-tight text-base">Stripe</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Resend"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h16v16H4z"/></svg><span class="font-semibold tracking-tight text-base">Resend</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Raycast"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg><span class="font-semibold tracking-tight text-base">Raycast</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Notion"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="12,2 22,12 12,22 2,12"/></svg><span class="font-semibold tracking-tight text-base">Notion</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Framer"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 2 19h20L12 2z"/></svg><span class="font-semibold tracking-tight text-base">Framer</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Cal.com"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/></svg><span class="font-semibold tracking-tight text-base">Cal.com</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Clerk"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span class="font-semibold tracking-tight text-base">Clerk</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Supabase"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h16v16H4z"/></svg><span class="font-semibold tracking-tight text-base">Supabase</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="Clerk"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg><span class="font-semibold tracking-tight text-base">Clerk</span></span></span></div><div class="flex items-center justify-center"><span class="opacity-80 hover:opacity-100"><span class="inline-flex items-center gap-2" aria-label="PostHog"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="12,2 22,12 12,22 2,12"/></svg><span class="font-semibold tracking-tight text-base">PostHog</span></span></span></div></div></div>
-</div>
+<section class="relative w-full py-16 sm:py-24 px-5 sm:px-6 lg:px-8 text-neutral-900" data-section="minimal">
+  <div class="mx-auto max-w-6xl">
+    <p class="text-center font-mono text-xs uppercase tracking-widest text-neutral-500">Trusted by engineering teams at</p>
+    <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="flex items-center justify-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-5 py-4 text-neutral-800"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.45"/><path d="M13 7h8M3 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="text-sm font-semibold tracking-tight">LinearFlow</span></div><div class="flex items-center justify-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-5 py-4 text-neutral-800"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18 12 4l8 14H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2" fill="currentColor"/></svg><span class="text-sm font-semibold tracking-tight">Kestrel</span></div><div class="flex items-center justify-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-5 py-4 text-neutral-800"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="text-sm font-semibold tracking-tight">Northstar</span></div><div class="flex items-center justify-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-5 py-4 text-neutral-800"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1" fill="currentColor"/><rect x="3" y="11" width="12" height="4" rx="1" fill="currentColor" opacity="0.6"/><rect x="3" y="17" width="7" height="3" rx="1" fill="currentColor" opacity="0.35"/></svg><span class="text-sm font-semibold tracking-tight">Foundry</span></div><div class="flex items-center justify-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-5 py-4 text-neutral-800"><svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6l8 12L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-sm font-semibold tracking-tight">Vektor</span></div>
+    </div>
+  </div>
 </section>
 </body>
 </html>

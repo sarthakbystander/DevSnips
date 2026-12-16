@@ -4,11 +4,11 @@ Description: Frosted-glass Cmd+K command palette floating over an animated gradi
 Author: DevSnips Contributors
 Usage Example: Drop into a colored shell (parent must provide a colored backdrop). Click the trigger (or press Cmd/Ctrl+K) to open the palette.
 -->
-<div class="relative" data-cmd="sg">
+<div class="relative flex min-h-[260px] items-center justify-center p-6" data-cmd="sg">
 
   <!-- Trigger -->
   <button type="button" data-cmd-open
-    class="sg-mono inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+    class="sg-mono inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
     Search commands
     <span class="ml-1 rounded-lg border border-white/20 bg-white/15 px-1.5 py-0.5 text-[10px] text-white/80 backdrop-blur">⌘K</span>
@@ -71,7 +71,7 @@ Usage Example: Drop into a colored shell (parent must provide a colored backdrop
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-cmd="sg"]');
+      var root = (document.currentScript.closest('[data-cmd="sg"]') || document.body);
       if (!root) return;
       var openBtn = root.querySelector('[data-cmd-open]');
       var overlay = root.querySelector('[data-cmd-overlay]');
@@ -120,7 +120,7 @@ Usage Example: Drop into a colored shell (parent must provide a colored backdrop
             filtered.push(it);
             html +=
               '<li role="option" data-idx="' + idx + '" aria-selected="false" tabindex="-1"' +
-              ' class="cmd-item group mx-2 flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-white/85 transition-colors hover:bg-white/15 hover:text-white aria-selected:bg-gradient-to-r aria-selected:from-fuchsia-500/30 aria-selected:to-indigo-500/30 aria-selected:border-white/25 aria-selected:text-white">' +
+              ' class="cmd-item group mx-2 flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-white/85 transition-colors hover:bg-white/15 hover:text-white aria-selected:bg-gradient-to-r aria-selected:from-fuchsia-500/30 aria-selected:to-indigo-500/30 aria-selected:border-white/25 aria-selected:text-white motion-reduce:transition-none">' +
               '<span class="sg-glow flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/30 bg-white/20 text-white backdrop-blur group-hover:bg-white/30 aria-selected:bg-white/30"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="' + it.icon + '"/></svg></span>' +
               '<span class="min-w-0 flex-1"><span class="block font-sora text-[14px] font-medium leading-tight">' + it.label + '</span></span>' +
               '<span class="sg-mono shrink-0 text-[11px] text-white/50">' + it.hint + '</span>' +

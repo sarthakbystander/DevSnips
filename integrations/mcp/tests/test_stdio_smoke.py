@@ -79,7 +79,8 @@ class StdioSmokeTests(unittest.TestCase):
         listing = self._recv()
         names = {tool["name"] for tool in listing["result"]["tools"]}
         self.assertEqual(names, {"search_resources", "get_resource",
-                                 "get_resource_file", "list_facets"})
+                                 "get_resource_file", "list_facets",
+                                 "list_decision_plugins", "decide", "list_skills"})
 
         self._send({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                     "params": {"name": "search_resources",

@@ -5,89 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Date Filter | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-100 min-h-screen p-8">
-  
-  <!-- Component: Dropdown / Date Filter -->
-  
-  <section class="max-w-4xl mx-auto space-y-8">
-    <header class="border-b pb-4">
-      <h1 class="text-3xl font-bold text-gray-900">Dropdown — Date Filter</h1>
-      <p class="text-gray-600 mt-2">Date range filter with presets and custom date selection</p>
-    </header>
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Date Filter -->
+    <div data-date-filter class="relative inline-block">
+      <button
+        id="date-button"
+        class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97]"
+       aria-haspopup="menu" aria-expanded="false" aria-controls="date-menu">
+        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+        <span id="date-range-label">Select dates</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </button>
 
-    <!-- Preview -->
-    <div data-date-filter class="space-y-4">
-      <h2 class="text-lg font-semibold text-gray-800">Preview</h2>
-      <div class="flex justify-center p-12 bg-white rounded-xl shadow-sm">
-        
-        <!-- Date Filter -->
-        <div class="relative inline-block">
-          <button
-            id="date-button"
-            class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
-           aria-haspopup="menu" aria-expanded="false" aria-controls="date-menu">
-            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
-            <span id="date-range-label">Select dates</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
+      <div
+        id="date-menu"
+        class="hidden absolute left-0 z-20 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden"
+      >
+        <!-- Preset Ranges -->
+        <div class="p-4 border-b border-gray-100">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Quick Select</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="1">Today</button>
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="2">Yesterday</button>
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="3">Last 7 days</button>
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="4">Last 30 days</button>
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="5">This week</button>
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="6">Last week</button>
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="7">This month</button>
+            <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="8">Last month</button>
+          </div>
+        </div>
 
-          <div
-            id="date-menu"
-            class="hidden absolute left-0 z-20 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden"
-          >
-            <!-- Preset Ranges -->
-            <div class="p-4 border-b border-gray-100">
-              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Quick Select</p>
-              <div class="grid grid-cols-2 gap-2">
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="1">Today</button>
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="2">Yesterday</button>
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="3">Last 7 days</button>
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="4">Last 30 days</button>
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="5">This week</button>
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="6">Last week</button>
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="7">This month</button>
-                <button class="date-preset px-3 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" data-bind="8">Last month</button>
-              </div>
+        <!-- Custom Range -->
+        <div class="p-4">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Custom Range</p>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs text-gray-500 mb-1">Start Date</label>
+              <input
+                type="date"
+                id="start-date"
+                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
             </div>
-
-            <!-- Custom Range -->
-            <div class="p-4">
-              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Custom Range</p>
-              <div class="space-y-3">
-                <div>
-                  <label class="block text-xs text-gray-500 mb-1">Start Date</label>
-                  <input
-                    type="date"
-                    id="start-date"
-                    class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  />
-                </div>
-                <div>
-                  <label class="block text-xs text-gray-500 mb-1">End Date</label>
-                  <input
-                    type="date"
-                    id="end-date"
-                    class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <!-- Footer -->
-            <div class="px-4 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-              <span id="date-summary" class="text-xs text-gray-500">No date range selected</span>
-              <button class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors" data-bind="9">
-                Apply
-              </button>
+            <div>
+              <label class="block text-xs text-gray-500 mb-1">End Date</label>
+              <input
+                type="date"
+                id="end-date"
+                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
             </div>
           </div>
         </div>
 
+        <!-- Footer -->
+        <div class="px-4 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <span id="date-summary" class="text-xs text-gray-500">No date range selected</span>
+          <button class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="9">
+            Apply
+          </button>
+        </div>
       </div>
     <script>
       (function () {
@@ -139,92 +134,90 @@
     </script>
     </div>
 
-  </section>
-
-  <script>
-    function toggleDropdown(id) {
-      document.getElementById(id).classList.toggle('hidden');
-    }
-
-    function setDateRange(preset) {
-      const today = new Date();
-      const formatDate = (date) => date.toISOString().split('T')[0];
-      const labelMap = {
-        'today': 'Today',
-        'yesterday': 'Yesterday',
-        'last7': 'Last 7 days',
-        'last30': 'Last 30 days',
-        'thisWeek': 'This week',
-        'lastWeek': 'Last week',
-        'thisMonth': 'This month',
-        'lastMonth': 'Last month'
-      };
-
-      document.getElementById('date-range-label').textContent = labelMap[preset] || 'Custom';
-      document.getElementById('date-summary').textContent = labelMap[preset] || 'Custom range';
-
-      let startDate, endDate = formatDate(today);
-      
-      switch(preset) {
-        case 'today':
-          startDate = formatDate(today);
-          break;
-        case 'yesterday':
-          const yesterday = new Date(today);
-          yesterday.setDate(yesterday.getDate() - 1);
-          startDate = endDate = formatDate(yesterday);
-          break;
-        case 'last7':
-          const weekAgo = new Date(today);
-          weekAgo.setDate(weekAgo.getDate() - 7);
-          startDate = formatDate(weekAgo);
-          break;
-        case 'last30':
-          const monthAgo = new Date(today);
-          monthAgo.setDate(monthAgo.getDate() - 30);
-          startDate = formatDate(monthAgo);
-          break;
-        case 'thisWeek':
-          const dayOfWeek = today.getDay();
-          const weekStart = new Date(today);
-          weekStart.setDate(today.getDate() - dayOfWeek);
-          startDate = formatDate(weekStart);
-          break;
-        case 'lastWeek':
-          const lastWeekEnd = new Date(today);
-          lastWeekEnd.setDate(today.getDate() - today.getDay() - 1);
-          const lastWeekStart = new Date(lastWeekEnd);
-          lastWeekStart.setDate(lastWeekEnd.getDate() - 6);
-          startDate = formatDate(lastWeekStart);
-          endDate = formatDate(lastWeekEnd);
-          break;
-        case 'thisMonth':
-          const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
-          startDate = formatDate(monthStart);
-          break;
-        case 'lastMonth':
-          const lastMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0);
-          const lastMonthStart = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-          startDate = formatDate(lastMonthStart);
-          endDate = formatDate(lastMonthEnd);
-          break;
+    <script>
+      function toggleDropdown(id) {
+        document.getElementById(id).classList.toggle('hidden');
       }
 
-      document.getElementById('start-date').value = startDate;
-      document.getElementById('end-date').value = endDate;
-    }
+      function setDateRange(preset) {
+        const today = new Date();
+        const formatDate = (date) => date.toISOString().split('T')[0];
+        const labelMap = {
+          'today': 'Today',
+          'yesterday': 'Yesterday',
+          'last7': 'Last 7 days',
+          'last30': 'Last 30 days',
+          'thisWeek': 'This week',
+          'lastWeek': 'Last week',
+          'thisMonth': 'This month',
+          'lastMonth': 'Last month'
+        };
 
-    function applyDateRange() {
-      toggleDropdown('date-menu');
-    }
+        document.getElementById('date-range-label').textContent = labelMap[preset] || 'Custom';
+        document.getElementById('date-summary').textContent = labelMap[preset] || 'Custom range';
 
-    document.addEventListener('click', function(event) {
-      const container = document.querySelector('.relative.inline-block');
-      if (!container.contains(event.target)) {
-        document.getElementById('date-menu').classList.add('hidden');
+        let startDate, endDate = formatDate(today);
+
+        switch(preset) {
+          case 'today':
+            startDate = formatDate(today);
+            break;
+          case 'yesterday':
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+            startDate = endDate = formatDate(yesterday);
+            break;
+          case 'last7':
+            const weekAgo = new Date(today);
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            startDate = formatDate(weekAgo);
+            break;
+          case 'last30':
+            const monthAgo = new Date(today);
+            monthAgo.setDate(monthAgo.getDate() - 30);
+            startDate = formatDate(monthAgo);
+            break;
+          case 'thisWeek':
+            const dayOfWeek = today.getDay();
+            const weekStart = new Date(today);
+            weekStart.setDate(today.getDate() - dayOfWeek);
+            startDate = formatDate(weekStart);
+            break;
+          case 'lastWeek':
+            const lastWeekEnd = new Date(today);
+            lastWeekEnd.setDate(today.getDate() - today.getDay() - 1);
+            const lastWeekStart = new Date(lastWeekEnd);
+            lastWeekStart.setDate(lastWeekEnd.getDate() - 6);
+            startDate = formatDate(lastWeekStart);
+            endDate = formatDate(lastWeekEnd);
+            break;
+          case 'thisMonth':
+            const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+            startDate = formatDate(monthStart);
+            break;
+          case 'lastMonth':
+            const lastMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0);
+            const lastMonthStart = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+            startDate = formatDate(lastMonthStart);
+            endDate = formatDate(lastMonthEnd);
+            break;
+        }
+
+        document.getElementById('start-date').value = startDate;
+        document.getElementById('end-date').value = endDate;
       }
-    });
-  </script>
 
+      function applyDateRange() {
+        toggleDropdown('date-menu');
+      }
+
+      document.addEventListener('click', function(event) {
+        const container = document.querySelector('.relative.inline-block');
+        if (!container.contains(event.target)) {
+          document.getElementById('date-menu').classList.add('hidden');
+        }
+      });
+    </script>
+  </div>
 </body>
 </html>

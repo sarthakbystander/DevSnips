@@ -27,7 +27,7 @@ Usage Example: Drop into a vivid app shell as an agent run visualization. The Ru
           </p>
         </div>
       </div>
-      <button type="button" data-wf-run class="sg-glow flex items-center gap-2 rounded-xl border border-white/30 bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+      <button type="button" data-wf-run class="sg-glow flex items-center gap-2 rounded-xl border border-white/30 bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8V4z" /></svg>
         <span data-wf-run-label>Run</span>
       </button>
@@ -40,7 +40,7 @@ Usage Example: Drop into a vivid app shell as an agent run visualization. The Ru
         <p class="sg-mono text-[11px] text-white/80" data-wf-count>0 / 6</p>
       </div>
       <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-        <div class="wf-progress h-full w-0 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-[width] duration-300 ease-out" style="box-shadow:0 0 12px rgba(168,85,247,0.6)" data-wf-progress></div>
+        <div class="wf-progress h-full w-0 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-[width] duration-300 ease-out motion-reduce:transition-none" style="box-shadow:0 0 12px rgba(168,85,247,0.6)" data-wf-progress></div>
       </div>
     </div>
 
@@ -77,7 +77,7 @@ Usage Example: Drop into a vivid app shell as an agent run visualization. The Ru
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-workflow="sg"]');
+      var root = (document.currentScript.closest('[data-workflow="sg"]') || document.body);
       if (!root) return;
 
       var STEPS = [

@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-16
+
+### Changed — UI/UX Overhaul, Live Showcases & Responsive QA across Vanilla, Tailwind, and React
+- **Vanilla Components (`126`) & Sections (`65`)**:
+  - Upgraded components with concentric double-bordered framing (`R_outer = R_inner + padding`), 1px top-edge specular bevels (`inset 0 1px 0`), recessed inner wells, and high-contrast monochrome actions.
+  - Fixed section spacing, padding, alignment, and contrast across `library/Vanilla/Sections/`, plus Light/Dark theme toggling in `components-showcase.html` and `sections-showcase.html`.
+- **Tailwind Components (`259`) & Sections (`200`)**:
+  - Regenerated all `259` Component and `200` Section `preview.html` wrappers as clean, standalone, component/section-only Tailwind CDN pages (no outer navbar/description shell) with style-matched Light (`#fafafa`) and Dark (`#0a0a0b`) canvas pairing across all 16 styles (9 dark-canvas styles, 7 light-canvas styles).
+  - Redesigned all `135` templated Tailwind Sections (`404`, `Stats`, `FAQ`, `Testimonials`, `Blog`, `Newsletter`, `Contact`, `Team`, `Logos` × 15 styles) with concentric bezels, editorial/glass/neo-brutalist/soft-ui architectures, `tabular-nums`, accessible `<details>`/`aria-live` controls, and style-matched micro-animations (`cyber` scan-beam + 2×2 matrix pulse, `futuristic` UI-generation scan + shimmer, `prefers-reduced-motion` guards).
+  - Fixed `library/Tailwind/Sections/index.html` (`fetch('../../../snippets-index.json')`, `Open Live Showcase →`, `?category=` deep links) and built `library/Tailwind/Components/components-showcase.html` and `library/Tailwind/Sections/sections-showcase.html` with `Desktop / Tablet / Mobile` viewport switcher, Light/Dark toggle, category filters, search, `COPY`, and `OPEN`.
+  - Fixed visual overlap, centering, and padding issues across `AI-Product/ai-chat-interface/*`, `Developer/command-palette/*`, `Marketing/hero-landing/sharp-glassmorphism`, and `SaaS/bento-showcase/sharp-glassmorphism`.
+- **React Components (`313`) & Sections (`56`)**:
+  - Fixed broken `../../snippets-index.json` fetches in `library/React/Components/index.html` and `library/React/Sections/index.html`, added `Open Live Showcase →` links, and wired family cards to filtered showcases.
+  - Built `library/React/Components/components-showcase.html` and `library/React/Sections/sections-showcase.html` with `data-theme` Light/Dark sync, `Desktop / Tablet / Mobile` viewport switcher, `COPY` (`code.tsx`), and `OPEN` (`preview.html`).
+  - Fixed mobile horizontal overflow in `Comparison/minimal`, `Comparison/neo-brutalist`, `Selects/select-with-error`, and `Selects/select-with-success`.
+- **Docs**: Updated `CHANGELOG.md`, `docs/theming.md`, and `library/Tailwind/Components/STYLE_TOKENS.md`.
+
 ## 2026-12-13
 
 ### Added — Kits: curated installable bundles (`kits/`, `kits-index.json`, `npx devsnips add kit`)

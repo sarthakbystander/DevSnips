@@ -1,18 +1,91 @@
 <!--
-Snippet Name: Minimal Testimonial Wall — Futuristic
-Description: Futuristic testimonials layout: Dense minimal wall.
+Snippet Name: Testimonials — Futuristic
+Description: Concentric dark customer proof bento with featured quote and three supporting engineering testimonials.
 Author: DevSnips Contributors
-Usage Example: Drop this snippet into any Tailwind CSS page.
 -->
-
 <style>
-  /* DevSnips style-helper classes (self-contained snippet) */
-  .f-sans{font-family:'Space Grotesk',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Space Grotesk',sans-serif}
-      .ft-grid{background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 100%)}
-      .ft-glow{box-shadow:0 0 0 1px rgba(34,211,238,.2),0 0 30px -8px rgba(34,211,238,.4)}
+  :root {
+    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ds-fast: 250ms;
+    --ds-slow: 400ms;
+  }
+  @keyframes ds-ui-scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(460%); opacity: 0; }
+  }
+  @keyframes ds-ui-reveal {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+  @keyframes ds-shimmer-sweep {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  [data-section="futuristic"] .ds-motion-root {
+    position: relative;
+    overflow: hidden;
+    animation: ds-ui-reveal var(--ds-slow) var(--ds-ease) both;
+  }
+  [data-section="futuristic"] .ds-scan-beam {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 72px;
+    background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.08) 60%, rgba(34, 211, 238, 0.42) 98%, transparent);
+    animation: ds-ui-scan 2.2s var(--ds-ease) 100ms 1 both;
+  }
+  [data-section="futuristic"] .ds-reticle-card {
+    position: relative;
+    transition: transform var(--ds-fast) var(--ds-ease), border-color var(--ds-fast) var(--ds-ease);
+  }
+  @media (hover: hover) {
+    [data-section="futuristic"] .ds-reticle-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.38);
+    }
+  }
+  [data-section="futuristic"] .ds-shimmer-text {
+    background: linear-gradient(90deg, rgba(103,232,249,0.75) 0%, #ffffff 50%, rgba(103,232,249,0.75) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ds-shimmer-sweep 3.2s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-section="futuristic"] .ds-motion-root,
+    [data-section="futuristic"] .ds-scan-beam,
+    [data-section="futuristic"] .ds-shimmer-text {
+      animation: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    [data-section="futuristic"] .ds-scan-beam { display: none; }
+    [data-section="futuristic"] .ds-shimmer-text { color: #67e8f9; background: none; }
+  }
 </style>
-<section class="relative w-full text-white" data-section="futuristic">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="mb-12 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> Testimonials</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Loved by teams who move fast</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-cyan-100/50">Real stories from teams who switched to a faster, calmer workflow.</p></div><div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"The fastest onboarding we have ever shipped. Live in two days."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Maya Chen</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"Replaced four separate tools. Our team finally has breathing room."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Daniel Reyes</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"Reliable, fast, and beautifully designed. An absolute no-brainer."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Aisha Karim</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"Our median reply time dropped 70% in the first week alone."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Tom Bradley</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"The automation suite paid for itself within a single month."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Sofia Rossi</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"It genuinely feels built by people who care about the craft."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Jordan Fields</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"Onboarding 200 contractors took an afternoon, not a quarter."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Priya Nair</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"Support that treats our customers like we do. Rare and welcome."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Ethan Park</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"Dashboards our execs actually open. The data just makes sense."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Maya Chen</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"We cut churn 18% by acting on insights we finally could see."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Daniel Reyes</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"The fastest onboarding we have ever shipped. Live in two days."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Aisha Karim</figcaption></figure><figure class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl transition-transform duration-300 hover:-translate-y-1 p-5"><blockquote class="text-sm leading-relaxed">"Replaced four separate tools. Our team finally has breathing room."</blockquote><figcaption class="mt-3 text-xs text-cyan-100/50">— Tom Bradley</figcaption></figure></div>
-</div>
+<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="futuristic">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-10 max-w-2xl">
+      <p class="font-mono text-xs uppercase tracking-widest text-cyan-300 ds-shimmer-text">Customer Proof</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Trusted by engineering-led teams</h2>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] ds-motion-root p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div class="ds-scan-beam" aria-hidden="true"></div>
+      <figure class="mb-2 rounded-xl border border-white/10 bg-[#16161b] p-7 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+        <blockquote class="text-xl sm:text-2xl font-medium leading-snug tracking-tight text-white">“Moving our preview environments cut PR review cycles from two days to under twenty minutes. Every branch gets a real URL automatically.”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] font-mono text-xs font-semibold text-white">HL</span>
+          <div><p class="text-sm font-semibold text-white">Hannah Lindqvist</p><p class="text-xs text-zinc-400">VP of Engineering, LinearFlow</p></div>
+        </figcaption>
+      </figure>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+        <figure class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><blockquote class="text-sm leading-relaxed text-zinc-300">“The latency drop was immediate. Our European and APAC users saw P95 API times fall below 60ms without changing a single query.”</blockquote><figcaption class="mt-6 flex items-center gap-3 pt-4 border-t border-white/[0.06]"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-mono text-xs font-semibold text-white">MV</span><div><p class="text-sm font-medium text-white">Marcus Vance</p><p class="text-xs text-zinc-400">Principal Architect, Kestrel Data</p></div></figcaption></figure><figure class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><blockquote class="text-sm leading-relaxed text-zinc-300">“Zero-config rollbacks saved us during a Friday release. Reverting took three seconds and zero customer tickets.”</blockquote><figcaption class="mt-6 flex items-center gap-3 pt-4 border-t border-white/[0.06]"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-mono text-xs font-semibold text-white">PS</span><div><p class="text-sm font-medium text-white">Priya Subramanian</p><p class="text-xs text-zinc-400">Staff SRE, Northstar Pay</p></div></figcaption></figure><figure class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><blockquote class="text-sm leading-relaxed text-zinc-300">“Finally a platform whose billing dashboard matches what engineers actually expect — clear per-project telemetry and no surprise add-ons.”</blockquote><figcaption class="mt-6 flex items-center gap-3 pt-4 border-t border-white/[0.06]"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-mono text-xs font-semibold text-white">DK</span><div><p class="text-sm font-medium text-white">David Kowalski</p><p class="text-xs text-zinc-400">CTO, Foundry Labs</p></div></figcaption></figure>
+      </div>
+    </div>
+  </div>
 </section>

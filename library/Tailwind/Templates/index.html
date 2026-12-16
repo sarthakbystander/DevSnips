@@ -117,7 +117,7 @@
     return a;
   }
 
-  fetch('../../snippets-index.json').then(function (r) { return r.json(); }).then(function (idx) {
+  fetch('../../../snippets-index.json').then(function (r) { return r.json(); }).then(function (idx) {
     var fams = idx.families.filter(function (f) { return f.tech === 'Tailwind CSS' && f.type === 'template'; })
       .sort(function (a, b) { return a.name.localeCompare(b.name); });
     var grid = document.getElementById('grid');

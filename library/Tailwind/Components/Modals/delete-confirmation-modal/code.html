@@ -2,11 +2,11 @@
 <div id="delete-modal" class="fixed inset-0 z-50 hidden">
   <!-- Backdrop -->
   <div data-delete-confirmation-modal>
-<div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" data-bind="1"></div>
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity motion-reduce:transition-none" data-bind="1"></div>
   
   <!-- Modal Container -->
   <div class="fixed inset-0 flex items-center justify-center p-4">
-    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all" role="alertdialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-desc">
+    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="alertdialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-desc">
       
       <!-- Danger Header Bar -->
       <div class="bg-gradient-to-r from-red-500 to-rose-600 p-4 rounded-t-2xl">
@@ -48,18 +48,18 @@
       
       <!-- Actions -->
       <div class="flex items-center justify-end gap-3 p-6 pt-0">
-        <button class="px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300" data-bind="2">Keep Item</button>
-        <button class="px-5 py-2.5 text-sm font-medium text-white bg-red-600 rounded-xl hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 shadow-lg shadow-red-500/30 disabled:opacity-50 disabled:cursor-not-allowed" id="delete-btn" disabled>Delete Forever</button>
+        <button class="px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="2">Keep Item</button>
+        <button class="px-5 py-2.5 text-sm font-medium text-white bg-red-600 rounded-xl hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 shadow-lg shadow-red-500/30 disabled:opacity-50 disabled:cursor-not-allowed motion-reduce:transition-none enabled:active:scale-[0.97]" id="delete-btn" disabled>Delete Forever</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Demo Trigger Button -->
-<button class="px-6 py-3 bg-red-600 text-white font-medium rounded-xl hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="delete-modal" data-bind="3">Open Delete Modal</button>
+<button class="px-6 py-3 bg-red-600 text-white font-medium rounded-xl hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="delete-modal" data-bind="3">Open Delete Modal</button>
 <script>
   (function () {
-    const root = document.currentScript.closest('[data-delete-confirmation-modal]');
+    const root = document.currentScript.closest('[data-delete-confirmation-modal]') || document.body;
 
     function bind(selector, handler) {
       root.querySelectorAll(selector).forEach(function (el) {

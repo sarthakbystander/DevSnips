@@ -1,19 +1,106 @@
 <!--
-Snippet Name: Support Center — Cyber
-Description: Cyber contact layout: Support center grid.
+Snippet Name: Contact — Cyber
+Description: Concentric dark two-column contact section with direct support metadata and live form state.
 Author: DevSnips Contributors
-Usage Example: Drop this snippet into any Tailwind CSS page.
 -->
-
 <style>
-  /* DevSnips style-helper classes (self-contained snippet) */
-  .f-sans{font-family:'Chakra',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Chakra',sans-serif}
-      .cy-grid{background-image:linear-gradient(rgba(57,255,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,20,.06) 1px,transparent 1px);background-size:32px 32px}
-      .cy-glow{box-shadow:0 0 0 1px rgba(57,255,20,.3),0 0 24px -6px rgba(57,255,20,.4)}
-      .cy-clip{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+  :root {
+    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ds-fast: 250ms;
+    --ds-slow: 400ms;
+  }
+  @keyframes ds-cyber-scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(420%); opacity: 0; }
+  }
+  @keyframes ds-cyber-reveal {
+    from { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  @keyframes ds-matrix-pulse {
+    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  [data-section="cyber"] .ds-motion-root {
+    position: relative;
+    overflow: hidden;
+    animation: ds-cyber-reveal var(--ds-slow) var(--ds-ease) both;
+  }
+  [data-section="cyber"] .ds-scan-beam {
+    pointer-events: none;
+    position: absolute;
+    inset-x: 0;
+    top: 0;
+    height: 64px;
+    background: linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.12), rgba(52, 211, 153, 0.35) 98%, transparent);
+    animation: ds-cyber-scan 2.4s var(--ds-ease) 120ms 1 both;
+  }
+  [data-section="cyber"] .ds-matrix-dot {
+    animation: ds-matrix-pulse 1.6s ease-in-out infinite;
+  }
+  [data-section="cyber"] .ds-matrix-dot:nth-child(2) { animation-delay: 160ms; }
+  [data-section="cyber"] .ds-matrix-dot:nth-child(3) { animation-delay: 320ms; }
+  [data-section="cyber"] .ds-matrix-dot:nth-child(4) { animation-delay: 480ms; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-section="cyber"] .ds-motion-root,
+    [data-section="cyber"] .ds-scan-beam,
+    [data-section="cyber"] .ds-matrix-dot {
+      animation: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    [data-section="cyber"] .ds-scan-beam { display: none; }
+  }
 </style>
-<section class="relative w-full py-20 sm:py-28 text-[#c8ffd0]" data-section="cyber">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 border border-[#39ff14]/40 bg-[#39ff14]/10 px-3 py-1 f-mono text-[11px] font-bold uppercase tracking-wider text-[#39ff14]"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Contact</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Let's talk</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-[#5a8c5e]">Reach out and our team will reply within one business day.</p></div><div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"><a href="#" class="bg-[#0d130d]/80 border border-[#39ff14]/25 cy-clip cy-glow transition-transform duration-200 hover:-translate-y-1 p-6"><div class="flex items-start justify-between"><div class="flex h-11 w-11 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3 class="mt-4 font-semibold">Documentation</h3><p class="mt-1 text-sm text-[#5a8c5e]">Guides, API reference, and tutorials</p></a><a href="#" class="bg-[#0d130d]/80 border border-[#39ff14]/25 cy-clip cy-glow transition-transform duration-200 hover:-translate-y-1 p-6"><div class="flex items-start justify-between"><div class="flex h-11 w-11 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3 class="mt-4 font-semibold">Community</h3><p class="mt-1 text-sm text-[#5a8c5e]">Ask and answer with other users</p></a><a href="#" class="bg-[#0d130d]/80 border border-[#39ff14]/25 cy-clip cy-glow transition-transform duration-200 hover:-translate-y-1 p-6"><div class="flex items-start justify-between"><div class="flex h-11 w-11 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3 class="mt-4 font-semibold">Live chat</h3><p class="mt-1 text-sm text-[#5a8c5e]">Talk to support in real time</p></a><a href="#" class="bg-[#0d130d]/80 border border-[#39ff14]/25 cy-clip cy-glow transition-transform duration-200 hover:-translate-y-1 p-6"><div class="flex items-start justify-between"><div class="flex h-11 w-11 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg></div><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3 class="mt-4 font-semibold">Video walkthroughs</h3><p class="mt-1 text-sm text-[#5a8c5e]">Watch step-by-step demos</p></a><a href="#" class="bg-[#0d130d]/80 border border-[#39ff14]/25 cy-clip cy-glow transition-transform duration-200 hover:-translate-y-1 p-6"><div class="flex items-start justify-between"><div class="flex h-11 w-11 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M21 16a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 16a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3 class="mt-4 font-semibold">Contact support</h3><p class="mt-1 text-sm text-[#5a8c5e]">Open a ticket with our team</p></a><a href="#" class="bg-[#0d130d]/80 border border-[#39ff14]/25 cy-clip cy-glow transition-transform duration-200 hover:-translate-y-1 p-6"><div class="flex items-start justify-between"><div class="flex h-11 w-11 items-center justify-center bg-[#0d130d]/60 border border-[#39ff14]/15 cy-clip"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3 class="mt-4 font-semibold">Status page</h3><p class="mt-1 text-sm text-[#5a8c5e]">Live system status and incidents</p></a></div>
-</div>
+<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="cyber">
+  <div class="mx-auto max-w-6xl">
+    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] ds-motion-root p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div class="ds-scan-beam" aria-hidden="true"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2">
+        <div class="lg:col-span-5 rounded-xl border border-white/[0.08] bg-[#141418] p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-400"><span class="inline-grid grid-cols-2 gap-0.5 mr-2 align-middle" aria-hidden="true"><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span><span class="ds-matrix-dot h-1 w-1 rounded-full bg-emerald-400"></span></span>Contact</p>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Talk to engineering</h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">Questions about architecture, enterprise SLAs, or custom deployments? Reach our team directly.</p>
+          </div>
+          <dl class="mt-8 space-y-4 border-t border-white/10 pt-6 text-sm">
+            <div><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Support</dt><dd class="mt-1 text-zinc-200">support@acme-cloud.dev</dd></div>
+            <div><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Response SLA</dt><dd class="mt-1 text-zinc-200 tabular-nums">&lt; 4 business hours</dd></div>
+          </dl>
+        </div>
+        <div class="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#141418] p-7 sm:p-9">
+          <form class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label for="c-name-cyber" class="mb-1.5 block text-xs font-medium text-zinc-300">Name</label><input id="c-name-cyber" type="text" required placeholder="Alex Rivera" class="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-white/30"></div>
+              <div><label for="c-email-cyber" class="mb-1.5 block text-xs font-medium text-zinc-300">Work email</label><input id="c-email-cyber" type="email" required placeholder="alex@company.com" class="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-white/30"></div>
+            </div>
+            <div><label for="c-msg-cyber" class="mb-1.5 block text-xs font-medium text-zinc-300">How can we help?</label><textarea id="c-msg-cyber" rows="4" required placeholder="Tell us about your workload or timeline..." class="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-white/30"></textarea></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <p class="text-xs text-zinc-400" data-status aria-live="polite">Direct to our solutions engineering desk.</p>
+              <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-zinc-950 transition-[background-color,transform] duration-200 hover:bg-zinc-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none">
+                Send message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = (document.currentScript && document.currentScript.closest('[data-section]')) || document.body;
+      var form = root.querySelector('form');
+      var status = root.querySelector('[data-status]');
+      var btn = root.querySelector('button[type="submit"]');
+      if (!form || !status || !btn) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        btn.textContent = 'Message sent';
+        btn.disabled = true;
+        status.textContent = 'Thanks — an engineer will respond within one business day.';
+      });
+    })();
+  </script>
 </section>

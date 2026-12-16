@@ -1,30 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard 404 — Bento Grid | DevSnips</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 (Tailwind) (Dashboard 404 — Bento Grid) — Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-      .f-sans{font-family:'Inter',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Inter',sans-serif}
-      .bento{background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(236,72,153,.08))}
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0b;
+      color: #fafafa;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#0f1020] text-white antialiased antialiased">
-
-  <!--
-Snippet Name: Dashboard 404 — Bento Grid
-Description: Bento Grid 404 page: Dashboard 404.
+<body>
+<!--
+Snippet Name: 404 — Bento Grid
+Description: Concentric dark bento 404 with diagnostic status tile, copyable request ID, and quick recovery links.
 Author: DevSnips Contributors
-Usage Example: Drop this 404 section into any page using Tailwind CSS.
 -->
-<section class="relative w-full py-20 sm:py-28 text-white" data-section="bento-grid">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="max-w-lg mx-auto bg-white/[0.04] border border-white/10 rounded-3xl transition-transform duration-300 hover:-translate-y-1 p-8"><div class="flex items-center justify-between border-b border-current/10 pb-3 mb-6"><div class="flex items-center gap-2"><span class="inline-flex items-center gap-2 h-7" style="color:currentColor"><svg viewBox="0 0 24 24" fill="none" class="h-full w-auto" aria-hidden="true"><path d="M12 2 2 19h20L12 2z" fill="currentColor"/></svg><span class="font-semibold tracking-tight">Flowbase</span></span><span class="text-sm font-medium">Workspace</span></div><span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 f-mono text-[11px] font-medium text-white/70">404</span></div><div class="text-center py-6"><div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center bg-white/[0.03] border border-white/10 rounded-2xl"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h1 class="font-semibold">Resource not found</h1><p class="mt-1 text-sm text-white/55">This item may have been deleted or you lack access.</p></div><div class="flex gap-2"><a href="/" class="bg-gradient-to-br from-indigo-500 to-pink-500 text-white rounded-2xl font-semibold hover:opacity-90 flex-1 justify-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Back to app</a><a href="#" class="border border-white/15 bg-white/5 text-white rounded-2xl font-medium hover:bg-white/10 flex-1 justify-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Report</a></div></div>
-</div>
+<style>
+  @keyframes ds-bento-enter {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  [data-section="bento-grid"] .ds-motion-root {
+    animation: ds-bento-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-section="bento-grid"] .ds-motion-card {
+    transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    [data-section="bento-grid"] .ds-motion-card:hover {
+      border-color: rgba(165, 180, 252, 0.28);
+      transform: translateY(-2px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-section="bento-grid"] .ds-motion-root,
+    [data-section="bento-grid"] .ds-motion-card { animation: none !important; transition: none !important; transform: none !important; }
+  }
+</style>
+<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="bento-grid">
+  <div class="ds-motion-root mx-auto max-w-4xl">
+    <div class="rounded-[22px] border border-white/10 bg-[#111114] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+        <div class="md:col-span-8 rounded-[16px] border border-white/10 bg-[#16161a] p-7 sm:p-9 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+          <div class="flex items-center justify-between gap-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">HTTP 404 · Not Found</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+              Edge healthy
+            </span>
+          </div>
+          <h1 class="mt-6 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-white">
+            This route doesn’t exist.
+          </h1>
+          <p class="mt-3 max-w-lg text-sm sm:text-base leading-relaxed text-zinc-400">
+            The resource you requested may have been archived or moved to a new workspace path.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="/" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-zinc-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161a] motion-reduce:transition-none">
+              Return to dashboard
+            </a>
+            <a href="/docs" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white/[0.08] enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none">
+              Browse docs
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <div class="flex-1 rounded-[16px] border border-white/10 bg-[#16161a] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Status Code</p>
+            <p class="mt-2 font-mono text-4xl font-semibold tabular-nums text-white">404</p>
+            <p class="mt-2 text-xs text-zinc-400">No matching route in edge manifest.</p>
+          </div>
+          <div class="rounded-[16px] border border-white/10 bg-[#16161a] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Request Trace</p>
+            <div class="mt-2 flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-xs text-zinc-300">
+              <span class="truncate">req_9f2a81c4</span>
+              <button type="button" data-copy="req_9f2a81c4" class="shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold text-white/80 hover:bg-white/10 hover:text-white enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = (document.currentScript && document.currentScript.closest('[data-section]')) || document.body;
+      var btn = root.querySelector('[data-copy]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-copy');
+        if (navigator.clipboard) navigator.clipboard.writeText(val).catch(function () {});
+        var prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = prev; }, 1600);
+      });
+    })();
+  </script>
 </section>
 </body>
 </html>

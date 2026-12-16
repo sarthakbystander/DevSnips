@@ -15,10 +15,10 @@ Usage Example: Call showToast('success'|'error'|'warning'|'info', title, message
 
 <!-- Demo trigger buttons -->
 <div data-status-toasts class="flex flex-wrap gap-2">
-  <button class="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2" data-bind="1">Success</button>
-  <button class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2" data-bind="2">Error</button>
-  <button class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2" data-bind="3">Warning</button>
-  <button class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" data-bind="4">Info</button>
+  <button class="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 enabled:active:scale-[0.97]" data-bind="1">Success</button>
+  <button class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 enabled:active:scale-[0.97]" data-bind="2">Error</button>
+  <button class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 enabled:active:scale-[0.97]" data-bind="3">Warning</button>
+  <button class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 enabled:active:scale-[0.97]" data-bind="4">Info</button>
 <script>
   (function () {
     const root = document.currentScript.closest('[data-status-toasts]');
@@ -94,7 +94,7 @@ Usage Example: Call showToast('success'|'error'|'warning'|'info', title, message
           <p class="text-sm font-semibold text-gray-900">${c.title}</p>
           <p class="mt-0.5 text-sm text-gray-500">${c.body}</p>
         </div>
-        <button type="button" class="toast-close shrink-0 rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400" aria-label="Dismiss notification">
+        <button type="button" class="toast-close shrink-0 rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-label="Dismiss notification">
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>`;
       root.appendChild(toast);

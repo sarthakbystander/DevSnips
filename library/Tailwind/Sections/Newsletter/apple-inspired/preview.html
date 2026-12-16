@@ -1,29 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benefits Newsletter CTA — Apple Inspired | DevSnips</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsletter (Tailwind) (Benefits Newsletter CTA — Apple Inspired) — Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-      .f-sans{font-family:'Inter',sans-serif}.f-mono{font-family:'Inter',sans-serif}.f-disp{font-family:'Inter',sans-serif}
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fafafa;
+      color: #09090b;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  </style>
+  <script>
+    (function () {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function sync() {
+        document.documentElement.classList.toggle('dark', mq.matches);
+        if (document.body) {
+          document.body.style.background = mq.matches ? '#0a0a0b' : '#fafafa';
+          document.body.style.color = mq.matches ? '#fafafa' : '#09090b';
+        }
+      }
+      sync();
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+    })();
+  </script>
 </head>
-<body class="min-h-screen bg-[#fbfbfd] text-[#1d1d1f] antialiased antialiased">
-
-  <!--
-Snippet Name: Benefits Newsletter CTA — Apple Inspired
-Description: Apple Inspired newsletter layout: Benefits newsletter.
+<body>
+<!--
+Snippet Name: Newsletter — Apple Inspired
+Description: Clean newsletter capture with hairline framing and live confirmation feedback.
 Author: DevSnips Contributors
-Usage Example: Drop this newsletter section into any page using Tailwind CSS.
 -->
-<section class="relative w-full py-20 sm:py-28 text-[#1d1d1f]" data-section="apple-inspired">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#0071e3]"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Newsletter</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Stay in the loop</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-[#6e6e73]">Monthly product updates and ideas. No spam, unsubscribe anytime.</p></div><div class="bg-white rounded-2xl shadow-[0_4px_24px_-8px_rgba(0,0,0,.12)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,.18)] p-8 sm:p-10"><div class="grid grid-cols-1 gap-8 lg:grid-cols-2 items-center"><div><h3 class="f-disp text-2xl font-bold">The product letter</h3><p class="mt-2 text-sm text-[#6e6e73]">Ideas on building calm software.</p><div class="mt-6"><form class="flex flex-col gap-2 max-w-2xl sm:mx-0 w-full"><label for="nl-email" class="sr-only">Email address</label><input id="nl-email" type="email" placeholder="you@email.com" class="w-full rounded-xl bg-white border border-black/5 px-4 py-3 text-[#1d1d1f] placeholder:text-[#6e6e73] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30" aria-label="Email"><button type="submit" class="bg-[#0071e3] text-white rounded-full font-medium hover:bg-[#0077ed] px-6 py-3 justify-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Subscribe to the newsletter</button></form></div></div><ul class="space-y-4"><li class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center bg-white/70 backdrop-blur rounded-2xl"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div><p class="text-sm font-semibold">Monthly essays</p><p class="text-xs text-[#6e6e73]">Deep, long-form reads</p></div></li><li class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center bg-white/70 backdrop-blur rounded-2xl"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><p class="text-sm font-semibold">No spam</p><p class="text-xs text-[#6e6e73]">We never sell your email</p></div></li><li class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center bg-white/70 backdrop-blur rounded-2xl"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><p class="text-sm font-semibold">One-click exit</p><p class="text-xs text-[#6e6e73]">Unsubscribe anytime</p></div></li></ul></div></div>
-</div>
+<style>
+  [data-section="apple-inspired"] .ds-motion-card {
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    [data-section="apple-inspired"] .ds-motion-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-section="apple-inspired"] .ds-motion-card { transition: none !important; transform: none !important; }
+  }
+</style>
+<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-neutral-900" data-section="apple-inspired">
+  <div class="ds-motion-root mx-auto max-w-3xl border border-neutral-200 bg-white rounded-2xl p-8 sm:p-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-6">
+        <p class="font-mono text-xs uppercase tracking-widest text-neutral-600">Newsletter</p>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">Monthly release notes</h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-600">Product updates and engineering essays, once a month.</p>
+      </div>
+      <div class="md:col-span-6">
+        <form class="flex flex-col sm:flex-row gap-2.5" novalidate>
+          <label for="nl-apple-inspired" class="sr-only">Email address</label>
+          <input id="nl-apple-inspired" type="email" required placeholder="you@company.com" class="w-full flex-1 border border-neutral-300 bg-white text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-current">
+          <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 px-5 py-2.5 text-sm font-medium transition-[background-color,transform] duration-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none">
+            Subscribe
+          </button>
+        </form>
+        <p class="mt-2.5 text-xs text-neutral-600" data-status aria-live="polite">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = (document.currentScript && document.currentScript.closest('[data-section]')) || document.body;
+      var form = root.querySelector('form');
+      var msg = root.querySelector('[data-status]');
+      var btn = root.querySelector('button[type="submit"]');
+      if (!form || !msg || !btn) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = form.querySelector('input[type="email"]');
+        if (!input || !input.value.trim()) {
+          msg.textContent = 'Please enter a valid work email.';
+          return;
+        }
+        btn.textContent = 'Subscribed';
+        btn.disabled = true;
+        msg.textContent = 'Confirmed — check your inbox for the latest issue.';
+      });
+    })();
+  </script>
 </section>
 </body>
 </html>

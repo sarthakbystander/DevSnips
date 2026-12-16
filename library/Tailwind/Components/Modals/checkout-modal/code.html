@@ -5,7 +5,7 @@
 <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" data-bind="1"></div>
   
   <!-- Modal Container -->
-  <div class="fixed inset-4 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-4xl md:max-h-[90vh] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl flex flex-col transform transition-all overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+  <div class="fixed inset-4 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-4xl md:max-h-[90vh] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl flex flex-col transform transition-[transform,box-shadow,background-color,border-color,color,opacity] overflow-hidden motion-reduce:transition-none" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
     
     <!-- Header -->
     <div class="flex-shrink-0 flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800">
@@ -20,7 +20,7 @@
           <p class="text-sm text-gray-500 dark:text-gray-400">Review your order</p>
         </div>
       </div>
-      <button class="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-bind="2">
+      <button class="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="2">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
         </svg>
@@ -46,7 +46,7 @@
               <p class="text-sm text-gray-500 dark:text-gray-400">Annual plan • Billed yearly</p>
               <p class="mt-1 font-semibold text-indigo-600 dark:text-indigo-400">$99.00</p>
             </div>
-            <button class="self-start p-1.5 text-gray-400 hover:text-red-500 transition-colors">
+            <button class="self-start p-1.5 text-gray-400 hover:text-red-500 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
               </svg>
@@ -65,7 +65,7 @@
               <p class="text-sm text-gray-500 dark:text-gray-400">Complete Web Development</p>
               <p class="mt-1 font-semibold text-amber-600 dark:text-amber-400">$49.00</p>
             </div>
-            <button class="self-start p-1.5 text-gray-400 hover:text-red-500 transition-colors">
+            <button class="self-start p-1.5 text-gray-400 hover:text-red-500 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
               </svg>
@@ -103,7 +103,7 @@
             <div class="mt-6">
               <div class="flex gap-2">
                 <input type="text" placeholder="Promo code" class="flex-1 px-4 py-2 bg-white/20 backdrop-blur rounded-lg text-white placeholder-white/60 border border-white/20 focus:outline-none focus:ring-2 focus:ring-white/50">
-                <button class="px-4 py-2 bg-white text-indigo-600 font-medium rounded-lg hover:bg-white/90 transition-colors">Apply</button>
+                <button class="px-4 py-2 bg-white text-indigo-600 font-medium rounded-lg hover:bg-white/90 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">Apply</button>
               </div>
             </div>
           </div>
@@ -112,7 +112,7 @@
           <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-4">
             <div class="flex items-center justify-between mb-3">
               <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Payment Method</span>
-              <button class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">Change</button>
+              <button class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">Change</button>
             </div>
             <div class="flex items-center gap-3">
               <div class="w-12 h-8 bg-gradient-to-r from-blue-600 to-blue-800 rounded flex items-center justify-center text-white text-xs font-bold">VISA</div>
@@ -129,8 +129,8 @@
     <!-- Footer -->
     <div class="flex-shrink-0 p-6 border-t border-gray-100 dark:border-gray-800">
       <div class="flex gap-3">
-        <button class="flex-1 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" data-bind="3">Continue Shopping</button>
-        <button class="flex-1 py-3 text-sm font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2" data-bind="4">
+        <button class="flex-1 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="3">Continue Shopping</button>
+        <button class="flex-1 py-3 text-sm font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2 motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="4">
           <span>Complete Purchase</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -142,10 +142,10 @@
 </div>
 
 <!-- Demo Trigger Button -->
-<button class="px-6 py-3 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="checkout-modal" data-bind="5">Open Checkout Modal</button>
+<button class="px-6 py-3 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="checkout-modal" data-bind="5">Open Checkout Modal</button>
 <script>
   (function () {
-    const root = document.currentScript.closest('[data-checkout-modal]');
+    const root = document.currentScript.closest('[data-checkout-modal]') || document.body;
 
     function bind(selector, handler) {
       root.querySelectorAll(selector).forEach(function (el) {

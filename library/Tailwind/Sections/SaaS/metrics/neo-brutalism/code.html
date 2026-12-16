@@ -31,28 +31,28 @@ Usage Example: Drop into a stats/results band. The count-up animates on load via
 
     <!-- Stat grid -->
     <div class="mt-10 grid grid-cols-2 gap-px border-2 border-black bg-black lg:grid-cols-4">
-      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px]">
+      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] motion-reduce:transition-none">
         <div class="flex h-12 w-12 items-center justify-center border-2 border-black bg-[#FF4FA3] text-white shadow-[2px_2px_0_0_#000]">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
         </div>
         <p class="font-archivo mt-4 text-4xl font-extrabold tabular-nums"><span data-count="98" data-suffix="%">0</span></p>
         <p class="font-mono mt-1 text-[11px] font-bold uppercase tracking-wider text-black/55">CSAT score</p>
       </div>
-      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px]">
+      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] motion-reduce:transition-none">
         <div class="flex h-12 w-12 items-center justify-center border-2 border-black bg-[#00C2FF] text-white shadow-[2px_2px_0_0_#000]">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
         <p class="font-archivo mt-4 text-4xl font-extrabold tabular-nums"><span data-count="1.7" data-suffix="m">0</span></p>
         <p class="font-mono mt-1 text-[11px] font-bold uppercase tracking-wider text-black/55">Median first reply</p>
       </div>
-      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px]">
+      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] motion-reduce:transition-none">
         <div class="flex h-12 w-12 items-center justify-center border-2 border-black bg-[#00E676] shadow-[2px_2px_0_0_#000]">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.5 2 12l3.5 6.5h17L22 12 18.5 5.5z"/></svg>
         </div>
         <p class="font-archivo mt-4 text-4xl font-extrabold tabular-nums"><span data-count="4200" data-suffix="+">0</span></p>
         <p class="font-mono mt-1 text-[11px] font-bold uppercase tracking-wider text-black/55">Teams onboarded</p>
       </div>
-      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px]">
+      <div class="bg-white p-5 transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] motion-reduce:transition-none">
         <div class="flex h-12 w-12 items-center justify-center border-2 border-black bg-black shadow-[2px_2px_0_0_#000]">
           <svg class="h-6 w-6 text-[#FFE600]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
@@ -64,7 +64,7 @@ Usage Example: Drop into a stats/results band. The count-up animates on load via
 
   <script>
     (function () {
-      const root = document.currentScript.closest('[data-metrics]');
+      const root = (document.currentScript.closest('[data-metrics]') || document.body);
       const els = root.querySelectorAll('[data-count]');
       let done = false;
       function run() {
