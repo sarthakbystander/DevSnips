@@ -5,37 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Animated Arrow Button | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-50 min-h-screen p-8">
-  
-  <!-- Component: Button / Animated / Arrow -->
-  
-  <section class="max-w-4xl mx-auto space-y-8">
-    <header class="border-b pb-4">
-      <h1 class="text-3xl font-bold text-gray-900">Button — Animated — Arrow</h1>
-      <p class="text-gray-600 mt-2">Arrow slide animations on hover</p>
-    </header>
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Arrow Button - Slide Right -->
+    <button class="group px-6 py-2.5 bg-blue-600 text-white font-medium rounded-lg flex items-center gap-2 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <span>Shop Now</span>
+      <svg class="w-5 h-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    </button>
 
-    <!-- Preview -->
-    <div class="space-y-4">
-      <h2 class="text-lg font-semibold text-gray-800">Preview</h2>
-      <div class="flex flex-wrap gap-4 p-6 bg-white rounded-xl shadow-sm">
-        <button class="group px-6 py-2.5 bg-blue-600 text-white font-medium rounded-lg flex items-center gap-2 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
-          <span>Shop Now</span>
-          <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-          </svg>
-        </button>
-        <button class="group px-6 py-2.5 bg-gray-800 text-white font-medium rounded-lg flex items-center gap-2 hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all">
-          <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
-          </svg>
-          <span>Go Back</span>
-        </button>
-      </div>
-    </div>
-
-  </section>
-
+    <!-- Arrow Button - Slide Left -->
+    <button class="group px-6 py-2.5 bg-gray-800 text-white font-medium rounded-lg flex items-center gap-2 hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
+      </svg>
+      <span>Go Back</span>
+    </button>
+  </div>
 </body>
 </html>

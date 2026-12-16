@@ -5,84 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Responsive Table | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-gray-50 to-slate-100">
-  
-  <!-- Header -->
-  <header class="bg-white border-b border-gray-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold text-gray-900">ShopFlow</h1>
-            <p class="text-xs sm:text-sm text-gray-500 hidden sm:block">Order management system</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 sm:gap-4">
-          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-            </svg>
-          </button>
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="Profile" class="w-9 h-9 rounded-full object-cover">
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    
-    <!-- Mobile Search -->
-    <div class="mb-6">
-      <div class="relative">
-        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <input type="text" placeholder="Search orders..." class="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent shadow-sm">
-      </div>
-    </div>
-
-    <!-- Stats -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-        <p class="text-xs text-gray-500">Total Orders</p>
-        <p class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">1,284</p>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-        <p class="text-xs text-gray-500">Pending</p>
-        <p class="text-xl sm:text-2xl font-bold text-amber-600 mt-1">23</p>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-        <p class="text-xs text-gray-500">Shipped</p>
-        <p class="text-xl sm:text-2xl font-bold text-blue-600 mt-1">56</p>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-        <p class="text-xs text-gray-500">Revenue</p>
-        <p class="text-xl sm:text-2xl font-bold text-emerald-600 mt-1">$48.2K</p>
-      </div>
-    </div>
-
-    <!-- Page Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-      <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Recent Orders</h2>
-        <p class="text-sm text-gray-500">Manage and track customer orders</p>
-      </div>
-      <button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-medium rounded-xl hover:shadow-lg hover:shadow-indigo-200 transition-all">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        New Order
-      </button>
-    </div>
-
-    <!-- Component: Responsive Table -->
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
     <div class="overflow-x-auto rounded-xl shadow-sm border border-gray-200 bg-white">
       <table class="w-full min-w-[800px]">
         <thead>
@@ -96,7 +32,7 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-4 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Sarah Mitchell" class="w-10 h-10 rounded-full object-cover">
@@ -119,7 +55,7 @@
             </td>
             <td class="px-4 py-4 text-sm text-gray-600">12 items</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-4 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="James Chen" class="w-10 h-10 rounded-full object-cover">
@@ -142,7 +78,7 @@
             </td>
             <td class="px-4 py-4 text-sm text-gray-600">5 items</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-4 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="Emma Thompson" class="w-10 h-10 rounded-full object-cover">
@@ -165,7 +101,7 @@
             </td>
             <td class="px-4 py-4 text-sm text-gray-600">18 items</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-4 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop" alt="Michael Park" class="w-10 h-10 rounded-full object-cover">
@@ -188,7 +124,7 @@
             </td>
             <td class="px-4 py-4 text-sm text-gray-600">3 items</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-4 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="Olivia Wang" class="w-10 h-10 rounded-full object-cover">
@@ -214,11 +150,6 @@
         </tbody>
       </table>
     </div>
-
-    <!-- Mobile hint -->
-    <p class="mt-4 text-center text-xs text-gray-500 sm:hidden">← Scroll horizontally to see all columns →</p>
-
-  </main>
-
+  </div>
 </body>
 </html>

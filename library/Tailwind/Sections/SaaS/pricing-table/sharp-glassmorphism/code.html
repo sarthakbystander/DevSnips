@@ -5,17 +5,17 @@ Author: DevSnips Contributors
 Usage Example: Drop onto any page whose parent provides a colored backdrop (or wrap in .sg-mesh). Toggle billing to swap prices live.
 NOTE: glass panels need a colored backdrop behind them to read — sit this on .sg-mesh or a parent with a vivid background.
 -->
-<section class="relative w-full" data-pricing="sg">
+<section class="relative w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8" data-pricing="sg">
 
   <!-- Billing toggle -->
   <div class="mb-10 flex flex-col items-center gap-3">
     <div role="radiogroup" aria-label="Billing period" class="inline-flex items-center rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur-md">
       <button type="button" data-billing="monthly" aria-pressed="true" role="radio"
-        class="billing-btn rounded-full px-5 py-1.5 sg-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+        class="billing-btn rounded-full px-5 py-1.5 sg-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
         Monthly
       </button>
       <button type="button" data-billing="annual" aria-pressed="false" role="radio"
-        class="billing-btn rounded-full px-5 py-1.5 sg-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+        class="billing-btn rounded-full px-5 py-1.5 sg-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
         Annual
         <span class="sg-mono ml-1 rounded-md bg-white/20 px-1 py-0.5 text-[10px] text-white">-20%</span>
       </button>
@@ -27,7 +27,7 @@ NOTE: glass panels need a colored backdrop behind them to read — sit this on .
   <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 
     <!-- Starter -->
-    <article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-2xl transition-transform duration-200 hover:-translate-y-1">
+    <article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-2xl transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" aria-hidden="true"></div>
       <header>
         <p class="sg-mono text-[11px] uppercase tracking-wider text-white/70">Starter</p>
@@ -67,7 +67,7 @@ NOTE: glass panels need a colored backdrop behind them to read — sit this on .
         </li>
       </ul>
 
-      <a href="#" class="font-sora mt-6 block rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-center text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+      <a href="#" class="font-sora mt-6 block rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-center text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none">
         Start free
       </a>
     </article>
@@ -116,13 +116,13 @@ NOTE: glass panels need a colored backdrop behind them to read — sit this on .
         </li>
       </ul>
 
-      <a href="#" class="font-sora mt-6 block rounded-xl bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-[0_4px_20px_-4px_rgba(168,85,247,0.6)] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+      <a href="#" class="font-sora mt-6 block rounded-xl bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-[0_4px_20px_-4px_rgba(168,85,247,0.6)] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 motion-reduce:transition-none">
         Get Pro
       </a>
     </article>
 
     <!-- Team -->
-    <article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-2xl transition-transform duration-200 hover:-translate-y-1">
+    <article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-2xl transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none">
       <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" aria-hidden="true"></div>
       <header>
         <p class="sg-mono text-[11px] uppercase tracking-wider text-white/70">Team</p>
@@ -162,7 +162,7 @@ NOTE: glass panels need a colored backdrop behind them to read — sit this on .
         </li>
       </ul>
 
-      <a href="#" class="font-sora mt-6 block rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-center text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+      <a href="#" class="font-sora mt-6 block rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-center text-[13px] font-medium text-white backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none">
         Start team trial
       </a>
     </article>
@@ -174,7 +174,7 @@ NOTE: glass panels need a colored backdrop behind them to read — sit this on .
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-pricing]');
+      var root = (document.currentScript.closest('[data-pricing]') || document.body);
       if (!root) return;
 
       var PRICES = {

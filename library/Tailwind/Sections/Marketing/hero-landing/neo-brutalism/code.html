@@ -4,7 +4,7 @@ Description: Brutalist marketing hero with a bold headline, two CTAs, a trust ro
 Author: DevSnips Contributors
 Usage Example: Drop into any landing-page shell above the fold. CTA hover states and a staggered entrance animation are wired.
 -->
-<section class="relative w-full bg-[#FFFDF5] text-black" data-hero="nb">
+<section class="relative w-full bg-[#FFFDF5] text-black py-16 sm:py-24" data-hero="nb">
   <div class="absolute inset-0 nb-grid-bg opacity-[0.05]" aria-hidden="true"></div>
 
   <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
@@ -27,11 +27,11 @@ Usage Example: Drop into any landing-page shell above the fold. CTA hover states
 
       <!-- CTAs -->
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="#" class="group inline-flex items-center justify-center gap-2 border-2 border-black bg-black px-6 py-3.5 font-archivo text-sm font-extrabold uppercase tracking-tight text-white shadow-[6px_6px_0_0_#FFE600] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#FFE600] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE600] focus-visible:ring-offset-2">
+        <a href="#" class="group inline-flex items-center justify-center gap-2 border-2 border-black bg-black px-6 py-3.5 font-archivo text-sm font-extrabold uppercase tracking-tight text-white shadow-[6px_6px_0_0_#FFE600] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#FFE600] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE600] focus-visible:ring-offset-2 motion-reduce:transition-none">
           Start building
-          <svg class="h-4 w-4 transition-transform duration-100 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          <svg class="h-4 w-4 transition-transform duration-100 group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-white px-6 py-3.5 font-archivo text-sm font-extrabold uppercase tracking-tight shadow-[6px_6px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">
+        <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-white px-6 py-3.5 font-archivo text-sm font-extrabold uppercase tracking-tight shadow-[6px_6px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 motion-reduce:transition-none">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           Watch demo
         </a>
@@ -114,7 +114,7 @@ Usage Example: Drop into any landing-page shell above the fold. CTA hover states
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-hero]');
+      var root = (document.currentScript.closest('[data-hero]') || document.body);
       if (!root) return;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) { root.classList.add('hero-ready'); return; }

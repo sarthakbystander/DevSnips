@@ -5,76 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paginated Table | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-50 to-indigo-50">
-  
-  <!-- Header -->
-  <header class="bg-white border-b border-gray-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 py-4">
-      <div class="flex items-center justify-between gap-3 flex-wrap">
-        <div class="flex items-center gap-4">
-          <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-xl font-bold text-gray-900">BillingHub</h1>
-            <p class="text-sm text-gray-500">Subscription management</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-4">
-          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-            </svg>
-          </button>
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="Admin" class="w-9 h-9 rounded-full object-cover">
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-6 py-8">
-    
-    <!-- Stats -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-        <p class="text-sm text-gray-500">Monthly Recurring</p>
-        <p class="text-2xl font-bold text-gray-900 mt-1">$48,240</p>
-      </div>
-      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-        <p class="text-sm text-gray-500">Annual Recurring</p>
-        <p class="text-2xl font-bold text-indigo-600 mt-1">$124,800</p>
-      </div>
-      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-        <p class="text-sm text-gray-500">Active Subscribers</p>
-        <p class="text-2xl font-bold text-emerald-600 mt-1">156</p>
-      </div>
-      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-        <p class="text-sm text-gray-500">Churn Rate</p>
-        <p class="text-2xl font-bold text-rose-600 mt-1">2.4%</p>
-      </div>
-    </div>
-
-    <!-- Page Header -->
-    <div class="flex items-center justify-between gap-3 flex-wrap mb-6">
-      <div>
-        <h2 class="text-2xl font-bold text-gray-900">Subscriptions</h2>
-        <p class="text-gray-500 mt-1">Manage customer subscriptions and billing</p>
-      </div>
-      <button class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        Add Subscription
-      </button>
-    </div>
-
-    <!-- Component: Paginated Table -->
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
-      <div class="overflow-x-auto">
       <table class="w-full min-w-[640px]">
         <thead>
           <tr class="bg-gray-50 border-b border-gray-200">
@@ -87,7 +32,7 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100" id="tableBody">
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-5 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Sarah Mitchell" class="w-10 h-10 rounded-full object-cover">
@@ -114,7 +59,7 @@
             </td>
             <td class="px-5 py-4 text-sm text-gray-600">Apr 12, 2026</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-5 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="James Chen" class="w-10 h-10 rounded-full object-cover">
@@ -141,7 +86,7 @@
             </td>
             <td class="px-5 py-4 text-sm text-gray-600">Jan 5, 2027</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-5 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="Emma Thompson" class="w-10 h-10 rounded-full object-cover">
@@ -168,7 +113,7 @@
             </td>
             <td class="px-5 py-4 text-sm text-gray-600">Mar 20, 2026</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-5 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop" alt="Michael Park" class="w-10 h-10 rounded-full object-cover">
@@ -195,7 +140,7 @@
             </td>
             <td class="px-5 py-4 text-sm text-gray-600">Apr 3, 2026</td>
           </tr>
-          <tr class="hover:bg-gray-50 transition-colors">
+          <tr class="hover:bg-gray-50 transition-colors motion-reduce:transition-none">
             <td class="px-5 py-4">
               <div class="flex items-center gap-3">
                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="Olivia Wang" class="w-10 h-10 rounded-full object-cover">
@@ -224,9 +169,9 @@
           </tr>
         </tbody>
       </table>
-      
+
       <!-- Pagination -->
-      <div class="px-5 py-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between gap-3 flex-wrap">
+      <div class="px-5 py-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <select class="px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option>10 per page</option>
@@ -236,17 +181,17 @@
           <span class="text-sm text-gray-600">Showing 1-5 of 156 results</span>
         </div>
         <div class="flex items-center gap-1">
-          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
+          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
             </svg>
           </button>
-          <button class="w-8 h-8 bg-indigo-600 text-white text-sm font-medium rounded-lg">1</button>
-          <button class="w-8 h-8 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors">2</button>
-          <button class="w-8 h-8 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors">3</button>
+          <button class="w-8 h-8 bg-indigo-600 text-white text-sm font-medium rounded-lg enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">1</button>
+          <button class="w-8 h-8 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">2</button>
+          <button class="w-8 h-8 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">3</button>
           <span class="px-2 text-gray-400">...</span>
-          <button class="w-8 h-8 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors">16</button>
-          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
+          <button class="w-8 h-8 text-gray-600 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">16</button>
+          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
             </svg>
@@ -254,8 +199,6 @@
         </div>
       </div>
     </div>
-
-  </main>
-
+  </div>
 </body>
 </html>

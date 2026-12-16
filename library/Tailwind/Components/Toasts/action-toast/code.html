@@ -15,7 +15,7 @@ Usage Example: Call showToast({ action: 'Undo', onAction: () => revert() }) afte
 
 <!-- Demo trigger buttons -->
 <div data-action-toast class="flex flex-wrap gap-2">
-  <button class="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2" data-bind="1">
+  <button class="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 enabled:active:scale-[0.97]" data-bind="1">
     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg>
     Delete item
   </button>
@@ -65,8 +65,8 @@ Usage Example: Call showToast({ action: 'Undo', onAction: () => revert() }) afte
           <p class="mt-0.5 text-sm text-gray-500">Removed from your workspace.</p>
         </div>
         <div class="flex shrink-0 items-center gap-2">
-          <button type="button" class="toast-action rounded-md px-2.5 py-1 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">${actionLabel}</button>
-          <button type="button" class="toast-close rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400" aria-label="Dismiss notification">
+          <button type="button" class="toast-action rounded-md px-2.5 py-1 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transition-none enabled:active:scale-[0.97]">${actionLabel}</button>
+          <button type="button" class="toast-close rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-label="Dismiss notification">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>`;

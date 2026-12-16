@@ -1,31 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact with Map — Futuristic | DevSnips</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact (Tailwind) (Contact with Map — Futuristic) — Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-      .f-sans{font-family:'Space Grotesk',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Space Grotesk',sans-serif}
-      .ft-grid{background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 100%)}
-      .ft-glow{box-shadow:0 0 0 1px rgba(34,211,238,.2),0 0 30px -8px rgba(34,211,238,.4)}
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0b;
+      color: #fafafa;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#070b14] text-white antialiased antialiased">
-<div class="ft-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-  <!--
-Snippet Name: Contact with Map — Futuristic
-Description: Futuristic contact layout: Map placeholder panel.
+<body>
+<!--
+Snippet Name: Contact — Futuristic
+Description: Concentric dark two-column contact section with direct support metadata and live form state.
 Author: DevSnips Contributors
-Usage Example: Drop this contact section into any page using Tailwind CSS.
 -->
-<section class="relative w-full py-20 sm:py-28 text-white" data-section="futuristic">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Contact</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Let's talk</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-cyan-100/50">Reach out and our team will reply within one business day.</p></div><div class="grid grid-cols-1 gap-6 lg:grid-cols-2"><div class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow overflow-hidden"><div class="relative h-64 lg:h-full min-h-[280px] bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl" aria-label="Map placeholder"><div class="absolute inset-0 opacity-30" style="background-image:linear-gradient(0deg,#22d3ee11 1px,transparent 1px),linear-gradient(90deg,#22d3ee11 1px,transparent 1px);background-size:28px 28px"></div><div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"><div class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-[#070b14] rounded-xl font-bold hover:bg-cyan-300 shadow-[0_0_24px_-6px_rgba(34,211,238,.7)]"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><p class="mt-2 text-center text-xs text-cyan-100/50">You are here</p></div></div></div><div class="space-y-6"><div class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow p-6"><form class="space-y-4"><div><label class="mb-1.5 block text-sm font-medium text-cyan-100/50" for="name">Name</label><input id="name" name="name" type="text" placeholder="" class="w-full rounded-xl border border-cyan-400/20 bg-[#0b1220]/60 px-4 py-3 text-white placeholder:text-cyan-100/40 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"></div><div><label class="mb-1.5 block text-sm font-medium text-cyan-100/50" for="email">Email</label><input id="email" name="email" type="email" placeholder="" class="w-full rounded-xl border border-cyan-400/20 bg-[#0b1220]/60 px-4 py-3 text-white placeholder:text-cyan-100/40 focus:outline-none focus:ring-2 focus:ring-cyan-400/40"></div><button type="submit" class="bg-cyan-400 text-[#070b14] rounded-xl font-bold hover:bg-cyan-300 shadow-[0_0_24px_-6px_rgba(34,211,238,.7)] w-full justify-center">Send message</button></form></div><div class="space-y-3"><div class="flex items-center gap-3"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="text-sm font-semibold">Headquarters</p><p class="text-sm text-cyan-100/50">548 Market St, SF, CA 94104</p></div></div><div class="flex items-center gap-3"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><p class="text-sm font-semibold">Hours</p><p class="text-sm text-cyan-100/50">Mon–Fri, 9am–6pm PT</p></div></div></div></div></div>
-</div>
+<style>
+  :root {
+    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ds-fast: 250ms;
+    --ds-slow: 400ms;
+  }
+  @keyframes ds-ui-scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(460%); opacity: 0; }
+  }
+  @keyframes ds-ui-reveal {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+  @keyframes ds-shimmer-sweep {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  [data-section="futuristic"] .ds-motion-root {
+    position: relative;
+    overflow: hidden;
+    animation: ds-ui-reveal var(--ds-slow) var(--ds-ease) both;
+  }
+  [data-section="futuristic"] .ds-scan-beam {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 72px;
+    background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.08) 60%, rgba(34, 211, 238, 0.42) 98%, transparent);
+    animation: ds-ui-scan 2.2s var(--ds-ease) 100ms 1 both;
+  }
+  [data-section="futuristic"] .ds-reticle-card {
+    position: relative;
+    transition: transform var(--ds-fast) var(--ds-ease), border-color var(--ds-fast) var(--ds-ease);
+  }
+  @media (hover: hover) {
+    [data-section="futuristic"] .ds-reticle-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.38);
+    }
+  }
+  [data-section="futuristic"] .ds-shimmer-text {
+    background: linear-gradient(90deg, rgba(103,232,249,0.75) 0%, #ffffff 50%, rgba(103,232,249,0.75) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ds-shimmer-sweep 3.2s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-section="futuristic"] .ds-motion-root,
+    [data-section="futuristic"] .ds-scan-beam,
+    [data-section="futuristic"] .ds-shimmer-text {
+      animation: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    [data-section="futuristic"] .ds-scan-beam { display: none; }
+    [data-section="futuristic"] .ds-shimmer-text { color: #67e8f9; background: none; }
+  }
+</style>
+<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="futuristic">
+  <div class="mx-auto max-w-6xl">
+    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] ds-motion-root p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div class="ds-scan-beam" aria-hidden="true"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2">
+        <div class="lg:col-span-5 rounded-xl border border-white/[0.08] bg-[#141418] ds-reticle-card p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan-300 ds-shimmer-text">Contact</p>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Talk to engineering</h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">Questions about architecture, enterprise SLAs, or custom deployments? Reach our team directly.</p>
+          </div>
+          <dl class="mt-8 space-y-4 border-t border-white/10 pt-6 text-sm">
+            <div><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Support</dt><dd class="mt-1 text-zinc-200">support@acme-cloud.dev</dd></div>
+            <div><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Response SLA</dt><dd class="mt-1 text-zinc-200 tabular-nums">&lt; 4 business hours</dd></div>
+          </dl>
+        </div>
+        <div class="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#141418] ds-reticle-card p-7 sm:p-9">
+          <form class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label for="c-name-futuristic" class="mb-1.5 block text-xs font-medium text-zinc-300">Name</label><input id="c-name-futuristic" type="text" required placeholder="Alex Rivera" class="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-white/30"></div>
+              <div><label for="c-email-futuristic" class="mb-1.5 block text-xs font-medium text-zinc-300">Work email</label><input id="c-email-futuristic" type="email" required placeholder="alex@company.com" class="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-white/30"></div>
+            </div>
+            <div><label for="c-msg-futuristic" class="mb-1.5 block text-xs font-medium text-zinc-300">How can we help?</label><textarea id="c-msg-futuristic" rows="4" required placeholder="Tell us about your workload or timeline..." class="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-white/30"></textarea></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <p class="text-xs text-zinc-400" data-status aria-live="polite">Direct to our solutions engineering desk.</p>
+              <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-zinc-950 transition-[background-color,transform] duration-200 hover:bg-zinc-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none">
+                Send message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = (document.currentScript && document.currentScript.closest('[data-section]')) || document.body;
+      var form = root.querySelector('form');
+      var status = root.querySelector('[data-status]');
+      var btn = root.querySelector('button[type="submit"]');
+      if (!form || !status || !btn) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        btn.textContent = 'Message sent';
+        btn.disabled = true;
+        status.textContent = 'Thanks — an engineer will respond within one business day.';
+      });
+    })();
+  </script>
 </section>
 </body>
 </html>

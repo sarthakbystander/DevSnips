@@ -5,45 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glass Soft Button | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    .glass-soft {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-    .glass-hover:hover {
-      background: rgba(255, 255, 255, 0.9);
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
   </style>
 </head>
-<body class="min-h-screen p-8" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-  
-  <!-- Component: Button / Glass / Soft -->
-  
-  <section class="max-w-4xl mx-auto space-y-8">
-    <header class="border-b border-white/20 pb-4">
-      <h1 class="text-3xl font-bold text-white">Button — Glass — Soft</h1>
-      <p class="text-white/80 mt-2">Soft glass morphism buttons</p>
-    </header>
+<body class="min-h-screen bg-[#0a0a0b] text-[#fafafa] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Glass Button Styles -->
+    <style>
+      .glass-soft {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .glass-hover:hover {
+        background: rgba(255, 255, 255, 0.9);
+      }
+    </style>
 
-    <!-- Preview -->
-    <div class="space-y-4">
-      <h2 class="text-lg font-semibold text-white">Preview</h2>
-      <div class="flex flex-wrap gap-4 p-6 rounded-xl">
-        <button class="px-6 py-2.5 glass-soft glass-hover text-gray-700 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition-all">
-          Glass Default
-        </button>
-        <button class="px-6 py-2.5 glass-soft glass-hover text-gray-700 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition-all" disabled>
-          Glass Disabled
-        </button>
-        <button class="px-6 py-2.5 glass-soft glass-hover text-gray-700 font-medium rounded-full focus:outline-none focus:ring-2 focus:ring-white/50 transition-all">
-          Glass Pill
-        </button>
-      </div>
-    </div>
+    <!-- Glass Button - Default -->
+    <button class="px-6 py-2.5 glass-soft glass-hover text-gray-700 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]">
+      Glass Default
+    </button>
 
-  </section>
+    <!-- Glass Button - Disabled -->
+    <button class="px-6 py-2.5 glass-soft glass-hover text-gray-700 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]" disabled>
+      Glass Disabled
+    </button>
 
+    <!-- Glass Button - Pill -->
+    <button class="px-6 py-2.5 glass-soft glass-hover text-gray-700 font-medium rounded-full focus:outline-none focus:ring-2 focus:ring-white/50 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]">
+      Glass Pill
+    </button>
+  </div>
 </body>
 </html>

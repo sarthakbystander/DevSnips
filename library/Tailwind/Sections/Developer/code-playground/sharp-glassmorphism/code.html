@@ -27,10 +27,10 @@ Usage Example: Drop into a vivid app shell as a live code editor surface. Requir
         </div>
       </div>
       <div class="flex items-center gap-1.5">
-        <button type="button" aria-label="Reset code" class="pg-reset flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/80 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+        <button type="button" aria-label="Reset code" class="pg-reset flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/80 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4" /></svg>
         </button>
-        <button type="button" class="pg-run sg-glow flex shrink-0 items-center gap-2 rounded-xl border border-white/30 bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
+        <button type="button" class="pg-run sg-glow flex shrink-0 items-center gap-2 rounded-xl border border-white/30 bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
           Run
         </button>
@@ -39,13 +39,13 @@ Usage Example: Drop into a vivid app shell as a live code editor surface. Requir
 
     <!-- File tabs -->
     <div class="flex items-stretch overflow-x-auto border-b border-white/15" role="tablist" aria-label="Editor files">
-      <button type="button" role="tab" aria-selected="true" data-tab="html" class="pg-tab flex items-center gap-2 border-b-2 border-white/80 px-4 py-2.5 sg-mono text-[12px] text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset">
+      <button type="button" role="tab" aria-selected="true" data-tab="html" class="pg-tab flex items-center gap-2 border-b-2 border-white/80 px-4 py-2.5 sg-mono text-[12px] text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
         <span class="h-2 w-2 rounded-full bg-fuchsia-400"></span>index.html
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="js" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 sg-mono text-[12px] text-white/60 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset">
+      <button type="button" role="tab" aria-selected="false" data-tab="js" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 sg-mono text-[12px] text-white/60 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
         <span class="h-2 w-2 rounded-full bg-cyan-400"></span>app.js
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="css" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 sg-mono text-[12px] text-white/60 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset">
+      <button type="button" role="tab" aria-selected="false" data-tab="css" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 sg-mono text-[12px] text-white/60 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
         <span class="h-2 w-2 rounded-full bg-indigo-400"></span>styles.css
       </button>
       <span class="ml-auto self-center pr-4 sg-mono text-[11px] text-white/40">UTF-8 · LF</span>
@@ -124,7 +124,7 @@ Usage Example: Drop into a vivid app shell as a live code editor surface. Requir
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-playground="sg"]');
+      var root = (document.currentScript.closest('[data-playground="sg"]') || document.body);
       if (!root) return;
 
       var files = {

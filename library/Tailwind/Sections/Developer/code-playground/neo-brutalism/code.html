@@ -26,10 +26,10 @@ Usage Example: Drop into any app shell as a live code editor surface. The Run bu
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" aria-label="Reset code" class="pg-reset flex h-9 w-9 items-center justify-center border-2 border-black bg-white shadow-[3px_3px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#000] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">
+        <button type="button" aria-label="Reset code" class="pg-reset flex h-9 w-9 items-center justify-center border-2 border-black bg-white shadow-[3px_3px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#000] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4" /></svg>
         </button>
-        <button type="button" class="pg-run flex shrink-0 items-center gap-2 border-2 border-black bg-black px-5 py-2.5 font-archivo text-sm font-extrabold uppercase tracking-tight text-white shadow-[4px_4px_0_0_#FFE600] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#FFE600] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE600] focus-visible:ring-offset-2">
+        <button type="button" class="pg-run flex shrink-0 items-center gap-2 border-2 border-black bg-black px-5 py-2.5 font-archivo text-sm font-extrabold uppercase tracking-tight text-white shadow-[4px_4px_0_0_#FFE600] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#FFE600] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE600] focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
           RUN
         </button>
@@ -38,15 +38,15 @@ Usage Example: Drop into any app shell as a live code editor surface. The Run bu
 
     <!-- File tabs -->
     <div class="flex items-stretch border-b-2 border-black bg-[#FFFDF5]" role="tablist" aria-label="Editor files">
-      <button type="button" role="tab" aria-selected="true" data-tab="html" class="pg-tab border-r-2 border-black bg-white px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-wider text-black transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset">
+      <button type="button" role="tab" aria-selected="true" data-tab="html" class="pg-tab border-r-2 border-black bg-white px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-wider text-black transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
         <span class="inline-block h-2.5 w-2.5 border border-black bg-[#FF4FA3] align-middle"></span>
         index.html
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="js" class="pg-tab border-r-2 border-black bg-[#FFFDF5] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-wider text-black/60 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset">
+      <button type="button" role="tab" aria-selected="false" data-tab="js" class="pg-tab border-r-2 border-black bg-[#FFFDF5] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-wider text-black/60 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
         <span class="inline-block h-2.5 w-2.5 border border-black bg-[#00C2FF] align-middle"></span>
         app.js
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="css" class="pg-tab border-r-2 border-black bg-[#FFFDF5] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-wider text-black/60 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset">
+      <button type="button" role="tab" aria-selected="false" data-tab="css" class="pg-tab border-r-2 border-black bg-[#FFFDF5] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-wider text-black/60 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
         <span class="inline-block h-2.5 w-2.5 border border-black bg-[#00E676] align-middle"></span>
         styles.css
       </button>
@@ -124,7 +124,7 @@ Usage Example: Drop into any app shell as a live code editor surface. The Run bu
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-playground="nb"]');
+      var root = (document.currentScript.closest('[data-playground="nb"]') || document.body);
       if (!root) return;
 
       var files = {

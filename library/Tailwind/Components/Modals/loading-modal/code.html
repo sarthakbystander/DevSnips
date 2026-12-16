@@ -28,7 +28,7 @@
       
       <!-- Progress Bar -->
       <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2 overflow-hidden">
-        <div class="h-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-full transition-all duration-500" style="width: 45%;"></div>
+        <div class="h-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-full transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-500 motion-reduce:transition-none" style="width: 45%;"></div>
       </div>
       
       <!-- Status -->
@@ -42,10 +42,10 @@
 
 <!-- Demo Trigger Button -->
 <div data-loading-modal>
-<button class="px-6 py-3 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white font-medium rounded-xl hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="loading-modal" data-bind="1">Open Loading Modal</button>
+<button class="px-6 py-3 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white font-medium rounded-xl hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="loading-modal" data-bind="1">Open Loading Modal</button>
 <script>
   (function () {
-    const root = document.currentScript.closest('[data-loading-modal]');
+    const root = document.currentScript.closest('[data-loading-modal]') || document.body;
 
     function bind(selector, handler, event) {
       root.querySelectorAll(selector).forEach(function (el) {

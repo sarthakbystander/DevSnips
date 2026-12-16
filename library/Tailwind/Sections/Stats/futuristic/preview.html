@@ -1,63 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animated Counter Stats — Futuristic | DevSnips</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stats (Tailwind) (Animated Counter Stats — Futuristic) — Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-      .f-sans{font-family:'Space Grotesk',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Space Grotesk',sans-serif}
-      .ft-grid{background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 100%)}
-      .ft-glow{box-shadow:0 0 0 1px rgba(34,211,238,.2),0 0 30px -8px rgba(34,211,238,.4)}
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0b;
+      color: #fafafa;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#070b14] text-white antialiased antialiased">
-<div class="ft-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-  <!--
-Snippet Name: Animated Counter Stats — Futuristic
-Description: Futuristic stats layout: Animated counter ui.
+<body>
+<!--
+Snippet Name: Stats — Futuristic
+Description: Concentric dark metrics grid with tabular-nums alignment and subtle 1px specular highlights.
 Author: DevSnips Contributors
-Usage Example: Drop this stats section into any page using Tailwind CSS.
 -->
-<section class="relative w-full py-20 sm:py-28 text-white" data-section="futuristic">
-<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> Stats</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Numbers that matter</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-cyan-100/50">Real performance, measured every single day.</p></div><div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"><div class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 p-6 text-center"><p class="f-disp text-4xl sm:text-5xl font-bold" data-counter data-to="128" data-suffix="k">128k</p><p class="mt-2 text-sm text-cyan-100/50">Active users</p></div><div class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 p-6 text-center"><p class="f-disp text-4xl sm:text-5xl font-bold" data-counter data-to="99" data-suffix="%">99%</p><p class="mt-2 text-sm text-cyan-100/50">Uptime</p></div><div class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 p-6 text-center"><p class="f-disp text-4xl sm:text-5xl font-bold" data-counter data-to="42" data-suffix="+">42+</p><p class="mt-2 text-sm text-cyan-100/50">Countries</p></div><div class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 p-6 text-center"><p class="f-disp text-4xl sm:text-5xl font-bold" data-counter data-to="7" data-suffix="M+">7M+</p><p class="mt-2 text-sm text-cyan-100/50">API calls/day</p></div></div>
-</div>
+<style>
+  :root {
+    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ds-fast: 250ms;
+    --ds-slow: 400ms;
+  }
+  @keyframes ds-ui-scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(460%); opacity: 0; }
+  }
+  @keyframes ds-ui-reveal {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+  @keyframes ds-shimmer-sweep {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  [data-section="futuristic"] .ds-motion-root {
+    position: relative;
+    overflow: hidden;
+    animation: ds-ui-reveal var(--ds-slow) var(--ds-ease) both;
+  }
+  [data-section="futuristic"] .ds-scan-beam {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 72px;
+    background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.08) 60%, rgba(34, 211, 238, 0.42) 98%, transparent);
+    animation: ds-ui-scan 2.2s var(--ds-ease) 100ms 1 both;
+  }
+  [data-section="futuristic"] .ds-reticle-card {
+    position: relative;
+    transition: transform var(--ds-fast) var(--ds-ease), border-color var(--ds-fast) var(--ds-ease);
+  }
+  @media (hover: hover) {
+    [data-section="futuristic"] .ds-reticle-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.38);
+    }
+  }
+  [data-section="futuristic"] .ds-shimmer-text {
+    background: linear-gradient(90deg, rgba(103,232,249,0.75) 0%, #ffffff 50%, rgba(103,232,249,0.75) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ds-shimmer-sweep 3.2s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-section="futuristic"] .ds-motion-root,
+    [data-section="futuristic"] .ds-scan-beam,
+    [data-section="futuristic"] .ds-shimmer-text {
+      animation: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    [data-section="futuristic"] .ds-scan-beam { display: none; }
+    [data-section="futuristic"] .ds-shimmer-text { color: #67e8f9; background: none; }
+  }
+</style>
+<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="futuristic">
+  <div class="mx-auto max-w-6xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-cyan-300 ds-shimmer-text">Telemetry</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Built for production scale</h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-zinc-400">Real-time operational benchmarks sampled over the last 90 days across customer workloads.</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] ds-motion-root p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div class="ds-scan-beam" aria-hidden="true"></div>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <div class="rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">API uptime</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">99.98%</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">Measured across 18 global edge regions</p></div><div class="rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Median latency</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">42 ms</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">P50 response time from nearest PoP</p></div><div class="rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Monthly events</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">1.4B+</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">Processed without dropped webhooks</p></div><div class="rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Faster deploys</dt><dd class="mt-3 font-mono text-3xl sm:text-4xl font-semibold tracking-tight tabular-nums text-white">4.8x</dd><p class="mt-2 text-xs leading-relaxed text-zinc-400">Compared to manual CI pipelines</p></div>
+      </dl>
+    </div>
+  </div>
 </section>
-<script>
-  (function () {
-    var root = document.querySelector('[data-section="futuristic"]');
-    if (!root) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var counters = root.querySelectorAll('[data-counter]');
-    function animate(el) {
-      var target = parseInt(el.getAttribute('data-to'), 10) || 0;
-      var suffix = el.getAttribute('data-suffix') || '';
-      if (reduce) { el.textContent = target + suffix; return; }
-      var dur = 1400, t0 = null;
-      function step(ts) {
-        if (!t0) t0 = ts;
-        var p = Math.min((ts - t0) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    if (!('IntersectionObserver' in window) || reduce) {
-      counters.forEach(function (el) { el.textContent = (parseInt(el.getAttribute('data-to'), 10) || 0) + (el.getAttribute('data-suffix') || ''); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { io.observe(el); });
-  })();
-</script>
 </body>
 </html>

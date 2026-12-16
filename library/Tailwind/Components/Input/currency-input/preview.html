@@ -5,42 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Currency Input | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-50 min-h-screen p-8">
-  <section class="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
-    <header class="border-b pb-4">
-      <h1 class="text-3xl font-bold text-gray-900">Input — Currency</h1>
-      <p class="text-gray-600 mt-2">Currency input components with currency symbols and presets</p>
-    </header>
-    <div class="p-6 bg-white rounded-xl shadow-sm space-y-5 max-w-md">
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Amount (USD)</label>
-        <div class="relative">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">$</span>
-          <input type="number" placeholder="0.00" class="w-full pl-8 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        </div>
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Budget (Multi-currency)</label>
-        <div class="flex gap-3">
-          <select class="px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option>$ USD</option><option>€ EUR</option><option>£ GBP</option>
-          </select>
-          <input type="number" placeholder="1,000" class="flex-1 min-w-0 px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        </div>
-      </div>
-      <div class="p-4 bg-gradient-to-br from-emerald-500 to-green-600 rounded-xl">
-        <label class="block text-sm font-medium text-white/80 mb-2">Donation Amount</label>
-        <div class="flex items-center">
-          <span class="text-3xl font-bold text-white mr-2">$</span>
-          <input type="number" value="50" class="text-3xl font-bold bg-transparent text-white placeholder-white/50 focus:outline-none w-full" />
-        </div>
-        <div class="flex gap-2 mt-3">
-          <button class="px-4 py-2 bg-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/30 shrink-0 whitespace-nowrap">$25</button>
-          <button class="px-4 py-2 bg-white text-emerald-700 text-sm font-medium rounded-lg hover:bg-emerald-50 shrink-0 whitespace-nowrap">$50</button>
-        </div>
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Currency Input - Dollar -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Amount (USD)</label>
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">$</span>
+        <input type="number" placeholder="0.00" class="w-full pl-8 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors motion-reduce:transition-none" />
       </div>
     </div>
-  </section>
+
+    <!-- Currency Input - Euro -->
+    <div class="mt-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">Amount (EUR)</label>
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">€</span>
+        <input type="number" placeholder="0.00" class="w-full pl-8 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors motion-reduce:transition-none" />
+      </div>
+    </div>
+
+    <!-- Currency Input - Multi-currency -->
+    <div class="mt-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">Budget</label>
+      <div class="flex gap-3">
+        <select class="px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option>$ USD</option><option>€ EUR</option><option>£ GBP</option><option>¥ JPY</option>
+        </select>
+        <input type="number" placeholder="1,000" class="flex-1 min-w-0 px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+    </div>
+
+    <!-- Currency Input - Display -->
+    <div class="mt-4 p-4 bg-gradient-to-br from-emerald-500 to-green-600 rounded-xl">
+      <label class="block text-sm font-medium text-white/80 mb-2">Donation Amount</label>
+      <div class="flex items-center">
+        <span class="text-3xl font-bold text-white mr-2">$</span>
+        <input type="number" value="50" class="text-3xl font-bold bg-transparent text-white placeholder-white/50 focus:outline-none w-full" />
+      </div>
+      <div class="flex gap-2 mt-3">
+        <button class="px-4 py-2 bg-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/30 transition-colors shrink-0 whitespace-nowrap motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">$25</button>
+        <button class="px-4 py-2 bg-white text-emerald-700 text-sm font-medium rounded-lg hover:bg-emerald-50 transition-colors shrink-0 whitespace-nowrap motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">$50</button>
+        <button class="px-4 py-2 bg-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/30 transition-colors shrink-0 whitespace-nowrap motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">$100</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

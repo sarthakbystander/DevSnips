@@ -28,9 +28,9 @@ Usage Example: Drop into any app shell as an analytics overview. The range selec
 
       <!-- Range selector -->
       <div role="group" aria-label="Time range" class="flex w-fit items-center border-2 border-black bg-[#FFFDF5] shadow-[3px_3px_0_0_#000]">
-        <button type="button" data-range="7" class="nb-range font-mono text-[11px] font-bold uppercase px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">7d</button>
-        <button type="button" data-range="30" class="nb-range border-x-2 border-black font-mono text-[11px] font-bold uppercase px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">30d</button>
-        <button type="button" data-range="90" class="nb-range font-mono text-[11px] font-bold uppercase px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">90d</button>
+        <button type="button" data-range="7" class="nb-range font-mono text-[11px] font-bold uppercase px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">7d</button>
+        <button type="button" data-range="30" class="nb-range border-x-2 border-black font-mono text-[11px] font-bold uppercase px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">30d</button>
+        <button type="button" data-range="90" class="nb-range font-mono text-[11px] font-bold uppercase px-3.5 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">90d</button>
       </div>
     </div>
 
@@ -98,7 +98,7 @@ Usage Example: Drop into any app shell as an analytics overview. The range selec
       <div class="p-5 sm:p-6">
         <div class="mb-4 flex items-center justify-between">
           <p class="font-archivo text-base font-extrabold uppercase tracking-tight">Activity</p>
-          <button type="button" class="font-mono text-[10px] font-bold uppercase text-black/55 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">View all</button>
+          <button type="button" class="font-mono text-[10px] font-bold uppercase text-black/55 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 enabled:active:scale-[0.97]">View all</button>
         </div>
         <ul class="space-y-3" data-activity>
           <li class="flex gap-3 border-2 border-black bg-white p-3 shadow-[3px_3px_0_0_#000]">
@@ -144,7 +144,7 @@ Usage Example: Drop into any app shell as an analytics overview. The range selec
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-dash]');
+      var root = (document.currentScript.closest('[data-dash]') || document.body);
       if (!root) return;
 
       // Hardcoded datasets per range

@@ -5,45 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phone Input | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-50 min-h-screen p-8">
-  <section class="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
-    <header class="border-b pb-4">
-      <h1 class="text-3xl font-bold text-gray-900">Input — Phone</h1>
-      <p class="text-gray-600 mt-2">Phone number input components with country codes</p>
-    </header>
-    <div class="p-6 bg-white rounded-xl shadow-sm space-y-5 max-w-md">
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-        <input type="tel" placeholder="(555) 123-4567" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Number (with Country)</label>
-        <div class="flex">
-          <select class="shrink-0 px-3 py-3 bg-gray-50 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option>+1 🇺🇸</option><option>+44 🇬🇧</option><option>+91 🇮🇳</option>
-          </select>
-          <input type="tel" placeholder="(555) 123-4567" class="flex-1 min-w-0 px-4 py-3 bg-white border border-gray-300 rounded-r-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        </div>
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Contact Number (Formatted)</label>
-        <div class="flex items-center flex-wrap gap-2">
-          <input type="text" maxlength="3" placeholder="555" class="w-16 px-3 py-3 bg-white border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <span class="text-gray-400">-</span>
-          <input type="text" maxlength="3" placeholder="123" class="w-16 px-3 py-3 bg-white border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <span class="text-gray-400">-</span>
-          <input type="text" maxlength="4" placeholder="4567" class="w-20 px-3 py-3 bg-white border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        </div>
-      </div>
-      <div class="p-4 bg-green-50 rounded-xl">
-        <label class="block text-sm font-medium text-green-800 mb-2">WhatsApp / Mobile</label>
-        <div class="flex gap-3">
-          <div class="flex items-center gap-2 px-4 py-3 bg-white border border-green-200 rounded-lg"><span class="text-xl">🇺🇸</span><span class="text-sm text-gray-600">US +1</span></div>
-          <input type="tel" placeholder="555 123 4567" class="flex-1 min-w-0 px-4 py-3 bg-white border border-green-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" />
-        </div>
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Phone Input - Standard -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+      <input type="tel" placeholder="(555) 123-4567" class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors motion-reduce:transition-none" />
+    </div>
+
+    <!-- Phone Input - With Country Code -->
+    <div class="mt-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
+      <div class="flex">
+        <select class="shrink-0 px-3 py-3 bg-gray-50 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option>+1 🇺🇸</option>
+          <option>+44 🇬🇧</option>
+          <option>+91 🇮🇳</option>
+          <option>+61 🇦🇺</option>
+        </select>
+        <input type="tel" placeholder="(555) 123-4567" class="flex-1 min-w-0 px-4 py-3 bg-white border border-gray-300 rounded-r-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors motion-reduce:transition-none" />
       </div>
     </div>
-  </section>
+
+    <!-- Phone Input - Formatted -->
+    <div class="mt-4">
+      <label class="block text-sm font-medium text-gray-700 mb-1">Contact Number</label>
+      <div class="flex items-center flex-wrap gap-2">
+        <input type="text" maxlength="3" placeholder="555" class="w-16 px-3 py-3 bg-white border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <span class="text-gray-400">-</span>
+        <input type="text" maxlength="3" placeholder="123" class="w-16 px-3 py-3 bg-white border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <span class="text-gray-400">-</span>
+        <input type="text" maxlength="4" placeholder="4567" class="w-20 px-3 py-3 bg-white border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+    </div>
+
+    <!-- Phone Input - WhatsApp Style -->
+    <div class="mt-4 p-4 bg-green-50 rounded-xl">
+      <label class="block text-sm font-medium text-green-800 mb-2">WhatsApp / Mobile</label>
+      <div class="flex gap-3">
+        <div class="flex items-center gap-2 px-4 py-3 bg-white border border-green-200 rounded-lg">
+          <span class="text-xl">🇺🇸</span>
+          <span class="text-sm text-gray-600">US +1</span>
+        </div>
+        <input type="tel" placeholder="555 123 4567" class="flex-1 min-w-0 px-4 py-3 bg-white border border-green-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors motion-reduce:transition-none" />
+      </div>
+    </div>
+  </div>
 </body>
 </html>

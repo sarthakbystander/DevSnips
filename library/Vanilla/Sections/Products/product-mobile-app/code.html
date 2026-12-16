@@ -37,7 +37,7 @@
   .nb p{margin:0} .nb a{color:inherit}
   .nb .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;
     font-weight:700;text-transform:uppercase;letter-spacing:.14em;
-    border:2px solid var(--border);background:var(--surface);padding:6px 12px;
+    border:2px solid var(--border);background:var(--surface);color:var(--foreground);padding:6px 12px;
     border-radius:999px;box-shadow:var(--shadow)}
   .nb .lead{font-size:var(--fs-lead);color:var(--muted);max-width:62ch}
   .nb .muted{color:var(--muted)}
@@ -47,20 +47,22 @@
     font:inherit;font-weight:700;font-size:.98rem;line-height:1;cursor:pointer;
     text-decoration:none;border:3px solid var(--border);border-radius:var(--radius);
     padding:14px 22px;background:var(--primary);color:var(--primary-fg);
-    box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease,background .12s}
-  .nb .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
+    box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1),background .14s}
   .nb .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
   .nb .btn.outline{background:var(--surface);color:var(--foreground)}
   .nb .btn.ghost{background:transparent;border-color:transparent;box-shadow:none}
-  .nb .btn.ghost:hover{box-shadow:var(--shadow);border-color:var(--border);transform:translate(-2px,-2px)}
   .nb .btn.accent{background:var(--accent);color:#0a0a0a}
   .nb .card{background:var(--surface);border:3px solid var(--border);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:24px;transition:transform .14s ease,box-shadow .14s ease}
-  .nb .card.hover:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
+    box-shadow:var(--shadow);padding:24px;transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1)}
+  @media (hover:hover){
+    .nb .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
+    .nb .btn.ghost:hover{box-shadow:var(--shadow);border-color:var(--border);transform:translate(-2px,-2px)}
+    .nb .card.hover:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
+  }
   .nb .badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;
     text-transform:uppercase;letter-spacing:.08em;border:2px solid var(--border);
-    padding:4px 10px;border-radius:999px;background:var(--surface)}
-  .nb :focus-visible{outline:none;box-shadow:var(--ring);border-radius:4px}
+    padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--foreground)}
+  .nb :focus-visible{outline:2px solid transparent;box-shadow:var(--ring);border-radius:4px}
   .nb .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#000;
     padding:10px 16px;border:2px solid var(--border);z-index:50;font-weight:700}
   .nb .skip:focus{left:8px}
@@ -76,11 +78,12 @@
   .pm .stores{display:flex;gap:12px;flex-wrap:wrap}
   .pm .store{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:12px 16px;text-decoration:none;font-weight:700}
   .pm .store small{display:block;color:var(--muted);font-size:.7rem}
-  .pm .phones{display:flex;justify-content:center;gap:0;position:relative}
+  .pm .phones{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;position:relative}
   .pm .phone{width:220px;aspect-ratio:9/19;border:3px solid var(--border);border-radius:28px;background:var(--surface);box-shadow:var(--shadow-lg);padding:14px;position:relative}
   .pm .phone .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:80px;height:14px;background:var(--border);border-radius:0 0 10px 10px}
   .pm .phone .screen{height:100%;border-radius:18px;border:2px solid var(--border);display:grid;place-items:center;font-weight:800;background:linear-gradient(160deg,var(--primary),var(--pink));color:#fff}
   .pm .phone:nth-child(2){transform:translateY(20px);background:var(--accent)}.pm .phone:nth-child(2) .screen{background:linear-gradient(160deg,var(--accent),var(--lime));color:#0a0a0a}
+  @media(max-width:520px){.pm .phone{width:155px}.pm .phone:nth-child(2){transform:none}}
   @media(min-width:900px){.pm .grid{grid-template-columns:1fr 1fr;gap:60px}.pm .phone:nth-child(2){margin-left:-50px}}</style>
 </head>
 <body class="nb">

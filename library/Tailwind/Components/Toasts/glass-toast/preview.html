@@ -5,65 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glass Toast | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    ::selection { background: rgba(103, 232, 249, 0.25); }
-    @keyframes gt-drift-a {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(28px, 18px) scale(1.1); }
-    }
-    @keyframes gt-drift-b {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-24px, -14px) scale(1.06); }
-    }
-    .page-blob-a { animation: gt-drift-a 16s ease-in-out infinite; }
-    .page-blob-b { animation: gt-drift-b 20s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .page-blob-a, .page-blob-b { animation: none; }
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
   </style>
 </head>
-<body class="min-h-screen bg-[#070B1A] text-white antialiased">
-
-  <!-- Page-wide aurora mesh (fixed, decorative) -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
-    <div class="page-blob-a absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-fuchsia-600/25 blur-3xl"></div>
-    <div class="page-blob-b absolute -right-40 top-1/4 h-[36rem] w-[36rem] rounded-full bg-indigo-600/25 blur-3xl"></div>
-    <div class="page-blob-a absolute -bottom-48 left-1/3 h-[30rem] w-[30rem] rounded-full bg-cyan-500/20 blur-3xl"></div>
-  </div>
-
-  <header class="sticky top-0 z-20 border-b border-white/10 bg-white/5 backdrop-blur-xl">
-    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-      <div class="flex items-center gap-2.5">
-        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-500 to-indigo-500 text-white shadow-lg shadow-fuchsia-500/25">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </div>
-        <span class="text-[15px] font-semibold tracking-tight">DevSnips</span>
-        <span class="ml-2 rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-xs font-medium text-slate-300">Sandbox</span>
-      </div>
-      <span class="hidden text-xs font-medium uppercase tracking-widest text-slate-400 sm:block">Glassmorphism</span>
-    </div>
-  </header>
-
-  <main class="relative mx-auto max-w-3xl px-6 py-12">
-    <nav class="mb-3 flex items-center gap-1.5 text-sm text-slate-400">
-      <a href="#" class="transition-colors hover:text-white">Components</a>
-      <span>/</span>
-      <span class="text-slate-200">Toasts</span>
-    </nav>
-
-    <h1 class="text-3xl font-bold tracking-tight text-white">Glass Toast</h1>
-    <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-300">
-      Frosted-glass notifications with semantic glowing accents, a live countdown bar, and pause-on-hover —
-      floating over an animated aurora mesh. Four types: success, error, warning, and info.
-    </p>
-
-    <!-- Component: Glass Toast -->
-    <div class="mt-8" data-glass-toast="glass-toast">
+<body class="min-h-screen bg-[#0a0a0b] text-[#fafafa] p-6 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!--
+    Snippet Name: Glass Toast
+    Description: Frosted-glass notification toasts with semantic glowing accents, a countdown progress bar, and pause-on-hover, presented over an animated aurora mesh backdrop.
+    Author: DevSnips Contributors
+    Usage Example: Call showGlassToast('success'|'error'|'warning'|'info') after async results; the demo panel can be dropped when wiring into a real app.
+    -->
+    <div data-glass-toast="glass-toast">
       <!-- Scoped styles: aurora drift animation + reduced-motion guard (pure CSS, no config needed) -->
       <style>
+        @keyframes gt-drift-a {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(28px, 18px) scale(1.1); }
+        }
+        @keyframes gt-drift-b {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(-24px, -14px) scale(1.06); }
+        }
         [data-glass-toast] .gt-blob-a { animation: gt-drift-a 14s ease-in-out infinite; }
         [data-glass-toast] .gt-blob-b { animation: gt-drift-b 18s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
@@ -101,19 +73,19 @@
           </p>
 
           <div class="mt-6 flex flex-wrap gap-3">
-            <button type="button" data-gt-trigger="success" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition-colors duration-200 hover:from-fuchsia-400 hover:to-indigo-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+            <button type="button" data-gt-trigger="success" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition-colors duration-200 hover:from-fuchsia-400 hover:to-indigo-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 motion-reduce:transition-none enabled:active:scale-[0.97]">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
               Deployment live
             </button>
-            <button type="button" data-gt-trigger="error" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors duration-200 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+            <button type="button" data-gt-trigger="error" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors duration-200 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 motion-reduce:transition-none enabled:active:scale-[0.97]">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
               Build failed
             </button>
-            <button type="button" data-gt-trigger="warning" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors duration-200 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+            <button type="button" data-gt-trigger="warning" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors duration-200 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 motion-reduce:transition-none enabled:active:scale-[0.97]">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
               Quota warning
             </button>
-            <button type="button" data-gt-trigger="info" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors duration-200 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+            <button type="button" data-gt-trigger="info" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors duration-200 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 motion-reduce:transition-none enabled:active:scale-[0.97]">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               New comment
             </button>
@@ -185,7 +157,7 @@
                   <p class="text-sm font-semibold text-white">${c.title}</p>
                   <p class="mt-0.5 text-sm leading-relaxed text-slate-200">${c.body}</p>
                 </div>
-                <button type="button" class="gt-close shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" aria-label="Dismiss notification">
+                <button type="button" class="gt-close shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors duration-200 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-label="Dismiss notification">
                   <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
               </div>
@@ -236,15 +208,6 @@
         })();
       </script>
     </div>
-
-    <!-- Semantics reference -->
-    <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-      <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center backdrop-blur"><p class="text-xs font-medium text-emerald-300">role=status</p><p class="mt-1 text-[11px] text-slate-400">Success</p></div>
-      <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center backdrop-blur"><p class="text-xs font-medium text-rose-300">role=alert</p><p class="mt-1 text-[11px] text-slate-400">Error</p></div>
-      <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center backdrop-blur"><p class="text-xs font-medium text-amber-300">role=alert</p><p class="mt-1 text-[11px] text-slate-400">Warning</p></div>
-      <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center backdrop-blur"><p class="text-xs font-medium text-cyan-300">role=status</p><p class="mt-1 text-[11px] text-slate-400">Info</p></div>
-    </div>
-  </main>
-
+  </div>
 </body>
 </html>

@@ -11,16 +11,16 @@
    Light + dark via prefers-color-scheme. WCAG AA contrast on all text.
 */
 :root {
-  /* ---- Color: neutrals (stone ramp) ---- */
-  --ds-bg: #ffffff;
+  /* ---- Color: neutrals (monochrome zinc/obsidian ramp) ---- */
+  --ds-bg: #fafafa;
   --ds-surface: #ffffff;
-  --ds-surface-2: #f7f7f7;        /* subtle raised panel */
-  --ds-surface-3: #ededed;       /* inset / muted panel */
-  --ds-foreground: #0a0a0a;       /* primary text — near-black */
-  --ds-muted: #525252;            /* secondary text */
-  --ds-subtle: #a3a3a3;           /* tertiary / placeholder */
-  --ds-border: #e5e5e5;           /* hairline 1px rule */
-  --ds-border-strong: #d4d4d4;    /* emphasis rule */
+  --ds-surface-2: #f4f4f5;        /* outer tray / raised panel */
+  --ds-surface-3: #e4e4e7;        /* recessed well / muted panel */
+  --ds-foreground: #09090b;       /* primary text — near-black */
+  --ds-muted: #52525b;            /* secondary text */
+  --ds-subtle: #a1a1aa;           /* tertiary / placeholder */
+  --ds-border: rgba(9, 9, 11, 0.09);        /* hairline 1px rule */
+  --ds-border-strong: rgba(9, 9, 11, 0.16); /* emphasis rule */
 
   /* ---- Color: accent (single) ---- */
   --ds-accent: #2563eb;           /* primary action — blue-600 */
@@ -84,22 +84,22 @@
   --ds-radius-2xl: 1.5rem; /* 24px */
   --ds-radius-full: 9999px;
 
-  /* ---- Shadow scale (restrained, Swiss) ---- */
+  /* ---- Shadow & Micro-Bevel scale (tactile specular highlights) ---- */
   --ds-shadow-none: none;
-  --ds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --ds-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08),
-    0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --ds-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -4px rgba(0, 0, 0, 0.05);
-  --ds-shadow-focus: 0 0 0 2px var(--ds-accent-soft),
-    0 0 0 4px var(--ds-accent);
+  --ds-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ds-well-shadow: inset 0 1px 2px rgba(9, 9, 11, 0.06);
+  --ds-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --ds-shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 10px -2px rgba(0, 0, 0, 0.06);
+  --ds-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 24px -4px rgba(0, 0, 0, 0.09);
+  --ds-shadow-focus: 0 0 0 2px var(--ds-bg),
+    0 0 0 4px var(--ds-foreground);
 
-  /* ---- Motion ---- */
-  --ds-duration-fast: 120ms;
-  --ds-duration-normal: 200ms;
-  --ds-duration-slow: 300ms;
-  --ds-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  /* ---- Motion (Emil Kowalski zero-bounce settle) ---- */
+  --ds-duration-fast: 80ms;
+  --ds-duration-normal: 160ms;
+  --ds-duration-slow: 240ms;
+  --ds-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   /* ---- Layout ---- */
   --ds-ring: 0 0 0 2px var(--ds-accent);
@@ -109,20 +109,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ds-bg: #0a0a0a;
-    --ds-surface: #111111;
-    --ds-surface-2: #171717;
-    --ds-surface-3: #1f1f1f;
+    --ds-bg: #0a0a0b;
+    --ds-surface: #111113;
+    --ds-surface-2: #18181b;
+    --ds-surface-3: #222226;
     --ds-foreground: #fafafa;
-    --ds-muted: #a3a3a3;
-    --ds-subtle: #737373;
-    --ds-border: #262626;
-    --ds-border-strong: #404040;
+    --ds-muted: #a1a1aa;
+    --ds-subtle: #71717a;
+    --ds-border: rgba(255, 255, 255, 0.09);
+    --ds-border-strong: rgba(255, 255, 255, 0.16);
+    --ds-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --ds-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    --ds-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --ds-shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 10px -2px rgba(0, 0, 0, 0.4);
+    --ds-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 24px -4px rgba(0, 0, 0, 0.55);
     --ds-accent: #3b82f6;
     --ds-accent-hover: #60a5fa;
     --ds-accent-fg: #ffffff;
     --ds-accent-soft: #172554;
-    --ds-success: #22c55e;
+    --ds-success: #15803d;
     --ds-success-soft: #052e16;
     --ds-warning: #f59e0b;
     --ds-warning-soft: #422006;

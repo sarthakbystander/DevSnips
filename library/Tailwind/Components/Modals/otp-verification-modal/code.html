@@ -6,7 +6,7 @@
   
   <!-- Modal Container -->
   <div class="fixed inset-0 flex items-center justify-center p-4">
-    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-all" role="dialog" aria-modal="true" aria-labelledby="otp-modal-title">
+    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="dialog" aria-modal="true" aria-labelledby="otp-modal-title">
       
       <!-- Header -->
       <div class="p-6 pb-0 text-center">
@@ -23,22 +23,22 @@
       <form class="p-6" data-bind="2">
         <!-- OTP Inputs -->
         <div class="flex justify-center gap-3 mb-6">
-          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all" autofocus>
-          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
-          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
-          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" autofocus>
+          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none">
+          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none">
+          <input type="text" maxlength="1" class="w-14 h-16 text-center text-2xl font-bold border-2 border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none">
         </div>
         
         <!-- Timer -->
         <div class="text-center mb-6">
           <p class="text-sm text-gray-500 dark:text-gray-400">
             Didn't receive the code? 
-            <button type="button" class="text-teal-600 dark:text-teal-400 font-medium hover:underline disabled:opacity-50 disabled:cursor-not-allowed" disabled id="resend-btn">Resend in 30s</button>
+            <button type="button" class="text-teal-600 dark:text-teal-400 font-medium hover:underline disabled:opacity-50 disabled:cursor-not-allowed enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" disabled id="resend-btn">Resend in 30s</button>
           </p>
         </div>
         
         <!-- Submit -->
-        <button type="submit" class="w-full py-4 bg-gradient-to-r from-teal-500 to-emerald-600 text-white font-semibold rounded-xl hover:from-teal-600 hover:to-emerald-700 transition-all focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 shadow-lg shadow-teal-500/30">Verify OTP</button>
+        <button type="submit" class="w-full py-4 bg-gradient-to-r from-teal-500 to-emerald-600 text-white font-semibold rounded-xl hover:from-teal-600 hover:to-emerald-700 transition-[transform,box-shadow,background-color,border-color,color,opacity] focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 shadow-lg shadow-teal-500/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Verify OTP</button>
       </form>
       
       <!-- Alternative Methods -->
@@ -49,7 +49,7 @@
           <div class="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div>
         </div>
         
-        <button class="w-full flex items-center justify-center gap-3 py-3 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+        <button class="w-full flex items-center justify-center gap-3 py-3 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
           <svg class="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -64,10 +64,10 @@
 </div>
 
 <!-- Demo Trigger Button -->
-<button class="px-6 py-3 bg-gradient-to-r from-teal-500 to-emerald-600 text-white font-medium rounded-xl hover:from-teal-600 hover:to-emerald-700 transition-all focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="otp-modal" data-bind="3">Open OTP Modal</button>
+<button class="px-6 py-3 bg-gradient-to-r from-teal-500 to-emerald-600 text-white font-medium rounded-xl hover:from-teal-600 hover:to-emerald-700 transition-[transform,box-shadow,background-color,border-color,color,opacity] focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="otp-modal" data-bind="3">Open OTP Modal</button>
 <script>
   (function () {
-    const root = document.currentScript.closest('[data-otp-verification-modal]');
+    const root = document.currentScript.closest('[data-otp-verification-modal]') || document.body;
 
     function bind(selector, handler, event) {
       root.querySelectorAll(selector).forEach(function (el) {
