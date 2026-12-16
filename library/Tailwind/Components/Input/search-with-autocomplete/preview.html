@@ -5,65 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Search with Autocomplete | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Search with Autocomplete - Dropdown -->
-    <div class="relative max-w-md">
-      <label class="block text-sm font-medium text-gray-700 mb-1">Search Country</label>
+<body class="bg-gray-50 min-h-screen p-8">
+  <section class="max-w-4xl mx-auto space-y-8">
+    <header class="border-b pb-4">
+      <h1 class="text-3xl font-bold text-gray-900">Input — Search with Autocomplete</h1>
+      <p class="text-gray-600 mt-2">Search inputs with autocomplete dropdown suggestions</p>
+    </header>
+    <div class="space-y-5 max-w-md">
       <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Search Country</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg></div>
+          <input type="text" placeholder="Type to search..." class="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
-        <input type="text" placeholder="Type to search..." class="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        <div class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg">
+          <div class="p-2 hover:bg-gray-50 cursor-pointer flex items-center gap-3"><span class="text-xl">🇺🇸</span><p class="text-sm font-medium">United States</p></div>
+          <div class="p-2 hover:bg-blue-50 cursor-pointer flex items-center gap-3 bg-blue-50"><span class="text-xl">🇬🇧</span><p class="text-sm font-medium">United Kingdom</p></div>
+        </div>
       </div>
-      <div class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg">
-        <div class="p-2 hover:bg-gray-50 cursor-pointer flex items-center gap-3">
-          <span class="text-xl">🇺🇸</span>
-          <div><p class="text-sm font-medium text-gray-900">United States</p><p class="text-xs text-gray-500">North America</p></div>
-        </div>
-        <div class="p-2 hover:bg-blue-50 cursor-pointer flex items-center gap-3 bg-blue-50">
-          <span class="text-xl">🇬🇧</span>
-          <div><p class="text-sm font-medium text-gray-900">United Kingdom</p><p class="text-xs text-gray-500">Europe</p></div>
-        </div>
-        <div class="p-2 hover:bg-gray-50 cursor-pointer flex items-center gap-3">
-          <span class="text-xl">🇩🇪</span>
-          <div><p class="text-sm font-medium text-gray-900">Germany</p><p class="text-xs text-gray-500">Europe</p></div>
+      <div class="p-6 bg-slate-900 rounded-2xl">
+        <label class="block text-sm font-medium text-gray-300 mb-2">Command Palette (Dark)</label>
+        <input type="text" placeholder="Type a command..." class="w-full px-4 py-3 bg-slate-800 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <div class="mt-3 space-y-1">
+          <div class="p-3 bg-slate-800 cursor-pointer rounded-lg"><p class="text-sm text-white">Go to Dashboard</p></div>
+          <div class="p-3 hover:bg-slate-800 cursor-pointer rounded-lg"><p class="text-sm text-white">Create New Project</p></div>
         </div>
       </div>
     </div>
-
-    <!-- Search with Autocomplete - Command Palette -->
-    <div class="mt-6 p-6 bg-slate-900 rounded-2xl max-w-md">
-      <label class="block text-sm font-medium text-gray-300 mb-2">Quick Actions</label>
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-        </div>
-        <input type="text" placeholder="Type a command..." class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400" />
-      </div>
-      <div class="mt-3 space-y-1">
-        <div class="p-3 hover:bg-slate-800 cursor-pointer rounded-lg flex items-center gap-3">
-          <span class="text-gray-400">⌘</span>
-          <div class="flex-1"><p class="text-sm text-white">Go to Dashboard</p><p class="text-xs text-gray-500">Navigate to dashboard</p></div>
-        </div>
-        <div class="p-3 hover:bg-slate-800 cursor-pointer rounded-lg flex items-center gap-3 bg-slate-800">
-          <span class="text-gray-400">⌘</span>
-          <div class="flex-1"><p class="text-sm text-white">Create New Project</p><p class="text-xs text-gray-500">Start a new project</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  </section>
 </body>
 </html>

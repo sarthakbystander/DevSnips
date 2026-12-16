@@ -37,7 +37,7 @@
   .nb p{margin:0} .nb a{color:inherit}
   .nb .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;
     font-weight:700;text-transform:uppercase;letter-spacing:.14em;
-    border:2px solid var(--border);background:var(--surface);color:var(--foreground);padding:6px 12px;
+    border:2px solid var(--border);background:var(--surface);padding:6px 12px;
     border-radius:999px;box-shadow:var(--shadow)}
   .nb .lead{font-size:var(--fs-lead);color:var(--muted);max-width:62ch}
   .nb .muted{color:var(--muted)}
@@ -47,22 +47,20 @@
     font:inherit;font-weight:700;font-size:.98rem;line-height:1;cursor:pointer;
     text-decoration:none;border:3px solid var(--border);border-radius:var(--radius);
     padding:14px 22px;background:var(--primary);color:var(--primary-fg);
-    box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1),background .14s}
+    box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease,background .12s}
+  .nb .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
   .nb .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
   .nb .btn.outline{background:var(--surface);color:var(--foreground)}
   .nb .btn.ghost{background:transparent;border-color:transparent;box-shadow:none}
+  .nb .btn.ghost:hover{box-shadow:var(--shadow);border-color:var(--border);transform:translate(-2px,-2px)}
   .nb .btn.accent{background:var(--accent);color:#0a0a0a}
   .nb .card{background:var(--surface);border:3px solid var(--border);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:24px;transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1)}
-  @media (hover:hover){
-    .nb .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
-    .nb .btn.ghost:hover{box-shadow:var(--shadow);border-color:var(--border);transform:translate(-2px,-2px)}
-    .nb .card.hover:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
-  }
+    box-shadow:var(--shadow);padding:24px;transition:transform .14s ease,box-shadow .14s ease}
+  .nb .card.hover:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
   .nb .badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;
     text-transform:uppercase;letter-spacing:.08em;border:2px solid var(--border);
-    padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--foreground)}
-  .nb :focus-visible{outline:2px solid transparent;box-shadow:var(--ring);border-radius:4px}
+    padding:4px 10px;border-radius:999px;background:var(--surface)}
+  .nb :focus-visible{outline:none;box-shadow:var(--ring);border-radius:4px}
   .nb .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#000;
     padding:10px 16px;border:2px solid var(--border);z-index:50;font-weight:700}
   .nb .skip:focus{left:8px}
@@ -75,9 +73,9 @@
 
   .ha{text-align:center;overflow:hidden}
   .ha h1{margin:18px 0 14px}.ha .lead{margin:0 auto 30px}
-  .ha .word{display:inline-block;min-width:8.5ch;height:1.15em;vertical-align:bottom;color:var(--primary);position:relative;text-align:left}
-  .ha .word .w{position:absolute;inset:0;display:flex;justify-content:flex-start;align-items:center;opacity:0;transform:translateY(.35em);transition:opacity .15s ease,transform .15s ease}
-  .ha .word .w.on{opacity:1;transform:none;transition:opacity .28s cubic-bezier(.22,1,.36,1) .14s,transform .28s cubic-bezier(.22,1,.36,1) .14s}
+  .ha .word{display:inline-block;min-width:5ch;color:var(--primary);position:relative}
+  .ha .word .w{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;opacity:0;transform:translateY(.4em)}
+  .ha .word .w.on{opacity:1;transform:none;transition:opacity .4s,transform .4s}
   .ha .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .ha .blobs{position:absolute;inset:0;z-index:0;opacity:.5}
   .ha .blobs i{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(40px);animation:hafloat 9s ease-in-out infinite}
@@ -94,7 +92,7 @@
     <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="container">
       <span class="eyebrow"><svg class="is" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 2v6M12 16v6M2 12h6M16 12h6M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3'/></svg> Animated</span>
-      <h1 id="ha-title">Build it <span class="word" data-cycle aria-hidden="true"><span class="w on">faster.</span><span class="w">smarter.</span><span class="w">together.</span><span class="w">anywhere.</span></span><span class="visually-hidden">faster., smarter., together., anywhere.</span></h1>
+      <h1 id="ha-title">Build it <span class="word" data-cycle aria-hidden="true"><span class="w">faster.</span><span class="w">smarter.</span><span class="w">together.</span><span class="w">anywhere.</span><span class="w on" aria-hidden="true">faster.</span></span><span class="visually-hidden">faster., smarter., together., anywhere.</span></h1>
       <p class="lead">An animated hero that keeps attention without distracting. Pauses for reduced-motion users.</p>
       <div class="cta"><a class="btn" href="#">Get started</a><a class="btn outline" href="#">Learn more</a></div>
     </div>

@@ -5,45 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Animated Focus Input | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Animated Focus - Scale Up -->
-    <div class="relative">
-      <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-      <input type="email" placeholder="you@example.com" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-300 motion-reduce:transition-none" />
-    </div>
+<body class="bg-gray-50 min-h-screen p-8">
+  
+  <section class="max-w-4xl mx-auto space-y-8">
+    <header class="border-b pb-4">
+      <h1 class="text-3xl font-bold text-gray-900">Input — Animated Focus</h1>
+      <p class="text-gray-600 mt-2">Input fields with animated focus transitions</p>
+    </header>
 
-    <!-- Animated Focus - Border Slide -->
-    <div class="relative mt-6">
-      <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
-      <div class="relative overflow-hidden rounded-xl border-2 border-gray-200 focus-within:border-purple-500 transition-colors duration-300 motion-reduce:transition-none">
-        <input type="text" placeholder="Choose username" class="w-full px-4 py-3 bg-white focus:outline-none" />
+    <div class="space-y-4">
+      <h2 class="text-lg font-semibold text-gray-800">Preview</h2>
+      <div class="p-6 bg-white rounded-xl shadow-sm space-y-6 max-w-md">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+          <input type="email" placeholder="you@example.com" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+          <div class="relative overflow-hidden rounded-xl border-2 border-gray-200 focus-within:border-purple-500 transition-colors duration-300">
+            <input type="text" placeholder="Choose username" class="w-full px-4 py-3 bg-white focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <input type="email" placeholder=" " class="peer w-full px-4 py-4 pt-6 pb-2 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 transition-all duration-300" />
+          <label class="absolute left-4 top-4 text-gray-400 transition-all duration-200 pointer-events-none peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-blue-500 peer-focus:font-medium">Email (floating label)</label>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Website</label>
+          <input type="url" placeholder="https://" class="w-full px-4 py-3 bg-transparent border-b-2 border-gray-300 rounded-none focus:outline-none focus:border-blue-500 focus:ring-0 transition-colors duration-300" />
+        </div>
       </div>
     </div>
 
-    <!-- Animated Focus - Label Float -->
-    <div class="relative mt-6">
-      <input type="email" placeholder=" " class="peer w-full px-4 py-4 pt-6 pb-2 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-300 motion-reduce:transition-none" />
-      <label class="absolute left-4 top-4 text-gray-400 transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-200 pointer-events-none peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-blue-500 peer-focus:font-medium motion-reduce:transition-none">Email (floating label)</label>
+    <div class="mt-8 p-4 bg-orange-50 rounded-lg border border-orange-200">
+      <p class="text-sm text-orange-800"><strong>Animation:</strong> Use transition classes (duration-200, duration-300) to create smooth, refined focus animations.</p>
     </div>
+  </section>
 
-    <!-- Animated Focus - Underline Expand -->
-    <div class="relative mt-6">
-      <label class="block text-sm font-medium text-gray-700 mb-1">Website</label>
-      <input type="url" placeholder="https://" class="w-full px-4 py-3 bg-transparent border-b-2 border-gray-300 rounded-none focus:outline-none focus:border-blue-500 focus:ring-0 transition-colors duration-300 motion-reduce:transition-none" />
-    </div>
-  </div>
 </body>
 </html>

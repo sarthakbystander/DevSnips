@@ -1,75 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog (Tailwind) (Category Blog — Soft UI (Neumorphism)) — Preview</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Blog — Soft UI (Neumorphism) | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #fafafa;
-      color: #09090b;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
-  </style>
-  <script>
-    (function () {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      function sync() {
-        document.documentElement.classList.toggle('dark', mq.matches);
-        if (document.body) {
-          document.body.style.background = mq.matches ? '#0a0a0b' : '#fafafa';
-          document.body.style.color = mq.matches ? '#fafafa' : '#09090b';
-        }
-      }
-      sync();
-      if (mq.addEventListener) mq.addEventListener('change', sync);
-    })();
-  </script>
-</head>
-<body>
-<!--
-Snippet Name: Blog — Soft UI
-Description: Soft-surface article cards with balanced spacing and readable typography.
-Author: DevSnips Contributors
--->
-<style>
-  [data-section="soft-ui"] .ds-motion-card {
-    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @media (hover: hover) {
-    [data-section="soft-ui"] .ds-motion-card:hover {
-      transform: translateY(-2px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-section="soft-ui"] .ds-motion-card { transition: none !important; transform: none !important; }
-  }
+      .f-sans{font-family:'Manrope',sans-serif}.f-mono{font-family:'Manrope',sans-serif}.f-disp{font-family:'Manrope',sans-serif}
+      .neu{background:#e6e7ee;box-shadow:8px 8px 18px #c8c9d0,-8px -8px 18px #ffffff}
+      .neu-sm{background:#e6e7ee;box-shadow:5px 5px 10px #c8c9d0,-5px -5px 10px #ffffff}
+      .neu-in{background:#e6e7ee;box-shadow:inset 5px 5px 10px #c8c9d0,inset -5px -5px 10px #ffffff}
+      .neu-press:active{box-shadow:inset 4px 4px 8px #c8c9d0,inset -4px -4px 8px #ffffff}
 </style>
-<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-[#2f313a]" data-section="soft-ui">
-  <div class="ds-motion-root mx-auto max-w-6xl">
-    <div class="mb-10 max-w-2xl">
-      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#23252c]">From the blog</h2>
-      <p class="mt-3 text-sm sm:text-base text-[#5c6070]">Deep dives into product engineering and interface design.</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6"><article class="flex flex-col justify-between rounded-2xl bg-[#eef0f4] p-6 ds-motion-card shadow-[8px_8px_18px_#d1d4dc,-8px_-8px_18px_#ffffff]"><div><div class="flex items-center justify-between font-mono text-xs text-indigo-600"><span class="font-semibold">Design Systems</span><time class="tabular-nums text-[#5c6070]">2026-10-08</time></div><h3 class="mt-3 text-lg font-bold tracking-tight text-[#23252c]">Why concentric radii matter in dense UIs</h3><p class="mt-2 text-sm leading-relaxed text-[#5c6070]">Matching outer shells and inner trays to eliminate optical corner pinching.</p></div><div class="mt-6 flex items-center justify-between pt-4 text-xs text-[#5c6070]"><span class="font-semibold text-[#23252c]">Marcus Vance</span><span class="font-mono tabular-nums">5 min read</span></div></article><article class="flex flex-col justify-between rounded-2xl bg-[#eef0f4] p-6 ds-motion-card shadow-[8px_8px_18px_#d1d4dc,-8px_-8px_18px_#ffffff]"><div><div class="flex items-center justify-between font-mono text-xs text-indigo-600"><span class="font-semibold">Reliability</span><time class="tabular-nums text-[#5c6070]">2026-09-29</time></div><h3 class="mt-3 text-lg font-bold tracking-tight text-[#23252c]">Anatomy of a 3-second atomic rollback</h3><p class="mt-2 text-sm leading-relaxed text-[#5c6070]">Designing immutable deployment manifests that never leave stale assets behind.</p></div><div class="mt-6 flex items-center justify-between pt-4 text-xs text-[#5c6070]"><span class="font-semibold text-[#23252c]">Priya Subramanian</span><span class="font-mono tabular-nums">6 min read</span></div></article><article class="flex flex-col justify-between rounded-2xl bg-[#eef0f4] p-6 ds-motion-card shadow-[8px_8px_18px_#d1d4dc,-8px_-8px_18px_#ffffff]"><div><div class="flex items-center justify-between font-mono text-xs text-indigo-600"><span class="font-semibold">Engineering</span><time class="tabular-nums text-[#5c6070]">2026-09-18</time></div><h3 class="mt-3 text-lg font-bold tracking-tight text-[#23252c]">Replacing ad-hoc spinners with optimistic UI</h3><p class="mt-2 text-sm leading-relaxed text-[#5c6070]">Practical patterns for instant feedback without hiding real network errors.</p></div><div class="mt-6 flex items-center justify-between pt-4 text-xs text-[#5c6070]"><span class="font-semibold text-[#23252c]">David Kowalski</span><span class="font-mono tabular-nums">4 min read</span></div></article></div>
-  </div>
+</head>
+<body class="min-h-screen bg-[#e6e7ee] text-[#3a3b45] antialiased antialiased">
+
+  <!--
+Snippet Name: Category Blog — Soft UI (Neumorphism)
+Description: Soft UI blog layout: Category blog.
+Author: DevSnips Contributors
+Usage Example: Drop this blog section into any page using Tailwind CSS.
+-->
+<section class="relative w-full py-20 sm:py-28 text-[#3a3b45]" data-section="soft-ui">
+<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1]"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Blog</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Ideas worth your time</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-[#8a8b95]">Essays on building support that respects everyone's time.</p></div><div class="mb-6 flex flex-wrap gap-2"><button type="button" class="neu rounded-2xl px-4 py-2 text-sm font-medium text-[#3a3b45]" aria-selected="true">All</button><button type="button" class="neu-sm rounded-xl px-4 py-2 text-sm font-medium text-[#8a8b95]" aria-selected="false">Engineering</button><button type="button" class="neu-sm rounded-xl px-4 py-2 text-sm font-medium text-[#8a8b95]" aria-selected="false">Design</button><button type="button" class="neu-sm rounded-xl px-4 py-2 text-sm font-medium text-[#8a8b95]" aria-selected="false">Product</button><button type="button" class="neu-sm rounded-xl px-4 py-2 text-sm font-medium text-[#8a8b95]" aria-selected="false">Culture</button></div><div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"><article class="neu rounded-2xl transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1]">Engineering</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1] mb-2 inline-flex">Engineering</span><h3 class="font-semibold leading-snug">How we cut our reply time to under 2 minutes</h3><div class="mt-5 flex items-center gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white font-semibold text-sm h-9 w-9" style="background:linear-gradient(135deg,#f97316,#ef4444)" aria-hidden="true">MC</span><div class="text-xs"><p class="font-medium">Maya Chen</p><p class="text-[#8a8b95]">2026-07-28 · 8 min read</p></div></div></div></article><article class="neu rounded-2xl transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1]">Design</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1] mb-2 inline-flex">Design</span><h3 class="font-semibold leading-snug">Designing a support workspace that feels calm</h3><div class="mt-5 flex items-center gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white font-semibold text-sm h-9 w-9" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)" aria-hidden="true">SR</span><div class="text-xs"><p class="font-medium">Sofia Rossi</p><p class="text-[#8a8b95]">2026-07-21 · 6 min read</p></div></div></div></article><article class="neu rounded-2xl transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1]">Product</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1] mb-2 inline-flex">Product</span><h3 class="font-semibold leading-snug">The hidden cost of context switching</h3><div class="mt-5 flex items-center gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white font-semibold text-sm h-9 w-9" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)" aria-hidden="true">AK</span><div class="text-xs"><p class="font-medium">Aisha Karim</p><p class="text-[#8a8b95]">2026-07-14 · 5 min read</p></div></div></div></article><article class="neu rounded-2xl transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#f59e0b,#eab308)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1]">Operations</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1] mb-2 inline-flex">Operations</span><h3 class="font-semibold leading-snug">Scaling support without scaling headcount</h3><div class="mt-5 flex items-center gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white font-semibold text-sm h-9 w-9" style="background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true">EP</span><div class="text-xs"><p class="font-medium">Ethan Park</p><p class="text-[#8a8b95]">2026-07-07 · 9 min read</p></div></div></div></article><article class="neu rounded-2xl transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#10b981,#22c55e)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1]">Engineering</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1] mb-2 inline-flex">Engineering</span><h3 class="font-semibold leading-snug">Why we rewrote our queue in Rust</h3><div class="mt-5 flex items-center gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white font-semibold text-sm h-9 w-9" style="background:linear-gradient(135deg,#10b981,#22c55e)" aria-hidden="true">DR</span><div class="text-xs"><p class="font-medium">Daniel Reyes</p><p class="text-[#8a8b95]">2026-06-30 · 11 min read</p></div></div></div></article><article class="neu rounded-2xl transition-transform duration-300 hover:-translate-y-0.5 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1]">Customer Stories</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 neu-sm rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6366f1] mb-2 inline-flex">Customer Stories</span><h3 class="font-semibold leading-snug">Onboarding 200 contractors in an afternoon</h3><div class="mt-5 flex items-center gap-3"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white font-semibold text-sm h-9 w-9" style="background:linear-gradient(135deg,#f59e0b,#eab308)" aria-hidden="true">DF</span><div class="text-xs"><p class="font-medium">Dana Fischer</p><p class="text-[#8a8b95]">2026-06-23 · 7 min read</p></div></div></div></article></div>
+</div>
 </section>
 </body>
 </html>

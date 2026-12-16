@@ -5,21 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Striped Table | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
+<body class="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200">
+  
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-gray-900">Talent Pipeline</h1>
+            <p class="text-sm text-gray-500">Recruitment management system</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+            Export
+          </button>
+          <button class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors">
+            Add Candidate
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Filters Bar -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="flex-1 min-w-[200px]">
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input type="text" placeholder="Search candidates..." class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+          </div>
+        </div>
+        <select class="px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option>All Positions</option>
+          <option>Engineering</option>
+          <option>Design</option>
+          <option>Product</option>
+        </select>
+        <select class="px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option>All Status</option>
+          <option>New</option>
+          <option>Reviewing</option>
+          <option>Interview</option>
+          <option>Offer</option>
+        </select>
+        <select class="px-4 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option>All Sources</option>
+          <option>LinkedIn</option>
+          <option>Referral</option>
+          <option>Website</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Total Candidates</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">156</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">In Review</p>
+        <p class="text-2xl font-bold text-indigo-600 mt-1">42</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Interviews</p>
+        <p class="text-2xl font-bold text-amber-600 mt-1">18</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <p class="text-xs text-gray-500 uppercase tracking-wide">Offers Sent</p>
+        <p class="text-2xl font-bold text-emerald-600 mt-1">7</p>
+      </div>
+    </div>
+
+    <!-- Component: Striped Table -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900">Candidate Pipeline</h3>
+          <p class="text-sm text-gray-500">Sorted by match score (highest first)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+            </svg>
+          </button>
+          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
       <table class="w-full min-w-[640px]">
         <thead>
           <tr class="bg-slate-900 text-white">
@@ -184,7 +276,10 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
-  </div>
+
+  </main>
+
 </body>
 </html>

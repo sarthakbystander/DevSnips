@@ -6,7 +6,7 @@
   
   <!-- Modal Container -->
   <div class="fixed inset-0 flex items-center justify-center p-4">
-    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="dialog" aria-modal="true">
+    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-all" role="dialog" aria-modal="true">
       
       <!-- Header with Update Icon -->
       <div class="p-6 pb-4">
@@ -22,7 +22,7 @@
               <p class="text-sm text-gray-500 dark:text-gray-400">Version 3.2.0</p>
             </div>
           </div>
-          <button class="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="2">
+          <button class="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-bind="2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -70,13 +70,13 @@
       
       <!-- Actions -->
       <div class="flex items-center gap-3 p-6 pt-0">
-        <button class="flex-1 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-2 motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="3">
+        <button class="flex-1 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-2" data-bind="3">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
           Remind Me Later
         </button>
-        <button class="flex-1 py-3 text-sm font-medium text-white bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-colors shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="4">
+        <button class="flex-1 py-3 text-sm font-medium text-white bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-colors shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2" data-bind="4">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
@@ -88,10 +88,10 @@
 </div>
 
 <!-- Demo Trigger Button -->
-<button class="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-medium rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-[transform,box-shadow,background-color,border-color,color,opacity] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="update-modal" data-bind="5">Open Update Modal</button>
+<button class="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-medium rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="update-modal" data-bind="5">Open Update Modal</button>
 <script>
   (function () {
-    const root = document.currentScript.closest('[data-update-available-modal]') || document.body;
+    const root = document.currentScript.closest('[data-update-available-modal]');
 
     function bind(selector, handler) {
       root.querySelectorAll(selector).forEach(function (el) {

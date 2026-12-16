@@ -54,8 +54,8 @@ Usage Example: Drop into a pricing section. Drag the slider to recompute the mon
         </div>
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFE600] px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-[5px_5px_0_0_#000] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_0_#000] motion-reduce:transition-none">Start metered plan</a>
-          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-white px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-[5px_5px_0_0_#00C2FF] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_0_#00C2FF] motion-reduce:transition-none">Open cost calculator</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFE600] px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-[5px_5px_0_0_#000] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_0_#000]">Start metered plan</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-white px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-[5px_5px_0_0_#00C2FF] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_0_#00C2FF]">Open cost calculator</a>
         </div>
       </div>
 
@@ -103,7 +103,7 @@ Usage Example: Drop into a pricing section. Drag the slider to recompute the mon
 
   <script>
     (function () {
-      const root = (document.currentScript.closest('[data-usage]') || document.body);
+      const root = document.currentScript.closest('[data-usage]');
       const slider = root.querySelector('[data-slider]');
       const val = root.querySelector('[data-usage-value]');
       const est = root.querySelector('[data-estimate]');

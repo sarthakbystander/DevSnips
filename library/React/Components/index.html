@@ -69,12 +69,6 @@
     <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">React Components</h1>
     <p class="mt-3 max-w-2xl text-base text-neutral-600 dark:text-neutral-400">Reusable UI building blocks — focused, single-purpose interface patterns, TypeScript-first and Tailwind-first, each with a runnable preview.</p>
     <p class="mt-4 text-sm text-neutral-500 dark:text-neutral-400"><span id="fam-count" class="font-semibold text-neutral-900 dark:text-white">—</span> families · <span id="var-count" class="font-semibold text-neutral-900 dark:text-white">—</span> variants</p>
-    <div class="mt-5">
-      <a href="components-showcase.html" class="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:ring-white">
-        Open Live Showcase
-        <span aria-hidden="true">→</span>
-      </a>
-    </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6" aria-label="Component families">
@@ -101,8 +95,9 @@
     var v = fam.variants[0] || {};
     var initial = (fam.name || '').trim().charAt(0).toUpperCase();
     var desc = fam.description || v.description || ('React ' + fam.name + ' component family.');
-    // Link to the live showcase filtered to this family's variants.
-    var href = 'components-showcase.html?category=' + encodeURIComponent(fam.name);
+    // Link to the first variant's preview (each variant folder has preview.html).
+    var firstVar = v;
+    var href = '../../library/' + firstVar.path + 'preview.html';
     var a = document.createElement('a');
     a.href = href;
     a.className = 'group flex flex-col rounded-xl border border-neutral-200 bg-white p-5 transition hover:-translate-y-1 hover:border-sky-400 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-sky-500';
@@ -117,7 +112,7 @@
     return a;
   }
 
-  fetch('../../../snippets-index.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (idx) {
+  fetch('../../snippets-index.json').then(function (r) { return r.json(); }).then(function (idx) {
     var fams = idx.families.filter(function (f) { return f.tech === 'React' && f.type === 'component'; })
       .sort(function (a, b) { return a.name.localeCompare(b.name); });
     var grid = document.getElementById('grid');

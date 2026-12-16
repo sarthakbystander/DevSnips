@@ -28,7 +28,7 @@ Usage Example: Drop into a dark product shell as an agent run visualization. The
           </p>
         </div>
       </div>
-      <button type="button" data-wf-run class="flex items-center gap-2 rounded-lg border border-white/10 bg-white px-4 py-2 font-g text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <button type="button" data-wf-run class="flex items-center gap-2 rounded-lg border border-white/10 bg-white px-4 py-2 font-g text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40">
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8V4z" /></svg>
         <span data-wf-run-label>Run</span>
       </button>
@@ -41,7 +41,7 @@ Usage Example: Drop into a dark product shell as an agent run visualization. The
         <p class="vc-mono text-[11px] text-white/70" data-wf-count>0 / 6</p>
       </div>
       <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-        <div class="wf-progress h-full w-0 rounded-full bg-[#50e3c2] transition-[width] duration-300 ease-out motion-reduce:transition-none" style="box-shadow:0 0 8px #50e3c2" data-wf-progress></div>
+        <div class="wf-progress h-full w-0 rounded-full bg-[#50e3c2] transition-[width] duration-300 ease-out" style="box-shadow:0 0 8px #50e3c2" data-wf-progress></div>
       </div>
     </div>
 
@@ -77,7 +77,7 @@ Usage Example: Drop into a dark product shell as an agent run visualization. The
 
   <script>
     (function () {
-      var root = (document.currentScript.closest('[data-workflow="vc"]') || document.body);
+      var root = document.currentScript.closest('[data-workflow="vc"]');
       if (!root) return;
 
       var STEPS = [

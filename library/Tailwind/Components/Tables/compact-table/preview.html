@@ -5,21 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compact Table | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900">
+  
+  <!-- Header -->
+  <header class="border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/20">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-white">CryptoWatch</h1>
+            <p class="text-xs text-gray-400">Real-time market data</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+            <span class="text-xs font-medium text-emerald-400">Live</span>
+          </div>
+          <button class="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+            </svg>
+          </button>
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="Sarah" class="w-9 h-9 rounded-full object-cover border-2 border-gray-700">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Market Overview -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+        <p class="text-xs text-gray-400 mb-1">Total Market Cap</p>
+        <p class="text-xl font-bold text-white">$2.41T</p>
+        <p class="text-xs text-emerald-400 mt-1">↑ 1.24%</p>
+      </div>
+      <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+        <p class="text-xs text-gray-400 mb-1">24h Volume</p>
+        <p class="text-xl font-bold text-white">$89.2B</p>
+        <p class="text-xs text-emerald-400 mt-1">↑ 12.5%</p>
+      </div>
+      <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+        <p class="text-xs text-gray-400 mb-1">BTC Dominance</p>
+        <p class="text-xl font-bold text-white">55.2%</p>
+        <p class="text-xs text-rose-400 mt-1">↓ 0.3%</p>
+      </div>
+      <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+        <p class="text-xs text-gray-400 mb-1">Active Cryptos</p>
+        <p class="text-xl font-bold text-white">13,842</p>
+        <p class="text-xs text-gray-400 mt-1">↑ 24 new</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex items-center gap-3 mb-6 overflow-x-auto pb-2 -mx-1 px-1">
+      <button class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg whitespace-nowrap shrink-0">All</button>
+      <button class="px-4 py-2 text-gray-400 text-sm font-medium hover:text-white hover:bg-gray-800 rounded-lg transition-colors whitespace-nowrap shrink-0">DeFi</button>
+      <button class="px-4 py-2 text-gray-400 text-sm font-medium hover:text-white hover:bg-gray-800 rounded-lg transition-colors whitespace-nowrap shrink-0">NFT</button>
+      <button class="px-4 py-2 text-gray-400 text-sm font-medium hover:text-white hover:bg-gray-800 rounded-lg transition-colors whitespace-nowrap shrink-0">Layer 1</button>
+      <button class="px-4 py-2 text-gray-400 text-sm font-medium hover:text-white hover:bg-gray-800 rounded-lg transition-colors whitespace-nowrap shrink-0">Metaverse</button>
+    </div>
+
+    <!-- Component: Compact Table -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div class="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-semibold text-gray-900">Top Cryptocurrencies</h3>
+          <span class="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs rounded-full">8</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
+            </svg>
+          </button>
+          <button class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
       <table class="w-full text-sm min-w-[640px]">
         <thead>
           <tr class="bg-gray-900 text-white">
@@ -34,7 +110,7 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">1</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -57,7 +133,7 @@
               </svg>
             </td>
           </tr>
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">2</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -80,7 +156,7 @@
               </svg>
             </td>
           </tr>
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">3</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -103,7 +179,7 @@
               </svg>
             </td>
           </tr>
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">4</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -126,7 +202,7 @@
               </svg>
             </td>
           </tr>
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">5</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -149,7 +225,7 @@
               </svg>
             </td>
           </tr>
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">6</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -172,7 +248,7 @@
               </svg>
             </td>
           </tr>
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">7</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -195,7 +271,7 @@
               </svg>
             </td>
           </tr>
-          <tr class="hover:bg-blue-50 transition-colors cursor-pointer motion-reduce:transition-none">
+          <tr class="hover:bg-blue-50 transition-colors cursor-pointer">
             <td class="px-3 py-2 text-gray-400 font-medium">8</td>
             <td class="px-3 py-2">
               <div class="flex items-center gap-2">
@@ -220,7 +296,10 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
-  </div>
+
+  </main>
+
 </body>
 </html>

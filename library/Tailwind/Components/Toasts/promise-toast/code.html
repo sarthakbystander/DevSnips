@@ -19,7 +19,7 @@ Usage Example: showPromiseToast(saveSettings(), { loading: { title: 'Saving…' 
     <button
       type="button"
       data-demo="success"
-      class="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-[#00C2FF] px-5 py-3 text-sm font-extrabold tracking-tight text-black shadow-[6px_6px_0_0_#000] motion-safe:transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-safe:duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[3px_3px_0_0_#000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 active:translate-x-[6px] active:translate-y-[6px] active:shadow-none motion-reduce:transition-none"
+      class="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-[#00C2FF] px-5 py-3 text-sm font-extrabold tracking-tight text-black shadow-[6px_6px_0_0_#000] motion-safe:transition-all motion-safe:duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[3px_3px_0_0_#000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 active:translate-x-[6px] active:translate-y-[6px] active:shadow-none"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 20h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
       Deploy to production
@@ -27,7 +27,7 @@ Usage Example: showPromiseToast(saveSettings(), { loading: { title: 'Saving…' 
     <button
       type="button"
       data-demo="error"
-      class="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-5 py-3 text-sm font-extrabold tracking-tight text-black shadow-[6px_6px_0_0_#000] motion-safe:transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-safe:duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:bg-[#FFE600] hover:shadow-[3px_3px_0_0_#000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 active:translate-x-[6px] active:translate-y-[6px] active:shadow-none motion-reduce:transition-none"
+      class="inline-flex min-h-[44px] items-center gap-2 border-2 border-black bg-white px-5 py-3 text-sm font-extrabold tracking-tight text-black shadow-[6px_6px_0_0_#000] motion-safe:transition-all motion-safe:duration-150 hover:translate-x-[3px] hover:translate-y-[3px] hover:bg-[#FFE600] hover:shadow-[3px_3px_0_0_#000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 active:translate-x-[6px] active:translate-y-[6px] active:shadow-none"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="round"/></svg>
       Simulate failed deploy
@@ -59,16 +59,16 @@ Usage Example: showPromiseToast(saveSettings(), { loading: { title: 'Saving…' 
 
       function buildToast(copy, state) {
         var toast = document.createElement('div');
-        toast.className = 'pointer-events-auto relative w-full translate-y-3 overflow-hidden border-2 border-black bg-white p-4 opacity-0 shadow-[6px_6px_0_0_#000] motion-safe:transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-safe:duration-200 motion-safe:ease-out';
+        toast.className = 'pointer-events-auto relative w-full translate-y-3 overflow-hidden border-2 border-black bg-white p-4 opacity-0 shadow-[6px_6px_0_0_#000] motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-out';
         toast.setAttribute('role', ROLE[state]);
         toast.innerHTML =
           '<div class="flex items-start gap-3">' +
-            '<span data-chip class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black text-black motion-safe:transition-colors motion-safe:duration-200 ' + CHIP_BG[state] + ' motion-reduce:transition-none">' + ICONS[state] + '</span>' +
+            '<span data-chip class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black text-black motion-safe:transition-colors motion-safe:duration-200 ' + CHIP_BG[state] + '">' + ICONS[state] + '</span>' +
             '<div class="min-w-0 flex-1 pt-0.5">' +
               '<p data-title class="text-sm font-extrabold tracking-tight text-black"></p>' +
               '<p data-desc class="mt-0.5 text-sm leading-snug text-black/60"></p>' +
             '</div>' +
-            '<button type="button" data-close aria-label="Dismiss notification" class="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center text-black/50 motion-safe:transition-colors motion-safe:duration-150 hover:bg-[#FFE600] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black motion-reduce:transition-none enabled:active:scale-[0.97]">' +
+            '<button type="button" data-close aria-label="Dismiss notification" class="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center text-black/50 motion-safe:transition-colors motion-safe:duration-150 hover:bg-[#FFE600] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black">' +
               '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>' +
             '</button>' +
           '</div>' +

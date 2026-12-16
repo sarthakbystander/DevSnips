@@ -4,7 +4,7 @@ This file is the canonical design-token reference for every `Tailwind/Components
 
 ## Shared conventions (ALL styles)
 
-- **3 files per variant folder**: `code.html` (snippet only — no `<!DOCTYPE>`, no `<html>`/`<head>`/`<body>`, no Tailwind CDN), `preview.html` (standalone component/section-only Tailwind CDN wrapper with Light/Dark canvas matching — no outer navbar/description shell), `metadata.json`.
+- **3 files per variant folder**: `code.html` (snippet only — no `<!DOCTYPE>`, no `<html>`/`<head>`/`<body>`, no Tailwind CDN), `preview.html` (full `<!DOCTYPE html>` page + Tailwind CDN `https://cdn.tailwindcss.com` + app-context shell), `metadata.json`.
 - `code.html` header comment (optional, per CONTRIBUTING.md):
   ```html
   <!--
@@ -14,8 +14,8 @@ This file is the canonical design-token reference for every `Tailwind/Components
   Usage Example: <short>
   -->
   ```
-- 2-space indentation. Semantic HTML. Accessibility & motion: `aria-*`, keyboard support, `focus-visible:` rings, `enabled:active:scale-[0.97]` press feedback, and `motion-reduce:transition-none` / `@media (prefers-reduced-motion: reduce)` guards.
-- JS pattern: scope with `(document.currentScript && document.currentScript.closest('[data-<scope>]')) || document.body` so the snippet works safely in both standalone `preview.html` and `srcdoc` showcase iframes.
+- 2-space indentation. Semantic HTML. Accessibility: `aria-*`, keyboard, `focus-visible:ring`.
+- JS pattern: scope with `document.currentScript.closest('[data-<scope>]')` so the snippet works in isolation.
 - `metadata.json` keys: `name, slug, category, subcategory, section, style, description, framework, language, tags, features, responsive, dependencies`. `slug` = `<section>-<style>`.
 
 ## Style 1 — neo-brutalism

@@ -1,92 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact (Tailwind) (Onboarding Contact — Editorial) — Preview</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding Contact — Editorial | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #fafafa;
-      color: #09090b;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
-  </style>
-  <script>
-    (function () {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      function sync() {
-        document.documentElement.classList.toggle('dark', mq.matches);
-        if (document.body) {
-          document.body.style.background = mq.matches ? '#0a0a0b' : '#fafafa';
-          document.body.style.color = mq.matches ? '#fafafa' : '#09090b';
-        }
-      }
-      sync();
-      if (mq.addEventListener) mq.addEventListener('change', sync);
-    })();
-  </script>
+      .f-sans{font-family:'Inter',sans-serif}.f-mono{font-family:'Inter',sans-serif}.f-disp{font-family:'Fraunces',serif}
+</style>
 </head>
-<body>
-<!--
-Snippet Name: Contact — Editorial
-Description: Split-column editorial contact form with clean labels and accessible live status.
+<body class="min-h-screen bg-[#f7f3ec] text-[#1c1917] antialiased antialiased">
+
+  <!--
+Snippet Name: Onboarding Contact — Editorial
+Description: Editorial contact layout: Onboarding steps.
 Author: DevSnips Contributors
+Usage Example: Drop this contact section into any page using Tailwind CSS.
 -->
-<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-neutral-900" data-section="editorial">
-  <div class="mx-auto max-w-5xl border border-neutral-200 bg-white rounded-2xl p-7 sm:p-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-5">
-        <p class="font-mono text-xs uppercase tracking-widest text-neutral-600">Contact</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-serif font-normal tracking-tight text-neutral-900">Let’s talk</h2>
-        <p class="mt-3 text-sm leading-relaxed text-neutral-600">Tell us about your team and what you’re building. We reply within one business day.</p>
-      </div>
-      <form class="lg:col-span-7 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div><label for="c-name-editorial" class="mb-1.5 block text-xs font-medium text-neutral-600">Name</label><input id="c-name-editorial" type="text" required placeholder="Alex Rivera" class="w-full border border-neutral-300 bg-white text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-current"></div>
-          <div><label for="c-email-editorial" class="mb-1.5 block text-xs font-medium text-neutral-600">Email</label><input id="c-email-editorial" type="email" required placeholder="alex@company.com" class="w-full border border-neutral-300 bg-white text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-current"></div>
-        </div>
-        <div><label for="c-msg-editorial" class="mb-1.5 block text-xs font-medium text-neutral-600">Message</label><textarea id="c-msg-editorial" rows="4" required placeholder="How can we help?" class="w-full border border-neutral-300 bg-white text-neutral-900 placeholder:text-neutral-400 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-current"></textarea></div>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p class="text-xs text-neutral-600" data-status aria-live="polite">Direct to our team.</p>
-          <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 px-6 py-2.5 text-sm font-medium transition-[background-color,transform] duration-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none">
-            Send message
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var root = (document.currentScript && document.currentScript.closest('[data-section]')) || document.body;
-      var form = root.querySelector('form');
-      var status = root.querySelector('[data-status]');
-      var btn = root.querySelector('button[type="submit"]');
-      if (!form || !status || !btn) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        btn.textContent = 'Message sent';
-        btn.disabled = true;
-        status.textContent = 'Thanks — an engineer will respond within one business day.';
-      });
-    })();
-  </script>
+<section class="relative w-full py-20 sm:py-28 text-[#1c1917]" data-section="editorial">
+<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-sm border border-[#1c1917]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#78716c]"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Contact</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Let's talk</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-[#78716c]">Reach out and our team will reply within one business day.</p></div><div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"><div class="bg-[#fffdf8] border border-[#1c1917]/10 rounded-sm transition-colors hover:border-[#1c1917]/25 p-6"><div class="mb-3 flex h-10 w-10 items-center justify-center bg-[#f7f3ec] border border-[#1c1917]/10 rounded-sm font-bold">1</div><h3 class="font-semibold">Tell us about your team</h3><p class="mt-1 text-sm text-[#78716c]">Size, stack, and goals</p></div><div class="bg-[#fffdf8] border border-[#1c1917]/10 rounded-sm transition-colors hover:border-[#1c1917]/25 p-6"><div class="mb-3 flex h-10 w-10 items-center justify-center bg-[#f7f3ec] border border-[#1c1917]/10 rounded-sm font-bold">2</div><h3 class="font-semibold">Book a kickoff call</h3><p class="mt-1 text-sm text-[#78716c]">30 minutes with a solutions engineer</p></div><div class="bg-[#fffdf8] border border-[#1c1917]/10 rounded-sm transition-colors hover:border-[#1c1917]/25 p-6"><div class="mb-3 flex h-10 w-10 items-center justify-center bg-[#f7f3ec] border border-[#1c1917]/10 rounded-sm font-bold">3</div><h3 class="font-semibold">Start your trial</h3><p class="mt-1 text-sm text-[#78716c]">14 days, full access, no card</p></div><div class="bg-[#f7f3ec] border border-[#1c1917]/10 rounded-sm p-6 text-center"><h3 class="f-disp text-lg font-bold">Ready to begin?</h3><p class="mt-1 text-sm text-[#78716c]">We onboard teams in under a week.</p><a href="#" class="mt-4 inline-flex items-center gap-2 bg-[#1c1917] text-[#f7f3ec] rounded-sm font-medium hover:bg-[#2a2522]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Get started</a></div></div>
+</div>
 </section>
 </body>
 </html>

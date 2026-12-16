@@ -1,114 +1,20 @@
 <!--
-Snippet Name: Newsletter — Futuristic
-Description: Concentric dark newsletter tray with recessed email input and live confirmation state.
+Snippet Name: Bold Newsletter CTA — Futuristic
+Description: Futuristic newsletter layout: Bold newsletter cta.
 Author: DevSnips Contributors
+Usage Example: Drop this snippet into any Tailwind CSS page.
 -->
 <style>
-  :root {
-    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --ds-fast: 250ms;
-    --ds-slow: 400ms;
-  }
-  @keyframes ds-ui-scan {
-    0% { transform: translateY(-100%); opacity: 0; }
-    20% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { transform: translateY(460%); opacity: 0; }
-  }
-  @keyframes ds-ui-reveal {
-    from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); }
-    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-  }
-  @keyframes ds-shimmer-sweep {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-  [data-section="futuristic"] .ds-motion-root {
-    position: relative;
-    overflow: hidden;
-    animation: ds-ui-reveal var(--ds-slow) var(--ds-ease) both;
-  }
-  [data-section="futuristic"] .ds-scan-beam {
-    pointer-events: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 72px;
-    background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.08) 60%, rgba(34, 211, 238, 0.42) 98%, transparent);
-    animation: ds-ui-scan 2.2s var(--ds-ease) 100ms 1 both;
-  }
-  [data-section="futuristic"] .ds-reticle-card {
-    position: relative;
-    transition: transform var(--ds-fast) var(--ds-ease), border-color var(--ds-fast) var(--ds-ease);
-  }
-  @media (hover: hover) {
-    [data-section="futuristic"] .ds-reticle-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(34, 211, 238, 0.38);
-    }
-  }
-  [data-section="futuristic"] .ds-shimmer-text {
-    background: linear-gradient(90deg, rgba(103,232,249,0.75) 0%, #ffffff 50%, rgba(103,232,249,0.75) 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: ds-shimmer-sweep 3.2s linear infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-section="futuristic"] .ds-motion-root,
-    [data-section="futuristic"] .ds-scan-beam,
-    [data-section="futuristic"] .ds-shimmer-text {
-      animation: none !important;
-      filter: none !important;
-      transform: none !important;
-    }
-    [data-section="futuristic"] .ds-scan-beam { display: none; }
-    [data-section="futuristic"] .ds-shimmer-text { color: #67e8f9; background: none; }
-  }
+  /* DevSnips style-helper classes (self-contained snippet) */
+  
+      .f-sans{font-family:'Space Grotesk',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Space Grotesk',sans-serif}
+      .ft-grid{background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 100%)}
+      .ft-glow{box-shadow:0 0 0 1px rgba(34,211,238,.2),0 0 30px -8px rgba(34,211,238,.4)}
+
 </style>
-<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="futuristic">
-  <div class="mx-auto max-w-4xl">
-    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] ds-motion-root p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-      <div class="ds-scan-beam" aria-hidden="true"></div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-xl border border-white/[0.08] bg-[#141418] ds-reticle-card p-7 sm:p-10">
-        <div class="lg:col-span-6">
-          <p class="font-mono text-xs uppercase tracking-widest text-cyan-300 ds-shimmer-text">Changelog Dispatch</p>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white">One engineering note a month.</h2>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-400">Architecture writeups, release highlights, and zero marketing noise.</p>
-        </div>
-        <div class="lg:col-span-6">
-          <form class="flex flex-col sm:flex-row gap-2.5" novalidate>
-            <label for="nl-futuristic" class="sr-only">Email address</label>
-            <input id="nl-futuristic" type="email" required placeholder="you@company.com" class="w-full flex-1 rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-white/30">
-            <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition-[background-color,transform] duration-200 hover:bg-zinc-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none">
-              Subscribe
-            </button>
-          </form>
-          <p class="mt-2.5 text-xs text-zinc-400" data-status aria-live="polite">Unsubscribe anytime in one click.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var root = (document.currentScript && document.currentScript.closest('[data-section]')) || document.body;
-      var form = root.querySelector('form');
-      var msg = root.querySelector('[data-status]');
-      var btn = root.querySelector('button[type="submit"]');
-      if (!form || !msg || !btn) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var input = form.querySelector('input[type="email"]');
-        if (!input || !input.value.trim()) {
-          msg.textContent = 'Please enter a valid work email.';
-          return;
-        }
-        btn.textContent = 'Subscribed';
-        btn.disabled = true;
-        msg.textContent = 'Confirmed — check your inbox for the latest issue.';
-      });
-    })();
-  </script>
+
+<section class="relative w-full py-20 sm:py-28 text-white" data-section="futuristic">
+<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Newsletter</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Stay in the loop</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-cyan-100/50">Monthly product updates and ideas. No spam, unsubscribe anytime.</p></div><div class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow p-8 sm:p-10 text-center" style="background:linear-gradient(135deg,#22d3ee22,transparent)"><div class="mb-4 flex justify-center"><span class="bg-[#0b1220]/60 border border-cyan-400/15 rounded-xl flex h-14 w-14 items-center justify-center"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span></div><h3 class="f-disp text-2xl sm:text-3xl font-bold">SUBSCRIBE</h3><p class="mt-3 text-sm text-cyan-100/50">One email a month. Pure signal.</p><div class="mt-6"><form class="flex flex-col sm:flex-row gap-2 max-w-2xl mx-auto w-full"><label for="nl-email" class="sr-only">Email address</label><input id="nl-email" type="email" placeholder="you@email.com" class="w-full rounded-xl border border-cyan-400/20 bg-[#0b1220]/60 px-4 py-3 text-white placeholder:text-cyan-100/40 focus:outline-none focus:ring-2 focus:ring-cyan-400/40 flex-1" aria-label="Email"><button type="submit" class="bg-cyan-400 text-[#070b14] rounded-xl font-bold hover:bg-cyan-300 shadow-[0_0_24px_-6px_rgba(34,211,238,.7)] justify-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Subscribe</button></form></div></div>
+</div>
 </section>

@@ -1,35 +1,48 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SaaS (Tailwind) (Product Screenshot Showcase — Sharp Glassmorphism) — Preview</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Screenshot Showcase — Sharp Glassmorphism | DevSnips | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fafafa;
-      -webkit-font-smoothing: antialiased;
+    body { font-family: 'Sora', sans-serif; }
+    .font-sora { font-family: 'Sora', sans-serif; }
+    .sg-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .sg-dot { display: inline-block; height: 6px; width: 6px; border-radius: 9999px; background: #6ee7ff; box-shadow: 0 0 8px #6ee7ff; }
+    .sg-glow { box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 4px 20px -4px rgba(168,85,247,0.5); }
+    ::selection { background: rgba(168,85,247,0.4); color: #fff; }
+    .sg-mesh {
+      background: radial-gradient(at 18% 18%, rgba(236,72,153,0.55) 0px, transparent 50%), radial-gradient(at 82% 12%, rgba(99,102,241,0.55) 0px, transparent 50%), radial-gradient(at 75% 78%, rgba(34,211,238,0.45) 0px, transparent 50%), radial-gradient(at 22% 82%, rgba(168,85,247,0.5) 0px, transparent 50%), #0b0a1f;
+      background-size: 180% 180%; animation: sg-pan 18s ease-in-out infinite alternate;
     }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
+    @keyframes sg-pan { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
   </style>
 </head>
-<body>
+<body class="sg-mesh relative min-h-screen overflow-hidden text-white antialiased">
+
+  <header class="relative z-30">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 backdrop-blur-md">
+          <span class="font-sora text-sm font-bold">F</span>
+        </div>
+        <span class="font-sora text-[15px] font-semibold tracking-tight">Flowbase</span>
+        <span class="sg-mono ml-1 rounded-md border border-white/15 bg-white/10 px-1.5 py-0.5 text-[10px] text-white/70">SAAS</span>
+      </div>
+      <nav class="flex items-center gap-1">
+        <a href="#" class="sg-mono hidden rounded-md px-3 py-1.5 text-[12px] text-white/60 transition-colors hover:bg-white/10 hover:text-white sm:block">Product</a>
+        <a href="#" class="sg-mono hidden rounded-md px-3 py-1.5 text-[12px] text-white/60 transition-colors hover:bg-white/10 hover:text-white sm:block">Pricing</a>
+        <a href="#" class="sg-mono hidden rounded-md px-3 py-1.5 text-[12px] text-white/60 transition-colors hover:bg-white/10 hover:text-white sm:block">Docs</a>
+        <button type="button" class="sg-mono ml-1 rounded-md border border-white/20 bg-white/15 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/25">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10">
 <!--
 Snippet Name: Product Screenshot Showcase — Sharp Glassmorphism
 Description: Frosted-glass tabbed screenshot gallery that swaps the large preview live.
@@ -140,7 +153,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
       <!-- Thumbnail tabs -->
       <div class="flex gap-3 overflow-x-auto lg:flex-col" role="tablist" aria-label="Screenshots">
         <button type="button" data-tab="1" aria-pressed="true" role="tab"
-          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full motion-reduce:transition-none enabled:active:scale-[0.97]">
+          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full">
           <span class="mb-2 block h-14 w-24 overflow-hidden rounded-lg border border-white/15 bg-white/5 lg:w-full">
             <span class="block h-2.5 bg-[#6ee7ff]/40"></span>
             <span class="block h-2 m-1.5 w-2/3 bg-white/20"></span>
@@ -150,7 +163,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
           <p class="sg-mono text-[11px] text-white/50">Triage view</p>
         </button>
         <button type="button" data-tab="2" aria-pressed="false" role="tab"
-          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full motion-reduce:transition-none enabled:active:scale-[0.97]">
+          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full">
           <span class="mb-2 block h-14 w-24 overflow-hidden rounded-lg border border-white/15 bg-white/5 lg:w-full">
             <span class="flex h-full items-end gap-0.5 p-1">
               <span class="w-full rounded-t bg-gradient-to-t from-fuchsia-500/40 to-cyan-300/40" style="height:50%"></span>
@@ -162,7 +175,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
           <p class="sg-mono text-[11px] text-white/50">Live charts</p>
         </button>
         <button type="button" data-tab="3" aria-pressed="false" role="tab"
-          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full motion-reduce:transition-none enabled:active:scale-[0.97]">
+          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full">
           <span class="mb-2 block h-14 w-24 overflow-hidden rounded-lg border border-white/15 bg-white/5 lg:w-full">
             <span class="m-1.5 block h-2 w-2/3 rounded bg-white/20"></span>
             <span class="block h-px w-4 bg-white/30" style="margin-left:1.5rem"></span>
@@ -177,7 +190,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
 
   <script>
     (function () {
-      const root = (document.currentScript.closest('[data-showcase]') || document.body);
+      const root = document.currentScript.closest('[data-showcase]');
       const tabs = root.querySelectorAll('[data-tab]');
       const shots = root.querySelectorAll('[data-shot]');
       const capTitle = root.querySelector('[data-cap-title]');
@@ -206,5 +219,6 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
     })();
   </script>
 </section>
+  </main>
 </body>
 </html>

@@ -2,14 +2,14 @@
 <div id="warning-modal" class="fixed inset-0 z-50 hidden">
   <!-- Backdrop -->
   <div data-warning-modal>
-<div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity motion-reduce:transition-none" data-bind="1"></div>
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity" data-bind="1"></div>
   
   <!-- Modal Container -->
   <div class="fixed inset-0 flex items-center justify-center p-4">
-    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="alertdialog" aria-modal="true" aria-labelledby="warning-modal-title">
+    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-all" role="alertdialog" aria-modal="true" aria-labelledby="warning-modal-title">
       
       <!-- Close Button -->
-      <button class="absolute top-4 right-4 p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="2">
+      <button class="absolute top-4 right-4 p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500" data-bind="2">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
         </svg>
@@ -38,7 +38,7 @@
       
       <!-- Options -->
       <div class="mx-6 mb-6 space-y-3">
-        <button class="w-full flex items-center gap-3 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="3">
+        <button class="w-full flex items-center gap-3 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors" data-bind="3">
           <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900/50 rounded-lg flex items-center justify-center">
             <svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
@@ -53,7 +53,7 @@
           </svg>
         </button>
         
-        <button class="w-full flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="4">
+        <button class="w-full flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" data-bind="4">
           <div class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
             <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
@@ -68,17 +68,17 @@
       
       <!-- Dismiss -->
       <div class="p-6 pt-0 text-center">
-        <button class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 underline transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="5">Remind me later</button>
+        <button class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 underline transition-colors" data-bind="5">Remind me later</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Demo Trigger Button -->
-<button class="px-6 py-3 bg-amber-500 text-white font-medium rounded-xl hover:bg-amber-600 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="warning-modal" data-bind="6">Open Warning Modal</button>
+<button class="px-6 py-3 bg-amber-500 text-white font-medium rounded-xl hover:bg-amber-600 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="warning-modal" data-bind="6">Open Warning Modal</button>
 <script>
   (function () {
-    const root = document.currentScript.closest('[data-warning-modal]') || document.body;
+    const root = document.currentScript.closest('[data-warning-modal]');
 
     function bind(selector, handler) {
       root.querySelectorAll(selector).forEach(function (el) {

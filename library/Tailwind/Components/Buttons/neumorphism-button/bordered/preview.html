@@ -5,46 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neumorphism Bordered Button | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .neu-bordered {
+      background: linear-gradient(145deg, #f0f4f8, #d1d9e6);
+      box-shadow: 6px 6px 12px #b8bec5, -6px -6px 12px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .neu-bordered:hover {
+      box-shadow: 3px 3px 6px #b8bec5, -3px -3px 6px #ffffff;
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Neumorphism Bordered Button Styles -->
-    <style>
-      .neu-bordered {
-        background: linear-gradient(145deg, #f0f4f8, #d1d9e6);
-        box-shadow: 6px 6px 12px #b8bec5, -6px -6px 12px #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.5);
-      }
-      .neu-bordered:hover {
-        box-shadow: 3px 3px 6px #b8bec5, -3px -3px 6px #ffffff;
-      }
-    </style>
+<body class="bg-gray-200 min-h-screen p-8">
+  
+  <!-- Component: Button / Neumorphism / Bordered -->
+  
+  <section class="max-w-4xl mx-auto space-y-8">
+    <header class="border-b pb-4">
+      <h1 class="text-3xl font-bold text-gray-800">Button — Neumorphism — Bordered</h1>
+      <p class="text-gray-600 mt-2">Bordered neumorphism buttons</p>
+    </header>
 
-    <!-- Neumorphism Bordered Button - Blue -->
-    <button class="px-8 py-3 neu-bordered text-blue-600 font-semibold rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]">
-      Bordered Blue
-    </button>
+    <!-- Preview -->
+    <div class="space-y-4">
+      <h2 class="text-lg font-semibold text-gray-800">Preview</h2>
+      <div class="flex flex-wrap gap-6 p-6 rounded-2xl">
+        <button class="px-8 py-3 neu-bordered text-blue-600 font-semibold rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all">
+          Bordered Blue
+        </button>
+        <button class="px-8 py-3 neu-bordered text-purple-600 font-semibold rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all">
+          Bordered Purple
+        </button>
+        <button class="px-8 py-3 neu-bordered text-gray-600 font-semibold rounded-full focus:outline-none focus:ring-2 focus:ring-gray-400 transition-all">
+          Bordered Pill
+        </button>
+      </div>
+    </div>
 
-    <!-- Neumorphism Bordered Button - Purple -->
-    <button class="px-8 py-3 neu-bordered text-purple-600 font-semibold rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]">
-      Bordered Purple
-    </button>
+  </section>
 
-    <!-- Neumorphism Bordered Button - Pill -->
-    <button class="px-8 py-3 neu-bordered text-gray-600 font-semibold rounded-full focus:outline-none focus:ring-2 focus:ring-gray-400 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97]">
-      Bordered Pill
-    </button>
-  </div>
 </body>
 </html>

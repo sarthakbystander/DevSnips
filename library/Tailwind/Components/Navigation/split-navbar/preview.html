@@ -5,91 +5,161 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Split Navbar | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <nav class="bg-slate-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <!-- Left: Logo -->
-          <div class="flex-shrink-0">
-            <a href="#" class="flex items-center gap-2">
-              <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+<body class="bg-slate-950 min-h-screen flex flex-col">
+  
+  <!-- Component: Split Navbar -->
+  
+  <nav class="bg-slate-900">
+    <div data-split-navbar class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Left: Logo -->
+        <div class="flex-shrink-0">
+          <a href="#" class="flex items-center gap-2">
+            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+            <span class="text-white text-xl font-bold">Lumina</span>
+          </a>
+        </div>
+
+        <!-- Center: Main Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="#" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-colors font-medium">Dashboard</a>
+          <a href="#" class="px-4 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Analytics</a>
+          <a href="#" class="px-4 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Reports</a>
+          
+          <!-- Dropdown -->
+          <div class="relative group">
+            <button class="flex items-center gap-1 px-4 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
+              More
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
-              <span class="text-white text-xl font-bold">Lumina</span>
-            </a>
-          </div>
-
-          <!-- Center: Main Navigation -->
-          <div class="hidden md:flex items-center space-x-1">
-            <a href="#" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-colors font-medium motion-reduce:transition-none">Dashboard</a>
-            <a href="#" class="px-4 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors motion-reduce:transition-none">Analytics</a>
-            <a href="#" class="px-4 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors motion-reduce:transition-none">Reports</a>
-
-            <!-- Dropdown -->
-            <div class="relative group">
-              <button class="flex items-center gap-1 px-4 py-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-                More
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </button>
-              <div class="absolute left-0 mt-2 w-48 bg-slate-800 rounded-xl shadow-xl border border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-[transform,box-shadow,background-color,border-color,color,opacity] transform origin-top-left motion-reduce:transition-none">
-                <div class="p-2">
-                  <a href="#" class="block px-4 py-2 text-white/80 hover:text-white hover:bg-slate-700 rounded-lg transition-colors motion-reduce:transition-none">Settings</a>
-                  <a href="#" class="block px-4 py-2 text-white/80 hover:text-white hover:bg-slate-700 rounded-lg transition-colors motion-reduce:transition-none">Integrations</a>
-                  <a href="#" class="block px-4 py-2 text-white/80 hover:text-white hover:bg-slate-700 rounded-lg transition-colors motion-reduce:transition-none">Support</a>
-                </div>
+            </button>
+            <div class="absolute left-0 mt-2 w-48 bg-slate-800 rounded-xl shadow-xl border border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform origin-top-left">
+              <div class="p-2">
+                <a href="#" class="block px-4 py-2 text-white/80 hover:text-white hover:bg-slate-700 rounded-lg transition-colors">Settings</a>
+                <a href="#" class="block px-4 py-2 text-white/80 hover:text-white hover:bg-slate-700 rounded-lg transition-colors">Integrations</a>
+                <a href="#" class="block px-4 py-2 text-white/80 hover:text-white hover:bg-slate-700 rounded-lg transition-colors">Support</a>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Right: Actions -->
-          <div class="hidden md:flex items-center gap-3">
-            <button class="p-2 text-white/70 hover:text-white transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-              </svg>
-            </button>
-            <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center">
-              <span class="text-white text-sm font-medium">JD</span>
-            </div>
+        <!-- Right: Actions -->
+        <div class="hidden md:flex items-center gap-3">
+          <button class="p-2 text-white/70 hover:text-white transition-colors" aria-label="Notifications">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+          </button>
+          <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center">
+            <span class="text-white text-sm font-medium">JD</span>
           </div>
+        </div>
 
-          <!-- Mobile Menu Button -->
-          <div class="md:hidden">
-            <button class="text-white/80 hover:text-white p-2 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-              </svg>
-            </button>
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button class="text-white/80 hover:text-white p-2" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-menu" data-bind="1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    <script>
+      (function () {
+        const root = document.currentScript.closest('[data-split-navbar]');
+
+        function bind(selector, handler) {
+          root.querySelectorAll(selector).forEach(function (el) {
+            el.addEventListener('click', handler);
+          });
+      }
+
+        bind('[data-bind="1"]', function (event) { document.getElementById('mobile-menu').classList.toggle('hidden') });
+        const menus = [
+          { id: 'mobile-menu', close: function () { document.getElementById('mobile-menu').classList.toggle('hidden') } },
+        ];
+        const observer = new MutationObserver(function () {
+          root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
+            const menu = document.getElementById(trigger.getAttribute('aria-controls'));
+            if (menu) {
+              trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
+            }
+          });
+        });
+        menus.forEach(function (m) {
+          const menu = document.getElementById(m.id);
+          if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape') return;
+          menus.forEach(function (m) {
+            const menu = document.getElementById(m.id);
+            if (menu && !menu.classList.contains('hidden')) {
+              m.close();
+              const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
+              if (trigger) trigger.focus();
+            }
+          });
+        });
+      })();
+    </script>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden hidden border-t border-slate-800" id="mobile-menu">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#" class="block px-4 py-2 text-white bg-white/10 rounded-lg">Dashboard</a>
+        <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Analytics</a>
+        <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Reports</a>
+        <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Settings</a>
+        <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Integrations</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Demo Content - Dashboard -->
+  <main class="flex-1 p-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-8">
+        <h1 class="text-2xl font-bold text-white">Welcome back, John</h1>
+        <p class="text-slate-400 mt-1">Here's what's happening with your projects</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-400 text-sm font-medium">Total Revenue</span>
+            <span class="text-emerald-400 text-xs font-medium bg-emerald-400/10 px-2 py-1 rounded-full">+12.5%</span>
           </div>
+          <p class="text-3xl font-bold text-white">$124,563</p>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-400 text-sm font-medium">Active Users</span>
+            <span class="text-cyan-400 text-xs font-medium bg-cyan-400/10 px-2 py-1 rounded-full">+8.2%</span>
+          </div>
+          <p class="text-3xl font-bold text-white">12,847</p>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-400 text-sm font-medium">Conversion Rate</span>
+            <span class="text-purple-400 text-xs font-medium bg-purple-400/10 px-2 py-1 rounded-full">+3.1%</span>
+          </div>
+          <p class="text-3xl font-bold text-white">24.8%</p>
         </div>
       </div>
 
-      <!-- Mobile Menu -->
-      <div class="md:hidden hidden border-t border-slate-800" id="mobile-menu">
-        <div class="px-4 py-4 space-y-2">
-          <a href="#" class="block px-4 py-2 text-white bg-white/10 rounded-lg">Dashboard</a>
-          <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Analytics</a>
-          <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Reports</a>
-          <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Settings</a>
-          <a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Integrations</a>
-        </div>
+      <!-- Chart Placeholder -->
+      <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 h-64 flex items-center justify-center">
+        <p class="text-slate-500">Analytics Chart Placeholder</p>
       </div>
-    </nav>
-  </div>
+    </div>
+  </main>
+
 </body>
 </html>

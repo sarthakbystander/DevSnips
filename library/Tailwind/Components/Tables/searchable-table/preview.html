@@ -5,20 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Searchable Table | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-stone-100">
+  
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-rose-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg shadow-rose-200">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-gray-900">DevBlog</h1>
+            <p class="text-sm text-gray-500">Technical content platform</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+          </button>
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="Editor" class="w-9 h-9 rounded-full object-cover">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <p class="text-sm text-gray-500">Total Articles</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">1,284</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <p class="text-sm text-gray-500">Total Views</p>
+        <p class="text-2xl font-bold text-rose-600 mt-1">2.4M</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <p class="text-sm text-gray-500">Authors</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">48</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <p class="text-sm text-gray-500">Avg Read Time</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">8 min</p>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900">Article Library</h2>
+        <p class="text-gray-500 mt-1">Search and browse all published content</p>
+      </div>
+      <button class="inline-flex items-center gap-2 px-4 py-2 bg-rose-600 text-white text-sm font-medium rounded-lg hover:bg-rose-700 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        New Article
+      </button>
+    </div>
+
+    <!-- Component: Searchable Table -->
     <div data-searchable-table class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
       <div class="p-4 border-b border-gray-200">
         <div class="relative">
@@ -41,7 +95,7 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100" id="tableBody">
-            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none">
+            <tr class="article-row hover:bg-gray-50 transition-colors">
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
@@ -64,7 +118,7 @@
               <td class="px-5 py-4 text-sm text-gray-600">Mar 10, 2026</td>
               <td class="px-5 py-4 text-sm text-gray-600">12 min</td>
             </tr>
-            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none">
+            <tr class="article-row hover:bg-gray-50 transition-colors">
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
@@ -87,7 +141,7 @@
               <td class="px-5 py-4 text-sm text-gray-600">Mar 8, 2026</td>
               <td class="px-5 py-4 text-sm text-gray-600">8 min</td>
             </tr>
-            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none">
+            <tr class="article-row hover:bg-gray-50 transition-colors">
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
@@ -110,7 +164,7 @@
               <td class="px-5 py-4 text-sm text-gray-600">Mar 5, 2026</td>
               <td class="px-5 py-4 text-sm text-gray-600">15 min</td>
             </tr>
-            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none">
+            <tr class="article-row hover:bg-gray-50 transition-colors">
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
@@ -133,7 +187,7 @@
               <td class="px-5 py-4 text-sm text-gray-600">Mar 3, 2026</td>
               <td class="px-5 py-4 text-sm text-gray-600">10 min</td>
             </tr>
-            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none">
+            <tr class="article-row hover:bg-gray-50 transition-colors">
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
@@ -181,19 +235,21 @@
     </script>
     </div>
 
-    <script>
+  </main>
+
+  <script>
     function filterTable() {
       const input = document.getElementById('searchInput');
       const filter = input.value.toLowerCase();
       const rows = document.querySelectorAll('.article-row');
       let visibleCount = 0;
-
+      
       rows.forEach(row => {
         const title = row.querySelector('.article-title')?.textContent.toLowerCase() || '';
         const excerpt = row.querySelector('.article-excerpt')?.textContent.toLowerCase() || '';
         const author = row.cells[1]?.textContent.toLowerCase() || '';
         const category = row.cells[2]?.textContent.toLowerCase() || '';
-
+        
         if (title.includes(filter) || excerpt.includes(filter) || author.includes(filter) || category.includes(filter)) {
           row.style.display = '';
           visibleCount++;
@@ -201,10 +257,10 @@
           row.style.display = 'none';
         }
       });
-
+      
       document.getElementById('noResults').classList.toggle('hidden', visibleCount > 0);
     }
-    </script>
-  </div>
+  </script>
+
 </body>
 </html>

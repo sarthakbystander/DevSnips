@@ -2,11 +2,11 @@
 <div id="confirmation-modal" class="fixed inset-0 z-50 hidden">
   <!-- Backdrop -->
   <div data-confirmation-modal>
-<div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity motion-reduce:transition-none" data-bind="1"></div>
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity" data-bind="1"></div>
   
   <!-- Modal Container -->
   <div class="fixed inset-0 flex items-center justify-center p-4">
-    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-modal-title" aria-describedby="confirmation-modal-desc">
+    <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-all" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-modal-title" aria-describedby="confirmation-modal-desc">
       
       <!-- Warning Icon -->
       <div class="flex justify-center mt-8">
@@ -25,18 +25,18 @@
       
       <!-- Actions -->
       <div class="flex items-center justify-center gap-3 p-6 pt-0">
-        <button class="px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="2">Cancel</button>
-        <button class="px-6 py-3 text-sm font-medium text-white bg-amber-600 rounded-xl hover:bg-amber-700 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-lg shadow-amber-500/30 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="3">Confirm Action</button>
+        <button class="px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300" data-bind="2">Cancel</button>
+        <button class="px-6 py-3 text-sm font-medium text-white bg-amber-600 rounded-xl hover:bg-amber-700 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-lg shadow-amber-500/30" data-bind="3">Confirm Action</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Demo Trigger Button -->
-<button class="px-6 py-3 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 font-medium rounded-xl hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="confirmation-modal" data-bind="4">Open Confirmation Modal</button>
+<button class="px-6 py-3 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 font-medium rounded-xl hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="confirmation-modal" data-bind="4">Open Confirmation Modal</button>
 <script>
   (function () {
-    const root = document.currentScript.closest('[data-confirmation-modal]') || document.body;
+    const root = document.currentScript.closest('[data-confirmation-modal]');
 
     function bind(selector, handler) {
       root.querySelectorAll(selector).forEach(function (el) {

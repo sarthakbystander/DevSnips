@@ -1,6 +1,6 @@
 # DevSnips MCP
 
-`devsnips-mcp` is the AI MCP: a read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for the DevSnips UI library, plus a free decision-model layer and the DevSnips skill catalog. It runs over stdio, needs no account or key, and keeps working when no model is available. This page covers what it does, how to connect, the tool contracts, decision models, plugins, and the security model.
+`devsnips-mcp` is a lightweight, read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that exposes the DevSnips UI library to AI coding agents over stdio. This page covers what it does, how to connect, the full tool contracts, how it reads data, and its security model.
 
 ```
 AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<file>
@@ -13,9 +13,7 @@ The MCP is a **consumer** of DevSnips, not a second database. It reads the same 
 - Let an AI coding agent find the right component or section inside your editor.
 - Fetch full template source, page by page, into context.
 - Always current inventory — read from the live registry, never hardcoded.
-- Run structured decisions with named plugins through a free local Ollama model (`nimble`), any System One compatible cloud endpoint, or deterministic offline heuristics.
-- Route work to the seven DevSnips skills (`list_skills`) that also run with no AI at all.
-- One optional runtime dependency (the MCP SDK), no database, no embeddings, no web server. The decision layer uses only the Python standard library.
+- One runtime dependency (the MCP SDK), no database, no embeddings, no web server.
 
 ## Install
 
@@ -99,9 +97,6 @@ Every tool returns a JSON string and carries a `registry` provenance block (sour
 | `get_resource` | Metadata, README, template AGENTS.md, and the file manifest for one resource |
 | `get_resource_file` | One allowlisted source/doc file from a resource |
 | `list_facets` | List current technologies, types, categories, families (with counts) |
-| `list_decision_plugins` | List decision plugins (built-in and custom) and the active model engine |
-| `decide` | Run one decision plugin: typed questions to a local/cloud model, or deterministic offline heuristic |
-| `list_skills` | List the seven DevSnips skills with install commands, triggers and categories |
 
 ### search_resources
 
@@ -145,32 +140,7 @@ list_facets(facet?, technology?, includeVariants?)
 - `includeVariants`: for the families facet, list variant ids (capped at 500).
 - Inventory is read from the current registry, never hardcoded — so a technology or type added after this server shipped appears automatically.
 
-
-### list_decision_plugins
-
-```text
-list_decision_plugins()
-```
-
-Returns the registered decision plugins, the question primitives (`choice`, `noul`, `score`), the active engine (`configured`, `base_url`, `model`), the plugin loading config (entry point group `devsnips_mcp.decision_plugins`, directory `DEVSNIPS_MCP_PLUGINS`) and any load errors. Built-ins: `ui-direction`, `skill-router`, `ship-gate`, `component-choice`.
-
-### decide
-
-```text
-decide(plugin, state, context?, useModel?)
-```
-
-Runs one decision plugin over a plain-text brief or release state (max 8,000 characters). With a reachable model the tool posts `{ model, state, questions }` to `{base_url}/v1/systemone`; with no model, `useModel: false`, or `DEVSNIPS_DECISION_BASE_URL=off`, it answers with the plugin's deterministic heuristic and says so in `fallback`. Response shape: `plugin`, `engine` (`systemone` or `heuristic`), `model`, `answers`, `result` (including `summary` and `next_skills`). `component-choice` requires `context.candidates` (max 12).
-
-### list_skills
-
-```text
-list_skills(category?, query?)
-```
-
-Lists the seven skills shipped in `agents/skills/<name>/SKILL.md` with names, categories, summaries, triggers, keywords and install command. Categories: `core`, `design`, `quality`, `workflow`.
-
-See [Decision models: the AI MCP](decision-models.md) for setup, plugin authoring and privacy details.
+- Inventory is read from the current registry, never hardcoded — so a technology or type added after this server shipped appears automatically.
 
 ## Registry integrity
 
@@ -182,8 +152,7 @@ See [Decision models: the AI MCP](decision-models.md) for setup, plugin authorin
 
 ## Security model
 
-- **Read-only library** - no write tools; nothing writes to the registry, library, or filesystem outside the cache directory.
-- **Optional outbound HTTP for decisions** - all library tools stay offline unless you configured a registry provider. Only `decide` (with `useModel` true, the default) contacts the configured decision endpoint, sending just the state string and typed questions. Set `DEVSNIPS_DECISION_BASE_URL=off` or pass `useModel: false` for zero-network operation.
+- **Read-only** — no write tools; nothing writes outside the cache directory.
 - **Dual path gates** — (1) ids and filenames must match strict patterns (no `..`, no backslashes, no absolute paths, no URL-encoded separators, bounded length); (2) the id must exist in the loaded registry and the filename must be a member of that variant's manifest (+ documented doc set). A traversal string can never reach a fetch.
 - **No arbitrary URLs** — tools never accept them; the provider is configured server-side.
 - **Remote hardening** — same-host HTTPS redirects only; HTML error pages are never served as content; empty bodies treated as failures.
@@ -206,11 +175,6 @@ All settings are optional environment variables (no CLI flags — clients inject
 | `DEVSNIPS_MCP_MAX_RESPONSE_BYTES` | `1048576` | per-tool-response cap |
 | `DEVSNIPS_MCP_MAX_CACHE_BYTES` | `209715200` | total cache cap |
 | `DEVSNIPS_MCP_LOG_LEVEL` | `WARNING` | logging level (stderr) |
-| `DEVSNIPS_DECISION_BASE_URL` / `TYPESAFE_BASE_URL` | `http://localhost:11434` | System One endpoint; `off` disables the model path |
-| `DEVSNIPS_DECISION_API_KEY` / `TYPESAFE_API_KEY` | `ollama` for localhost | bearer key for a cloud endpoint |
-| `DEVSNIPS_DECISION_MODEL` / `TYPESAFE_DEFAULT_MODEL` | `nimble` | model name sent to the endpoint |
-| `DEVSNIPS_DECISION_TIMEOUT` | `12` | decision request timeout (seconds) |
-| `DEVSNIPS_MCP_PLUGINS` | - | directory of extra `*.py` decision plugins |
 
 See the package [README](https://github.com/sarthakbystander/DevSnips/tree/main/integrations/mcp) for the full table.
 

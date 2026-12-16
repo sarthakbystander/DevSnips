@@ -5,60 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rich Text Editor | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Rich Text Editor - Full Toolbar -->
-    <div>
-      <label class="block text-sm font-medium text-gray-700 mb-1">Article Content</label>
-      <div class="border border-gray-300 rounded-xl overflow-hidden shadow-sm">
-        <div class="flex flex-wrap items-center gap-1 p-3 bg-gray-50 border-b border-gray-200">
-          <select class="px-3 py-1.5 bg-white border border-gray-200 rounded text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
-            <option>Paragraph</option><option>Heading 1</option><option>Heading 2</option>
-          </select>
-          <div class="w-px h-6 bg-gray-300 mx-1"></div>
-          <button class="p-2 text-gray-700 hover:bg-gray-200 rounded transition-colors font-bold text-sm motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">B</button>
-          <button class="p-2 text-gray-700 hover:bg-gray-200 rounded transition-colors italic text-sm motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">I</button>
-          <button class="p-2 text-gray-700 hover:bg-gray-200 rounded transition-colors underline text-sm motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">U</button>
-          <div class="w-px h-6 bg-gray-300 mx-1"></div>
-          <button class="p-2 text-gray-700 hover:bg-gray-200 rounded transition-colors text-blue-600 text-sm motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">🔗</button>
-          <button class="p-2 text-gray-700 hover:bg-gray-200 rounded transition-colors text-red-500 text-sm motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">📷</button>
-        </div>
-        <div contenteditable="true" class="min-h-[180px] p-4 bg-white focus:outline-none prose prose-sm max-w-none">
-          <p class="text-gray-600">Start typing your content here...</p>
+<body class="bg-gray-50 min-h-screen p-8">
+  <section class="max-w-4xl mx-auto space-y-8">
+    <header class="border-b pb-4">
+      <h1 class="text-3xl font-bold text-gray-900">Input — Rich Text Editor</h1>
+      <p class="text-gray-600 mt-2">Rich text editor components with formatting toolbar</p>
+    </header>
+    <div class="p-6 bg-white rounded-xl shadow-sm space-y-5 max-w-lg">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Article Content</label>
+        <div class="border border-gray-300 rounded-xl overflow-hidden shadow-sm">
+          <div class="flex items-center gap-1 p-3 bg-gray-50 border-b border-gray-200">
+            <button class="p-2 text-gray-700 hover:bg-gray-200 rounded font-bold text-sm">B</button>
+            <button class="p-2 text-gray-700 hover:bg-gray-200 rounded italic text-sm">I</button>
+            <button class="p-2 text-gray-700 hover:bg-gray-200 rounded underline text-sm">U</button>
+          </div>
+          <div contenteditable="true" class="min-h-[120px] p-4 bg-white focus:outline-none">
+            <p class="text-gray-600">Start typing your content here...</p>
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- Rich Text Editor - Comment Style -->
-    <div class="mt-4">
-      <div class="flex gap-3">
-        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold">JD</div>
-        <div class="flex-1">
-          <div class="border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
-            <div contenteditable="true" class="p-3 bg-white focus:outline-none min-h-[60px] text-sm" placeholder="Write a comment..."></div>
-            <div class="flex items-center justify-between px-3 py-2 bg-gray-50 border-t border-gray-200">
-              <div class="flex gap-1">
-                <button class="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-200 rounded transition-colors text-sm motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">B</button>
-                <button class="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-200 rounded transition-colors text-sm italic motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">I</button>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Comment Style</label>
+        <div class="flex gap-3">
+          <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold">JD</div>
+          <div class="flex-1">
+            <div class="border border-gray-200 rounded-xl overflow-hidden">
+              <div contenteditable="true" class="p-3 bg-white focus:outline-none min-h-[60px] text-sm"></div>
+              <div class="flex justify-end px-3 py-2 bg-gray-50 border-t border-gray-200">
+                <button class="px-4 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-lg">Post</button>
               </div>
-              <button class="px-4 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">Post</button>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </body>
 </html>

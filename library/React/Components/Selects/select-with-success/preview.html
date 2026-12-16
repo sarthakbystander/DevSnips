@@ -538,7 +538,7 @@ function useCopy(resetMs) {
 function Showcase() {
   const envs = [{value:"production",label:"Production"},{value:"staging",label:"Staging"},{value:"development",label:"Development"}];
   return (
-    <div className="ds-stack w-full" style={{maxWidth:420}}>
+    <div className="ds-stack" style={{maxWidth:420}}>
       <SelectWithSuccess label="Environment" success="Deploy target verified." options={envs} defaultValue="production" />
       <SelectWithSuccess label="Database" success="Connection pool healthy." options={[{value:"pg",label:"Postgres"},{value:"mysql",label:"MySQL"}]} defaultValue="pg" />
     </div>

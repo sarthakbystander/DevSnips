@@ -108,7 +108,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
       <!-- Thumbnail tabs -->
       <div class="flex gap-3 overflow-x-auto lg:flex-col" role="tablist" aria-label="Screenshots">
         <button type="button" data-tab="1" aria-pressed="true" role="tab"
-          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full motion-reduce:transition-none enabled:active:scale-[0.97]">
+          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full">
           <span class="mb-2 block h-14 w-24 overflow-hidden rounded-lg border border-white/15 bg-white/5 lg:w-full">
             <span class="block h-2.5 bg-[#6ee7ff]/40"></span>
             <span class="block h-2 m-1.5 w-2/3 bg-white/20"></span>
@@ -118,7 +118,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
           <p class="sg-mono text-[11px] text-white/50">Triage view</p>
         </button>
         <button type="button" data-tab="2" aria-pressed="false" role="tab"
-          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full motion-reduce:transition-none enabled:active:scale-[0.97]">
+          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full">
           <span class="mb-2 block h-14 w-24 overflow-hidden rounded-lg border border-white/15 bg-white/5 lg:w-full">
             <span class="flex h-full items-end gap-0.5 p-1">
               <span class="w-full rounded-t bg-gradient-to-t from-fuchsia-500/40 to-cyan-300/40" style="height:50%"></span>
@@ -130,7 +130,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
           <p class="sg-mono text-[11px] text-white/50">Live charts</p>
         </button>
         <button type="button" data-tab="3" aria-pressed="false" role="tab"
-          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full motion-reduce:transition-none enabled:active:scale-[0.97]">
+          class="shot-tab shrink-0 rounded-xl border border-white/20 bg-white/10 p-3 text-left backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:w-full">
           <span class="mb-2 block h-14 w-24 overflow-hidden rounded-lg border border-white/15 bg-white/5 lg:w-full">
             <span class="m-1.5 block h-2 w-2/3 rounded bg-white/20"></span>
             <span class="block h-px w-4 bg-white/30" style="margin-left:1.5rem"></span>
@@ -145,7 +145,7 @@ Usage Example: Drop into a product/gallery section. Click a thumbnail to swap th
 
   <script>
     (function () {
-      const root = (document.currentScript.closest('[data-showcase]') || document.body);
+      const root = document.currentScript.closest('[data-showcase]');
       const tabs = root.querySelectorAll('[data-tab]');
       const shots = root.querySelectorAll('[data-shot]');
       const capTitle = root.querySelector('[data-cap-title]');

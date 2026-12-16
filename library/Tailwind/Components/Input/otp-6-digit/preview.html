@@ -5,56 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OTP 6-Digit Input | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- OTP 6-Digit - Standard -->
-    <div>
-      <label class="block text-sm font-medium text-gray-700 mb-3 text-center">Enter verification code</label>
-      <div class="flex justify-center gap-2 sm:gap-3">
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors motion-reduce:transition-none" />
+<body class="bg-gray-50 min-h-screen p-8">
+  <section class="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
+    <header class="border-b pb-4">
+      <h1 class="text-3xl font-bold text-gray-900">Input — OTP 6-Digit</h1>
+      <p class="text-gray-600 mt-2">One-time password input components</p>
+    </header>
+    <div class="p-6 bg-white rounded-xl shadow-sm space-y-6 max-w-md">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-3 text-center">Enter verification code</label>
+        <div class="flex justify-center gap-2 sm:gap-3">
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-white border-2 border-gray-300 rounded-lg text-center text-xl font-bold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+        </div>
+        <p class="mt-4 text-sm text-gray-500 text-center">Code sent to your email</p>
       </div>
-      <p class="mt-4 text-sm text-gray-500 text-center">Code sent to your email</p>
-    </div>
-
-    <!-- OTP 6-Digit - Dark -->
-    <div class="mt-6 p-6 bg-slate-900 rounded-xl">
-      <label class="block text-sm font-medium text-gray-300 mb-3 text-center">Enter 2FA Code</label>
-      <div class="flex justify-center gap-2 sm:gap-3">
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-colors motion-reduce:transition-none" />
+      <div class="p-4 bg-slate-900 rounded-xl">
+        <label class="block text-sm font-medium text-gray-300 mb-3 text-center">2FA Code (Dark)</label>
+        <div class="flex justify-center gap-2 sm:gap-3">
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20" />
+          <input type="text" maxlength="1" class="w-10 h-12 sm:w-12 sm:h-14 bg-slate-800 border-2 border-slate-600 rounded-lg text-center text-xl font-bold text-white focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20" />
+        </div>
       </div>
     </div>
-
-    <!-- OTP 6-Digit - With Resend -->
-    <div class="mt-6 text-center">
-      <label class="block text-sm font-medium text-gray-700 mb-3">One-Time Password</label>
-      <div class="flex justify-center gap-2 mb-4">
-        <input type="text" maxlength="1" class="w-11 h-13 bg-white border-2 border-gray-200 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-11 h-13 bg-white border-2 border-gray-200 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-11 h-13 bg-white border-2 border-gray-200 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-colors motion-reduce:transition-none" />
-        <input type="text" maxlength="1" class="w-11 h-13 bg-white border-2 border-gray-200 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-colors motion-reduce:transition-none" />
-      </div>
-      <p class="text-sm text-gray-500">Didn't receive the code? <button class="text-blue-600 hover:text-blue-700 font-medium shrink-0 whitespace-nowrap enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">Resend</button></p>
-    </div>
-  </div>
+  </section>
 </body>
 </html>

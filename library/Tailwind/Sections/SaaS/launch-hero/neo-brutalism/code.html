@@ -4,7 +4,7 @@ Description: Brutalist launch hero with a giant headline, live countdown ticker,
 Author: DevSnips Contributors
 Usage Example: Drop at the top of a launch/announcement landing page. The countdown updates itself via an inline scoped script.
 -->
-<section class="relative w-full overflow-hidden py-16 sm:py-24" data-launch="nb">
+<section class="relative w-full overflow-hidden" data-launch="nb">
 
   <!-- Diagonal grid backdrop -->
   <div class="pointer-events-none absolute inset-0 -z-10 nb-grid-bg opacity-[0.06]" aria-hidden="true"></div>
@@ -39,11 +39,11 @@ Usage Example: Drop at the top of a launch/announcement landing page. The countd
 
         <!-- CTAs -->
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-black px-6 py-3.5 font-mono text-[13px] font-bold uppercase text-white shadow-[6px_6px_0_0_#000] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_0_#000] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FF4FA3] motion-reduce:transition-none">
+          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-black px-6 py-3.5 font-mono text-[13px] font-bold uppercase text-white shadow-[6px_6px_0_0_#000] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_0_#000] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FF4FA3]">
             Claim your beta spot
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-white px-6 py-3.5 font-mono text-[13px] font-bold uppercase text-black shadow-[6px_6px_0_0_#00C2FF] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_0_#00C2FF] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#00C2FF] motion-reduce:transition-none">
+          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-white px-6 py-3.5 font-mono text-[13px] font-bold uppercase text-black shadow-[6px_6px_0_0_#00C2FF] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_0_#00C2FF] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#00C2FF]">
             Read the changelog
           </a>
         </div>
@@ -112,7 +112,7 @@ Usage Example: Drop at the top of a launch/announcement landing page. The countd
   <!-- scoped countdown ticker -->
   <script>
     (function () {
-      const root = (document.currentScript.closest('[data-launch]') || document.body);
+      const root = document.currentScript.closest('[data-launch]');
       const target = new Date(Date.now() + 1000 * 60 * 60 * 54); // ~2.25d
       const d = root.querySelector('[data-cd-d]');
       const h = root.querySelector('[data-cd-h]');

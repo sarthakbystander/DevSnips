@@ -20,39 +20,8 @@ AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<fil
 | `get_resource` | Metadata, README, template AGENTS.md and file manifest for one resource |
 | `get_resource_file` | One allowlisted source/doc file from a resource |
 | `list_facets` | Current inventory: technologies, types, categories, families (with counts) |
-| `list_decision_plugins` | Structured decision plugins + active decision engine (free local/cloud) |
-| `decide` | Run a decision plugin: choice/noul/score questions, interpreted verdict, offline fallback |
-| `list_skills` | The DevSnips skill catalog with install commands, triggers and use cases |
 
 Everything is read-only. Nothing writes outside the cache directory.
-
-## The AI MCP: decision models, free local or cloud
-
-The same server also carries a small decision-model layer. It asks typed questions
-(`choice`, `noul`, `score`) through the
-[System One API](https://github.com/typesafe-ai) (`/v1/systemone`) and is free either
-way: run it locally with Ollama or point it at any compatible cloud endpoint. With no
-model reachable, every plugin falls back to a deterministic heuristic and says so.
-
-```bash
-# Free local path (about 100ms per decision)
-ollama pull nimble
-export TYPESAFE_BASE_URL=http://localhost:11434
-export TYPESAFE_API_KEY=ollama
-export TYPESAFE_DEFAULT_MODEL=nimble
-
-# Or any System One compatible cloud endpoint
-export DEVSNIPS_DECISION_BASE_URL=https://your-endpoint
-export DEVSNIPS_DECISION_API_KEY=...
-export DEVSNIPS_DECISION_MODEL=...
-```
-
-Built-in plugins: `ui-direction` (visual direction, density, motion),
-`skill-router` (which DevSnips skill should lead), `ship-gate` (ship / fix first /
-block), and `component-choice` (pick and integrate between candidates). Add your own
-through the `devsnips_mcp.decision_plugins` entry point group or a `*.py` folder in
-`DEVSNIPS_MCP_PLUGINS`. Full guide:
-[docs/mcp/decision-models.md](../../docs/mcp/decision-models.md).
 
 ## Install
 

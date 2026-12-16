@@ -4,11 +4,11 @@ Description: Brutalist Cmd+K command palette overlay with live search, grouped c
 Author: DevSnips Contributors
 Usage Example: Drop into any app shell. Click the trigger (or press Cmd/Ctrl+K) to open the palette.
 -->
-<div class="relative flex min-h-[260px] items-center justify-center p-6" data-cmd="nb">
+<div class="relative" data-cmd="nb">
 
   <!-- Trigger -->
   <button type="button" data-cmd-open
-    class="flex items-center gap-3 border-2 border-black bg-white px-4 py-3 font-archivo text-sm font-extrabold uppercase tracking-tight shadow-[4px_4px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#000] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">
+    class="flex items-center gap-3 border-2 border-black bg-white px-4 py-3 font-archivo text-sm font-extrabold uppercase tracking-tight shadow-[4px_4px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#000] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">
     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v18M3 12h18" /></svg>
     Open command palette
     <span class="ml-2 border-2 border-black bg-[#FFE600] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">⌘K</span>
@@ -31,7 +31,7 @@ Usage Example: Drop into any app shell. Click the trigger (or press Cmd/Ctrl+K) 
           class="w-full bg-transparent font-archivo text-[15px] font-bold placeholder:text-black/40 focus:outline-none"
         />
         <button type="button" data-cmd-close aria-label="Close command palette"
-          class="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">
+          class="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0_0_#000] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
@@ -66,7 +66,7 @@ Usage Example: Drop into any app shell. Click the trigger (or press Cmd/Ctrl+K) 
 
   <script>
     (function () {
-      var root = (document.currentScript.closest('[data-cmd="nb"]') || document.body);
+      var root = document.currentScript.closest('[data-cmd="nb"]');
       if (!root) return;
       var openBtn = root.querySelector('[data-cmd-open]');
       var overlay = root.querySelector('[data-cmd-overlay]');
@@ -118,7 +118,7 @@ Usage Example: Drop into any app shell. Click the trigger (or press Cmd/Ctrl+K) 
             filtered.push(it);
             html +=
               '<li role="option" data-idx="' + idx + '" aria-selected="false" tabindex="-1"' +
-              ' class="cmd-item group flex cursor-pointer items-center gap-3 border-l-4 border-transparent px-4 py-2.5 transition-colors hover:bg-[#FFE600] aria-selected:bg-[#FFE600] aria-selected:border-black motion-reduce:transition-none">' +
+              ' class="cmd-item group flex cursor-pointer items-center gap-3 border-l-4 border-transparent px-4 py-2.5 transition-colors hover:bg-[#FFE600] aria-selected:bg-[#FFE600] aria-selected:border-black">' +
               '<span class="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0_0_#000] group-hover:shadow-none"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="' + it.icon + '"/></svg></span>' +
               '<span class="min-w-0 flex-1"><span class="block font-archivo text-[14px] font-bold leading-tight">' + it.label + '</span><span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-black/50">' + it.hint + '</span></span>' +
               '<span class="border-2 border-black bg-[#00C2FF] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">run</span>' +

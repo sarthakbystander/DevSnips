@@ -37,7 +37,7 @@
   .nb p{margin:0} .nb a{color:inherit}
   .nb .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;
     font-weight:700;text-transform:uppercase;letter-spacing:.14em;
-    border:2px solid var(--border);background:var(--surface);color:var(--foreground);padding:6px 12px;
+    border:2px solid var(--border);background:var(--surface);padding:6px 12px;
     border-radius:999px;box-shadow:var(--shadow)}
   .nb .lead{font-size:var(--fs-lead);color:var(--muted);max-width:62ch}
   .nb .muted{color:var(--muted)}
@@ -47,22 +47,20 @@
     font:inherit;font-weight:700;font-size:.98rem;line-height:1;cursor:pointer;
     text-decoration:none;border:3px solid var(--border);border-radius:var(--radius);
     padding:14px 22px;background:var(--primary);color:var(--primary-fg);
-    box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1),background .14s}
+    box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease,background .12s}
+  .nb .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
   .nb .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
   .nb .btn.outline{background:var(--surface);color:var(--foreground)}
   .nb .btn.ghost{background:transparent;border-color:transparent;box-shadow:none}
+  .nb .btn.ghost:hover{box-shadow:var(--shadow);border-color:var(--border);transform:translate(-2px,-2px)}
   .nb .btn.accent{background:var(--accent);color:#0a0a0a}
   .nb .card{background:var(--surface);border:3px solid var(--border);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:24px;transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1)}
-  @media (hover:hover){
-    .nb .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
-    .nb .btn.ghost:hover{box-shadow:var(--shadow);border-color:var(--border);transform:translate(-2px,-2px)}
-    .nb .card.hover:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
-  }
+    box-shadow:var(--shadow);padding:24px;transition:transform .14s ease,box-shadow .14s ease}
+  .nb .card.hover:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
   .nb .badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;
     text-transform:uppercase;letter-spacing:.08em;border:2px solid var(--border);
-    padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--foreground)}
-  .nb :focus-visible{outline:2px solid transparent;box-shadow:var(--ring);border-radius:4px}
+    padding:4px 10px;border-radius:999px;background:var(--surface)}
+  .nb :focus-visible{outline:none;box-shadow:var(--ring);border-radius:4px}
   .nb .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#000;
     padding:10px 16px;border:2px solid var(--border);z-index:50;font-weight:700}
   .nb .skip:focus{left:8px}
@@ -82,7 +80,7 @@
   .cl .office:nth-child(3) .map{background:linear-gradient(135deg,var(--pink),var(--primary));color:#fff}
   .cl .body{padding:20px;display:flex;flex-direction:column;gap:6px}
   .cl .body h3{font-size:1.1rem}.cl .body p{color:var(--muted);font-size:.88rem}
-  .cl .body .tz{font-size:.78rem;font-weight:700;color:var(--primary)}@media(prefers-color-scheme:dark){.cl .body .tz{color:#818cf8}}
+  .cl .body .tz{font-size:.78rem;font-weight:700;color:var(--primary)}
   @media(min-width:760px){.cl .grid{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:1100px){.cl .grid{grid-template-columns:repeat(3,1fr)}}</style>
 </head>

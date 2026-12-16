@@ -3,102 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Confirmation Modal | DevSnips</title>
+  <title>Confirmation Modal - Preview</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] dark:bg-[#0a0a0b] dark:text-[#fafafa] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Confirmation Modal -->
-    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden">
-      <!-- Backdrop -->
-      <div data-confirmation-modal>
-    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity motion-reduce:transition-none" data-bind="1"></div>
-
-      <!-- Modal Container -->
-      <div class="fixed inset-0 flex items-center justify-center p-4">
-        <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-modal-title" aria-describedby="confirmation-modal-desc">
-
-          <!-- Warning Icon -->
-          <div class="flex justify-center mt-8">
-            <div class="w-16 h-16 bg-amber-100 dark:bg-amber-900/30 rounded-full flex items-center justify-center">
-              <svg class="w-8 h-8 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-              </svg>
-            </div>
+<body data-confirmation-modal class="min-h-screen bg-gradient-to-br from-gray-50 via-amber-50 to-orange-50 flex items-center justify-center p-8">
+  
+  <!-- Confirmation Modal -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity" data-bind="1"></div>
+    
+    <!-- Modal Container -->
+    <div class="fixed inset-0 flex items-center justify-center p-4">
+      <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-all" role="alertdialog" aria-modal="true" aria-labelledby="confirmation-modal-title" aria-describedby="confirmation-modal-desc">
+        
+        <!-- Warning Icon -->
+        <div class="flex justify-center mt-8">
+          <div class="w-16 h-16 bg-amber-100 dark:bg-amber-900/30 rounded-full flex items-center justify-center">
+            <svg class="w-8 h-8 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
           </div>
-
-          <!-- Content -->
-          <div class="p-6 text-center">
-            <h3 id="confirmation-modal-title" class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Are you sure?</h3>
-            <p id="confirmation-modal-desc" class="text-gray-600 dark:text-gray-400 leading-relaxed">This action will affect your account settings and cannot be undone. Please confirm you want to proceed.</p>
-          </div>
-
-          <!-- Actions -->
-          <div class="flex items-center justify-center gap-3 p-6 pt-0">
-            <button class="px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="2">Cancel</button>
-            <button class="px-6 py-3 text-sm font-medium text-white bg-amber-600 rounded-xl hover:bg-amber-700 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-lg shadow-amber-500/30 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="3">Confirm Action</button>
-          </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6 text-center">
+          <h3 id="confirmation-modal-title" class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Are you sure?</h3>
+          <p id="confirmation-modal-desc" class="text-gray-600 dark:text-gray-400 leading-relaxed">This action will affect your account settings and cannot be undone. Please confirm you want to proceed.</p>
+        </div>
+        
+        <!-- Actions -->
+        <div class="flex items-center justify-center gap-3 p-6 pt-0">
+          <button class="px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300" data-bind="2">Cancel</button>
+          <button class="px-6 py-3 text-sm font-medium text-white bg-amber-600 rounded-xl hover:bg-amber-700 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-lg shadow-amber-500/30" data-bind="3">Confirm Action</button>
         </div>
       </div>
     </div>
-
-    <!-- Demo Trigger Button -->
-    <button class="px-6 py-3 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 font-medium rounded-xl hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="confirmation-modal" data-bind="4">Open Confirmation Modal</button>
-    <script>
-      (function () {
-        const root = document.currentScript.closest('[data-confirmation-modal]') || document.body;
-
-        function bind(selector, handler) {
-          root.querySelectorAll(selector).forEach(function (el) {
-            el.addEventListener('click', handler);
-          });
-      }
-
-        bind('[data-bind="1"]', function (event) { closeModal('confirmation-modal') });
-        bind('[data-bind="2"]', function (event) { closeModal('confirmation-modal') });
-        bind('[data-bind="3"]', function (event) { closeModal('confirmation-modal') });
-        bind('[data-bind="4"]', function (event) { openModal('confirmation-modal') });
-        const menus = [
-          { id: 'confirmation-modal', close: function () { closeModal('confirmation-modal') } },
-        ];
-        const observer = new MutationObserver(function () {
-          root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
-            const menu = document.getElementById(trigger.getAttribute('aria-controls'));
-            if (menu) {
-              trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
-            }
-          });
-        });
-        menus.forEach(function (m) {
-          const menu = document.getElementById(m.id);
-          if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
-        });
-        document.addEventListener('keydown', function (event) {
-          if (event.key !== 'Escape') return;
-          menus.forEach(function (m) {
-            const menu = document.getElementById(m.id);
-            if (menu && !menu.classList.contains('hidden')) {
-              m.close();
-              const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
-              if (trigger) trigger.focus();
-            }
-          });
-        });
-      })();
-    </script>
-
-    </div>
   </div>
+
+  <!-- Demo Trigger Button -->
+  <button class="px-6 py-3 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 font-medium rounded-xl hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 shadow-lg" aria-haspopup="dialog" aria-expanded="false" aria-controls="confirmation-modal" data-bind="4">
+    Open Confirmation Modal
+  </button>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.fixed.inset-0.z-50:not(.hidden)').forEach(modal => {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+  </script>
+<script>
+  (function () {
+    const root = document.currentScript.closest('[data-confirmation-modal]');
+
+    function bind(selector, handler) {
+      root.querySelectorAll(selector).forEach(function (el) {
+        el.addEventListener('click', handler);
+      });
+  }
+
+    bind('[data-bind="1"]', function (event) { closeModal('confirmation-modal') });
+    bind('[data-bind="2"]', function (event) { closeModal('confirmation-modal') });
+    bind('[data-bind="3"]', function (event) { closeModal('confirmation-modal') });
+    bind('[data-bind="4"]', function (event) { openModal('confirmation-modal') });
+    const menus = [
+      { id: 'confirmation-modal', close: function () { closeModal('confirmation-modal') } },
+    ];
+    const observer = new MutationObserver(function () {
+      root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
+        const menu = document.getElementById(trigger.getAttribute('aria-controls'));
+        if (menu) {
+          trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
+        }
+      });
+    });
+    menus.forEach(function (m) {
+      const menu = document.getElementById(m.id);
+      if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      menus.forEach(function (m) {
+        const menu = document.getElementById(m.id);
+        if (menu && !menu.classList.contains('hidden')) {
+          m.close();
+          const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
+          if (trigger) trigger.focus();
+        }
+      });
+    });
+  })();
+</script>
 </body>
 </html>

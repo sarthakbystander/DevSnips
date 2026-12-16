@@ -14,10 +14,8 @@
     --shadow:4px 4px 0 var(--border);--shadow-lg:8px 8px 0 var(--border);
   }
   @media(prefers-color-scheme:dark){
-    :root:not([data-theme=light]){--bg:#0a0a0a;--surface:#151515;--fg:#fafafa;--muted:#a3a3a3;--border:#fafafa}
+    :root{--bg:#0a0a0a;--surface:#151515;--fg:#fafafa;--muted:#a3a3a3;--border:#fafafa}
   }
-  :root[data-theme=dark]{--bg:#0a0a0a;--surface:#151515;--fg:#fafafa;--muted:#a3a3a3;--border:#fafafa}
-  :root[data-theme=light]{--bg:#fbfbf9;--surface:#fff;--fg:#0a0a0a;--muted:#525252;--border:#0a0a0a}
   *{box-sizing:border-box}
   body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0;line-height:1.6}
   .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
@@ -32,10 +30,8 @@
   .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border:3px solid var(--border);border-radius:6px;padding:12px 20px;background:var(--primary);color:#fff;box-shadow:var(--shadow)}
   .btn.outline{background:var(--surface);color:inherit}
   .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:30px 0}
-  .filters button{font:inherit;font-weight:700;color:var(--fg);border:3px solid var(--border);background:var(--surface);padding:7px 14px;border-radius:999px;cursor:pointer;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s cubic-bezier(.22,1,.36,1),background-color .14s}
-  .filters button:active{transform:scale(.96)}
+  .filters button{font:inherit;font-weight:700;border:3px solid var(--border);background:var(--surface);padding:7px 14px;border-radius:999px;cursor:pointer;box-shadow:var(--shadow)}
   .filters button[aria-pressed=true]{background:var(--primary);color:#fff}
-  :focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--primary)}
   .grid{display:grid;gap:16px;grid-template-columns:1fr;padding-bottom:80px}
   @media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -54,10 +50,7 @@
 <body>
 <header><div class="wrap"><div class="row">
 <a class="brand" href="#"><span class="mark"></span> DevSnips · Sections</a>
-<div style="display:flex;gap:8px;align-items:center">
-  <button id="theme-toggle" type="button" class="btn outline" aria-label="Toggle light or dark mode">Theme</button>
-  <a class="btn outline" href="sections-showcase.html">View live showcase →</a>
-</div>
+<a class="btn outline" href="sections-showcase.html">View live showcase →</a>
 </div></div></header>
 <section class="hero"><div class="wrap">
 <span class="eyebrow">65 sections · 16 families</span>
@@ -154,20 +147,6 @@
       count.textContent=shown+' section'+(shown===1?'':'s');
     });
   });
-  var tbtn=document.getElementById('theme-toggle');
-  if(tbtn){
-    var isDark=function(){
-      var t=document.documentElement.getAttribute('data-theme');
-      if(t)return t==='dark';
-      return window.matchMedia('(prefers-color-scheme:dark)').matches;
-    };
-    var syncLabel=function(){tbtn.textContent=isDark()?'☀ Light':'☾ Dark'};
-    syncLabel();
-    tbtn.addEventListener('click',function(){
-      document.documentElement.setAttribute('data-theme',isDark()?'light':'dark');
-      syncLabel();
-    });
-  }
 })();
 </script>
 </body>

@@ -541,7 +541,7 @@ function useCopy(resetMs) {
 function Showcase() {
   const envs = [{value:"production",label:"Production"},{value:"staging",label:"Staging"},{value:"development",label:"Development"}];
   return (
-    <div className="ds-stack w-full" style={{maxWidth:420}}>
+    <div className="ds-stack" style={{maxWidth:420}}>
       <SelectWithError label="Environment" error="Select a deploy target before saving." options={envs} />
       <SelectWithError label="Region" error="This region is at capacity." options={[{value:"us-east",label:"US East"},{value:"eu-west",label:"EU West"}]} />
     </div>

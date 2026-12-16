@@ -1,140 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog (Tailwind) (Three-Column Grid — Futuristic) — Preview</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three-Column Grid — Futuristic | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fafafa;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
-  </style>
-</head>
-<body>
-<!--
-Snippet Name: Blog — Futuristic
-Description: Engineering changelog & journal section with concentric dark bezel and tabular metadata.
-Author: DevSnips Contributors
--->
-<style>
-  :root {
-    --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --ds-fast: 250ms;
-    --ds-slow: 400ms;
-  }
-  @keyframes ds-ui-scan {
-    0% { transform: translateY(-100%); opacity: 0; }
-    20% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { transform: translateY(460%); opacity: 0; }
-  }
-  @keyframes ds-ui-reveal {
-    from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(3px); }
-    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-  }
-  @keyframes ds-shimmer-sweep {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-  [data-section="futuristic"] .ds-motion-root {
-    position: relative;
-    overflow: hidden;
-    animation: ds-ui-reveal var(--ds-slow) var(--ds-ease) both;
-  }
-  [data-section="futuristic"] .ds-scan-beam {
-    pointer-events: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 72px;
-    background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.08) 60%, rgba(34, 211, 238, 0.42) 98%, transparent);
-    animation: ds-ui-scan 2.2s var(--ds-ease) 100ms 1 both;
-  }
-  [data-section="futuristic"] .ds-reticle-card {
-    position: relative;
-    transition: transform var(--ds-fast) var(--ds-ease), border-color var(--ds-fast) var(--ds-ease);
-  }
-  @media (hover: hover) {
-    [data-section="futuristic"] .ds-reticle-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(34, 211, 238, 0.38);
-    }
-  }
-  [data-section="futuristic"] .ds-shimmer-text {
-    background: linear-gradient(90deg, rgba(103,232,249,0.75) 0%, #ffffff 50%, rgba(103,232,249,0.75) 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: ds-shimmer-sweep 3.2s linear infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-section="futuristic"] .ds-motion-root,
-    [data-section="futuristic"] .ds-scan-beam,
-    [data-section="futuristic"] .ds-shimmer-text {
-      animation: none !important;
-      filter: none !important;
-      transform: none !important;
-    }
-    [data-section="futuristic"] .ds-scan-beam { display: none; }
-    [data-section="futuristic"] .ds-shimmer-text { color: #67e8f9; background: none; }
-  }
+      .f-sans{font-family:'Space Grotesk',sans-serif}.f-mono{font-family:'JetBrains Mono',monospace}.f-disp{font-family:'Space Grotesk',sans-serif}
+      .ft-grid{background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 100%)}
+      .ft-glow{box-shadow:0 0 0 1px rgba(34,211,238,.2),0 0 30px -8px rgba(34,211,238,.4)}
 </style>
-<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="futuristic">
-  <div class="mx-auto max-w-6xl">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-cyan-300 ds-shimmer-text">Engineering Journal</p>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Notes from the build</h2>
-      </div>
-      <a href="/blog" class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-zinc-200 transition-[background-color,transform] duration-200 hover:bg-white/[0.08] enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none">
-        All articles →
-      </a>
-    </div>
-
-    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] ds-motion-root p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-      <div class="ds-scan-beam" aria-hidden="true"></div>
-      <article class="mb-2 rounded-xl border border-white/10 bg-[#16161b] p-7 sm:p-9 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
-          <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-cyan-300">Architecture</span>
-          <time class="tabular-nums">2026-10-14</time>
-          <span aria-hidden="true">·</span>
-          <span class="tabular-nums">7 min read</span>
-        </div>
-        <h3 class="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight text-white">Zero-copy streaming across 18 edge regions</h3>
-        <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-zinc-400">How we cut P99 tail latency by 64% using ring-buffered worker isolates.</p>
-        <div class="mt-6 flex items-center justify-between gap-4">
-          <span class="text-xs font-medium text-zinc-300">By Hannah Lindqvist</span>
-          <a href="/blog/edge-streaming" class="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition-[background-color,transform] duration-200 hover:bg-zinc-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none">
-            Read article
-          </a>
-        </div>
-      </article>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-        <article class="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/20"><div><div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400"><span class="text-cyan-300">Design Systems</span><time class="tabular-nums">2026-10-08</time></div><h3 class="mt-3 text-lg font-semibold tracking-tight text-white group-hover:text-zinc-200">Why concentric radii matter in dense UIs</h3><p class="mt-2 text-sm leading-relaxed text-zinc-400">Matching outer shells and inner trays to eliminate optical corner pinching.</p></div><div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 text-xs text-zinc-400"><span>Marcus Vance</span><span class="font-mono tabular-nums">5 min read</span></div></article><article class="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/20"><div><div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400"><span class="text-cyan-300">Reliability</span><time class="tabular-nums">2026-09-29</time></div><h3 class="mt-3 text-lg font-semibold tracking-tight text-white group-hover:text-zinc-200">Anatomy of a 3-second atomic rollback</h3><p class="mt-2 text-sm leading-relaxed text-zinc-400">Designing immutable deployment manifests that never leave stale assets behind.</p></div><div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 text-xs text-zinc-400"><span>Priya Subramanian</span><span class="font-mono tabular-nums">6 min read</span></div></article><article class="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-reticle-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/20"><div><div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400"><span class="text-cyan-300">Engineering</span><time class="tabular-nums">2026-09-18</time></div><h3 class="mt-3 text-lg font-semibold tracking-tight text-white group-hover:text-zinc-200">Replacing ad-hoc spinners with optimistic UI</h3><p class="mt-2 text-sm leading-relaxed text-zinc-400">Practical patterns for instant feedback without hiding real network errors.</p></div><div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4 text-xs text-zinc-400"><span>David Kowalski</span><span class="font-mono tabular-nums">4 min read</span></div></article>
-      </div>
-    </div>
-  </div>
+</head>
+<body class="min-h-screen bg-[#070b14] text-white antialiased antialiased">
+<div class="ft-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <!--
+Snippet Name: Three-Column Grid — Futuristic
+Description: Futuristic blog layout: Three-column grid.
+Author: DevSnips Contributors
+Usage Example: Drop this blog section into any page using Tailwind CSS.
+-->
+<section class="relative w-full py-20 sm:py-28 text-white" data-section="futuristic">
+<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+<div class="mb-10 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Blog</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Ideas worth your time</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-cyan-100/50">Essays on building support that respects everyone's time.</p></div><div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Engineering</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Engineering</span><h3 class="font-semibold leading-snug">How we cut our reply time to under 2 minutes</h3><p class="mt-3 text-xs text-cyan-100/50">8 min read · 2026-07-28</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Design</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Design</span><h3 class="font-semibold leading-snug">Designing a support workspace that feels calm</h3><p class="mt-3 text-xs text-cyan-100/50">6 min read · 2026-07-21</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Product</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Product</span><h3 class="font-semibold leading-snug">The hidden cost of context switching</h3><p class="mt-3 text-xs text-cyan-100/50">5 min read · 2026-07-14</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#f59e0b,#eab308)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Operations</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Operations</span><h3 class="font-semibold leading-snug">Scaling support without scaling headcount</h3><p class="mt-3 text-xs text-cyan-100/50">9 min read · 2026-07-07</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#10b981,#22c55e)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Engineering</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Engineering</span><h3 class="font-semibold leading-snug">Why we rewrote our queue in Rust</h3><p class="mt-3 text-xs text-cyan-100/50">11 min read · 2026-06-30</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Customer Stories</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Customer Stories</span><h3 class="font-semibold leading-snug">Onboarding 200 contractors in an afternoon</h3><p class="mt-3 text-xs text-cyan-100/50">7 min read · 2026-06-23</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Design</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Design</span><h3 class="font-semibold leading-snug">The art of the empty state</h3><p class="mt-3 text-xs text-cyan-100/50">4 min read · 2026-06-16</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Business</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Business</span><h3 class="font-semibold leading-snug">Pricing for trust, not for lock-in</h3><p class="mt-3 text-xs text-cyan-100/50">6 min read · 2026-06-09</p></div></article><article class="bg-[#0b1220]/80 border border-cyan-400/20 rounded-2xl ft-glow transition-transform duration-300 hover:-translate-y-1 overflow-hidden"><div class="aspect-[16/9] relative overflow-hidden" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"><div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 20%, #fff 0, transparent 40%)"></div><span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200">Culture</span></div><div class="p-5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 f-mono text-[11px] font-medium uppercase tracking-wider text-cyan-200 mb-2 inline-flex">Culture</span><h3 class="font-semibold leading-snug">What we learned shipping daily for a year</h3><p class="mt-3 text-xs text-cyan-100/50">8 min read · 2026-06-02</p></div></article></div>
+</div>
 </section>
 </body>
 </html>

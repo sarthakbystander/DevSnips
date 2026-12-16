@@ -5,34 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Minimal Border Button | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Minimal Pill Border Button -->
-    <button class="px-5 py-2 text-blue-600 font-medium border border-blue-600 rounded-full hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97]">
-      Pill Border
-    </button>
+<body class="bg-gray-50 min-h-screen p-8">
+  
+  <!-- Component: Button / Minimal / Border -->
+  
+  <section class="max-w-4xl mx-auto space-y-8">
+    <header class="border-b pb-4">
+      <h1 class="text-3xl font-bold text-gray-900">Button — Minimal — Border</h1>
+      <p class="text-gray-600 mt-2">Minimal border button styles</p>
+    </header>
 
-    <!-- Minimal Outline Border Button -->
-    <button class="px-5 py-2 text-gray-700 font-medium border border-gray-300 rounded hover:border-gray-400 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97]">
-      Outline Border
-    </button>
+    <!-- Preview -->
+    <div class="space-y-4">
+      <h2 class="text-lg font-semibold text-gray-800">Preview</h2>
+      <div class="flex flex-wrap gap-4 p-6 bg-white rounded-xl shadow-sm">
+        <button class="px-5 py-2 text-blue-600 font-medium border border-blue-600 rounded-full hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+          Pill Border
+        </button>
+        <button class="px-5 py-2 text-gray-700 font-medium border border-gray-300 rounded hover:border-gray-400 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400 transition-colors">
+          Outline Border
+        </button>
+        <button class="px-5 py-2 text-green-600 font-medium border-2 border-green-500 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-400 transition-colors">
+          Bold Border
+        </button>
+      </div>
+    </div>
 
-    <!-- Minimal Bold Border Button -->
-    <button class="px-5 py-2 text-green-600 font-medium border-2 border-green-500 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-400 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97]">
-      Bold Border
-    </button>
-  </div>
+  </section>
+
 </body>
 </html>

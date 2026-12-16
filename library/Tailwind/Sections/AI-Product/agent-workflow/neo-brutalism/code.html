@@ -28,7 +28,7 @@ Usage Example: Drop into any app shell as an agent run visualization. The Run bu
           </p>
         </div>
       </div>
-      <button type="button" data-wf-run class="flex items-center gap-2 border-2 border-black bg-black px-4 py-2 font-archivo text-sm font-extrabold uppercase tracking-tight text-white shadow-[4px_4px_0_0_#00E676] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#00E676] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676] focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <button type="button" data-wf-run class="flex items-center gap-2 border-2 border-black bg-black px-4 py-2 font-archivo text-sm font-extrabold uppercase tracking-tight text-white shadow-[4px_4px_0_0_#00E676] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#00E676] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676] focus-visible:ring-offset-2">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8V4z" /></svg>
         <span data-wf-run-label>RUN</span>
       </button>
@@ -41,7 +41,7 @@ Usage Example: Drop into any app shell as an agent run visualization. The Run bu
         <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-black/80" data-wf-count>0 / 6</p>
       </div>
       <div class="mt-2 h-5 w-full border-2 border-black bg-white">
-        <div class="wf-progress h-full w-0 border-r-2 border-black bg-[#00E676] transition-[width] duration-300 ease-out motion-reduce:transition-none" data-wf-progress></div>
+        <div class="wf-progress h-full w-0 border-r-2 border-black bg-[#00E676] transition-[width] duration-300 ease-out" data-wf-progress></div>
       </div>
     </div>
 
@@ -76,7 +76,7 @@ Usage Example: Drop into any app shell as an agent run visualization. The Run bu
 
   <script>
     (function () {
-      var root = (document.currentScript.closest('[data-workflow="nb"]') || document.body);
+      var root = document.currentScript.closest('[data-workflow="nb"]');
       if (!root) return;
 
       var STEPS = [

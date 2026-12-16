@@ -27,7 +27,7 @@ Usage Example: Drop into a dark product shell to compare LLMs. The metric select
       </div>
       <div class="flex items-center gap-2">
         <span class="vc-mono rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-white/50">Updated 02:14</span>
-        <button type="button" aria-label="Export comparison" class="flex h-8 w-8 items-center justify-center rounded-md text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
+        <button type="button" aria-label="Export comparison" class="flex h-8 w-8 items-center justify-center rounded-md text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" /></svg>
         </button>
       </div>
@@ -37,10 +37,10 @@ Usage Example: Drop into a dark product shell to compare LLMs. The metric select
     <div class="border-b border-white/[0.07] px-5 py-4">
       <p class="vc-mono mb-2 text-[11px] uppercase tracking-wider text-white/35">Highlight best for</p>
       <div role="radiogroup" aria-label="Highlight best model for metric" class="flex flex-wrap gap-1.5">
-        <button type="button" role="radio" aria-checked="true" data-metric="quality" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Quality</button>
-        <button type="button" role="radio" aria-checked="false" data-metric="speed" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Speed</button>
-        <button type="button" role="radio" aria-checked="false" data-metric="context" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Context</button>
-        <button type="button" role="radio" aria-checked="false" data-metric="cost" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Cheapest</button>
+        <button type="button" role="radio" aria-checked="true" data-metric="quality" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">Quality</button>
+        <button type="button" role="radio" aria-checked="false" data-metric="speed" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">Speed</button>
+        <button type="button" role="radio" aria-checked="false" data-metric="context" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">Context</button>
+        <button type="button" role="radio" aria-checked="false" data-metric="cost" class="cmp-metric vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">Cheapest</button>
       </div>
     </div>
 
@@ -143,7 +143,7 @@ Usage Example: Drop into a dark product shell to compare LLMs. The metric select
         <span class="vc-dot"></span>
         <p class="font-g text-[13px] text-white/70">Recommended: <span data-rec-name class="font-medium text-white">GPT-Snip</span> wins on <span data-rec-metric class="text-white">quality</span>.</p>
       </div>
-      <button type="button" class="font-g rounded-lg border border-white/10 bg-white px-4 py-2 text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 motion-reduce:transition-none enabled:active:scale-[0.97]">Pick this model →</button>
+      <button type="button" class="font-g rounded-lg border border-white/10 bg-white px-4 py-2 text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40">Pick this model →</button>
     </div>
   </div>
 
@@ -159,7 +159,7 @@ Usage Example: Drop into a dark product shell to compare LLMs. The metric select
 
   <script>
     (function () {
-      var root = (document.currentScript.closest('[data-cmp="vc"]') || document.body);
+      var root = document.currentScript.closest('[data-cmp="vc"]');
       if (!root) return;
       var cards = Array.prototype.slice.call(root.querySelectorAll('[data-cmp-grid] .cmp-card'));
       var metrics = Array.prototype.slice.call(root.querySelectorAll('.cmp-metric'));

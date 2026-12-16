@@ -1,71 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Testimonials (Tailwind) (Split Testimonial Spotlight — Dark Premium) — Preview</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split Testimonial Spotlight — Dark Premium | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fafafa;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
-  </style>
-</head>
-<body>
-<!--
-Snippet Name: Testimonials — Dark Premium
-Description: Concentric dark customer proof bento with featured quote and three supporting engineering testimonials.
-Author: DevSnips Contributors
--->
-<style>
-  @keyframes ds-dp-enter {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  [data-section="dark-premium"] .ds-motion-root {
-    animation: ds-dp-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-section="dark-premium"] .ds-motion-root { animation: none !important; }
-  }
+      .f-sans{font-family:'Manrope',sans-serif}.f-mono{font-family:'Manrope',sans-serif}.f-disp{font-family:'Manrope',sans-serif}
+      .dp-glow{background:radial-gradient(60% 50% at 50% 0%,rgba(251,191,36,.10),transparent 70%)}
 </style>
-<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-white" data-section="dark-premium">
-  <div class="ds-motion-root mx-auto max-w-6xl">
-    <div class="mb-10 max-w-2xl">
-      <p class="font-mono text-xs uppercase tracking-widest text-amber-300">Customer Proof</p>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">Trusted by engineering-led teams</h2>
-    </div>
-    <div class="rounded-2xl border border-white/10 bg-[#0d0d10] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-      <figure class="mb-2 rounded-xl border border-white/10 bg-[#16161b] p-7 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-        <blockquote class="text-xl sm:text-2xl font-medium leading-snug tracking-tight text-white">“Moving our preview environments cut PR review cycles from two days to under twenty minutes. Every branch gets a real URL automatically.”</blockquote>
-        <figcaption class="mt-6 flex items-center gap-3">
-          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] font-mono text-xs font-semibold text-white">HL</span>
-          <div><p class="text-sm font-semibold text-white">Hannah Lindqvist</p><p class="text-xs text-zinc-400">VP of Engineering, LinearFlow</p></div>
-        </figcaption>
-      </figure>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-        <figure class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-motion-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><blockquote class="text-sm leading-relaxed text-zinc-300">“The latency drop was immediate. Our European and APAC users saw P95 API times fall below 60ms without changing a single query.”</blockquote><figcaption class="mt-6 flex items-center gap-3 pt-4 border-t border-white/[0.06]"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-mono text-xs font-semibold text-white">MV</span><div><p class="text-sm font-medium text-white">Marcus Vance</p><p class="text-xs text-zinc-400">Principal Architect, Kestrel Data</p></div></figcaption></figure><figure class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-motion-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><blockquote class="text-sm leading-relaxed text-zinc-300">“Zero-config rollbacks saved us during a Friday release. Reverting took three seconds and zero customer tickets.”</blockquote><figcaption class="mt-6 flex items-center gap-3 pt-4 border-t border-white/[0.06]"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-mono text-xs font-semibold text-white">PS</span><div><p class="text-sm font-medium text-white">Priya Subramanian</p><p class="text-xs text-zinc-400">Staff SRE, Northstar Pay</p></div></figcaption></figure><figure class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#141418] ds-motion-card p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"><blockquote class="text-sm leading-relaxed text-zinc-300">“Finally a platform whose billing dashboard matches what engineers actually expect — clear per-project telemetry and no surprise add-ons.”</blockquote><figcaption class="mt-6 flex items-center gap-3 pt-4 border-t border-white/[0.06]"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-mono text-xs font-semibold text-white">DK</span><div><p class="text-sm font-medium text-white">David Kowalski</p><p class="text-xs text-zinc-400">CTO, Foundry Labs</p></div></figcaption></figure>
-      </div>
-    </div>
-  </div>
+</head>
+<body class="min-h-screen bg-[#0a0a0f] text-white antialiased antialiased">
+
+  <!--
+Snippet Name: Split Testimonial Spotlight — Dark Premium
+Description: Dark Premium testimonials layout: Split spotlight layout.
+Author: DevSnips Contributors
+Usage Example: Drop this testimonials section into any page using Tailwind CSS.
+-->
+<section class="relative w-full text-white" data-section="dark-premium">
+<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+<div class="mb-12 text-center mx-auto"><p class="mb-4"><span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> Testimonials</span></p><h2 class="f-disp text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-center mx-auto">Loved by teams who move fast</h2><p class="mt-4 max-w-2xl text-center mx-auto text-base sm:text-lg leading-relaxed text-white/55">Real stories from teams who switched to a faster, calmer workflow.</p></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"><div class="bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 rounded-2xl p-8 sm:p-12"><div class="mb-5"><span class="inline-flex items-center gap-0.5" aria-label="5 out of 5 stars"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></div><blockquote class="f-disp text-2xl sm:text-3xl font-medium leading-snug">"Our median reply time dropped 70% in the first week alone."</blockquote><div class="mt-8 flex items-center gap-4"><span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white font-semibold text-sm " style="background:linear-gradient(135deg,#ec4899,#f43f5e)" aria-hidden="true">TB</span><div><p class="font-semibold">Tom Bradley</p><p class="text-sm text-white/55">Founder, Myria Co.</p></div></div></div><div class="grid grid-cols-2 gap-4"><figure class="bg-white/[0.04] border border-white/10 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 p-5"><div class="mb-3"><span class="inline-flex items-center gap-0.5" aria-label="5 out of 5 stars"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></div><blockquote class="text-sm leading-relaxed">"Replaced four separate tools. Our team finally has breathing room."</blockquote><figcaption class="mt-4 text-xs text-white/55">Daniel Reyes</figcaption></figure><figure class="bg-white/[0.04] border border-white/10 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 p-5"><div class="mb-3"><span class="inline-flex items-center gap-0.5" aria-label="5 out of 5 stars"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></div><blockquote class="text-sm leading-relaxed">"Reliable, fast, and beautifully designed. An absolute no-brainer."</blockquote><figcaption class="mt-4 text-xs text-white/55">Aisha Karim</figcaption></figure><figure class="bg-white/[0.04] border border-white/10 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 p-5"><div class="mb-3"><span class="inline-flex items-center gap-0.5" aria-label="5 out of 5 stars"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></div><blockquote class="text-sm leading-relaxed">"Our median reply time dropped 70% in the first week alone."</blockquote><figcaption class="mt-4 text-xs text-white/55">Tom Bradley</figcaption></figure><figure class="bg-white/[0.04] border border-white/10 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 p-5"><div class="mb-3"><span class="inline-flex items-center gap-0.5" aria-label="5 out of 5 stars"><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></div><blockquote class="text-sm leading-relaxed">"The automation suite paid for itself within a single month."</blockquote><figcaption class="mt-4 text-xs text-white/55">Sofia Rossi</figcaption></figure></div></div>
+</div>
 </section>
 </body>
 </html>

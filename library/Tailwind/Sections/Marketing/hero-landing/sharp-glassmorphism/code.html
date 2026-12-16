@@ -4,7 +4,7 @@ Description: Frosted-glass marketing hero floating over an animated gradient mes
 Author: DevSnips Contributors
 Usage Example: Place on a parent with a colored background (.sg-mesh) so the glass reads. Staggered entrance animation respects prefers-reduced-motion.
 -->
-<section class="relative w-full overflow-hidden text-white py-16 sm:py-24" data-hero="sg">
+<section class="relative w-full overflow-hidden text-white" data-hero="sg">
   <div class="pointer-events-none absolute inset-0 sg-grain" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-fuchsia-500/30 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-cyan-400/25 blur-3xl" aria-hidden="true"></div>
@@ -28,11 +28,11 @@ Usage Example: Place on a parent with a colored background (.sg-mesh) so the gla
       </p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="#" class="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-6 py-3 font-sora text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(168,85,247,0.6)] transition-transform duration-150 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent motion-reduce:transition-none">
+        <a href="#" class="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-6 py-3 font-sora text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(168,85,247,0.6)] transition-transform duration-150 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent">
           Start building
-          <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 font-sora text-sm font-semibold text-white backdrop-blur-md transition-colors duration-150 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent motion-reduce:transition-none">
+        <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 font-sora text-sm font-semibold text-white backdrop-blur-md transition-colors duration-150 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           Watch demo
         </a>
@@ -102,7 +102,7 @@ Usage Example: Place on a parent with a colored background (.sg-mesh) so the gla
       </div>
 
       <!-- floating glass chip -->
-      <div class="absolute -right-3 -top-4 hidden rounded-xl border border-white/20 bg-white/15 px-3 py-2 backdrop-blur-md sg-glow sm:block">
+      <div class="absolute -right-3 top-12 hidden rounded-xl border border-white/20 bg-white/20 px-3 py-2 backdrop-blur sg-glow sm:block">
         <p class="sg-mono text-[11px] text-white/70">latency</p>
         <p class="font-sora text-sm font-semibold text-white">42ms</p>
       </div>
@@ -126,7 +126,7 @@ Usage Example: Place on a parent with a colored background (.sg-mesh) so the gla
 
   <script>
     (function () {
-      var root = (document.currentScript.closest('[data-hero]') || document.body);
+      var root = document.currentScript.closest('[data-hero]');
       if (!root) return;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) { root.classList.add('hero-ready'); return; }

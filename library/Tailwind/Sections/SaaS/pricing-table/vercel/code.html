@@ -4,17 +4,17 @@ Description: Dark monochrome three-tier SaaS pricing table with hairline borders
 Author: DevSnips Contributors
 Usage Example: Drop into a dark product/marketing page. Toggle the billing switch to swap displayed prices live.
 -->
-<section class="relative w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8" data-pricing="vc">
+<section class="relative w-full" data-pricing="vc">
 
   <!-- Billing toggle -->
   <div class="mb-12 flex flex-col items-center gap-3">
     <div role="radiogroup" aria-label="Billing period" class="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] p-1">
       <button type="button" data-billing="monthly" aria-pressed="true" role="radio"
-        class="billing-btn rounded-full px-4 py-1.5 vc-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
+        class="billing-btn rounded-full px-4 py-1.5 vc-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">
         Monthly
       </button>
       <button type="button" data-billing="annual" aria-pressed="false" role="radio"
-        class="billing-btn rounded-full px-4 py-1.5 vc-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
+        class="billing-btn rounded-full px-4 py-1.5 vc-mono text-[12px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">
         Annual
         <span class="vc-mono ml-1 rounded-md border border-white/10 bg-white/[0.06] px-1 py-0.5 text-[10px] text-white/60">-20%</span>
       </button>
@@ -26,7 +26,7 @@ Usage Example: Drop into a dark product/marketing page. Toggle the billing switc
   <div class="grid grid-cols-1 gap-px overflow-hidden rounded-[14px] border border-white/10 bg-white/[0.07] md:grid-cols-3">
 
     <!-- Starter -->
-    <article class="relative flex flex-col bg-[#0a0a0a] p-6 transition-colors hover:bg-[#0c0c0c] motion-reduce:transition-none">
+    <article class="relative flex flex-col bg-[#0a0a0a] p-6 transition-colors hover:bg-[#0c0c0c]">
       <header>
         <p class="vc-mono text-[11px] uppercase tracking-wider text-white/40">Starter</p>
         <h2 class="font-g mt-2 text-[20px] font-semibold tracking-tight text-white">Solo dev</h2>
@@ -57,7 +57,7 @@ Usage Example: Drop into a dark product/marketing page. Toggle the billing switc
         </li>
       </ul>
 
-      <a href="#" class="font-g mt-6 block rounded-lg border border-white/15 px-4 py-2.5 text-center text-[13px] font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none">
+      <a href="#" class="font-g mt-6 block rounded-lg border border-white/15 px-4 py-2.5 text-center text-[13px] font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">
         Start free
       </a>
     </article>
@@ -98,13 +98,13 @@ Usage Example: Drop into a dark product/marketing page. Toggle the billing switc
         </li>
       </ul>
 
-      <a href="#" class="font-g mt-6 block rounded-lg bg-white px-4 py-2.5 text-center text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 motion-reduce:transition-none">
+      <a href="#" class="font-g mt-6 block rounded-lg bg-white px-4 py-2.5 text-center text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40">
         Get Pro
       </a>
     </article>
 
     <!-- Team -->
-    <article class="relative flex flex-col bg-[#0a0a0a] p-6 transition-colors hover:bg-[#0c0c0c] motion-reduce:transition-none">
+    <article class="relative flex flex-col bg-[#0a0a0a] p-6 transition-colors hover:bg-[#0c0c0c]">
       <header>
         <p class="vc-mono text-[11px] uppercase tracking-wider text-white/40">Team</p>
         <h2 class="font-g mt-2 text-[20px] font-semibold tracking-tight text-white">Scale up</h2>
@@ -135,7 +135,7 @@ Usage Example: Drop into a dark product/marketing page. Toggle the billing switc
         </li>
       </ul>
 
-      <a href="#" class="font-g mt-6 block rounded-lg border border-white/15 px-4 py-2.5 text-center text-[13px] font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none">
+      <a href="#" class="font-g mt-6 block rounded-lg border border-white/15 px-4 py-2.5 text-center text-[13px] font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">
         Start team trial
       </a>
     </article>
@@ -147,7 +147,7 @@ Usage Example: Drop into a dark product/marketing page. Toggle the billing switc
 
   <script>
     (function () {
-      var root = (document.currentScript.closest('[data-pricing]') || document.body);
+      var root = document.currentScript.closest('[data-pricing]');
       if (!root) return;
 
       var PRICES = {

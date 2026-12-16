@@ -4,7 +4,7 @@ Description: Frosted-glass chat panel over a vibrant animated gradient mesh, wit
 Author: DevSnips Contributors
 Usage Example: Drop into a vivid app shell as an AI assistant surface. Prompt chips and input bar are fully wired in preview.html. Requires a colored backdrop behind the panel for the glass to read.
 -->
-<div class="relative mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 sm:py-16" data-chat="sg">
+<div class="relative w-full max-w-2xl" data-chat="sg">
 
   <!-- Glass panel -->
   <div class="relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-[0_8px_40px_-12px_rgba(99,102,241,0.45)] backdrop-blur-2xl">
@@ -28,8 +28,8 @@ Usage Example: Drop into a vivid app shell as an AI assistant surface. Prompt ch
         </div>
       </div>
       <div class="flex items-center gap-1.5">
-        <button type="button" class="sg-mono hidden rounded-lg border border-white/20 bg-white/5 px-2.5 py-1.5 text-[11px] text-white/80 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:block motion-reduce:transition-none enabled:active:scale-[0.97]">History</button>
-        <button type="button" aria-label="New chat" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/80 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
+        <button type="button" class="sg-mono hidden rounded-lg border border-white/20 bg-white/5 px-2.5 py-1.5 text-[11px] text-white/80 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:block">History</button>
+        <button type="button" aria-label="New chat" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white/80 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         </button>
       </div>
@@ -71,9 +71,9 @@ Usage Example: Drop into a vivid app shell as an AI assistant surface. Prompt ch
 
     <!-- Prompt suggestions -->
     <div class="flex flex-wrap gap-2 border-t border-white/15 px-5 py-3">
-      <button type="button" class="chat-prompt sg-mono rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] text-white/85 backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">Explain CSS grid</button>
-      <button type="button" class="chat-prompt sg-mono rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] text-white/85 backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">Build a toast</button>
-      <button type="button" class="chat-prompt sg-mono rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] text-white/85 backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">Refactor my code</button>
+      <button type="button" class="chat-prompt sg-mono rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] text-white/85 backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">Explain CSS grid</button>
+      <button type="button" class="chat-prompt sg-mono rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] text-white/85 backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">Build a toast</button>
+      <button type="button" class="chat-prompt sg-mono rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] text-white/85 backdrop-blur transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">Refactor my code</button>
     </div>
 
     <!-- Input -->
@@ -87,7 +87,7 @@ Usage Example: Drop into a vivid app shell as an AI assistant surface. Prompt ch
           class="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 font-sora text-[14px] text-white placeholder:text-white/40 backdrop-blur focus:border-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         />
       </div>
-      <button type="submit" class="sg-glow flex shrink-0 items-center gap-2 rounded-xl border border-white/30 bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2.5 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <button type="submit" class="sg-glow flex shrink-0 items-center gap-2 rounded-xl border border-white/30 bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-4 py-2.5 font-sora text-[13px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
         Send
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </button>
@@ -110,7 +110,7 @@ Usage Example: Drop into a vivid app shell as an AI assistant surface. Prompt ch
 
   <script>
     (function () {
-      var root = (document.currentScript.closest('[data-chat="sg"]') || document.body);
+      var root = document.currentScript.closest('[data-chat="sg"]');
       if (!root) return;
       var form = root.querySelector('[data-chat-form]');
       var list = root.querySelector('[data-chat-messages]');
