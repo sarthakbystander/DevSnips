@@ -15,15 +15,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#0a0a0b] text-[#fafafa] p-6 grid place-items-center antialiased">
+<body class="min-h-screen bg-[#0a0a0b] text-[#fafafa] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased ds-preview-dark">
   <div class="w-full max-w-4xl mx-auto min-w-0">
     <nav class="absolute top-0 left-0 right-0 z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
           <!-- Logo -->
-          <a href="#" class="flex items-center gap-2">
+          <a href="#" class="flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
             <div class="w-10 h-10 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20">
               <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
@@ -34,16 +49,16 @@
 
           <!-- Desktop Navigation -->
           <div class="hidden md:flex items-center gap-8">
-            <a href="#" class="text-white/90 hover:text-white transition-colors font-medium motion-reduce:transition-none">Product</a>
-            <a href="#" class="text-white/80 hover:text-white transition-colors motion-reduce:transition-none">Solutions</a>
-            <a href="#" class="text-white/80 hover:text-white transition-colors motion-reduce:transition-none">Pricing</a>
-            <a href="#" class="text-white/80 hover:text-white transition-colors motion-reduce:transition-none">Company</a>
+            <a href="#" class="text-white/90 hover:text-white transition-colors font-medium motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Product</a>
+            <a href="#" class="text-white/80 hover:text-white transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Solutions</a>
+            <a href="#" class="text-white/80 hover:text-white transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Pricing</a>
+            <a href="#" class="text-white/80 hover:text-white transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Company</a>
           </div>
 
           <!-- CTA Buttons -->
           <div class="hidden md:flex items-center gap-4">
-            <a href="#" class="text-white/80 hover:text-white transition-colors font-medium motion-reduce:transition-none">Sign In</a>
-            <a href="#" class="px-5 py-2.5 bg-white text-gray-900 font-semibold rounded-full hover:bg-white/90 transition-colors shadow-lg shadow-white/10 motion-reduce:transition-none">
+            <a href="#" class="text-white/80 hover:text-white transition-colors font-medium motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Sign In</a>
+            <a href="#" class="px-5 py-2.5 bg-white text-gray-900 font-semibold rounded-full hover:bg-white/90 transition-colors shadow-lg shadow-white/10 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
               Start Free Trial
             </a>
           </div>
@@ -60,13 +75,13 @@
       <!-- Mobile Menu -->
       <div class="md:hidden hidden bg-gray-900/95 backdrop-blur-lg border-t border-white/10" id="mobile-menu">
         <div class="px-4 py-6 space-y-4">
-          <a href="#" class="block text-white/90 font-medium">Product</a>
-          <a href="#" class="block text-white/70">Solutions</a>
-          <a href="#" class="block text-white/70">Pricing</a>
-          <a href="#" class="block text-white/70">Company</a>
+          <a href="#" class="block text-white/90 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Product</a>
+          <a href="#" class="block text-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Solutions</a>
+          <a href="#" class="block text-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Pricing</a>
+          <a href="#" class="block text-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Company</a>
           <div class="pt-4 flex flex-col gap-3">
-            <a href="#" class="text-center py-2.5 text-white/80 font-medium">Sign In</a>
-            <a href="#" class="text-center py-2.5 bg-white text-gray-900 font-semibold rounded-full">Start Free Trial</a>
+            <a href="#" class="text-center py-2.5 text-white/80 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Sign In</a>
+            <a href="#" class="text-center py-2.5 bg-white text-gray-900 font-semibold rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Start Free Trial</a>
           </div>
         </div>
       </div>

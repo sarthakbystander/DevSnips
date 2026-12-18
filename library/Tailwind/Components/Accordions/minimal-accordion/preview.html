@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -15,9 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+<body class="min-h-screen bg-[#f6f7f9] text-slate-950 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
   <div class="w-full max-w-4xl mx-auto min-w-0">
     <!--
     Snippet Name: Minimal Accordion
@@ -28,7 +43,7 @@
     <div class="divide-y divide-gray-100" data-accordion="minimal">
       <div class="py-1" data-accordion-item>
         <h3>
-          <button type="button" id="minimal-trigger-1" aria-controls="minimal-panel-1" aria-expanded="false" class="accordion-trigger group flex w-full items-center justify-between gap-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-4 rounded-sm enabled:active:scale-[0.97]">
+          <button type="button" id="minimal-trigger-1" aria-controls="minimal-panel-1" aria-expanded="false" class="accordion-trigger touch-manipulation group flex w-full items-center justify-between gap-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-4 rounded-sm enabled:active:scale-[0.97]">
             <span class="text-base font-medium text-gray-900 transition-colors group-hover:text-gray-600 motion-reduce:transition-none">What is included in the free plan?</span>
             <span class="relative flex h-5 w-5 shrink-0 items-center justify-center text-gray-400">
               <span class="absolute h-[1.5px] w-3 rounded-full bg-current transition-transform duration-300 ease-out accordion-minus-h motion-reduce:transition-none"></span>
@@ -45,7 +60,7 @@
 
       <div class="py-1" data-accordion-item>
         <h3>
-          <button type="button" id="minimal-trigger-2" aria-controls="minimal-panel-2" aria-expanded="false" class="accordion-trigger group flex w-full items-center justify-between gap-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-4 rounded-sm enabled:active:scale-[0.97]">
+          <button type="button" id="minimal-trigger-2" aria-controls="minimal-panel-2" aria-expanded="false" class="accordion-trigger touch-manipulation group flex w-full items-center justify-between gap-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-4 rounded-sm enabled:active:scale-[0.97]">
             <span class="text-base font-medium text-gray-900 transition-colors group-hover:text-gray-600 motion-reduce:transition-none">Can I change plans at any time?</span>
             <span class="relative flex h-5 w-5 shrink-0 items-center justify-center text-gray-400">
               <span class="absolute h-[1.5px] w-3 rounded-full bg-current transition-transform duration-300 ease-out accordion-minus-h motion-reduce:transition-none"></span>
@@ -62,7 +77,7 @@
 
       <div class="py-1" data-accordion-item>
         <h3>
-          <button type="button" id="minimal-trigger-3" aria-controls="minimal-panel-3" aria-expanded="false" class="accordion-trigger group flex w-full items-center justify-between gap-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-4 rounded-sm enabled:active:scale-[0.97]">
+          <button type="button" id="minimal-trigger-3" aria-controls="minimal-panel-3" aria-expanded="false" class="accordion-trigger touch-manipulation group flex w-full items-center justify-between gap-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-4 rounded-sm enabled:active:scale-[0.97]">
             <span class="text-base font-medium text-gray-900 transition-colors group-hover:text-gray-600 motion-reduce:transition-none">How do you handle data ownership?</span>
             <span class="relative flex h-5 w-5 shrink-0 items-center justify-center text-gray-400">
               <span class="absolute h-[1.5px] w-3 rounded-full bg-current transition-transform duration-300 ease-out accordion-minus-h motion-reduce:transition-none"></span>

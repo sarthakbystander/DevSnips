@@ -1,36 +1,5 @@
 # Language Switcher
 
-Language selection dropdown.
+A searchable language picker that updates sample copy and demonstrates right-to-left text.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Locale options
-- Flag / label treatments as present
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/language-switcher
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Option list and trigger styles
-
-## Accessibility
-
-- Expose the current language accessibly
-
-## Dependencies
-
-- Tailwind CSS; JS as present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

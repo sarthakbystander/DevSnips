@@ -1,12 +1,5 @@
-# Radio Styled
+# Radio group
 
-Styled radio control.
+A keyboard-accessible choice between delivery options.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/radio-styled
-```
-Copy from `code.html`. Prefer native radio + label.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into your Tailwind project. Keep labels and their input IDs paired when adapting the example.

@@ -1,35 +1,5 @@
 # Filter Menu
 
-Filter options dropdown.
+A checkbox filter with apply and clear actions and a matching project count.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Filter choices in a menu
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/filter-menu
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Option and trigger styles
-
-## Accessibility
-
-- Selected state should be exposed accessibly
-
-## Dependencies
-
-- Tailwind CSS; JS as present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

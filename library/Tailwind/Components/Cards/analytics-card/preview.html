@@ -1,82 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Analytics Card | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-      <div class="p-5 border-b border-gray-100 flex items-center justify-between">
-        <div>
-          <h3 class="font-semibold text-gray-900">Traffic Overview</h3>
-          <p class="text-sm text-gray-500">Last 30 days performance</p>
-        </div>
-        <select class="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option>Last 30 days</option>
-          <option>Last 7 days</option>
-          <option>Last 90 days</option>
-        </select>
-      </div>
-
-      <div class="p-5">
-        <div class="flex items-end gap-6 mb-6">
-          <div>
-            <p class="text-sm text-gray-500 mb-1">Total Visitors</p>
-            <p class="text-3xl font-bold text-gray-900">284,521</p>
-            <p class="text-sm text-green-600 font-medium mt-1">↑ 18.2% vs last period</p>
-          </div>
-        </div>
-
-        <div class="h-32 flex items-end gap-1">
-          <div class="flex-1 bg-blue-200 rounded-t" style="height: 45%"></div>
-          <div class="flex-1 bg-blue-300 rounded-t" style="height: 60%"></div>
-          <div class="flex-1 bg-blue-300 rounded-t" style="height: 55%"></div>
-          <div class="flex-1 bg-blue-400 rounded-t" style="height: 70%"></div>
-          <div class="flex-1 bg-blue-400 rounded-t" style="height: 65%"></div>
-          <div class="flex-1 bg-blue-500 rounded-t" style="height: 85%"></div>
-          <div class="flex-1 bg-blue-500 rounded-t" style="height: 78%"></div>
-          <div class="flex-1 bg-blue-600 rounded-t" style="height: 90%"></div>
-          <div class="flex-1 bg-blue-600 rounded-t" style="height: 95%"></div>
-          <div class="flex-1 bg-blue-700 rounded-t" style="height: 100%"></div>
-        </div>
-
-        <div class="flex justify-between mt-2 text-xs text-gray-400">
-          <span>Jan 1</span>
-          <span>Jan 10</span>
-          <span>Jan 20</span>
-          <span>Jan 30</span>
-        </div>
-      </div>
-
-      <div class="px-5 pb-5 grid grid-cols-3 gap-4">
-        <div class="bg-gray-50 rounded-xl p-3 text-center">
-          <p class="text-lg font-bold text-gray-900">4.2m</p>
-          <p class="text-xs text-gray-500">Page Views</p>
-        </div>
-        <div class="bg-gray-50 rounded-xl p-3 text-center">
-          <p class="text-lg font-bold text-gray-900">68%</p>
-          <p class="text-xs text-gray-500">Bounce Rate</p>
-        </div>
-        <div class="bg-gray-50 rounded-xl p-3 text-center">
-          <p class="text-lg font-bold text-gray-900">3:42</p>
-          <p class="text-xs text-gray-500">Avg. Time</p>
-        </div>
-      </div>
-    </div>
+<body class="grid min-h-screen place-items-center bg-white p-3 font-sans antialiased dark:bg-neutral-950">
+<section data-traffic aria-label="Website traffic" class="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-4 text-neutral-950 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:text-white sm:p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-sm font-medium text-neutral-600 dark:text-neutral-300">Site visitors</h2>
+    <select aria-label="Traffic period" class="rounded-lg border border-neutral-200 bg-neutral-50 px-2 py-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-amber-600 dark:border-neutral-700 dark:bg-neutral-800">
+      <option value="7">Last 7 days</option>
+      <option value="30" selected>Last 30 days</option>
+      <option value="90">Last 90 days</option>
+    </select>
   </div>
+  <div class="mt-2 flex flex-wrap items-baseline gap-x-3 tabular-nums" aria-live="polite">
+    <strong data-total class="text-3xl font-semibold tracking-tight"></strong>
+    <span data-trend class="text-xs text-neutral-600 dark:text-neutral-300"></span>
+  </div>
+  <div class="mt-3 flex justify-between text-xs tabular-nums text-neutral-600 dark:text-neutral-300">
+    <span data-date></span><output data-value></output>
+  </div>
+  <div data-chart role="group" aria-label="Visitors by date" class="mt-2 flex h-24 items-end gap-0.5"></div>
+  <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-neutral-200 pt-3 text-xs text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">
+    <div><dt>Page views</dt><dd class="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-white"></dd></div>
+    <div><dt>Bounce rate</dt><dd class="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-white"></dd></div>
+    <div><dt>Avg. time</dt><dd class="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-white"></dd></div>
+  </dl>
+  <script>
+    (() => {
+      const root = document.currentScript.closest('[data-traffic]');
+      const chart = root.querySelector('[data-chart]');
+      const period = root.querySelector('select');
+      const format = new Intl.NumberFormat('en-US');
+      const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+      const today = new Date();
+
+      // Sample daily visitor counts, oldest first. Replace with your reporting data.
+      const visits = Array.from({ length: 180 }, (_, day) =>
+        Math.round(3700 + 29 * day + 1800 * Math.sin(day * 0.9) + 1100 * Math.cos(day * 2.3))
+      );
+      const metrics = {
+        7: ['161,507', '39%', '3m 52s'],
+        30: ['674,121', '42%', '3m 24s'],
+        90: ['1,838,250', '44%', '3m 12s']
+      };
+      const sum = (values) => values.reduce((total, value) => total + value, 0);
+
+      function render() {
+        const days = Number(period.value);
+        const current = visits.slice(-days);
+        const total = sum(current);
+        const previous = sum(visits.slice(-days * 2, -days));
+        const change = (total / previous - 1) * 100;
+        root.querySelector('[data-total]').textContent = format.format(total);
+        root.querySelector('[data-trend]').textContent = (change > 0 ? '+' : '') + change.toFixed(1) + '% vs prior period';
+        root.querySelectorAll('dd').forEach((field, index) => {
+          field.textContent = metrics[days][index];
+        });
+
+        // Group longer periods so the chart stays readable at phone widths.
+        const interval = days === 90 ? 3 : 1;
+        const buckets = [];
+        for (let start = 0; start < days; start += interval) {
+          const first = new Date(today);
+          first.setDate(first.getDate() - days + 1 + start);
+          const last = new Date(first);
+          last.setDate(last.getDate() + interval - 1);
+          const label = interval === 1 ? date.format(first) : date.formatRange(first, last);
+          buckets.push({ label, count: sum(current.slice(start, start + interval)) });
+        }
+        const peak = Math.max(...buckets.map((bucket) => bucket.count));
+        chart.replaceChildren();
+        let active;
+        function inspect(bar, bucket) {
+          if (active) {
+            active.setAttribute('aria-pressed', 'false');
+            active.tabIndex = -1;
+          }
+          active = bar;
+          active.tabIndex = 0;
+          active.setAttribute('aria-pressed', 'true');
+          root.querySelector('[data-date]').textContent = bucket.label;
+          root.querySelector('[data-value]').textContent = format.format(bucket.count) + ' visitors';
+        }
+
+        buckets.forEach((bucket, index) => {
+          const bar = document.createElement('button');
+          bar.type = 'button';
+          bar.className = 'flex h-full min-w-0 flex-1 items-end rounded-sm focus-visible:outline-2 focus-visible:outline-amber-600';
+          bar.setAttribute('aria-label', bucket.label + ', ' + format.format(bucket.count) + ' visitors');
+          bar.setAttribute('aria-pressed', 'false');
+          bar.tabIndex = -1;
+          const fill = document.createElement('span');
+          fill.className = 'w-full origin-bottom rounded-t-[3px] bg-neutral-300 motion-safe:transition-colors dark:bg-neutral-700';
+          fill.style.height = (bucket.count / peak * 100) + '%';
+          bar.append(fill);
+          chart.append(bar);
+          const choose = () => inspect(bar, bucket);
+          bar.addEventListener('pointerenter', choose);
+          bar.addEventListener('focus', choose);
+          bar.addEventListener('click', choose);
+          if (index === buckets.length - 1) choose();
+        });
+      }
+
+      chart.addEventListener('keydown', (event) => {
+        const index = Array.from(chart.children).indexOf(event.target);
+        const last = chart.children.length - 1;
+        const target = { ArrowRight: Math.min(last, index + 1), ArrowLeft: Math.max(0, index - 1), Home: 0, End: last }[event.key];
+        if (target !== undefined) {
+          event.preventDefault();
+          chart.children[target].focus();
+        }
+      });
+      period.addEventListener('change', render);
+      render();
+    })();
+  </script>
+  <style>
+    [data-traffic] [aria-pressed="true"] > span { background: #f59e0b; }
+  </style>
+</section>
 </body>
 </html>

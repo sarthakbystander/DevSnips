@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -15,9 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+<body class="min-h-screen bg-[#f3f5f8] text-slate-950 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
   <div class="w-full max-w-4xl mx-auto min-w-0">
     <!--
     Snippet Name: Settings Accordion
@@ -30,7 +45,7 @@
         <!-- Profile -->
         <div data-accordion-item>
           <h3>
-            <button type="button" id="settings-trigger-1" aria-controls="settings-panel-1" aria-expanded="false" class="accordion-trigger group flex w-full items-center gap-3 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset enabled:active:scale-[0.97]">
+            <button type="button" id="settings-trigger-1" aria-controls="settings-panel-1" aria-expanded="false" class="accordion-trigger touch-manipulation group flex w-full items-center gap-3 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset enabled:active:scale-[0.97]">
               <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></span>
               <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-gray-900">Profile</span><span class="block text-xs text-gray-500">Name, email, and display photo</span></span>
               <svg class="accordion-chevron h-5 w-5 shrink-0 text-gray-400 transition-transform duration-300 ease-out motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -55,7 +70,7 @@
         <!-- Notifications -->
         <div data-accordion-item>
           <h3>
-            <button type="button" id="settings-trigger-2" aria-controls="settings-panel-2" aria-expanded="false" class="accordion-trigger group flex w-full items-center gap-3 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset enabled:active:scale-[0.97]">
+            <button type="button" id="settings-trigger-2" aria-controls="settings-panel-2" aria-expanded="false" class="accordion-trigger touch-manipulation group flex w-full items-center gap-3 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset enabled:active:scale-[0.97]">
               <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></span>
               <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-gray-900">Notifications</span><span class="block text-xs text-gray-500">Email and in-app alerts</span></span>
               <svg class="accordion-chevron h-5 w-5 shrink-0 text-gray-400 transition-transform duration-300 ease-out motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -84,7 +99,7 @@
         <!-- Danger zone -->
         <div data-accordion-item>
           <h3>
-            <button type="button" id="settings-trigger-3" aria-controls="settings-panel-3" aria-expanded="false" class="accordion-trigger group flex w-full items-center gap-3 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-inset enabled:active:scale-[0.97]">
+            <button type="button" id="settings-trigger-3" aria-controls="settings-panel-3" aria-expanded="false" class="accordion-trigger touch-manipulation group flex w-full items-center gap-3 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-inset enabled:active:scale-[0.97]">
               <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg></span>
               <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-gray-900">Danger zone</span><span class="block text-xs text-gray-500">Transfer or delete this workspace</span></span>
               <svg class="accordion-chevron h-5 w-5 shrink-0 text-gray-400 transition-transform duration-300 ease-out motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>

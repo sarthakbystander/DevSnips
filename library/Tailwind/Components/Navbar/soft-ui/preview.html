@@ -15,9 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
   <div class="w-full max-w-4xl mx-auto min-w-0">
     <!--
     Snippet Name: Split Navbar — Soft UI (Neumorphism)
@@ -27,7 +42,7 @@
     -->
     <header class="relative w-full text-[#3a3b45]" data-navbar="soft-ui">
     <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-    <nav class="flex h-16 items-center justify-between"><span class="inline-flex items-center gap-2 h-7" style="color:currentColor"><svg viewBox="0 0 24 24" fill="none" class="h-full w-auto" aria-hidden="true"><path d="M12 2 2 19h20L12 2z" fill="currentColor"/></svg><span class="font-semibold tracking-tight">Flowbase</span></span><div class="hidden md:flex items-center gap-4"><a href="#" class="text-sm font-medium text-[#8a8b95]">Docs</a><a href="#" class="text-sm font-medium text-[#8a8b95]">Community</a></div><div class="flex items-center gap-2"><a href="#" class="neu-sm rounded-xl font-medium text-[#3a3b45] neu-press px-4 py-2 text-sm">Sign in</a></div><div class="hidden md:flex items-center"><div class="flex items-center gap-3"><span class="text-sm text-[#8a8b95]">New</span><a href="#" class="neu-sm rounded-xl font-semibold text-[#6366f1] neu-press px-4 py-2 text-sm">Start free</a></div></div><button type="button" class="md:hidden neu-sm rounded-xl p-2 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" aria-label="Menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button></nav>
+    <nav class="flex h-16 items-center justify-between"><span class="inline-flex items-center gap-2 h-7" style="color:currentColor"><svg viewBox="0 0 24 24" fill="none" class="h-full w-auto" aria-hidden="true"><path d="M12 2 2 19h20L12 2z" fill="currentColor"/></svg><span class="font-semibold tracking-tight">Flowbase</span></span><div class="hidden md:flex items-center gap-4"><a href="#" class="text-sm font-medium text-[#8a8b95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Docs</a><a href="#" class="text-sm font-medium text-[#8a8b95] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Community</a></div><div class="flex items-center gap-2"><a href="#" class="neu-sm rounded-xl font-medium text-[#3a3b45] neu-press px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Sign in</a></div><div class="hidden md:flex items-center"><div class="flex items-center gap-3"><span class="text-sm text-[#8a8b95]">New</span><a href="#" class="neu-sm rounded-xl font-semibold text-[#6366f1] neu-press px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Start free</a></div></div><button type="button" class="md:hidden neu-sm rounded-xl p-2 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" aria-label="Menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button></nav>
     </div>
     </header>
   </div>

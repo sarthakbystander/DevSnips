@@ -1,12 +1,5 @@
-# Tag Input
+# Tag input
 
-Tag / chip input.
+A tag editor that adds unique tags and supports named remove buttons.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/tag-input
-```
-Copy from `code.html`.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into your Tailwind project. Keep labels and their input IDs paired when adapting the example.

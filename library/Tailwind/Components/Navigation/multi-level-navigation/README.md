@@ -1,6 +1,6 @@
 # Multi Level Navigation
 
-Multi-level navigation menus.
+Three-level navigation with native disclosures. Branches expand inline on narrow screens and open as flyouts on wide screens.
 
 ## Usage
 ```bash

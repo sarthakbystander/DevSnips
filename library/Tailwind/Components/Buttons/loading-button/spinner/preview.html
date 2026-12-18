@@ -1,60 +1,30 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loading Button Spinner | DevSnips</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
-</head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Loading Button Spinner Animation -->
-    <style>
-      @keyframes spin {
-        to { transform: rotate(360deg); }
-      }
-      .animate-spin {
-        animation: spin 1s linear infinite;
-      }
-    </style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>spinner | DevSnips</title><script src="https://cdn.tailwindcss.com"></script><style>body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }</style></head>
+<body class="grid min-h-screen place-items-center bg-white px-6 text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50"><div class="flex w-full max-w-xl flex-wrap items-center justify-center gap-3">
+<style>
+  @keyframes devsnips-button-spin { to { transform: rotate(360deg); } }
+  [data-loading-button-spinner] .ds-spinner { animation: devsnips-button-spin .8s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { [data-loading-button-spinner] .ds-spinner { animation-duration: 1.5s; } }
+</style>
 
-    <!-- Loading Button - Primary -->
-    <button class="px-6 py-2.5 bg-blue-600 text-white font-medium rounded-lg flex items-center gap-2 cursor-wait enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" disabled>
-      <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-      </svg>
-      Loading
-    </button>
+<!-- Loading Button - Primary -->
+<button type="button" disabled aria-busy="true" data-loading-button-spinner class="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-sm disabled:pointer-events-none disabled:opacity-70 dark:bg-neutral-50 dark:text-neutral-900 motion-reduce:transition-none">
+  <svg class="ds-spinner h-4 w-4" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M21 12a9 9 0 0 0-9-9v3a6 6 0 0 1 6 6h3Z"></path></svg>
+  Loading
+</button>
 
-    <!-- Loading Button - Success -->
-    <button class="px-6 py-2.5 bg-green-600 text-white font-medium rounded-lg flex items-center gap-2 cursor-wait enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" disabled>
-      <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-      </svg>
-      Processing
-    </button>
+<!-- Loading Button - Success-colored Process -->
+<button type="button" disabled aria-busy="true" data-loading-button-spinner class="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm disabled:pointer-events-none disabled:opacity-80 dark:bg-emerald-500 dark:text-emerald-950 motion-reduce:transition-none">
+  <svg class="ds-spinner h-4 w-4" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M21 12a9 9 0 0 0-9-9v3a6 6 0 0 1 6 6h3Z"></path></svg>
+  Processing
+</button>
 
-    <!-- Loading Button - Outline -->
-    <button class="px-6 py-2.5 border border-gray-300 text-gray-700 font-medium rounded-lg flex items-center gap-2 cursor-wait bg-gray-50 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" disabled>
-      <svg class="w-5 h-5 animate-spin text-gray-500" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-      </svg>
-      Refreshing
-    </button>
-  </div>
-</body>
+<!-- Loading Button - Outline -->
+<button type="button" disabled aria-busy="true" data-loading-button-spinner class="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-neutral-200 bg-transparent px-4 py-2 text-sm font-medium text-neutral-700 shadow-sm disabled:pointer-events-none disabled:opacity-70 dark:border-neutral-800 dark:text-neutral-300 motion-reduce:transition-none">
+  <svg class="ds-spinner h-4 w-4 text-neutral-500" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M21 12a9 9 0 0 0-9-9v3a6 6 0 0 1 6 6h3Z"></path></svg>
+  Refreshing
+</button>
+
+</div></body>
 </html>

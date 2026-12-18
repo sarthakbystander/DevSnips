@@ -1,35 +1,5 @@
 # Status Menu
 
-Status selection dropdown.
+An availability dropdown with names, status indicators, and a sample profile that reflects your choice.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Status options with color cues
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/status-menu
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Status colors, item styles
-
-## Accessibility
-
-- Do not rely on color alone for status
-
-## Dependencies
-
-- Tailwind CSS; JS as present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

@@ -1,77 +1,50 @@
-<!-- Tag Input - Default -->
-<div>
-  <label class="block text-sm font-medium text-gray-700 mb-2">Skills</label>
-  <div class="flex flex-wrap gap-2 p-3 bg-white border border-gray-300 rounded-lg focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-colors motion-reduce:transition-none">
-    <span class="px-3 py-1.5 bg-blue-100 text-blue-700 text-sm rounded-lg flex items-center gap-1">
-      JavaScript
-      <button class="hover:text-blue-900 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </span>
-    <span class="px-3 py-1.5 bg-green-100 text-green-700 text-sm rounded-lg flex items-center gap-1">
-      React
-      <button class="hover:text-green-900 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </span>
-    <span class="px-3 py-1.5 bg-purple-100 text-purple-700 text-sm rounded-lg flex items-center gap-1">
-      Tailwind
-      <button class="hover:text-purple-900 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </span>
-    <input type="text" placeholder="Add skill..." class="flex-1 min-w-[120px] bg-transparent border-0 focus:outline-none text-sm" />
-  </div>
-</div>
-
-<!-- Tag Input - Pill Style -->
-<div class="mt-6">
-  <label class="block text-sm font-medium text-gray-700 mb-2">Topics</label>
-  <div class="flex flex-wrap gap-2 p-4 bg-gray-50 border border-gray-200 rounded-full focus-within:ring-2 focus-within:ring-purple-500 focus-within:border-purple-500 transition-colors motion-reduce:transition-none">
-    <span class="px-4 py-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-sm rounded-full flex items-center gap-2">
-      Technology
-      <button class="hover:text-pink-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </span>
-    <span class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm rounded-full flex items-center gap-2">
-      Design
-      <button class="hover:text-cyan-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </span>
-    <input type="text" placeholder="Add topic..." class="flex-1 min-w-[100px] bg-transparent border-0 focus:outline-none text-sm" />
-  </div>
-</div>
-
-<!-- Tag Input - Categories -->
-<div class="mt-6">
-  <label class="block text-sm font-medium text-gray-700 mb-2">Categories</label>
-  <div class="p-3 bg-white border border-gray-300 rounded-xl">
-    <div class="flex flex-wrap gap-2 mb-2">
-      <button class="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-lg flex items-center gap-1 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-        Frontend
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-      <button class="px-3 py-1.5 bg-green-100 text-green-700 text-sm rounded-lg flex items-center gap-1 hover:bg-green-200 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-        Backend
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+<div class="w-full max-w-sm space-y-2">
+  <form class="space-y-1.5">
+    <label for="project-tag" class="block text-sm font-semibold">Project tags</label>
+    <div class="flex gap-2">
+      <input id="project-tag" type="text" maxlength="24" required aria-describedby="tag-hint" placeholder="e.g. Design" class="w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-950 shadow-inner shadow-black/5 outline-none placeholder:text-neutral-500 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/50 focus:transition-colors motion-reduce:transition-none">
+      <button class="shrink-0 rounded-xl bg-neutral-900 px-3 text-sm font-medium text-white dark:bg-neutral-50 dark:text-neutral-950 accent-indigo-600 dark:accent-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">Add</button>
     </div>
-    <input type="text" placeholder="Search or add category..." class="w-full bg-transparent border-0 focus:outline-none text-sm" />
-  </div>
+  </form>
+  <p id="tag-hint" class="text-xs text-neutral-600 dark:text-neutral-400">Add up to five tags.</p>
+  <ul aria-label="Current tags" class="flex flex-wrap gap-2"></ul>
+  <p role="status" class="text-xs text-neutral-600 dark:text-neutral-400"></p>
 </div>
+<script>
+  (() => {
+    const field = document.currentScript.previousElementSibling;
+    const form = field.querySelector('form');
+    const input = form.querySelector('input');
+    const list = field.querySelector('ul');
+    const status = field.querySelector('[role="status"]');
+    const tags = new Set();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = input.value.trim();
+      if (!name) return;
+      const key = name.toLowerCase();
+      if (tags.has(key) || tags.size >= 5) {
+        status.textContent = tags.has(key) ? 'This tag already exists.' : 'Remove a tag before adding another.';
+        return;
+      }
+      tags.add(key);
+      const item = document.createElement('li');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1.5 text-xs focus-visible:outline focus-visible:outline-indigo-500 dark:border-neutral-700 dark:bg-neutral-800';
+      remove.textContent = name + ' ×';
+      remove.setAttribute('aria-label', 'Remove ' + name);
+      remove.addEventListener('click', () => {
+        tags.delete(key);
+        item.remove();
+        status.textContent = 'Removed ' + name + '.';
+        input.focus();
+      });
+      item.append(remove);
+      list.append(item);
+      input.value = '';
+      status.textContent = 'Added ' + name + '.';
+      input.focus();
+    });
+  })();
+</script>

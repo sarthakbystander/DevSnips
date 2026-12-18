@@ -1,32 +1,15 @@
-<!-- Color Picker - Standard -->
-<div>
-  <label class="block text-sm font-medium text-gray-700 mb-2">Brand Color</label>
-  <div class="flex items-center gap-4">
-    <input type="color" value="#3B82F6" class="w-14 h-14 rounded-lg border-2 border-gray-200 cursor-pointer" />
-    <input type="text" value="#3B82F6" class="flex-1 px-4 py-3 bg-white border border-gray-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+<div class="w-full max-w-xs space-y-2">
+  <label for="project-color" class="block text-sm font-semibold">Project accent</label>
+  <div class="flex items-center gap-3 rounded-xl border border-neutral-300 bg-neutral-50 p-2 shadow-inner dark:border-neutral-700 dark:bg-neutral-900">
+    <input type="color" id="project-color" name="accent" value="#4f46e5" class="h-11 w-14 cursor-pointer rounded-lg accent-indigo-600 dark:accent-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+    <output for="project-color" class="font-mono text-sm tabular-nums">#4F46E5</output>
   </div>
 </div>
-
-<!-- Color Picker - Presets -->
-<div class="mt-6">
-  <label class="block text-sm font-medium text-gray-700 mb-3">Accent Color</label>
-  <div class="flex items-center gap-3">
-    <button class="w-10 h-10 rounded-full bg-blue-500 ring-2 ring-offset-2 ring-blue-500 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="w-10 h-10 rounded-full bg-purple-500 hover:ring-2 hover:ring-offset-2 hover:ring-purple-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="w-10 h-10 rounded-full bg-pink-500 hover:ring-2 hover:ring-offset-2 hover:ring-pink-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="w-10 h-10 rounded-full bg-green-500 hover:ring-2 hover:ring-offset-2 hover:ring-green-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="w-10 h-10 rounded-full bg-amber-500 hover:ring-2 hover:ring-offset-2 hover:ring-amber-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="w-10 h-10 rounded-full bg-gray-300 hover:ring-2 hover:ring-offset-2 hover:ring-gray-400 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-  </div>
-</div>
-
-<!-- Color Picker - Gradient Swatches -->
-<div class="mt-6">
-  <label class="block text-sm font-medium text-gray-700 mb-3">Theme Gradient</label>
-  <div class="grid grid-cols-4 gap-3">
-    <button class="h-12 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 hover:ring-2 hover:ring-offset-2 hover:ring-blue-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="h-12 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:ring-2 hover:ring-offset-2 hover:ring-purple-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="h-12 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:ring-2 hover:ring-offset-2 hover:ring-amber-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-    <button class="h-12 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 hover:ring-2 hover:ring-offset-2 hover:ring-green-500 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"></button>
-  </div>
-</div>
+<script>
+  (() => {
+    const field = document.currentScript.previousElementSibling;
+    const input = field.querySelector('input');
+    const output = field.querySelector('output');
+    input.addEventListener('input', () => { output.value = input.value.toUpperCase(); });
+  })();
+</script>

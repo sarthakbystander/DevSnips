@@ -1,206 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Filter Menu | DevSnips</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
-</head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Filter Menu -->
-    <div data-filter-menu class="relative inline-block">
-      <button
-        id="filter-button"
-        class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97]"
-       aria-haspopup="menu" aria-expanded="false" aria-controls="filter-menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
-        </svg>
-        <span>Filters</span>
-        <span id="filter-count" class="hidden px-1.5 py-0.5 text-xs font-medium text-white bg-blue-600 rounded-full">0</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </button>
-
-      <div
-        id="filter-menu"
-        class="hidden absolute left-0 z-20 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden"
-      >
-        <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
-          <h3 class="font-semibold text-gray-900">Filters</h3>
-          <button class="text-xs font-medium text-blue-600 hover:text-blue-700 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="1">Clear all</button>
-        </div>
-
-        <!-- Status Filter -->
-        <div class="p-4 border-b border-gray-100">
-          <h4 class="text-sm font-medium text-gray-700 mb-3">Status</h4>
-          <div class="space-y-2">
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" class="filter-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" data-filter="status" data-value="active">
-              <span class="flex items-center gap-2 text-sm text-gray-600 group-hover:text-gray-900">
-                <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
-                Active
-              </span>
-              <span class="ml-auto text-xs text-gray-400">(124)</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" class="filter-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" data-filter="status" data-value="pending">
-              <span class="flex items-center gap-2 text-sm text-gray-600 group-hover:text-gray-900">
-                <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
-                Pending
-              </span>
-              <span class="ml-auto text-xs text-gray-400">(38)</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" class="filter-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" data-filter="status" data-value="inactive">
-              <span class="flex items-center gap-2 text-sm text-gray-600 group-hover:text-gray-900">
-                <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
-                Inactive
-              </span>
-              <span class="ml-auto text-xs text-gray-400">(12)</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Category Filter -->
-        <div class="p-4 border-b border-gray-100">
-          <h4 class="text-sm font-medium text-gray-700 mb-3">Category</h4>
-          <div class="space-y-2">
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" class="filter-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" data-filter="category" data-value="design">
-              <span class="text-sm text-gray-600 group-hover:text-gray-900">Design</span>
-              <span class="ml-auto text-xs text-gray-400">(56)</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" class="filter-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" data-filter="category" data-value="development">
-              <span class="text-sm text-gray-600 group-hover:text-gray-900">Development</span>
-              <span class="ml-auto text-xs text-gray-400">(89)</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" class="filter-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" data-filter="category" data-value="marketing">
-              <span class="text-sm text-gray-600 group-hover:text-gray-900">Marketing</span>
-              <span class="ml-auto text-xs text-gray-400">(34)</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" class="filter-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" data-filter="category" data-value="sales">
-              <span class="text-sm text-gray-600 group-hover:text-gray-900">Sales</span>
-              <span class="ml-auto text-xs text-gray-400">(45)</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Date Range Filter -->
-        <div class="p-4">
-          <h4 class="text-sm font-medium text-gray-700 mb-3">Date Range</h4>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="date" class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="From">
-            <input type="date" class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="To">
-          </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="px-4 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-          <span id="filter-summary" class="text-xs text-gray-500">No filters applied</span>
-          <button class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="2">
-            Apply Filters
-          </button>
-        </div>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Filter Menu | DevSnips</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="grid min-h-screen place-items-center bg-white px-4 pb-44 pt-10 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<div data-dropdown="filter-menu" class="relative w-full max-w-xs text-neutral-950 dark:text-neutral-50">
+  <details class="relative">
+    <summary class="flex min-h-11 w-fit max-w-full cursor-pointer list-none select-none items-center gap-3 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm font-semibold shadow-sm outline-none hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-neutral-950 [&::-webkit-details-marker]:hidden">
+      <span data-trigger-label>Filter projects</span>
+      <svg aria-hidden="true" class="ml-auto size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div data-dropdown-panel class="absolute left-0 top-full z-10 mt-2 max-h-[min(22rem,65vh)] w-full overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2 shadow-[0_14px_32px_-10px_rgba(0,0,0,.25)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/50">
+      <div class="px-2.5 pb-2 pt-1">
+        <p class="text-sm font-semibold">Project filters</p>
+        <p class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">Choose the statuses to show</p>
       </div>
-    <script>
-      (function () {
-        const root = document.currentScript.closest('[data-filter-menu]');
-
-        function bind(selector, handler, event) {
-          root.querySelectorAll(selector).forEach(function (el) {
-            el.addEventListener(event || 'click', handler);
-          });
-         }
-
-        bind('#filter-button', function (event) { toggleDropdown('filter-menu') });
-        bind('[data-bind="1"]', function (event) { clearFilters() });
-        bind('[data-bind="2"]', function (event) { applyFilters() });
-        root.addEventListener('change', function (event) {
-          if (event.target.closest('.filter-checkbox')) updateFilters();
-        });
-        const menus = [
-          { id: 'filter-menu', close: function () { toggleDropdown('filter-menu') } },
-        ];
-        const observer = new MutationObserver(function () {
-          root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
-            const menu = document.getElementById(trigger.getAttribute('aria-controls'));
-            if (menu) {
-              trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
-            }
-          });
-        });
-        menus.forEach(function (m) {
-          const menu = document.getElementById(m.id);
-          if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
-        });
-        document.addEventListener('keydown', function (event) {
-          if (event.key !== 'Escape') return;
-          menus.forEach(function (m) {
-            const menu = document.getElementById(m.id);
-            if (menu && !menu.classList.contains('hidden')) {
-              m.close();
-              const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
-              if (trigger) trigger.focus();
-            }
-          });
-        });
-      })();
-    </script>
+      <label class="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400 cursor-pointer"><input class="size-4 shrink-0 accent-indigo-600 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:accent-indigo-400" type="checkbox" value="0"><span><span class="block font-medium">Draft</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Work in progress</span></span></label>
+      <label class="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400 cursor-pointer"><input class="size-4 shrink-0 accent-indigo-600 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:accent-indigo-400" type="checkbox" value="1"><span><span class="block font-medium">In review</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Waiting for feedback</span></span></label>
+      <label class="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400 cursor-pointer"><input class="size-4 shrink-0 accent-indigo-600 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:accent-indigo-400" type="checkbox" value="2"><span><span class="block font-medium">Published</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Available to everyone</span></span></label>
+      <div class="mt-2 flex justify-between border-t border-neutral-200 pt-2 dark:border-neutral-700"><button type="button" data-clear class="rounded-lg px-2.5 py-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500 hover:bg-neutral-100 dark:hover:bg-neutral-800">Clear</button><button type="button" data-apply class="rounded-lg px-2.5 py-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 bg-neutral-100 dark:bg-neutral-800">Apply filters</button></div>
     </div>
+  </details>
+  <div data-sample class="mt-3 w-full min-w-0 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm shadow-inner shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900">Showing all projects.</div>
+  <p role="status" data-dropdown-status class="mt-2 min-h-5 text-xs leading-5 text-neutral-600 dark:text-neutral-400"></p>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const details = root.querySelector('details');
+    const trigger = details.querySelector('summary');
+    const panel = root.querySelector('[data-dropdown-panel]');
+    const labelNode = root.querySelector('[data-trigger-label]');
+    const status = root.querySelector('[data-dropdown-status]');
+    const sample = root.querySelector('[data-sample]');
+    const items = [["Draft","Work in progress","edit"],["In review","Waiting for feedback","person"],["Published","Available to everyone","check"]];
 
-    <script>
-      function toggleDropdown(id) {
-        document.getElementById(id).classList.toggle('hidden');
+    function close(restoreFocus = false) {
+      details.open = false;
+      if (restoreFocus) trigger.focus();
+    }
+    root.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      const nested = event.target.closest('details[open]');
+      event.preventDefault();
+      if (nested && nested !== details) {
+        nested.open = false;
+        nested.querySelector('summary').focus();
+      } else {
+        close(true);
       }
-
-      function updateFilters() {
-        const checked = document.querySelectorAll('.filter-checkbox:checked');
-        const countEl = document.getElementById('filter-count');
-        const summaryEl = document.getElementById('filter-summary');
-
-        if (checked.length > 0) {
-          countEl.textContent = checked.length;
-          countEl.classList.remove('hidden');
-          summaryEl.textContent = `${checked.length} filter${checked.length > 1 ? 's' : ''} applied`;
-        } else {
-          countEl.classList.add('hidden');
-          summaryEl.textContent = 'No filters applied';
-        }
-      }
-
-      function clearFilters() {
-        document.querySelectorAll('.filter-checkbox').forEach(cb => cb.checked = false);
-        updateFilters();
-      }
-
-      function applyFilters() {
-        toggleDropdown('filter-menu');
-      }
-
-      document.addEventListener('click', function(event) {
-        const container = document.querySelector('.relative.inline-block');
-        if (!container.contains(event.target)) {
-          document.getElementById('filter-menu').classList.add('hidden');
-        }
-      });
-    </script>
-  </div>
+    });
+    root.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !root.contains(event.relatedTarget)) close();
+    });
+    document.addEventListener('click', (event) => {
+      if (details.open && !root.contains(event.target)) close();
+    });
+    const inputs = [...root.querySelectorAll('input[type="checkbox"]')];
+    const projects = [['Design sprint', 0], ['New docs', 1], ['Component kit', 1], ['Starter pack', 2]];
+    function renderFilters() {
+      const selected = inputs.filter((input) => input.checked).map((input) => Number(input.value));
+      const visible = projects.filter(([, phase]) => !selected.length || selected.includes(phase));
+      sample.textContent = visible.length ? visible.map(([name]) => name).join(' · ') : 'No matching projects.';
+      labelNode.textContent = selected.length ? 'Filters (' + selected.length + ')' : 'Filter projects';
+      return visible.length;
+    }
+    root.querySelector('[data-apply]').addEventListener('click', () => {
+      status.textContent = renderFilters() + ' projects shown.';
+      close(true);
+    });
+    root.querySelector('[data-clear]').addEventListener('click', () => {
+      inputs.forEach((input) => { input.checked = false; });
+      renderFilters();
+      status.textContent = 'Filters cleared.';
+    });
+    renderFilters();
+  })();
+</script>
 </body>
 </html>

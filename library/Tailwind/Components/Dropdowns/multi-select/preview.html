@@ -1,281 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multi Select | DevSnips</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
-</head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Multi Select -->
-    <div data-multi-select class="relative" id="multi-select-container">
-      <label class="block text-sm font-medium text-gray-700 mb-2">Select Technologies</label>
-
-      <!-- Multi Select Trigger -->
-      <div
-        id="multi-select-trigger"
-        class="relative w-full min-h-[52px] px-3 py-2 bg-white border border-gray-300 rounded-lg cursor-pointer hover:border-gray-400 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-colors motion-reduce:transition-none"
-       aria-haspopup="menu" aria-expanded="false" aria-controls="multi-select-menu">
-        <!-- Selected Tags -->
-        <div id="selected-tags" class="flex flex-wrap gap-2">
-          <span class="text-gray-400 text-sm">Select technologies...</span>
-        </div>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Multi-select Dropdown | DevSnips</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="grid min-h-screen place-items-center bg-white px-4 pb-44 pt-10 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<div data-dropdown="multi-select" class="relative w-full max-w-xs text-neutral-950 dark:text-neutral-50">
+  <div data-sample class="mb-3 w-full min-w-0 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm shadow-inner shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900 flex flex-wrap gap-2" aria-label="Selected skills">No skills selected.</div>
+  <details class="relative">
+    <summary class="flex min-h-11 w-fit max-w-full cursor-pointer list-none select-none items-center gap-3 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm font-semibold shadow-sm outline-none hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-neutral-950 [&::-webkit-details-marker]:hidden">
+      <span data-trigger-label>Choose skills</span>
+      <svg aria-hidden="true" class="ml-auto size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div data-dropdown-panel class="absolute left-0 top-full z-10 mt-2 max-h-[min(22rem,65vh)] w-full overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2 shadow-[0_14px_32px_-10px_rgba(0,0,0,.25)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/50">
+      <div class="px-2.5 pb-2 pt-1">
+        <p class="text-sm font-semibold">Project skills</p>
+        <p class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">Select any that apply</p>
       </div>
-
-      <!-- Multi Select Menu -->
-      <div
-        id="multi-select-menu"
-        class="hidden absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden"
-      >
-        <div class="p-3 border-b border-gray-100 bg-gray-50">
-          <p class="text-xs font-medium text-gray-500">Select one or more options</p>
-        </div>
-
-        <div class="py-2 max-h-64 overflow-auto">
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="react"
-              data-label="React"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-cyan-100 flex items-center justify-center">
-                <span class="text-xs">⚛️</span>
-              </span>
-              <span class="text-sm text-gray-700">React</span>
-            </div>
-          </label>
-
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="vue"
-              data-label="Vue.js"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-green-100 flex items-center justify-center">
-                <span class="text-xs">💚</span>
-              </span>
-              <span class="text-sm text-gray-700">Vue.js</span>
-            </div>
-          </label>
-
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="angular"
-              data-label="Angular"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-red-100 flex items-center justify-center">
-                <span class="text-xs">🔴</span>
-              </span>
-              <span class="text-sm text-gray-700">Angular</span>
-            </div>
-          </label>
-
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="node"
-              data-label="Node.js"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-green-100 flex items-center justify-center">
-                <span class="text-xs">🟢</span>
-              </span>
-              <span class="text-sm text-gray-700">Node.js</span>
-            </div>
-          </label>
-
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="python"
-              data-label="Python"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-yellow-100 flex items-center justify-center">
-                <span class="text-xs">🐍</span>
-              </span>
-              <span class="text-sm text-gray-700">Python</span>
-            </div>
-          </label>
-
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="typescript"
-              data-label="TypeScript"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-blue-100 flex items-center justify-center">
-                <span class="text-xs">TS</span>
-              </span>
-              <span class="text-sm text-gray-700">TypeScript</span>
-            </div>
-          </label>
-
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="go"
-              data-label="Go"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-cyan-100 flex items-center justify-center">
-                <span class="text-xs">🔵</span>
-              </span>
-              <span class="text-sm text-gray-700">Go</span>
-            </div>
-          </label>
-
-          <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition-colors motion-reduce:transition-none">
-            <input
-              type="checkbox"
-              class="tech-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              data-value="rust"
-              data-label="Rust"
-            />
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded bg-orange-100 flex items-center justify-center">
-                <span class="text-xs">🦀</span>
-              </span>
-              <span class="text-sm text-gray-700">Rust</span>
-            </div>
-          </label>
-        </div>
-
-        <!-- Footer -->
-        <div class="px-4 py-3 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
-          <span id="selection-count" class="text-xs text-gray-500">0 selected</span>
-          <button
-            type="button"
-            class="text-xs font-medium text-blue-600 hover:text-blue-700 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
-           data-bind="1">
-            Clear all
-          </button>
-        </div>
-      </div>
-    <script>
-      (function () {
-        const root = document.currentScript.closest('[data-multi-select]');
-
-        function bind(selector, handler, event) {
-          root.querySelectorAll(selector).forEach(function (el) {
-            el.addEventListener(event || 'click', handler);
-          });
-         }
-
-        bind('#multi-select-trigger', function (event) { toggleMultiSelect('multi-select-menu') });
-        bind('[data-bind="1"]', function (event) { clearMultiSelect() });
-        root.addEventListener('change', function (event) {
-          if (event.target.closest('.tech-checkbox')) updateMultiSelect();
-        });
-        const menus = [
-          { id: 'multi-select-menu', close: function () { toggleMultiSelect('multi-select-menu') } },
-        ];
-        const observer = new MutationObserver(function () {
-          root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
-            const menu = document.getElementById(trigger.getAttribute('aria-controls'));
-            if (menu) {
-              trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
-            }
-          });
-        });
-        menus.forEach(function (m) {
-          const menu = document.getElementById(m.id);
-          if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
-        });
-        document.addEventListener('keydown', function (event) {
-          if (event.key !== 'Escape') return;
-          menus.forEach(function (m) {
-            const menu = document.getElementById(m.id);
-            if (menu && !menu.classList.contains('hidden')) {
-              m.close();
-              const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
-              if (trigger) trigger.focus();
-            }
-          });
-        });
-      })();
-    </script>
+      <label class="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400 cursor-pointer"><input class="size-4 shrink-0 accent-indigo-600 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:accent-indigo-400" type="checkbox" value="0"><span><span class="block font-medium">Tailwind CSS</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Styling</span></span></label>
+      <label class="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400 cursor-pointer"><input class="size-4 shrink-0 accent-indigo-600 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:accent-indigo-400" type="checkbox" value="1"><span><span class="block font-medium">Astro</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Site framework</span></span></label>
+      <label class="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400 cursor-pointer"><input class="size-4 shrink-0 accent-indigo-600 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:accent-indigo-400" type="checkbox" value="2"><span><span class="block font-medium">TypeScript</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Language</span></span></label>
+      <label class="flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400 cursor-pointer"><input class="size-4 shrink-0 accent-indigo-600 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:accent-indigo-400" type="checkbox" value="3"><span><span class="block font-medium">Accessibility</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Inclusive design</span></span></label>
     </div>
+  </details>
+  <p role="status" data-dropdown-status class="mt-2 min-h-5 text-xs leading-5 text-neutral-600 dark:text-neutral-400"></p>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const details = root.querySelector('details');
+    const trigger = details.querySelector('summary');
+    const panel = root.querySelector('[data-dropdown-panel]');
+    const labelNode = root.querySelector('[data-trigger-label]');
+    const status = root.querySelector('[data-dropdown-status]');
+    const sample = root.querySelector('[data-sample]');
+    const items = [["Tailwind CSS","Styling","grid"],["Astro","Site framework","globe"],["TypeScript","Language","edit"],["Accessibility","Inclusive design","person"]];
 
-    <script>
-      function toggleMultiSelect(id) {
-        const menu = document.getElementById(id);
-        menu.classList.toggle('hidden');
+    function close(restoreFocus = false) {
+      details.open = false;
+      if (restoreFocus) trigger.focus();
+    }
+    root.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      const nested = event.target.closest('details[open]');
+      event.preventDefault();
+      if (nested && nested !== details) {
+        nested.open = false;
+        nested.querySelector('summary').focus();
+      } else {
+        close(true);
       }
-
-      function updateMultiSelect() {
-        const checkboxes = document.querySelectorAll('.tech-checkbox:checked');
-        const selectedContainer = document.getElementById('selected-tags');
-        const selectionCount = document.getElementById('selection-count');
-
-        if (checkboxes.length === 0) {
-          selectedContainer.innerHTML = '<span class="text-gray-400 text-sm">Select technologies...</span>';
-        } else {
-          selectedContainer.innerHTML = Array.from(checkboxes).map(cb => {
-            const label = cb.getAttribute('data-label');
-            const value = cb.getAttribute('data-value');
-            return `
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-100 text-blue-700 text-sm rounded-lg">
-                ${label}
-                <button type="button" data-value="${value}" class="hover:text-blue-900 enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                  </svg>
-                </button>
-              </span>
-            `;
-          }).join('');
-        }
-
-        selectionCount.textContent = `${checkboxes.length} selected`;
-      }
-
-      function removeTag(value) {
-        const checkbox = document.querySelector(`.tech-checkbox[data-value="${value}"]`);
-        if (checkbox) {
-          checkbox.checked = false;
-          updateMultiSelect();
-        }
-      }
-
-      function clearMultiSelect() {
-        document.querySelectorAll('.tech-checkbox').forEach(cb => {
-          cb.checked = false;
-        });
-        updateMultiSelect();
-      }
-
-      document.addEventListener('click', function(event) {
-        const container = document.getElementById('multi-select-container');
-        if (!container.contains(event.target)) {
-          document.getElementById('multi-select-menu').classList.add('hidden');
-        }
-      });
-    </script>
-  </div>
+    });
+    root.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !root.contains(event.relatedTarget)) close();
+    });
+    document.addEventListener('click', (event) => {
+      if (details.open && !root.contains(event.target)) close();
+    });
+    const inputs = [...root.querySelectorAll('input[type="checkbox"]')];
+    function renderSkills() {
+      const selected = inputs.filter((input) => input.checked);
+      labelNode.textContent = selected.length ? selected.length + ' selected' : 'Choose skills';
+      sample.replaceChildren(...selected.map((input) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'rounded-lg px-2.5 py-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 bg-neutral-100 dark:bg-neutral-800';
+        const name = items[Number(input.value)][0];
+        chip.textContent = name + ' ×';
+        chip.setAttribute('aria-label', 'Remove ' + name);
+        chip.addEventListener('click', () => { input.checked = false; renderSkills(); trigger.focus(); });
+        return chip;
+      }));
+      if (!selected.length) sample.textContent = 'No skills selected.';
+      status.textContent = selected.length + ' skills selected.';
+    }
+    inputs.forEach((input) => input.addEventListener('change', renderSkills));
+  })();
+</script>
 </body>
 </html>

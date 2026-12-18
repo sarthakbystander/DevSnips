@@ -1,108 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Icon Tooltip | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!--
-    Snippet Name: Icon Tooltip
-    Description: Tooltip on an icon-only button - the key accessibility use case where the tooltip serves as the visible label. Includes aria-label and role=tooltip. Pure CSS.
-    Author: DevSnips Contributors
-    Usage Example: Icon buttons need labels. Add data-tooltip="label" so hover/focus reveals it.
-    -->
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        class="tt-icon flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]"
-        data-tooltip="Share"
-        aria-label="Share"
-        aria-describedby="tt-icon-share"
-      >
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-      </button>
-      <span id="tt-icon-share" role="tooltip" class="sr-only">Share</span>
-
-      <button
-        type="button"
-        class="tt-icon flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]"
-        data-tooltip="Settings"
-        aria-label="Settings"
-        aria-describedby="tt-icon-settings"
-      >
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-      </button>
-      <span id="tt-icon-settings" role="tooltip" class="sr-only">Settings</span>
-
-      <button
-        type="button"
-        class="tt-icon flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]"
-        data-tooltip="Delete"
-        aria-label="Delete"
-        aria-describedby="tt-icon-delete"
-      >
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-      </button>
-      <span id="tt-icon-delete" role="tooltip" class="sr-only">Delete</span>
+<body class="grid min-h-screen place-items-center bg-white p-4 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<div data-tooltip-demo="icon-tooltip" class="w-full max-w-sm text-neutral-950 dark:text-neutral-50">
+  <div class="mx-auto w-full max-w-xs overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+    <div role="group" aria-label="Text alignment" class="flex gap-1 border-b border-neutral-200 bg-white p-1.5 dark:border-neutral-800 dark:bg-neutral-950">
+      <span data-tip-item class="inline-flex ">
+      <button data-tip-trigger type="button" aria-label="Align left" aria-pressed="true" data-align="left" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 text-sm font-semibold text-neutral-950 shadow-sm hover:bg-neutral-100 motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800 size-11 border-transparent bg-transparent p-0 shadow-none aria-pressed:border-neutral-200 aria-pressed:bg-neutral-100 dark:border-transparent dark:bg-transparent dark:aria-pressed:border-neutral-700 dark:aria-pressed:bg-neutral-800"><svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h10M4 15h16M4 20h10" /></svg></button>
+      <span data-tip-panel data-placement="top" role="tooltip" class="fixed z-30 w-max max-w-[min(16rem,calc(100vw_-_1.5rem))] rounded-lg border border-neutral-200 bg-white text-neutral-950 shadow-[0_12px_30px_-10px_rgba(0,0,0,.25),0_2px_6px_-3px_rgba(0,0,0,.16)] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:shadow-black/60 px-2.5 py-1.5 text-xs font-medium leading-5" data-tip-label hidden>Align left</span>
+    </span>
+      <span data-tip-item class="inline-flex ">
+      <button data-tip-trigger type="button" aria-label="Align center" aria-pressed="false" data-align="center" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 text-sm font-semibold text-neutral-950 shadow-sm hover:bg-neutral-100 motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800 size-11 border-transparent bg-transparent p-0 shadow-none aria-pressed:border-neutral-200 aria-pressed:bg-neutral-100 dark:border-transparent dark:bg-transparent dark:aria-pressed:border-neutral-700 dark:aria-pressed:bg-neutral-800"><svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M7 10h10M4 15h16M7 20h10" /></svg></button>
+      <span data-tip-panel data-placement="top" role="tooltip" class="fixed z-30 w-max max-w-[min(16rem,calc(100vw_-_1.5rem))] rounded-lg border border-neutral-200 bg-white text-neutral-950 shadow-[0_12px_30px_-10px_rgba(0,0,0,.25),0_2px_6px_-3px_rgba(0,0,0,.16)] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:shadow-black/60 px-2.5 py-1.5 text-xs font-medium leading-5" data-tip-label hidden>Align center</span>
+    </span>
+      <span data-tip-item class="inline-flex ">
+      <button data-tip-trigger type="button" aria-label="Align right" aria-pressed="false" data-align="right" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 text-sm font-semibold text-neutral-950 shadow-sm hover:bg-neutral-100 motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800 size-11 border-transparent bg-transparent p-0 shadow-none aria-pressed:border-neutral-200 aria-pressed:bg-neutral-100 dark:border-transparent dark:bg-transparent dark:aria-pressed:border-neutral-700 dark:aria-pressed:bg-neutral-800"><svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16m-10 5h10M4 15h16m-10 5h10" /></svg></button>
+      <span data-tip-panel data-placement="top" role="tooltip" class="fixed z-30 w-max max-w-[min(16rem,calc(100vw_-_1.5rem))] rounded-lg border border-neutral-200 bg-white text-neutral-950 shadow-[0_12px_30px_-10px_rgba(0,0,0,.25),0_2px_6px_-3px_rgba(0,0,0,.16)] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:shadow-black/60 px-2.5 py-1.5 text-xs font-medium leading-5" data-tip-label hidden>Align right</span>
+    </span>
     </div>
-
-    <style>
-      .tt-icon { position: relative; }
-      .tt-icon::after {
-        content: attr(data-tooltip);
-        position: absolute;
-        left: 50%;
-        bottom: calc(100% + 8px);
-        transform: translateX(-50%) translateY(4px);
-        padding: 5px 9px;
-        border-radius: 6px;
-        background: #111827;
-        color: #fff;
-        font-size: 12px;
-        font-weight: 500;
-        line-height: 1.2;
-        white-space: nowrap;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity .15s ease, transform .15s ease, visibility .15s;
-        pointer-events: none;
-        z-index: 50;
-      }
-      .tt-icon::before {
-        content: '';
-        position: absolute;
-        left: 50%;
-        bottom: calc(100% + 2px);
-        transform: translateX(-50%) translateY(4px);
-        border: 5px solid transparent;
-        border-top-color: #111827;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity .15s ease, visibility .15s;
-        pointer-events: none;
-        z-index: 50;
-      }
-      .tt-icon:hover::after, .tt-icon:focus-visible::after {
-        opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
-      }
-      .tt-icon:hover::before, .tt-icon:focus-visible::before {
-        opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
-      }
-    </style>
+    <p data-alignment-sample class="px-4 py-5 text-sm font-medium">Design notes</p>
   </div>
+  <style>
+    [data-tooltip-demo] [data-tip-panel]::before {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background-color: inherit;
+      border-color: inherit;
+      pointer-events: none;
+      transform: rotate(45deg);
+    }
+    [data-tooltip-demo] [data-side="top"]::before {
+      left: calc(var(--tip-offset) - 4px);
+      bottom: -5px;
+      border-width: 0 1px 1px 0;
+    }
+    [data-tooltip-demo] [data-side="bottom"]::before {
+      left: calc(var(--tip-offset) - 4px);
+      top: -5px;
+      border-width: 1px 0 0 1px;
+    }
+    [data-tooltip-demo] [data-side="left"]::before {
+      top: calc(var(--tip-offset) - 4px);
+      right: -5px;
+      border-width: 1px 1px 0 0;
+    }
+    [data-tooltip-demo] [data-side="right"]::before {
+      top: calc(var(--tip-offset) - 4px);
+      left: -5px;
+      border-width: 0 0 1px 1px;
+    }
+  </style>
+  <script>
+  (() => {
+    const root = document.currentScript.closest('[data-tooltip-demo]');
+    const prefix = 'tooltip-' + Array.from(crypto.getRandomValues(new Uint32Array(2)), (part) => part.toString(36)).join('-');
+    let current;
+    let timer;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+    function place() {
+      if (!current || current.panel.hidden) return;
+      const { trigger, panel } = current;
+      const anchor = trigger.getBoundingClientRect();
+      const box = panel.getBoundingClientRect();
+      const { clientWidth: width, clientHeight: height } = document.documentElement;
+      const inset = 10;
+      const gap = 8;
+      if (anchor.bottom < 0 || anchor.top > height || anchor.right < 0 || anchor.left > width) {
+        hide();
+        return;
+      }
+
+      const requested = panel.dataset.placement;
+      const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+      const fits = {
+        top: anchor.top >= box.height + gap + inset,
+        bottom: height - anchor.bottom >= box.height + gap + inset,
+        left: anchor.left >= box.width + gap + inset,
+        right: width - anchor.right >= box.width + gap + inset
+      };
+      const side = [requested, opposite[requested], 'top', 'bottom', 'left', 'right'].find((key) => fits[key]) || requested;
+      const vertical = side === 'top' || side === 'bottom';
+      const x = anchor.left + anchor.width / 2;
+      const y = anchor.top + anchor.height / 2;
+      const left = clamp(vertical ? x - box.width / 2 : (side === 'left' ? anchor.left - box.width - gap : anchor.right + gap), inset, width - box.width - inset);
+      const top = clamp(vertical ? (side === 'top' ? anchor.top - box.height - gap : anchor.bottom + gap) : y - box.height / 2, inset, height - box.height - inset);
+      const offset = vertical ? clamp(x - left, 11, box.width - 11) : clamp(y - top, 11, box.height - 11);
+
+      panel.dataset.side = side;
+      panel.style.left = left + 'px';
+      panel.style.top = top + 'px';
+      panel.style.setProperty('--tip-offset', offset + 'px');
+    }
+
+    function hide() {
+      clearTimeout(timer);
+      if (current) current.panel.hidden = true;
+      current = undefined;
+    }
+
+    function show(entry, delay = 0) {
+      if (current && current !== entry) hide();
+      clearTimeout(timer);
+      current = entry;
+      if (delay && entry.panel.hidden) {
+        timer = setTimeout(() => {
+          if (current !== entry) return;
+          entry.panel.hidden = false;
+          place();
+        }, delay);
+      } else {
+        entry.panel.hidden = false;
+        place();
+      }
+    }
+
+    function leave(entry) {
+      if (current !== entry || entry.overTrigger || entry.overPanel || entry.keyboardFocus) return;
+      if (entry.panel.hidden) hide();
+      else timer = setTimeout(hide, 160);
+    }
+
+    root.querySelectorAll('[data-tip-item]').forEach((item, index) => {
+      const trigger = item.querySelector('[data-tip-trigger]');
+      const panel = item.querySelector('[data-tip-panel]');
+      const entry = { trigger, panel, overTrigger: false, overPanel: false, keyboardFocus: false };
+      let touch = false;
+      panel.id = prefix + '-' + index;
+      if (!panel.hasAttribute('data-tip-label')) trigger.setAttribute('aria-describedby', panel.id);
+
+      trigger.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch') return;
+        entry.overTrigger = true;
+        show(entry, entry.keyboardFocus ? 0 : Number(trigger.dataset.tipDelay) || 0);
+      });
+      trigger.addEventListener('pointerleave', () => {
+        entry.overTrigger = false;
+        leave(entry);
+      });
+      panel.addEventListener('pointerenter', () => {
+        entry.overPanel = true;
+        clearTimeout(timer);
+      });
+      panel.addEventListener('pointerleave', () => {
+        entry.overPanel = false;
+        leave(entry);
+      });
+
+      trigger.addEventListener('focus', () => {
+        entry.keyboardFocus = trigger.matches(':focus-visible');
+        if (entry.keyboardFocus) show(entry);
+      });
+      trigger.addEventListener('blur', () => {
+        entry.keyboardFocus = false;
+        leave(entry);
+      });
+      trigger.addEventListener('pointerdown', (event) => {
+        touch = event.pointerType === 'touch';
+      });
+      trigger.addEventListener('click', (event) => {
+        if (touch && event.detail > 0 && current === entry && !panel.hidden) hide();
+        else if (touch || event.detail === 0) show(entry);
+        touch = false;
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && current) hide();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (current && !current.trigger.contains(event.target) && !current.panel.contains(event.target)) hide();
+    });
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, { capture: true, passive: true });
+
+    const sample = root.querySelector('[data-alignment-sample]');
+    const alignmentButtons = root.querySelectorAll('[data-align]');
+    alignmentButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        sample.style.textAlign = button.dataset.align;
+        alignmentButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+      });
+    });
+  })();
+  </script>
+</div>
 </body>
 </html>

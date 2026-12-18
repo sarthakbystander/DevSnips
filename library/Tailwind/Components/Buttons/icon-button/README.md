@@ -7,7 +7,6 @@ Icon-only buttons and icon+text combinations for toolbars and navigation.
 | Variant | Description |
 |---------|-------------|
 | [Basic](./basic/) | Basic icon button styles |
-| [Rounded](./rounded/) | Fully rounded circular icon buttons |
 | [Dark](./dark/) | Dark themed icon buttons |
 
 ## Quick Start

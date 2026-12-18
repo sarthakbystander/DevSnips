@@ -1,36 +1,5 @@
 # Avatar Menu
 
-User avatar dropdown menu.
+A profile dropdown with a compact identity header and working account destinations in the demo.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Avatar trigger
-- Account / settings links
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/avatar-menu
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Avatar size, menu width, item styles
-
-## Accessibility
-
-- Trigger needs an accessible name; manage focus for the menu
-
-## Dependencies
-
-- Tailwind CSS; small JS if script is present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

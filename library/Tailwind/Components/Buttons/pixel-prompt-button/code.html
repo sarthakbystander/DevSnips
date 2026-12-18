@@ -1,0 +1,74 @@
+<!--
+Snippet Name: Pixel Prompt Button
+Description: A copy-focused prompt action with pointer-reactive pixels, a press ripple, and an announced success state.
+Author: DevSnips Contributors
+Usage Example: Use for AI prompts, generated snippets, or any action where copying should feel intentional.
+-->
+<div data-pixel-prompt-button class="inline-flex flex-col items-center gap-3">
+  <style>
+    [data-pixel-prompt-button] { --pixel-accent: 99 102 241; --pixel-highlight: 196 181 253; }
+    [data-pixel-prompt-button] [data-pixel-action] { isolation: isolate; touch-action: manipulation; }
+    [data-pixel-prompt-button] [data-pixel-action]::before { content: ""; position: absolute; inset: -1px; z-index: -2; border-radius: 9999px; background: linear-gradient(135deg, rgb(var(--pixel-highlight) / .65), transparent 38%, rgb(var(--pixel-accent) / .6)); opacity: .45; transition: opacity 220ms ease; }
+    [data-pixel-prompt-button] [data-pixel-action]::after { content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(145deg, rgb(30 27 75), rgb(15 23 42)); }
+    [data-pixel-prompt-button] [data-pixel-action]:hover::before, [data-pixel-prompt-button] [data-pixel-action]:focus-visible::before, [data-pixel-prompt-button] [data-pixel-action][data-success="true"]::before { opacity: 1; }
+    [data-pixel-prompt-button] [data-pixels] { position: absolute; inset: -7px; z-index: -3; overflow: hidden; border-radius: 9999px; pointer-events: none; }
+    [data-pixel-prompt-button] [data-pixel] { position: absolute; width: 4px; height: 4px; border-radius: 1px; background: rgb(var(--pixel-highlight) / .95); box-shadow: 0 0 12px rgb(var(--pixel-highlight) / .75); opacity: 0; transform: scale(.5); transition: opacity 140ms ease, transform 240ms cubic-bezier(.22, 1, .36, 1); }
+    [data-pixel-prompt-button] [data-pixel-action]:active [data-pixel] { animation: pixel-prompt-ripple 520ms ease-out both; }
+    [data-pixel-prompt-button] [data-label], [data-pixel-prompt-button] [data-check] { transition: opacity 180ms ease, transform 180ms ease; }
+    [data-pixel-prompt-button] [data-check] { opacity: 0; transform: scale(.65); }
+    [data-pixel-prompt-button] [data-success="true"] [data-label] { opacity: 0; transform: translateY(4px); }
+    [data-pixel-prompt-button] [data-success="true"] [data-check] { opacity: 1; transform: scale(1); }
+    [data-pixel-prompt-button] [data-success="true"] [data-label] { opacity: 1; transform: none; font-size: 0; }
+    [data-pixel-prompt-button] [data-success="true"] [data-label]::after { content: "Copied"; font-size: .875rem; }
+    @keyframes pixel-prompt-ripple { 0% { opacity: .95; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.2); } }
+    @media (prefers-reduced-motion: reduce) { [data-pixel-prompt-button] [data-pixel], [data-pixel-prompt-button] [data-label], [data-pixel-prompt-button] [data-check], [data-pixel-prompt-button] [data-pixel-action]::before { animation: none; transition-duration: .01ms; } }
+  </style>
+  <button type="button" data-pixel-action data-success="false" class="group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-visible rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-18px_rgb(79_70_229_/_0.85)] outline-none transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-16px_rgb(129_140_248_/_0.9)] focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950 enabled:active:translate-y-0 motion-reduce:transition-none" data-prompt="Create a polished SaaS landing page hero with a concise headline, one primary CTA, and a subtle technical visual.">
+    <span data-pixels aria-hidden="true"></span>
+    <svg data-check class="h-4 w-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+    <span data-label>Generate &amp; copy prompt</span>
+    <svg class="h-4 w-4 shrink-0 text-indigo-200 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-8 4h5M5 3h9l5 5v13H5V3Z"/></svg>
+  </button>
+  <p data-status aria-live="polite" class="min-h-5 text-xs font-medium text-slate-500"></p>
+  <script>
+    (() => {
+      const root = document.currentScript.closest("[data-pixel-prompt-button]");
+      const action = root && root.querySelector("[data-pixel-action]");
+      const pixels = root && root.querySelector("[data-pixels]");
+      const status = root && root.querySelector("[data-status]");
+      if (!action || !pixels || !status) return;
+      for (let index = 0; index < 30; index += 1) {
+        const pixel = document.createElement("span");
+        const angle = (index / 30) * Math.PI * 2;
+        const radius = index % 2 === 0 ? 44 : 51;
+        pixel.dataset.pixel = "";
+        pixel.style.left = (50 + Math.cos(angle) * radius) + "%";
+        pixel.style.top = (50 + Math.sin(angle) * radius) + "%";
+        pixels.appendChild(pixel);
+      }
+      const allPixels = Array.from(pixels.querySelectorAll("[data-pixel]"));
+      let resetTimer;
+      let statusTimer;
+      action.addEventListener("pointermove", (event) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const rect = action.getBoundingClientRect();
+        const angle = Math.atan2(event.clientY - rect.top - rect.height / 2, event.clientX - rect.left - rect.width / 2);
+        const center = ((angle + Math.PI * 2) % (Math.PI * 2)) / (Math.PI * 2) * allPixels.length;
+        allPixels.forEach((pixel, index) => { const distance = Math.min(Math.abs(index - center), allPixels.length - Math.abs(index - center)); const intensity = Math.max(0, 1 - distance / 5); pixel.style.opacity = intensity; pixel.style.transform = "scale(" + (0.5 + intensity * 1.25) + ")"; });
+      });
+      action.addEventListener("pointerleave", () => allPixels.forEach((pixel) => { pixel.style.opacity = ""; pixel.style.transform = ""; }));
+      action.addEventListener("click", async () => {
+        clearTimeout(resetTimer); clearTimeout(statusTimer);
+        try {
+          await navigator.clipboard.writeText(action.dataset.prompt || "");
+          action.dataset.success = "true";
+          status.textContent = "Prompt copied to your clipboard.";
+          resetTimer = window.setTimeout(() => { action.dataset.success = "false"; status.textContent = ""; }, 1800);
+        } catch {
+          status.textContent = "Copy was blocked. Select the prompt manually.";
+          statusTimer = window.setTimeout(() => { status.textContent = ""; }, 3000);
+        }
+      });
+    })();
+  </script>
+</div>

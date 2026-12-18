@@ -1,110 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Action Toast | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!--
-    Snippet Name: Action Toast
-    Description: Toast with an inline action button (Undo). Fires a callback on action, or auto-dismisses if ignored.
-    Author: DevSnips Contributors
-    Usage Example: Call showToast({ action: 'Undo', onAction: () => revert() }) after destructive actions.
-    -->
-    <div
-      id="action-toast-region"
-      class="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col items-end gap-3"
-      role="region"
-      aria-label="Notifications"
-      aria-live="polite"
-      data-toast-region
-    ></div>
+<body class="grid min-h-screen place-items-center bg-white p-4 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<div data-toast-demo="action-toast" class="w-full max-w-sm text-neutral-950 dark:text-neutral-50">
+  <div class="flex flex-wrap items-center justify-center gap-2">
+    <div class="flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-3 pl-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-semibold">Release notes</p>
+        <p data-draft-state class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Active draft</p>
+      </div>
+      <button type="button" data-demo class="inline-flex min-h-11 items-center justify-center rounded-xl border border-neutral-300 bg-white px-3.5 text-sm font-semibold text-neutral-950 shadow-sm motion-safe:transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800">Archive</button>
+    </div>
+  </div>
+  <div data-notifications role="region" aria-label="Notifications" class="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 inset-x-3 sm:left-auto sm:right-5 sm:w-96">
+    <div data-polite role="status" class="sr-only"></div>
+    <div data-urgent role="alert" class="sr-only"></div>
+  </div>
 
-    <!-- Demo trigger buttons -->
-    <div data-action-toast class="flex flex-wrap gap-2">
-      <button class="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 enabled:active:scale-[0.97]" data-bind="1">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg>
-        Delete item
-      </button>
-    <script>
-      (function () {
-        const root = document.currentScript.closest('[data-action-toast]');
+  <template data-toast-template>
+    <div data-toast class="pointer-events-auto relative shrink-0 overflow-hidden border border-neutral-200 bg-white shadow-[0_3px_8px_-3px_rgba(0,0,0,.15),0_16px_36px_-18px_rgba(0,0,0,.45)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/60 rounded-2xl">
+      <div class="flex items-center gap-2.5 p-3">
+        <span data-icon class="grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path /></svg>
+        </span>
+        <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+          <p data-title class="text-sm font-semibold leading-5"></p>
+          <p data-description class="text-xs leading-5 text-neutral-600 dark:text-neutral-400" hidden></p>
+        </div>
+        <button type="button" data-action class="shrink-0 rounded-lg px-2.5 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:text-indigo-300 dark:hover:bg-indigo-950" hidden></button>
+        <button type="button" data-close aria-label="Dismiss notification" class="grid size-9 rounded-lg shrink-0 place-items-center text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:text-neutral-300 dark:hover:bg-neutral-800">
+          <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </div>
+  </template>
 
-        function bind(selector, handler) {
-          root.querySelectorAll(selector).forEach(function (el) {
-            el.addEventListener('click', handler);
-          });
+  <script>
+  (() => {
+    const root = document.currentScript.closest('[data-toast-demo]');
+    const region = root.querySelector('[data-notifications]');
+    const template = root.querySelector('[data-toast-template]');
+    const polite = root.querySelector('[data-polite]');
+    const urgent = root.querySelector('[data-urgent]');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const icons = {
+      info: ['M12 11v5m0-8h.01', 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200']
+    };
+    const visible = new Set();
+
+    function notify(options) {
+      const element = template.content.firstElementChild.cloneNode(true);
+      const title = element.querySelector('[data-title]');
+      const description = element.querySelector('[data-description]');
+      const icon = element.querySelector('[data-icon]');
+      const focusedOrigin = document.activeElement;
+      const origin = region.contains(focusedOrigin) ? root.querySelector('[data-demo]') : focusedOrigin;
+      let timer;
+      let remaining = 0;
+      let expiresAt = 0;
+      let hovered = false;
+
+      function update({ title: heading, description: body = '', tone = 'info' }) {
+        if (!element.isConnected) return;
+        const [path, classes] = icons[tone];
+        title.textContent = heading;
+        description.textContent = body;
+        description.hidden = !body;
+        icon.className = 'grid size-8 shrink-0 place-items-center rounded-full ' + classes;
+        icon.querySelector('path').setAttribute('d', path);
+        element.dataset.tone = tone;
+        const announcement = tone === 'error' || tone === 'warning' ? urgent : polite;
+        announcement.replaceChildren([heading, body].filter(Boolean).join('. '));
       }
 
-        bind('[data-bind="1"]', function (event) { showToast() });
-      })();
-    </script>
-    </div>
+      function dismiss() {
+        if (!element.isConnected) return;
+        const shouldRestoreFocus = element.contains(document.activeElement);
+        clearTimeout(timer);
+        visible.delete(dismiss);
+        element.remove();
+        if (shouldRestoreFocus) origin?.focus();
+      }
 
-    <script>
-      (function () {
-        const root = document.querySelector('[data-toast-region]');
-        if (!root) return;
+      function resume() {
+        if (!element.isConnected || timer !== undefined || remaining <= 0 || hovered || element.contains(document.activeElement)) return;
+        expiresAt = performance.now() + remaining;
+        timer = setTimeout(dismiss, remaining);
+      }
 
-        function dismiss(toast) {
-          if (!toast || toast.dataset.dismissed === 'true') return;
-          toast.dataset.dismissed = 'true';
-          toast.classList.add('translate-x-2', 'opacity-0');
-          toast.addEventListener('transitionend', () => toast.remove(), { once: true });
-          setTimeout(() => toast.remove(), 400);
+      function pause() {
+        if (timer === undefined) return;
+        clearTimeout(timer);
+        timer = undefined;
+        remaining = Math.max(1, expiresAt - performance.now());
+      }
+
+      function startTimer(duration) {
+        if (!element.isConnected || !Number.isFinite(duration) || duration <= 0) return;
+        remaining = duration;
+        resume();
+      }
+
+      element.querySelector('[data-close]').addEventListener('click', dismiss);
+      element.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          dismiss();
         }
+      });
+      element.addEventListener('mouseenter', () => { hovered = true; pause(); });
+      element.addEventListener('mouseleave', () => { hovered = false; resume(); });
+      element.addEventListener('focusin', pause);
+      element.addEventListener('focusout', (event) => {
+        if (!element.contains(event.relatedTarget)) queueMicrotask(resume);
+      });
 
-        function showToast(opts) {
-          opts = opts || {};
-          const actionLabel = opts.action || 'Undo';
-          const onAction = typeof opts.onAction === 'function' ? opts.onAction : function () {};
-          const duration = opts.duration || 6000;
+      if (options.action) {
+        const action = element.querySelector('[data-action]');
+        action.textContent = options.action;
+        action.hidden = false;
+        action.addEventListener('click', () => {
+          dismiss();
+          options.onAction?.();
+        });
+      }
 
-          const toast = document.createElement('div');
-          toast.className = 'toast-item pointer-events-auto flex w-full items-start gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg ring-1 ring-black/5 transition duration-300 ease-out';
-          toast.setAttribute('role', 'status');
-          toast.innerHTML = `
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-900 text-white">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-semibold text-gray-900">1 item deleted</p>
-              <p class="mt-0.5 text-sm text-gray-500">Removed from your workspace.</p>
-            </div>
-            <div class="flex shrink-0 items-center gap-2">
-              <button type="button" class="toast-action rounded-md px-2.5 py-1 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transition-none enabled:active:scale-[0.97]">${actionLabel}</button>
-              <button type="button" class="toast-close rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-label="Dismiss notification">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>
-            </div>`;
+      if (visible.size === 1) visible.values().next().value();
+      visible.add(dismiss);
+      region.append(element);
+      update(options);
+      if (!motion.matches) {
+        element.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
+      }
+      startTimer(options.duration);
+      return { dismiss };
+    }
 
-          root.appendChild(toast);
+    const archiveButton = root.querySelector('[data-demo]');
+    const draftState = root.querySelector('[data-draft-state]');
+    let archived = false;
+    let undoToast;
 
-          function close() { clearTimeout(timer); dismiss(toast); }
+    function restoreDraft() {
+      archived = false;
+      draftState.textContent = 'Active draft';
+      archiveButton.textContent = 'Archive';
+    }
 
-          const timer = setTimeout(() => dismiss(toast), duration);
-          toast.querySelector('.toast-close').addEventListener('click', close);
-          toast.querySelector('.toast-action').addEventListener('click', () => { onAction(); close(); });
-          toast.addEventListener('mouseenter', () => clearTimeout(timer));
-        }
+    function showToast(options = {}) {
+      return notify({
+        title: options.title ?? 'Draft archived',
+        description: options.description ?? 'You can restore it from the archive.',
+        duration: options.duration ?? 8000,
+        action: options.action ?? 'Undo',
+        onAction: options.onAction
+      });
+    }
 
-        window.showToast = showToast;
-      })();
-    </script>
-  </div>
+    archiveButton.addEventListener('click', () => {
+      if (archived) {
+        undoToast.dismiss();
+        restoreDraft();
+        return;
+      }
+      archived = true;
+      draftState.textContent = 'In archive';
+      archiveButton.textContent = 'Restore';
+      undoToast = showToast({ onAction: restoreDraft });
+    });
+    window.showToast = showToast;
+  })();
+  </script>
+</div>
 </body>
 </html>

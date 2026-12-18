@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -15,9 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#0a0a0b] text-[#fafafa] p-6 grid place-items-center antialiased">
+<body class="min-h-screen bg-[radial-gradient(circle_at_15%_15%,#7c3aed,transparent_34%),radial-gradient(circle_at_85%_20%,#06b6d4,transparent_30%),linear-gradient(135deg,#0f172a,#312e81)] text-white px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased ds-preview-dark">
   <div class="w-full max-w-4xl mx-auto min-w-0">
     <!--
     Snippet Name: Glass Accordion
@@ -28,7 +43,7 @@
     <div class="space-y-3" data-accordion="glass">
       <div class="rounded-2xl border border-white/20 bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-colors hover:bg-white/15 motion-reduce:transition-none" data-accordion-item>
         <h3>
-          <button type="button" id="glass-trigger-1" aria-controls="glass-panel-1" aria-expanded="false" class="accordion-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-2xl enabled:active:scale-[0.97]">
+          <button type="button" id="glass-trigger-1" aria-controls="glass-panel-1" aria-expanded="false" class="accordion-trigger touch-manipulation flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-2xl enabled:active:scale-[0.97]">
             <span class="text-sm font-semibold text-white">How does the AI assistant understand my codebase?</span>
             <svg class="accordion-chevron h-5 w-5 shrink-0 text-white/60 transition-transform duration-300 ease-out motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
@@ -42,7 +57,7 @@
 
       <div class="rounded-2xl border border-white/20 bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-colors hover:bg-white/15 motion-reduce:transition-none" data-accordion-item>
         <h3>
-          <button type="button" id="glass-trigger-2" aria-controls="glass-panel-2" aria-expanded="false" class="accordion-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-2xl enabled:active:scale-[0.97]">
+          <button type="button" id="glass-trigger-2" aria-controls="glass-panel-2" aria-expanded="false" class="accordion-trigger touch-manipulation flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-2xl enabled:active:scale-[0.97]">
             <span class="text-sm font-semibold text-white">Is my code sent to third-party models?</span>
             <svg class="accordion-chevron h-5 w-5 shrink-0 text-white/60 transition-transform duration-300 ease-out motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
@@ -56,7 +71,7 @@
 
       <div class="rounded-2xl border border-white/20 bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-colors hover:bg-white/15 motion-reduce:transition-none" data-accordion-item>
         <h3>
-          <button type="button" id="glass-trigger-3" aria-controls="glass-panel-3" aria-expanded="false" class="accordion-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-2xl enabled:active:scale-[0.97]">
+          <button type="button" id="glass-trigger-3" aria-controls="glass-panel-3" aria-expanded="false" class="accordion-trigger touch-manipulation flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-2xl enabled:active:scale-[0.97]">
             <span class="text-sm font-semibold text-white">Can it work fully offline?</span>
             <svg class="accordion-chevron h-5 w-5 shrink-0 text-white/60 transition-transform duration-300 ease-out motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>

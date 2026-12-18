@@ -1,12 +1,5 @@
-# Number Stepper
+# Quantity stepper
 
-Numeric stepper input.
+A bounded number input with working decrement and increment controls.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/number-stepper
-```
-Copy from `code.html`.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into your Tailwind project. Keep labels and their input IDs paired when adapting the example.

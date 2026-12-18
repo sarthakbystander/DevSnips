@@ -1,190 +1,101 @@
-<!-- Command Menu (IDE-style) -->
-<div data-command-menu class="relative">
-  <div
-    id="command-trigger"
-    class="flex items-center gap-3 w-full max-w-lg px-4 py-3 bg-gray-100 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-200 transition-colors motion-reduce:transition-none"
-  >
-    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-    </svg>
-    <span class="flex-1 text-sm text-gray-500">Search commands, settings, or actions...</span>
-    <kbd class="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs text-gray-400 bg-white border border-gray-200 rounded">
-      <span>⌘</span><span>K</span>
-    </kbd>
-  </div>
-
-  <!-- Command Palette -->
-  <div
-    id="command-menu"
-    class="hidden fixed inset-0 z-50 bg-black/50 flex items-start justify-center pt-24"
-  >
-    <div
-      class="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden"
-     data-bind="1">
-      <!-- Search Input -->
-      <div class="p-4 border-b border-gray-100">
-        <div class="relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <input
-            type="text"
-            id="command-search"
-            class="w-full pl-12 pr-4 py-3 text-lg bg-gray-50 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Type a command or search..."
-            autofocus
-          />
-        </div>
+<div data-dropdown="command-menu" class="relative w-full max-w-xs text-neutral-950 dark:text-neutral-50">
+  <details class="relative">
+    <summary class="flex min-h-11 w-fit max-w-full cursor-pointer list-none select-none items-center gap-3 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm font-semibold shadow-sm outline-none hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-neutral-950 [&::-webkit-details-marker]:hidden">
+      <span data-trigger-label>Find a command</span>
+      <svg aria-hidden="true" class="ml-auto size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div data-dropdown-panel class="absolute left-0 top-full z-10 mt-2 max-h-[min(22rem,65vh)] w-full overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2 shadow-[0_14px_32px_-10px_rgba(0,0,0,.25)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/50">
+      <div class="px-2.5 pb-2 pt-1">
+        <p class="text-sm font-semibold">Workspace commands</p>
+        <p class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">Search actions by name</p>
       </div>
-
-      <!-- Command Categories -->
-      <div class="max-h-96 overflow-y-auto">
-        <!-- Navigation -->
-        <div class="px-4 py-2">
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Navigation</p>
-        </div>
-        <div class="px-2 pb-2">
-          <button class="command-item w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 rounded-lg hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="2">
-            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-            </svg>
-            <span>Go to Dashboard</span>
-            <span class="ml-auto text-xs text-gray-400">⌘D</span>
-          </button>
-          <button class="command-item w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 rounded-lg hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="3">
-            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
-            </svg>
-            <span>Go to Projects</span>
-            <span class="ml-auto text-xs text-gray-400">⌘P</span>
-          </button>
-          <button class="command-item w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 rounded-lg hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="4">
-            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            <span>Open Settings</span>
-            <span class="ml-auto text-xs text-gray-400">⌘,</span>
-          </button>
-        </div>
-
-        <!-- Actions -->
-        <div class="px-4 py-2 border-t border-gray-100">
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Actions</p>
-        </div>
-        <div class="px-2 pb-2">
-          <button class="command-item w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 rounded-lg hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="5">
-            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-            </svg>
-            <span>Create New File</span>
-            <span class="ml-auto text-xs text-gray-400">⌘N</span>
-          </button>
-          <button class="command-item w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 rounded-lg hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="6">
-            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-            </svg>
-            <span>Share Project</span>
-            <span class="ml-auto text-xs text-gray-400">⌘⇧S</span>
-          </button>
-          <button class="command-item w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 rounded-lg hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="7">
-            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
-            </svg>
-            <span>Export as PNG</span>
-            <span class="ml-auto text-xs text-gray-400">⌘E</span>
-          </button>
-        </div>
-
-        <!-- Theme -->
-        <div class="px-4 py-2 border-t border-gray-100">
-          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Theme</p>
-        </div>
-        <div class="px-2 pb-4">
-          <button class="command-item w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 rounded-lg hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="8">
-            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-            </svg>
-            <span>Toggle Dark Mode</span>
-            <span class="ml-auto text-xs text-gray-400">⌘⇧D</span>
-          </button>
-        </div>
+      <label class="sr-only" for="ds-command-menu-query">Search commands</label>
+      <input id="ds-command-menu-query" data-query type="search" class="block w-full min-w-0 rounded-lg border border-neutral-300 bg-neutral-50 px-2.5 py-2 text-sm shadow-inner outline-none focus:ring-2 focus:ring-indigo-500 dark:border-neutral-700 dark:bg-neutral-950 dark:focus:ring-indigo-400 mb-2" placeholder="Search…" autocomplete="off">
+      <div data-choice-row>
+      <button type="button" data-choice="0" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><svg aria-hidden="true" class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="min-w-0 flex-1"><span class="block font-medium">New project</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Create a draft project</span></span></button>
       </div>
-
-      <!-- Footer -->
-      <div class="px-4 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-        <div class="flex items-center gap-4">
-          <span class="flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white border border-gray-200 rounded">↑↓</kbd> Navigate</span>
-          <span class="flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white border border-gray-200 rounded">↵</kbd> Select</span>
-        </div>
-        <span class="flex items-center gap-1"><kbd class="px-1.5 py-0.5 bg-white border border-gray-200 rounded">Esc</kbd> Close</span>
+      <div data-choice-row>
+      <button type="button" data-choice="1" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><svg aria-hidden="true" class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg><span class="min-w-0 flex-1"><span class="block font-medium">Open settings</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Edit workspace preferences</span></span></button>
       </div>
+      <div data-choice-row>
+      <button type="button" data-choice="2" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><svg aria-hidden="true" class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span class="min-w-0 flex-1"><span class="block font-medium">View activity</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Show recent changes</span></span></button>
+      </div>
+      <div data-choice-row>
+      <button type="button" data-choice="3" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><svg aria-hidden="true" class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><span class="min-w-0 flex-1"><span class="block font-medium">Find a teammate</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Open the team directory</span></span></button>
+      </div>
+      <p data-empty class="text-xs leading-5 text-neutral-600 dark:text-neutral-400 px-2.5 py-2" hidden>No results. Try a different search.</p>
     </div>
-  </div>
-<script>
-  (function () {
-    const root = document.currentScript.closest('[data-command-menu]');
-
-    function bind(selector, handler, event) {
-      root.querySelectorAll(selector).forEach(function (el) {
-        el.addEventListener(event || 'click', handler);
-      });
-     }
-
-    bind('#command-trigger', function (event) { openCommandMenu() });
-    bind('#command-menu', function (event) { closeCommandMenu(event) });
-    bind('[data-bind="1"]', function (event) { event.stopPropagation() });
-    bind('#command-search', function (event) { filterCommands(this.value) }, 'input');
-    bind('[data-bind="2"]', function (event) { executeCommand('dashboard') });
-    bind('[data-bind="3"]', function (event) { executeCommand('projects') });
-    bind('[data-bind="4"]', function (event) { executeCommand('settings') });
-    bind('[data-bind="5"]', function (event) { executeCommand('new-file') });
-    bind('[data-bind="6"]', function (event) { executeCommand('share') });
-    bind('[data-bind="7"]', function (event) { executeCommand('export') });
-    bind('[data-bind="8"]', function (event) { executeCommand('theme') });
-    root.addEventListener('click', function (event) {
-      if (event.target.closest('.command-item')) event.stopPropagation();
-    });
-  })();
-</script>
+  </details>
+  <p role="status" data-dropdown-status class="mt-2 min-h-5 text-xs leading-5 text-neutral-600 dark:text-neutral-400"></p>
 </div>
-
 <script>
-  function openCommandMenu() {
-    document.getElementById('command-menu').classList.remove('hidden');
-    document.getElementById('command-search').focus();
-  }
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const details = root.querySelector('details');
+    const trigger = details.querySelector('summary');
+    const panel = root.querySelector('[data-dropdown-panel]');
+    const labelNode = root.querySelector('[data-trigger-label]');
+    const status = root.querySelector('[data-dropdown-status]');
+    const items = [["New project","Create a draft project","plus"],["Open settings","Edit workspace preferences","settings"],["View activity","Show recent changes","bell"],["Find a teammate","Open the team directory","person"]];
 
-  function closeCommandMenu(event) {
-    if (event.target.id === 'command-menu') {
-      document.getElementById('command-menu').classList.add('hidden');
+    function close(restoreFocus = false) {
+      details.open = false;
+      if (restoreFocus) trigger.focus();
     }
-  }
-
-  function filterCommands(query) {
-    const normalizedQuery = query.toLowerCase();
-    document.querySelectorAll('.command-item').forEach(item => {
-      const text = item.textContent.toLowerCase();
-      if (text.includes(normalizedQuery)) {
-        item.classList.remove('hidden');
+    root.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      const nested = event.target.closest('details[open]');
+      event.preventDefault();
+      if (nested && nested !== details) {
+        nested.open = false;
+        nested.querySelector('summary').focus();
       } else {
-        item.classList.add('hidden');
+        close(true);
       }
     });
-  }
-
-  function executeCommand(command) {
-    console.log('Executing command:', command);
-    document.getElementById('command-menu').classList.add('hidden');
-  }
-
-  document.addEventListener('keydown', function(event) {
-    if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+    root.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !root.contains(event.relatedTarget)) close();
+    });
+    document.addEventListener('click', (event) => {
+      if (details.open && !root.contains(event.target)) close();
+    });
+    const query = root.querySelector('[data-query]');
+    const rows = [...root.querySelectorAll('[data-choice-row]')];
+    query.addEventListener('input', () => {
+      const q = query.value.trim().toLowerCase();
+      rows.forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(q); });
+      root.querySelector('[data-empty]').hidden = rows.some((row) => !row.hidden);
+    });
+    function visibleChoices() { return rows.filter((row) => !row.hidden).map((row) => row.querySelector('button')); }
+    query.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') { event.preventDefault(); visibleChoices()[0]?.click(); }
+      else if (event.key === 'ArrowDown') { event.preventDefault(); visibleChoices()[0]?.focus(); }
+    });
+    panel.addEventListener('keydown', (event) => {
+      if (!event.target.matches('[data-choice]') || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      const options = visibleChoices();
+      const next = options.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1);
       event.preventDefault();
-      openCommandMenu();
-    }
-    if (event.key === 'Escape') {
-      document.getElementById('command-menu').classList.add('hidden');
-    }
-  });
+      if (next < 0) query.focus();
+      else options[Math.min(next, options.length - 1)]?.focus();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      details.open = true;
+      query.focus();
+    });
+
+    panel.addEventListener('click', (event) => {
+      const option = event.target.closest('[data-choice]');
+      if (!option) return;
+      const index = Number(option.dataset.choice);
+      const label = items[index][0];
+      if (option.hasAttribute('aria-pressed')) {
+        panel.querySelectorAll('[aria-pressed]').forEach((button) => button.setAttribute('aria-pressed', String(button === option)));
+      }
+      status.textContent = ['Draft project created.', 'Workspace settings opened in this demo.', 'Recent activity opened in this demo.', 'Team directory opened in this demo.'][index];
+      close(true);
+    });
+  })();
 </script>

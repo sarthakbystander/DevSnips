@@ -1,12 +1,13 @@
 # Action Toast
 
-Toast with an action button.
+Archive a draft with a time-limited Undo action that restores it immediately.
 
 ## Usage
+
 ```bash
 npx devsnips add Tailwind/Components/Toasts/action-toast
 ```
-Copy from `code.html`. Use appropriate live region roles when dynamic.
 
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind project. Open `preview.html` to try the demo.
+
+Use `showToast({ action, onAction, duration })` after a reversible change. The demo archives and restores a local draft.

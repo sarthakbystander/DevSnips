@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -15,9 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+<body class="min-h-screen bg-[#fff5f7] text-slate-950 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
   <div class="w-full max-w-4xl mx-auto min-w-0">
     <!--
     Snippet Name: Timeline Accordion
@@ -32,7 +47,7 @@
         <span class="absolute left-[7px] top-4 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500 ring-2 ring-emerald-100" aria-hidden="true"></span>
         <div class="rounded-xl border border-gray-200 bg-white transition-colors hover:border-gray-300 motion-reduce:transition-none">
           <h3>
-            <button type="button" id="tl-trigger-1" aria-controls="tl-panel-1" aria-expanded="false" class="accordion-trigger flex w-full items-center justify-between gap-4 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-inset rounded-xl enabled:active:scale-[0.97]">
+            <button type="button" id="tl-trigger-1" aria-controls="tl-panel-1" aria-expanded="false" class="accordion-trigger touch-manipulation flex w-full items-center justify-between gap-4 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-inset rounded-xl enabled:active:scale-[0.97]">
               <span class="min-w-0 flex-1">
                 <span class="flex items-center gap-2"><span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">Completed</span><span class="text-xs text-gray-400">Mar 2, 2026</span></span>
                 <span class="mt-1 block text-sm font-semibold text-gray-900">Discovery &amp; research</span>
@@ -59,7 +74,7 @@
         <span class="absolute left-[7px] top-4 h-3.5 w-3.5 rounded-full border-2 border-white bg-blue-500 ring-2 ring-blue-100" aria-hidden="true"></span>
         <div class="rounded-xl border border-gray-200 bg-white transition-colors hover:border-gray-300 motion-reduce:transition-none">
           <h3>
-            <button type="button" id="tl-trigger-2" aria-controls="tl-panel-2" aria-expanded="false" class="accordion-trigger flex w-full items-center justify-between gap-4 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset rounded-xl enabled:active:scale-[0.97]">
+            <button type="button" id="tl-trigger-2" aria-controls="tl-panel-2" aria-expanded="false" class="accordion-trigger touch-manipulation flex w-full items-center justify-between gap-4 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset rounded-xl enabled:active:scale-[0.97]">
               <span class="min-w-0 flex-1">
                 <span class="flex items-center gap-2"><span class="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">In progress</span><span class="text-xs text-gray-400">Mar 18, 2026</span></span>
                 <span class="mt-1 block text-sm font-semibold text-gray-900">Design system v2</span>
@@ -85,7 +100,7 @@
         <span class="absolute left-[7px] top-4 h-3.5 w-3.5 rounded-full border-2 border-gray-300 bg-white" aria-hidden="true"></span>
         <div class="rounded-xl border border-gray-200 bg-white transition-colors hover:border-gray-300 motion-reduce:transition-none">
           <h3>
-            <button type="button" id="tl-trigger-3" aria-controls="tl-panel-3" aria-expanded="false" class="accordion-trigger flex w-full items-center justify-between gap-4 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-inset rounded-xl enabled:active:scale-[0.97]">
+            <button type="button" id="tl-trigger-3" aria-controls="tl-panel-3" aria-expanded="false" class="accordion-trigger touch-manipulation flex w-full items-center justify-between gap-4 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-inset rounded-xl enabled:active:scale-[0.97]">
               <span class="min-w-0 flex-1">
                 <span class="flex items-center gap-2"><span class="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600">Upcoming</span><span class="text-xs text-gray-400">Apr 15, 2026</span></span>
                 <span class="mt-1 block text-sm font-semibold text-gray-900">Mobile parity sprint</span>

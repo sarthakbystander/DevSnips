@@ -1,35 +1,5 @@
 # Select Dropdown
 
-Basic select-style dropdown.
+A compact single-choice menu with helpful descriptions and an accessible selected state.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Trigger + option list
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/select-dropdown
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Trigger and option styles
-
-## Accessibility
-
-- Expose expanded/selected state
-
-## Dependencies
-
-- Tailwind CSS; JS as present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

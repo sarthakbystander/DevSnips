@@ -1,12 +1,5 @@
-# OTP 6 Digit
+# Verification code
 
-Six-digit OTP input.
+A six-digit field that supports paste, mobile autofill, and leading zeros.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/otp-6-digit
-```
-Copy from `code.html`.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into your Tailwind project. Keep labels and their input IDs paired when adapting the example.

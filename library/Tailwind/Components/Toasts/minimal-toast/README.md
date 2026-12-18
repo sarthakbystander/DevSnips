@@ -1,12 +1,13 @@
 # Minimal Toast
 
-Minimal toast notification.
+A compact confirmation pill for quiet feedback after a quick action.
 
 ## Usage
+
 ```bash
 npx devsnips add Tailwind/Components/Toasts/minimal-toast
 ```
-Copy from `code.html`.
 
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind project. Open `preview.html` to try the demo.
+
+Call `showToast(label)` after a successful action. The sample toggles a local saved state.

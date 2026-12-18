@@ -1,12 +1,13 @@
 # Persistent Toast
 
-Persistent toast that stays until dismissed.
+A manually dismissed notice for messages that need time to read.
 
 ## Usage
+
 ```bash
 npx devsnips add Tailwind/Components/Toasts/persistent-toast
 ```
-Copy from `code.html`.
 
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind project. Open `preview.html` to try the demo.
+
+Call `showToast(title, description)` to show a notice that stays until dismissed.

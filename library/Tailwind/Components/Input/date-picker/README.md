@@ -1,12 +1,5 @@
-# Date Picker
+# Date picker
 
-Date picker input.
+A native date field with platform calendar and keyboard support.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/date-picker
-```
-Copy from `code.html`.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into your Tailwind project. Keep labels and their input IDs paired when adapting the example.

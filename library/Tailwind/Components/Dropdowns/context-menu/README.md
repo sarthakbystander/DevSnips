@@ -1,36 +1,5 @@
 # Context Menu
 
-Right-click / context menu pattern.
+An edge-aware file menu that opens at the right-click position or from a keyboard-accessible trigger.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Context positioning
-- Action list
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/context-menu
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Menu surface and item styles
-
-## Accessibility
-
-- Provide keyboard alternatives to pointer-only context actions
-
-## Dependencies
-
-- Tailwind CSS; JS for positioning/open state as present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

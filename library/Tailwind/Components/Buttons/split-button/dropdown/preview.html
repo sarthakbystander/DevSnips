@@ -1,47 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Split Button Dropdown | DevSnips</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
-</head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Split Button Dropdown - Primary -->
-    <div class="relative inline-flex rounded-md shadow-sm" role="group">
-      <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-l-lg hover:bg-indigo-700 focus:z-10 focus:ring-2 focus:ring-indigo-500 enabled:active:scale-[0.97]">
-        Action
-      </button>
-      <button class="px-2 py-2 text-sm font-medium text-white bg-indigo-600 border-l border-indigo-700 rounded-r-lg hover:bg-indigo-700 focus:z-10 focus:ring-2 focus:ring-indigo-500 enabled:active:scale-[0.97]">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-        </svg>
-      </button>
-    </div>
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>dropdown | DevSnips</title><script src="https://cdn.tailwindcss.com"></script><style>body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}</style></head><body class="grid min-h-screen place-items-center bg-white px-6 text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50"><div class="flex w-full max-w-xl flex-wrap items-center justify-center gap-3"><!-- Split Button Dropdown - Primary -->
+<div class="inline-flex rounded-md shadow-sm" role="group" aria-label="Action menu">
+  <button type="button" class="inline-flex h-9 items-center justify-center rounded-l-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:bg-neutral-50 dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
+    Action
+  </button>
+  <button type="button" aria-label="More action options" aria-haspopup="menu" class="inline-flex h-9 items-center justify-center rounded-r-md border-l border-white/20 bg-neutral-900 px-2 text-white transition-colors hover:bg-neutral-800 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:border-neutral-900 dark:bg-neutral-50 dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
+    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg>
+  </button>
+</div>
 
-    <!-- Split Button Dropdown - Outline -->
-    <div class="relative inline-flex rounded-md shadow-sm" role="group">
-      <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500 enabled:active:scale-[0.97]">
-        Share
-      </button>
-      <button class="px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-l-0 border-gray-300 rounded-r-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500 enabled:active:scale-[0.97]">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-</body>
-</html>
+<!-- Split Button Dropdown - Outline -->
+<div class="inline-flex rounded-md shadow-sm" role="group" aria-label="Share menu">
+  <button type="button" class="inline-flex h-9 items-center justify-center rounded-l-md border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50 dark:hover:bg-neutral-900 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
+    Share
+  </button>
+  <button type="button" aria-label="More share options" aria-haspopup="menu" class="inline-flex h-9 items-center justify-center rounded-r-md border border-l-0 border-neutral-200 bg-white px-2 text-neutral-600 transition-colors hover:bg-neutral-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
+    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.7 13.3a3 3 0 1 0 0-2.6m0 2.6 6.6 3.3m-6.6-6 6.6-3.3m0 0a3 3 0 1 0 5.4-2.7 3 3 0 0 0-5.4 2.7Zm0 9.3a3 3 0 1 0 5.4 2.7 3 3 0 0 0-5.4-2.7Z"/></svg>
+  </button>
+</div>
+</div></body></html>

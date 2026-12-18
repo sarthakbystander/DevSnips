@@ -15,16 +15,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
   <div class="w-full max-w-4xl mx-auto min-w-0">
     <nav class="bg-white border-b border-gray-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
           <!-- Logo -->
           <div class="flex-shrink-0">
-            <a href="#" class="flex items-center gap-2">
+            <a href="#" class="flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
               <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
@@ -36,17 +51,17 @@
 
           <!-- Desktop Navigation -->
           <div class="hidden md:flex items-center space-x-8">
-            <a href="#" class="text-gray-900 font-medium hover:text-indigo-600 transition-colors motion-reduce:transition-none">Home</a>
-            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none">Products</a>
-            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none">Solutions</a>
-            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none">Pricing</a>
-            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none">Resources</a>
+            <a href="#" class="text-gray-900 font-medium hover:text-indigo-600 transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Home</a>
+            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Products</a>
+            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Solutions</a>
+            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Pricing</a>
+            <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Resources</a>
           </div>
 
           <!-- Actions -->
           <div class="flex items-center gap-4">
-            <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors hidden sm:block motion-reduce:transition-none">Sign In</a>
-            <a href="#" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors motion-reduce:transition-none">Get Started</a>
+            <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors hidden sm:block motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Sign In</a>
+            <a href="#" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Get Started</a>
           </div>
 
           <!-- Mobile menu button -->
@@ -64,14 +79,14 @@
       <!-- Mobile menu -->
       <div class="md:hidden hidden" id="mobile-menu">
         <div class="px-4 pt-2 pb-4 space-y-1 border-t border-gray-200">
-          <a href="#" class="block px-3 py-2 text-gray-900 font-medium rounded-lg hover:bg-gray-100">Home</a>
-          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">Products</a>
-          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">Solutions</a>
-          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">Pricing</a>
-          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">Resources</a>
+          <a href="#" class="block px-3 py-2 text-gray-900 font-medium rounded-lg hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Home</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Products</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Solutions</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Pricing</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Resources</a>
           <div class="pt-4 flex flex-col gap-3">
-            <a href="#" class="text-center py-2 text-gray-600 font-medium border border-gray-300 rounded-lg">Sign In</a>
-            <a href="#" class="text-center py-2 bg-indigo-600 text-white font-medium rounded-lg">Get Started</a>
+            <a href="#" class="text-center py-2 text-gray-600 font-medium border border-gray-300 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Sign In</a>
+            <a href="#" class="text-center py-2 bg-indigo-600 text-white font-medium rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Get Started</a>
           </div>
         </div>
       </div>

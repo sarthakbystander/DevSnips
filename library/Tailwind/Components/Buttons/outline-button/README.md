@@ -1,14 +1,12 @@
 # Outline Button
 
-Bordered buttons with transparent backgrounds in solid, thick, and dashed styles.
+Transparent outlined buttons. Use border thickness and style utilities to customize the same control.
 
 ## Variants
 
 | Variant | Description |
 |---------|-------------|
 | [Primary](./primary/) | Blue bordered buttons |
-| [Thick](./thick/) | Bold thick border styles |
-| [Dashed](./dashed/) | Dashed border variants |
 | Sizes | All button sizes |
 
 ## Quick Start

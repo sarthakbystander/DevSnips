@@ -1,98 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radio Styled Input | DevSnips</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
-</head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Radio - Default -->
-    <div class="space-y-3">
-      <p class="text-sm font-medium text-gray-700">Select a plan</p>
-      <div class="space-y-2">
-        <label class="flex items-center gap-3 cursor-pointer">
-          <input type="radio" name="plan" class="w-5 h-5 border-gray-300 text-blue-600 focus:ring-blue-500" />
-          <span class="text-sm text-gray-700">Free plan</span>
-        </label>
-        <label class="flex items-center gap-3 cursor-pointer">
-          <input type="radio" name="plan" checked class="w-5 h-5 border-gray-300 text-blue-600 focus:ring-blue-500" />
-          <span class="text-sm text-gray-700">Pro plan - $9/month</span>
-        </label>
-        <label class="flex items-center gap-3 cursor-pointer">
-          <input type="radio" name="plan" class="w-5 h-5 border-gray-300 text-blue-600 focus:ring-blue-500" />
-          <span class="text-sm text-gray-700">Enterprise - Contact us</span>
-        </label>
-      </div>
-    </div>
-
-    <!-- Radio - Card Style -->
-    <div class="mt-6 space-y-3">
-      <p class="text-sm font-medium text-gray-700">Choose delivery method</p>
-      <div class="grid grid-cols-2 gap-3">
-        <label class="relative p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-300 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 transition-colors motion-reduce:transition-none">
-          <input type="radio" name="delivery" class="sr-only" />
-          <div class="text-center">
-            <svg class="w-8 h-8 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-            </svg>
-            <p class="text-sm font-medium text-gray-700">Standard</p>
-            <p class="text-xs text-gray-500">3-5 days</p>
-          </div>
-          <div class="absolute top-2 right-2 w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
-            <div class="w-2.5 h-2.5 rounded-full bg-blue-500 hidden"></div>
-          </div>
-        </label>
-        <label class="relative p-4 border-2 border-blue-500 bg-blue-50 rounded-xl cursor-pointer transition-colors motion-reduce:transition-none">
-          <input type="radio" name="delivery" checked class="sr-only" />
-          <div class="text-center">
-            <svg class="w-8 h-8 mx-auto text-blue-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <p class="text-sm font-medium text-blue-700">Express</p>
-            <p class="text-xs text-blue-600">1-2 days</p>
-          </div>
-          <div class="absolute top-2 right-2 w-5 h-5 rounded-full border-2 border-blue-500 flex items-center justify-center">
-            <div class="w-2.5 h-2.5 rounded-full bg-blue-500"></div>
-          </div>
-        </label>
-      </div>
-    </div>
-
-    <!-- Radio - Button Group -->
-    <div class="mt-6">
-      <p class="text-sm font-medium text-gray-700 mb-3">File format</p>
-      <div class="inline-flex rounded-lg border border-gray-300 overflow-hidden">
-        <label class="px-4 py-2.5 bg-gray-100 text-sm font-medium text-gray-700 cursor-pointer has-[:checked]:bg-blue-600 has-[:checked]:text-white transition-colors motion-reduce:transition-none">
-          <input type="radio" name="format" class="sr-only" checked />
-          PNG
-        </label>
-        <label class="px-4 py-2.5 bg-white text-sm font-medium text-gray-700 cursor-pointer has-[:checked]:bg-blue-600 has-[:checked]:text-white border-l border-gray-300 transition-colors motion-reduce:transition-none">
-          <input type="radio" name="format" class="sr-only" />
-          JPG
-        </label>
-        <label class="px-4 py-2.5 bg-white text-sm font-medium text-gray-700 cursor-pointer has-[:checked]:bg-blue-600 has-[:checked]:text-white border-l border-gray-300 transition-colors motion-reduce:transition-none">
-          <input type="radio" name="format" class="sr-only" />
-          SVG
-        </label>
-        <label class="px-4 py-2.5 bg-white text-sm font-medium text-gray-700 cursor-pointer has-[:checked]:bg-blue-600 has-[:checked]:text-white border-l border-gray-300 transition-colors motion-reduce:transition-none">
-          <input type="radio" name="format" class="sr-only" />
-          PDF
-        </label>
-      </div>
-    </div>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radio group | DevSnips</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="grid min-h-screen place-items-center bg-white p-6 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<fieldset class="w-full max-w-sm rounded-xl border border-neutral-300 bg-neutral-50 p-4 shadow-inner shadow-black/5 dark:border-neutral-700 dark:bg-neutral-900">
+  <legend class="px-1 text-sm font-semibold">Delivery speed</legend>
+  <div class="grid gap-2">
+    <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-sm hover:bg-neutral-200/60 dark:hover:bg-neutral-800">
+      <input type="radio" name="delivery" value="standard" checked class="size-4 accent-indigo-600 dark:accent-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+      <span>Standard <span class="block text-xs text-neutral-600 dark:text-neutral-400">3–5 business days</span></span>
+    </label>
+    <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 text-sm hover:bg-neutral-200/60 dark:hover:bg-neutral-800">
+      <input type="radio" name="delivery" value="express" class="size-4 accent-indigo-600 dark:accent-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+      <span>Express <span class="block text-xs text-neutral-600 dark:text-neutral-400">Next business day</span></span>
+    </label>
   </div>
+</fieldset>
 </body>
 </html>

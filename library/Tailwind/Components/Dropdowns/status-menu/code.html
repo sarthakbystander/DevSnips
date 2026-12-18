@@ -1,166 +1,75 @@
-<!-- Status Menu -->
-<div data-status-menu class="relative inline-block">
-  <button
-    id="status-button"
-    class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97]"
-   aria-haspopup="menu" aria-expanded="false" aria-controls="status-menu">
-    <span id="current-status" class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
-      <span>Active</span>
-    </span>
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-    </svg>
-  </button>
-
-  <div
-    id="status-menu"
-    class="hidden absolute left-0 z-20 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden"
-  >
-    <div class="px-4 py-3 border-b border-gray-100">
-      <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Change Status</p>
+<div data-dropdown="status-menu" class="relative w-full max-w-xs text-neutral-950 dark:text-neutral-50">
+  <details class="relative">
+    <summary class="flex min-h-11 w-fit max-w-full cursor-pointer list-none select-none items-center gap-3 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm font-semibold shadow-sm outline-none hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-neutral-950 [&::-webkit-details-marker]:hidden">
+      <span data-trigger-label>Available</span>
+      <svg aria-hidden="true" class="ml-auto size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div data-dropdown-panel class="absolute left-0 top-full z-10 mt-2 max-h-[min(22rem,65vh)] w-full overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2 shadow-[0_14px_32px_-10px_rgba(0,0,0,.25)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/50">
+      <div class="px-2.5 pb-2 pt-1">
+        <p class="text-sm font-semibold">Set your availability</p>
+        <p class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">Shown next to your name</p>
+      </div>
+      <div data-choice-row>
+      <button type="button" data-choice="0" aria-pressed="true" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-emerald-500"></span><span class="min-w-0 flex-1"><span class="block font-medium">Available</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Ready to collaborate</span></span><span aria-hidden="true" class="invisible text-indigo-600 group-aria-pressed:visible dark:text-indigo-400" data-check>✓</span></button>
+      </div>
+      <div data-choice-row>
+      <button type="button" data-choice="1" aria-pressed="false" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-amber-500"></span><span class="min-w-0 flex-1"><span class="block font-medium">Away</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Back later</span></span><span aria-hidden="true" class="invisible text-indigo-600 group-aria-pressed:visible dark:text-indigo-400" data-check>✓</span></button>
+      </div>
+      <div data-choice-row>
+      <button type="button" data-choice="2" aria-pressed="false" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-red-500"></span><span class="min-w-0 flex-1"><span class="block font-medium">Busy</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Focusing right now</span></span><span aria-hidden="true" class="invisible text-indigo-600 group-aria-pressed:visible dark:text-indigo-400" data-check>✓</span></button>
+      </div>
+      <div data-choice-row>
+      <button type="button" data-choice="3" aria-pressed="false" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-neutral-400"></span><span class="min-w-0 flex-1"><span class="block font-medium">Offline</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Hidden from presence</span></span><span aria-hidden="true" class="invisible text-indigo-600 group-aria-pressed:visible dark:text-indigo-400" data-check>✓</span></button>
+      </div>
     </div>
-
-    <div class="py-2">
-      <button class="status-option w-full flex items-center justify-between px-4 py-3 hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-status="active">
-        <div class="flex items-center gap-3">
-          <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
-          <span class="text-sm font-medium text-gray-900">Active</span>
-        </div>
-        <svg class="w-4 h-4 text-blue-600 hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </button>
-
-      <button class="status-option w-full flex items-center justify-between px-4 py-3 hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-status="away">
-        <div class="flex items-center gap-3">
-          <span class="w-3 h-3 bg-amber-500 rounded-full"></span>
-          <span class="text-sm font-medium text-gray-900">Away</span>
-        </div>
-        <svg class="w-4 h-4 text-blue-600 hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </button>
-
-      <button class="status-option w-full flex items-center justify-between px-4 py-3 hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-status="busy">
-        <div class="flex items-center gap-3">
-          <span class="w-3 h-3 bg-red-500 rounded-full"></span>
-          <span class="text-sm font-medium text-gray-900">Busy</span>
-        </div>
-        <svg class="w-4 h-4 text-blue-600 hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </button>
-
-      <button class="status-option w-full flex items-center justify-between px-4 py-3 hover:bg-blue-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-status="offline">
-        <div class="flex items-center gap-3">
-          <span class="w-3 h-3 bg-gray-400 rounded-full"></span>
-          <span class="text-sm font-medium text-gray-900">Appear Offline</span>
-        </div>
-        <svg class="w-4 h-4 text-blue-600 hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </button>
-    </div>
-
-    <div class="border-t border-gray-100 py-2">
-      <button class="status-option w-full flex items-center justify-between px-4 py-3 hover:bg-red-50 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-status="dnd">
-        <div class="flex items-center gap-3">
-          <span class="w-3 h-3 bg-red-600 rounded-full relative">
-            <span class="absolute inset-0 bg-red-600 rounded-full animate-ping opacity-75"></span>
-          </span>
-          <span class="text-sm font-medium text-gray-900">Do Not Disturb</span>
-        </div>
-        <svg class="w-4 h-4 text-blue-600 hidden check-icon" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-        </svg>
-      </button>
-    </div>
-  </div>
+  </details>
+  <div data-sample class="mt-3 w-full min-w-0 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm shadow-inner shadow-black/5 dark:border-neutral-800 dark:bg-neutral-900">Maya Chen · Available</div>
+  <p role="status" data-dropdown-status class="mt-2 min-h-5 text-xs leading-5 text-neutral-600 dark:text-neutral-400"></p>
+</div>
 <script>
-  (function () {
-    const root = document.currentScript.closest('[data-status-menu]');
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const details = root.querySelector('details');
+    const trigger = details.querySelector('summary');
+    const panel = root.querySelector('[data-dropdown-panel]');
+    const labelNode = root.querySelector('[data-trigger-label]');
+    const status = root.querySelector('[data-dropdown-status]');
+    const sample = root.querySelector('[data-sample]');
+    const items = [["Available","Ready to collaborate","status","emerald"],["Away","Back later","status","amber"],["Busy","Focusing right now","status","red"],["Offline","Hidden from presence","status","neutral"]];
 
-    function bind(selector, handler) {
-      root.querySelectorAll(selector).forEach(function (el) {
-        el.addEventListener('click', handler);
-      });
-  }
-
-    bind('#status-button', function (event) { toggleDropdown('status-menu') });
-    root.addEventListener('click', function (event) {
-      const opt = event.target.closest('.status-option');
-      if (opt) setStatus(opt);
+    function close(restoreFocus = false) {
+      details.open = false;
+      if (restoreFocus) trigger.focus();
+    }
+    root.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      const nested = event.target.closest('details[open]');
+      event.preventDefault();
+      if (nested && nested !== details) {
+        nested.open = false;
+        nested.querySelector('summary').focus();
+      } else {
+        close(true);
+      }
     });
-    const menus = [
-      { id: 'status-menu', close: function () { toggleDropdown('status-menu') } },
-    ];
-    const observer = new MutationObserver(function () {
-      root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
-        const menu = document.getElementById(trigger.getAttribute('aria-controls'));
-        if (menu) {
-          trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
-        }
-      });
+    root.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !root.contains(event.relatedTarget)) close();
     });
-    menus.forEach(function (m) {
-      const menu = document.getElementById(m.id);
-      if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('click', (event) => {
+      if (details.open && !root.contains(event.target)) close();
     });
-    document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape') return;
-      menus.forEach(function (m) {
-        const menu = document.getElementById(m.id);
-        if (menu && !menu.classList.contains('hidden')) {
-          m.close();
-          const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
-          if (trigger) trigger.focus();
-        }
-      });
+    panel.addEventListener('click', (event) => {
+      const option = event.target.closest('[data-choice]');
+      if (!option) return;
+      const index = Number(option.dataset.choice);
+      const label = items[index][0];
+      if (option.hasAttribute('aria-pressed')) {
+        panel.querySelectorAll('[aria-pressed]').forEach((button) => button.setAttribute('aria-pressed', String(button === option)));
+      }
+      sample.textContent = 'Maya Chen · ' + label;
+      labelNode.textContent = label;
+      status.textContent = 'Availability updated.';
+      close(true);
     });
   })();
-</script>
-</div>
-
-<script>
-  function toggleDropdown(id) {
-    document.getElementById(id).classList.toggle('hidden');
-  }
-
-  function setStatus(element) {
-    const status = element.getAttribute('data-status');
-    const statusDisplay = document.getElementById('current-status');
-    
-    const statusConfig = {
-      'active': { color: 'bg-emerald-500', label: 'Active' },
-      'away': { color: 'bg-amber-500', label: 'Away' },
-      'busy': { color: 'bg-red-500', label: 'Busy' },
-      'offline': { color: 'bg-gray-400', label: 'Appear Offline' },
-      'dnd': { color: 'bg-red-600', label: 'Do Not Disturb' }
-    };
-    
-    const config = statusConfig[status];
-    
-    statusDisplay.innerHTML = `
-      <span class="w-2.5 h-2.5 ${config.color} rounded-full"></span>
-      <span>${config.label}</span>
-    `;
-    
-    document.querySelectorAll('.status-option').forEach(opt => {
-      opt.classList.remove('bg-blue-50');
-      opt.querySelector('.check-icon').classList.add('hidden');
-    });
-    
-    element.classList.add('bg-blue-50');
-    element.querySelector('.check-icon').classList.remove('hidden');
-    
-    toggleDropdown('status-menu');
-  }
-
-  document.addEventListener('click', function(event) {
-    const container = document.querySelector('.relative.inline-block');
-    if (!container.contains(event.target)) {
-      document.getElementById('status-menu').classList.add('hidden');
-    }
-  });
 </script>

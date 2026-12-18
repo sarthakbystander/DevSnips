@@ -1,12 +1,5 @@
 # Textarea
 
-Multi-line textarea.
+A resizable multiline field with a live count and a native character limit.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/textarea
-```
-Copy from `code.html`.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Use `code.html` in a Tailwind project. Keep the label, input ID, and description references together and assign unique IDs when rendering multiple fields on one page.

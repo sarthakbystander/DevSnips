@@ -1,95 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Number Stepper Input | DevSnips</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
-</head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Number Stepper - Default -->
-    <div>
-      <label class="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
-      <div class="inline-flex items-center border border-gray-300 rounded-lg">
-        <button class="px-4 py-2.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 border-r border-gray-300 rounded-l-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-          </svg>
-        </button>
-        <input type="number" value="1" class="w-16 px-2 py-2.5 text-center border-0 focus:outline-none focus:ring-0" />
-        <button class="px-4 py-2.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 border-l border-gray-300 rounded-r-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Number Stepper - Compact -->
-    <div class="mt-6">
-      <label class="block text-sm font-medium text-gray-700 mb-2">Items</label>
-      <div class="inline-flex items-center border border-gray-200 rounded-lg bg-gray-50">
-        <button class="p-2 text-gray-500 hover:bg-gray-200 rounded-l-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-          </svg>
-        </button>
-        <input type="number" value="5" class="w-12 px-1 py-1.5 text-center text-sm bg-transparent border-0 focus:outline-none" />
-        <button class="p-2 text-gray-500 hover:bg-gray-200 rounded-r-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Number Stepper - Pill -->
-    <div class="mt-6">
-      <label class="block text-sm font-medium text-gray-700 mb-2">Guests</label>
-      <div class="inline-flex items-center bg-white border-2 border-gray-200 rounded-full">
-        <button class="p-3 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-          </svg>
-        </button>
-        <input type="number" value="4" class="w-12 px-1 py-2 text-center font-semibold text-gray-900 bg-transparent border-0 focus:outline-none" />
-        <button class="p-3 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Number Stepper - With Limits -->
-    <div class="mt-6">
-      <label class="block text-sm font-medium text-gray-700 mb-2">Tickets (max 10)</label>
-      <div class="inline-flex items-center border-2 border-blue-200 rounded-xl bg-blue-50">
-        <button class="p-3 text-blue-500 hover:bg-blue-100 rounded-l-xl transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" disabled>
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-          </svg>
-        </button>
-        <input type="number" value="1" min="1" max="10" class="w-14 px-2 py-2.5 text-center font-semibold text-blue-700 bg-transparent border-0 focus:outline-none" />
-        <button class="p-3 text-blue-500 hover:bg-blue-100 rounded-r-xl transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
-        </button>
-      </div>
-    </div>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quantity stepper | DevSnips</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="grid min-h-screen place-items-center bg-white p-6 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<div class="w-full max-w-xs space-y-1.5" data-quantity-stepper>
+  <label for="ticket-quantity" class="block text-sm font-semibold">Tickets</label>
+  <div class="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] gap-2">
+    <button type="button" data-step="-1" aria-label="Decrease tickets" class="w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-950 shadow-inner shadow-black/5 outline-none placeholder:text-neutral-500 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/50 focus:transition-colors motion-reduce:transition-none px-0 disabled:opacity-40">−</button>
+    <input id="ticket-quantity" name="tickets" type="number" min="1" max="10" step="1" value="1" aria-describedby="ticket-limit" class="w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-950 shadow-inner shadow-black/5 outline-none placeholder:text-neutral-500 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/50 focus:transition-colors motion-reduce:transition-none text-center tabular-nums">
+    <button type="button" data-step="1" aria-label="Increase tickets" class="w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-950 shadow-inner shadow-black/5 outline-none placeholder:text-neutral-500 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/50 focus:transition-colors motion-reduce:transition-none px-0 disabled:opacity-40">+</button>
   </div>
+  <p id="ticket-limit" class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">Choose between 1 and 10 tickets.</p>
+</div>
+<script>
+  (() => {
+    const field = document.currentScript.previousElementSibling;
+    const input = field.querySelector('input');
+    const [minus, plus] = field.querySelectorAll('button');
+    const update = () => {
+      minus.disabled = input.valueAsNumber <= Number(input.min);
+      plus.disabled = input.valueAsNumber >= Number(input.max);
+    };
+    minus.addEventListener('click', () => { input.stepDown(); update(); });
+    plus.addEventListener('click', () => { input.stepUp(); update(); });
+    input.addEventListener('input', update);
+    update();
+  })();
+</script>
 </body>
 </html>

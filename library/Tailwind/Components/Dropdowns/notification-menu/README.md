@@ -1,36 +1,5 @@
 # Notification Menu
 
-Notifications dropdown panel.
+An inbox dropdown with unread counts, individual read actions, and mark-all-as-read.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Notification list in a menu
-- Unread styling as present
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/notification-menu
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Item layout, unread colors
-
-## Accessibility
-
-- Unread state should not rely on color alone
-
-## Dependencies
-
-- Tailwind CSS; JS as present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

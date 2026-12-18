@@ -1,126 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Persistent Toast | DevSnips</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!--
-    Snippet Name: Persistent Toast
-    Description: Toast that stays open until explicitly dismissed, with a shrinking progress bar showing the remaining time. Great for upload/download progress or important notices.
-    Author: DevSnips Contributors
-    Usage Example: Call showToast() for a non-ignorable confirmation that still times out.
-    -->
-    <div
-      id="persistent-toast-region"
-      class="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col items-end gap-3"
-      role="region"
-      aria-label="Notifications"
-      aria-live="polite"
-      data-toast-region
-    ></div>
+<body class="grid min-h-screen place-items-center bg-white p-4 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<div data-toast-demo="persistent-toast" class="w-full max-w-sm text-neutral-950 dark:text-neutral-50">
+  <div class="flex flex-wrap items-center justify-center gap-2">
+    <button type="button" data-demo class="inline-flex min-h-11 items-center justify-center rounded-xl border border-neutral-300 bg-white px-3.5 text-sm font-semibold text-neutral-950 shadow-sm motion-safe:transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800">Show maintenance notice</button>
+  </div>
+  <div data-notifications role="region" aria-label="Notifications" class="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 inset-x-3 sm:left-auto sm:right-5 sm:w-96">
+    <div data-polite role="status" class="sr-only"></div>
+    <div data-urgent role="alert" class="sr-only"></div>
+  </div>
 
-    <!-- Demo trigger button -->
-    <div data-persistent-toast>
-    <button class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="1">
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3 3-3"/></svg>
-      Upload file
-    </button>
-    <script>
-      (function () {
-        const root = document.currentScript.closest('[data-persistent-toast]');
+  <template data-toast-template>
+    <div data-toast class="pointer-events-auto relative shrink-0 overflow-hidden border border-neutral-200 bg-white shadow-[0_3px_8px_-3px_rgba(0,0,0,.15),0_16px_36px_-18px_rgba(0,0,0,.45)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/60 rounded-2xl">
+      <div class="flex items-center gap-2.5 p-3">
+        <span data-icon class="grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path /></svg>
+        </span>
+        <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+          <p data-title class="text-sm font-semibold leading-5"></p>
+          <p data-description class="text-xs leading-5 text-neutral-600 dark:text-neutral-400" hidden></p>
+        </div>
+        <button type="button" data-close aria-label="Dismiss notification" class="grid size-9 rounded-lg shrink-0 place-items-center text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:text-neutral-300 dark:hover:bg-neutral-800">
+          <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </div>
+  </template>
 
-        function bind(selector, handler) {
-          root.querySelectorAll(selector).forEach(function (el) {
-            el.addEventListener('click', handler);
-          });
+  <script>
+  (() => {
+    const root = document.currentScript.closest('[data-toast-demo]');
+    const region = root.querySelector('[data-notifications]');
+    const template = root.querySelector('[data-toast-template]');
+    const polite = root.querySelector('[data-polite]');
+    const urgent = root.querySelector('[data-urgent]');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const icons = {
+      info: ['M12 11v5m0-8h.01', 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200'],
+      warning: ['M12 8v5m0 3h.01M10.3 3.8 2.9 17a1.8 1.8 0 0 0 1.6 2.7h15a1.8 1.8 0 0 0 1.6-2.7L13.7 3.8a1.9 1.9 0 0 0-3.4 0Z', 'bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-300']
+    };
+    const visible = new Set();
+
+    function notify(options) {
+      const element = template.content.firstElementChild.cloneNode(true);
+      const title = element.querySelector('[data-title]');
+      const description = element.querySelector('[data-description]');
+      const icon = element.querySelector('[data-icon]');
+      const focusedOrigin = document.activeElement;
+      const origin = region.contains(focusedOrigin) ? root.querySelector('[data-demo]') : focusedOrigin;
+      let timer;
+      let remaining = 0;
+      let expiresAt = 0;
+      let hovered = false;
+
+      function update({ title: heading, description: body = '', tone = 'info' }) {
+        if (!element.isConnected) return;
+        const [path, classes] = icons[tone];
+        title.textContent = heading;
+        description.textContent = body;
+        description.hidden = !body;
+        icon.className = 'grid size-8 shrink-0 place-items-center rounded-full ' + classes;
+        icon.querySelector('path').setAttribute('d', path);
+        element.dataset.tone = tone;
+        const announcement = tone === 'error' || tone === 'warning' ? urgent : polite;
+        announcement.replaceChildren([heading, body].filter(Boolean).join('. '));
       }
 
-        bind('[data-bind="1"]', function (event) { showToast() });
-      })();
-    </script>
+      function dismiss() {
+        if (!element.isConnected) return;
+        const shouldRestoreFocus = element.contains(document.activeElement);
+        clearTimeout(timer);
+        visible.delete(dismiss);
+        element.remove();
+        if (shouldRestoreFocus) origin?.focus();
+      }
 
-    </div>
+      function resume() {
+        if (!element.isConnected || timer !== undefined || remaining <= 0 || hovered || element.contains(document.activeElement)) return;
+        expiresAt = performance.now() + remaining;
+        timer = setTimeout(dismiss, remaining);
+      }
 
+      function pause() {
+        if (timer === undefined) return;
+        clearTimeout(timer);
+        timer = undefined;
+        remaining = Math.max(1, expiresAt - performance.now());
+      }
 
-    <script>
-      (function () {
-        const root = document.querySelector('[data-toast-region]');
-        if (!root) return;
-        const DURATION = 6000;
+      function startTimer(duration) {
+        if (!element.isConnected || !Number.isFinite(duration) || duration <= 0) return;
+        remaining = duration;
+        resume();
+      }
 
-        function dismiss(toast) {
-          if (!toast || toast.dataset.dismissed === 'true') return;
-          toast.dataset.dismissed = 'true';
-          toast.classList.add('translate-x-2', 'opacity-0');
-          toast.addEventListener('transitionend', () => toast.remove(), { once: true });
-          setTimeout(() => toast.remove(), 400);
+      element.querySelector('[data-close]').addEventListener('click', dismiss);
+      element.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          dismiss();
         }
+      });
+      element.addEventListener('mouseenter', () => { hovered = true; pause(); });
+      element.addEventListener('mouseleave', () => { hovered = false; resume(); });
+      element.addEventListener('focusin', pause);
+      element.addEventListener('focusout', (event) => {
+        if (!element.contains(event.relatedTarget)) queueMicrotask(resume);
+      });
 
-        function showToast() {
-          const toast = document.createElement('div');
-          toast.className = 'toast-item pointer-events-auto relative w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg ring-1 ring-black/5 transition duration-300 ease-out';
-          toast.setAttribute('role', 'status');
-          toast.innerHTML = `
-            <div class="flex items-start gap-3 p-4">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3 3-3"/></svg>
-              </span>
-              <div class="min-w-0 flex-1">
-                <p class="text-sm font-semibold text-gray-900">Upload complete</p>
-                <p class="mt-0.5 text-sm text-gray-500">design-system.fig was uploaded successfully.</p>
-              </div>
-              <button type="button" class="toast-close shrink-0 rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-label="Dismiss notification">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>
-            </div>
-            <div class="toast-progress h-1 w-full origin-left scale-x-100 bg-blue-500 transition-transform ease-linear motion-reduce:transition-none" style="transform: scaleX(1)"></div>`;
+      if (visible.size === 1) visible.values().next().value();
+      visible.add(dismiss);
+      region.append(element);
+      update(options);
+      if (!motion.matches) {
+        element.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
+      }
+      startTimer(options.duration);
+      return { dismiss };
+    }
 
-          root.appendChild(toast);
+    function showToast(title = 'Scheduled maintenance', description = 'The workspace will be read-only Sunday from 02:00 to 03:00 UTC.') {
+      return notify({ title, description, tone: 'warning' });
+    }
 
-          const bar = toast.querySelector('.toast-progress');
-          const closeBtn = toast.querySelector('.toast-close');
-
-          // Start the countdown bar on the next frame so the transition runs
-          function startBar() {
-            requestAnimationFrame(() => {
-              bar.style.transitionDuration = DURATION + 'ms';
-              bar.style.transform = 'scaleX(0)';
-            });
-          }
-          startBar();
-
-          const timer = setTimeout(() => dismiss(toast), DURATION);
-          function pause() { clearTimeout(timer); bar.style.transitionDuration = '0ms'; }
-          function resume() {
-            const rect = bar.getBoundingClientRect();
-            const remaining = rect.width > 0 ? DURATION * (rect.width / bar.offsetWidth) : DURATION;
-            bar.style.transitionDuration = remaining + 'ms';
-            bar.style.transform = 'scaleX(0)';
-          }
-
-          closeBtn.addEventListener('click', () => { clearTimeout(timer); dismiss(toast); });
-          toast.addEventListener('mouseenter', () => pause());
-          toast.addEventListener('mouseleave', () => resume());
-        }
-
-        window.showToast = showToast;
-      })();
-    </script>
-  </div>
+    root.querySelector('[data-demo]').addEventListener('click', () => showToast());
+    window.showToast = showToast;
+  })();
+  </script>
+</div>
 </body>
 </html>

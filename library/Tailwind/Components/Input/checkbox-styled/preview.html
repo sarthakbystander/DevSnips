@@ -1,86 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkbox Styled Input | DevSnips</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
-</head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] p-6 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <!-- Checkbox - Default Styled -->
-    <div class="space-y-3">
-      <label class="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-        <span class="text-sm text-gray-700">Accept terms and conditions</span>
-      </label>
-      <label class="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" checked class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-        <span class="text-sm text-gray-700">Subscribe to newsletter</span>
-      </label>
-      <label class="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" disabled class="w-5 h-5 rounded border-gray-300 text-gray-400" />
-        <span class="text-sm text-gray-400">Disabled checkbox</span>
-      </label>
-    </div>
-
-    <!-- Checkbox - Custom Styled -->
-    <div class="mt-6 space-y-3">
-      <label class="flex items-center gap-3 cursor-pointer group">
-        <div class="w-6 h-6 rounded-md border-2 border-gray-300 bg-white flex items-center justify-center transition-colors group-hover:border-blue-400 motion-reduce:transition-none">
-          <input type="checkbox" class="sr-only" />
-          <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <span class="text-sm text-gray-700">Custom checkbox (click me)</span>
-      </label>
-      <label class="flex items-center gap-3 cursor-pointer group">
-        <div class="w-6 h-6 rounded-full border-2 border-gray-300 bg-white flex items-center justify-center transition-colors group-hover:border-purple-400 peer-checked:bg-purple-500 motion-reduce:transition-none">
-          <input type="checkbox" class="sr-only" checked />
-          <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <span class="text-sm text-gray-700">Round checkbox (checked)</span>
-      </label>
-    </div>
-
-    <!-- Checkbox - List with Description -->
-    <div class="mt-6 p-4 bg-gray-50 rounded-xl space-y-4">
-      <label class="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" checked class="w-5 h-5 mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-        <div>
-          <span class="text-sm font-medium text-gray-900">Marketing emails</span>
-          <p class="text-xs text-gray-500 mt-0.5">Receive updates about products and features</p>
-        </div>
-      </label>
-      <label class="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" class="w-5 h-5 mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-        <div>
-          <span class="text-sm font-medium text-gray-900">Security alerts</span>
-          <p class="text-xs text-gray-500 mt-0.5">Get notified about important security updates</p>
-        </div>
-      </label>
-      <label class="flex items-start gap-3 cursor-pointer">
-        <input type="checkbox" checked class="w-5 h-5 mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-        <div>
-          <span class="text-sm font-medium text-gray-900">Weekly digest</span>
-          <p class="text-xs text-gray-500 mt-0.5">Summary of your weekly activity</p>
-        </div>
-      </label>
-    </div>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkbox | DevSnips</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="grid min-h-screen place-items-center bg-white p-6 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+<fieldset class="w-full max-w-sm rounded-xl border border-neutral-300 bg-neutral-50 p-4 shadow-inner shadow-black/5 dark:border-neutral-700 dark:bg-neutral-900">
+  <legend class="px-1 text-sm font-semibold">Email updates</legend>
+  <div class="grid gap-1">
+    <label class="flex min-h-10 items-center gap-3 text-sm"><input type="checkbox" name="updates" value="mentions" checked class="size-4 accent-indigo-600 dark:accent-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"> Mentions</label>
+    <label class="flex min-h-10 items-center gap-3 text-sm"><input type="checkbox" name="updates" value="weekly" class="size-4 accent-indigo-600 dark:accent-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"> Weekly digest</label>
+    <label class="flex min-h-10 items-center gap-3 text-sm opacity-70"><input type="checkbox" name="updates" value="billing" checked disabled class="size-4 accent-indigo-600 dark:accent-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"> Required billing alerts</label>
   </div>
+</fieldset>
 </body>
 </html>

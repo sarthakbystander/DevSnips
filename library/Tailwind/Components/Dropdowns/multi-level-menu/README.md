@@ -1,36 +1,5 @@
-# Multi Level Menu
+# Multi-level Menu
 
-Nested multi-level dropdown menu.
+A keyboard-friendly nested category browser with expandable levels and a breadcrumb result.
 
-## Preview
-
-Open `preview.html` for a standalone demonstration.
-
-## Features
-
-- Nested submenus
-- Hierarchical navigation
-
-## Usage
-
-```bash
-npx devsnips add Tailwind/Components/Dropdowns/multi-level-menu
-```
-
-Copy from `code.html`.
-
-## Customization
-
-- Submenu positioning and styles
-
-## Accessibility
-
-- Submenu open/close must be keyboard operable
-
-## Dependencies
-
-- Tailwind CSS; JS as present
-
-## File Structure
-
-- `code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into a Tailwind CSS project. Use Enter or Space to open the disclosure, Tab to move between controls, and Escape to close it. Demo state is local to the preview.

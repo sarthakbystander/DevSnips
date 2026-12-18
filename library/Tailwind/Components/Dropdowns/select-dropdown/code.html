@@ -1,196 +1,69 @@
-<!-- Select Dropdown -->
-<div data-select-dropdown class="relative">
-  <label class="block text-sm font-medium text-gray-700 mb-2">Select Category</label>
-  
-  <button
-    id="select-button"
-    class="relative w-full px-4 py-3 text-left bg-white border border-gray-300 rounded-lg hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97]"
-    aria-expanded="true"
-    aria-haspopup="listbox"
-   aria-controls="select-menu">
-    <div class="flex items-center justify-between">
-      <div id="select-value" class="flex items-center gap-3">
-        <span class="text-gray-400">Choose an option...</span>
+<div data-dropdown="select-dropdown" class="relative w-full max-w-xs text-neutral-950 dark:text-neutral-50">
+  <details class="relative">
+    <summary class="flex min-h-11 w-fit max-w-full cursor-pointer list-none select-none items-center gap-3 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm font-semibold shadow-sm outline-none hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-neutral-950 [&::-webkit-details-marker]:hidden">
+      <span data-trigger-label>List view</span>
+      <svg aria-hidden="true" class="ml-auto size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div data-dropdown-panel class="absolute left-0 top-full z-10 mt-2 max-h-[min(22rem,65vh)] w-full overflow-y-auto rounded-xl border border-neutral-200 bg-white p-2 shadow-[0_14px_32px_-10px_rgba(0,0,0,.25)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/50">
+      <div class="px-2.5 pb-2 pt-1">
+        <p class="text-sm font-semibold">Choose a view</p>
+        <p class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">Choose how this workspace is displayed</p>
       </div>
-      <svg class="w-5 h-5 text-gray-400 transition-transform motion-reduce:transition-none" id="select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-      </svg>
+      <div data-choice-row>
+      <button type="button" data-choice="0" aria-pressed="true" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><svg aria-hidden="true" class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg><span class="min-w-0 flex-1"><span class="block font-medium">List view</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Compact rows</span></span><span aria-hidden="true" class="invisible text-indigo-600 group-aria-pressed:visible dark:text-indigo-400" data-check>✓</span></button>
+      </div>
+      <div data-choice-row>
+      <button type="button" data-choice="1" aria-pressed="false" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><svg aria-hidden="true" class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg><span class="min-w-0 flex-1"><span class="block font-medium">Card view</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Visual cards</span></span><span aria-hidden="true" class="invisible text-indigo-600 group-aria-pressed:visible dark:text-indigo-400" data-check>✓</span></button>
+      </div>
+      <div data-choice-row>
+      <button type="button" data-choice="2" aria-pressed="false" class="group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800 dark:focus-visible:outline-indigo-400"><svg aria-hidden="true" class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l4 2"/></svg><span class="min-w-0 flex-1"><span class="block font-medium">Timeline</span><span class="block text-xs leading-5 text-neutral-600 dark:text-neutral-400">Sorted by date</span></span><span aria-hidden="true" class="invisible text-indigo-600 group-aria-pressed:visible dark:text-indigo-400" data-check>✓</span></button>
+      </div>
     </div>
-  </button>
-
-  <div
-    id="select-menu"
-    class="hidden absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden"
-  >
-    <ul class="py-1 max-h-60 overflow-auto" role="listbox">
-      <li
-        class="select-option px-4 py-3 text-gray-700 cursor-pointer hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center gap-3 motion-reduce:transition-none"
-        data-value="design"
-        data-label="Design"
-      >
-        <span class="w-8 h-8 rounded-lg bg-pink-100 flex items-center justify-center">
-          <svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
-          </svg>
-        </span>
-        <div>
-          <p class="font-medium">Design</p>
-          <p class="text-xs text-gray-500">UI/UX, graphics, branding</p>
-        </div>
-      </li>
-      
-      <li
-        class="select-option px-4 py-3 text-gray-700 cursor-pointer hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center gap-3 motion-reduce:transition-none"
-        data-value="development"
-        data-label="Development"
-      >
-        <span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
-          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-          </svg>
-        </span>
-        <div>
-          <p class="font-medium">Development</p>
-          <p class="text-xs text-gray-500">Web, mobile, backend</p>
-        </div>
-      </li>
-      
-      <li
-        class="select-option px-4 py-3 text-gray-700 cursor-pointer hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center gap-3 motion-reduce:transition-none"
-        data-value="marketing"
-        data-label="Marketing"
-      >
-        <span class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
-          <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
-          </svg>
-        </span>
-        <div>
-          <p class="font-medium">Marketing</p>
-          <p class="text-xs text-gray-500">SEO, content, social media</p>
-        </div>
-      </li>
-      
-      <li
-        class="select-option px-4 py-3 text-gray-700 cursor-pointer hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center gap-3 motion-reduce:transition-none"
-        data-value="analytics"
-        data-label="Analytics"
-      >
-        <span class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
-          <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-          </svg>
-        </span>
-        <div>
-          <p class="font-medium">Analytics</p>
-          <p class="text-xs text-gray-500">Data, reports, insights</p>
-        </div>
-      </li>
-      
-      <li
-        class="select-option px-4 py-3 text-gray-700 cursor-pointer hover:bg-blue-50 hover:text-blue-600 transition-colors flex items-center gap-3 motion-reduce:transition-none"
-        data-value="support"
-        data-label="Support"
-      >
-        <span class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center">
-          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
-          </svg>
-        </span>
-        <div>
-          <p class="font-medium">Support</p>
-          <p class="text-xs text-gray-500">Help desk, tickets</p>
-        </div>
-      </li>
-    </ul>
-  </div>
+  </details>
+  <p role="status" data-dropdown-status class="mt-2 min-h-5 text-xs leading-5 text-neutral-600 dark:text-neutral-400"></p>
+</div>
 <script>
-  (function () {
-    const root = document.currentScript.closest('[data-select-dropdown]');
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const details = root.querySelector('details');
+    const trigger = details.querySelector('summary');
+    const panel = root.querySelector('[data-dropdown-panel]');
+    const labelNode = root.querySelector('[data-trigger-label]');
+    const status = root.querySelector('[data-dropdown-status]');
+    const items = [["List view","Compact rows","grid"],["Card view","Visual cards","grid"],["Timeline","Sorted by date","clock"]];
 
-    function bind(selector, handler) {
-      root.querySelectorAll(selector).forEach(function (el) {
-        el.addEventListener('click', handler);
-      });
-  }
-
-    bind('#select-button', function (event) { toggleDropdown('select-menu') });
-    root.addEventListener('click', function (event) {
-      const opt = event.target.closest('.select-option');
-      if (opt) selectOption(opt);
+    function close(restoreFocus = false) {
+      details.open = false;
+      if (restoreFocus) trigger.focus();
+    }
+    root.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      const nested = event.target.closest('details[open]');
+      event.preventDefault();
+      if (nested && nested !== details) {
+        nested.open = false;
+        nested.querySelector('summary').focus();
+      } else {
+        close(true);
+      }
     });
-    const menus = [
-      { id: 'select-menu', close: function () { toggleDropdown('select-menu') } },
-    ];
-    const observer = new MutationObserver(function () {
-      root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
-        const menu = document.getElementById(trigger.getAttribute('aria-controls'));
-        if (menu) {
-          trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
-        }
-      });
+    root.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !root.contains(event.relatedTarget)) close();
     });
-    menus.forEach(function (m) {
-      const menu = document.getElementById(m.id);
-      if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('click', (event) => {
+      if (details.open && !root.contains(event.target)) close();
     });
-    document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape') return;
-      menus.forEach(function (m) {
-        const menu = document.getElementById(m.id);
-        if (menu && !menu.classList.contains('hidden')) {
-          m.close();
-          const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
-          if (trigger) trigger.focus();
-        }
-      });
+    panel.addEventListener('click', (event) => {
+      const option = event.target.closest('[data-choice]');
+      if (!option) return;
+      const index = Number(option.dataset.choice);
+      const label = items[index][0];
+      if (option.hasAttribute('aria-pressed')) {
+        panel.querySelectorAll('[aria-pressed]').forEach((button) => button.setAttribute('aria-pressed', String(button === option)));
+      }
+      labelNode.textContent = label;
+      status.textContent = 'Workspace view set to ' + label + '.';
+      close(true);
     });
   })();
-</script>
-</div>
-
-<script>
-  function toggleDropdown(id) {
-    const menu = document.getElementById(id);
-    const arrow = document.getElementById('select-arrow');
-    menu.classList.toggle('hidden');
-    arrow.classList.toggle('rotate-180');
-    const button = document.getElementById('select-button');
-    const isExpanded = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', !isExpanded);
-  }
-
-  function selectOption(element) {
-    const value = element.getAttribute('data-value');
-    const label = element.getAttribute('data-label');
-    const selectValue = document.getElementById('select-value');
-    
-    // Update selected state visually
-    document.querySelectorAll('.select-option').forEach(opt => {
-      opt.classList.remove('bg-blue-50', 'text-blue-600');
-    });
-    element.classList.add('bg-blue-50', 'text-blue-600');
-    
-    // Update display value
-    selectValue.innerHTML = `
-      <span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
-        ${element.querySelector('span').innerHTML}
-      </span>
-      <span class="font-medium">${label}</span>
-    `;
-    
-    toggleDropdown('select-menu');
-  }
-
-  document.addEventListener('click', function(event) {
-    const dropdown = document.querySelector('.relative');
-    const button = document.getElementById('select-button');
-    const menu = document.getElementById('select-menu');
-    if (!dropdown.contains(event.target)) {
-      menu.classList.add('hidden');
-      document.getElementById('select-arrow').classList.remove('rotate-180');
-      button.setAttribute('aria-expanded', 'false');
-    }
-  });
 </script>

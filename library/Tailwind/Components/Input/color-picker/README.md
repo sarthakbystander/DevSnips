@@ -1,12 +1,5 @@
-# Color Picker
+# Color picker
 
-Color picker input.
+A native picker paired with the current hex value.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/color-picker
-```
-Copy from `code.html`.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into your Tailwind project. Keep labels and their input IDs paired when adapting the example.

@@ -1,6 +1,6 @@
 # Analytics Card
 
-Metric / analytics summary card.
+Explore visitor trends across 7, 30, or 90 days with keyboard and pointer controls.
 
 ## Preview
 
@@ -17,7 +17,7 @@ Open `preview.html` for a standalone demonstration.
 npx devsnips add Tailwind/Components/Cards/analytics-card
 ```
 
-Copy from `code.html`.
+Copy from `code.html`. Replace the sample visitor counts and period summaries with your own data.
 
 ## Customization
 
@@ -29,7 +29,7 @@ Copy from `code.html`.
 
 ## Dependencies
 
-- Tailwind CSS only
+- Tailwind CSS and inline JavaScript
 
 ## File Structure
 
