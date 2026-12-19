@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19
+
+### Removed — low-value Vanilla component demos
+- Removed 12 entries from `Vanilla/Components/Other` that were static page-layout examples, isolated native-element lessons, or decorative one-off mock widgets: `blockquote-citation`, `centered-website`, `diagonal-background`, `fieldset-legend`, `glowing-icon`, `meter-element`, `mixed-column-layout`, `output-element`, `semantic-layout`, `sticky-notes`, `text-with-background-image`, and `weather-widget`.
+- Kept reusable interaction and content patterns in the family, including galleries, navigation helpers, media patterns, timelines, accessibility controls, and password visibility.
+
 ## 2026-12-16
 
 ### Changed — UI/UX Overhaul, Live Showcases & Responsive QA across Vanilla, Tailwind, and React
