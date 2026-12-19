@@ -1,194 +1,153 @@
 <!--
-Snippet Name: Agent Workflow — Neo-Brutalism
-Description: Hard-bordered agent execution stepper that animates Plan → Search → Reason → Act → Reflect → Respond through pending/running/done states with a filling connector and a Run button.
+Snippet Name: Agent Workflow — Human Review
 Author: DevSnips Contributors
-Usage Example: Drop into any app shell as an agent run visualization. The Run button drives the steps through statuses on a timer.
+Usage: Include this section in a page with Tailwind CSS. Keep its inline style and script with the markup.
+The demo does not publish anything. Connect your host to the bubbling devsnips:review-decision event and handle authorization, persistence, and errors in your application.
 -->
-<div class="relative w-full max-w-3xl" data-workflow="nb">
-
-  <!-- Panel -->
-  <div class="border-2 border-black bg-white shadow-[8px_8px_0_0_#000]">
-
-    <!-- Header -->
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black bg-[#FFE600] px-5 py-4">
-      <div class="flex items-center gap-3">
-        <div class="flex h-11 w-11 items-center justify-center border-2 border-black bg-white text-black shadow-[3px_3px_0_0_#000]">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <circle cx="6" cy="6" r="2.4" />
-            <circle cx="18" cy="6" r="2.4" />
-            <circle cx="12" cy="18" r="2.4" />
-            <path d="M7.6 7.6 10.6 16M16.4 7.6 13.4 16" />
-          </svg>
-        </div>
-        <div>
-          <p class="font-archivo text-base font-extrabold uppercase leading-none tracking-tight">Agent Run · #4827</p>
-          <p class="mt-1 font-mono text-[11px] font-bold uppercase tracking-wider text-black/70">
-            <span class="wf-status-dot inline-block h-2 w-2 border border-black bg-[#00E676]"></span>
-            <span data-wf-status-label>IDLE · 6 STEPS</span>
-          </p>
-        </div>
-      </div>
-      <button type="button" data-wf-run class="flex items-center gap-2 border-2 border-black bg-black px-4 py-2 font-archivo text-sm font-extrabold uppercase tracking-tight text-white shadow-[4px_4px_0_0_#00E676] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#00E676] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676] focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8V4z" /></svg>
-        <span data-wf-run-label>RUN</span>
-      </button>
-    </div>
-
-    <!-- Progress bar -->
-    <div class="border-b-2 border-black bg-[#FFFDF5] px-5 py-4">
-      <div class="flex items-center justify-between">
-        <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-black/60">PROGRESS</p>
-        <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-black/80" data-wf-count>0 / 6</p>
-      </div>
-      <div class="mt-2 h-5 w-full border-2 border-black bg-white">
-        <div class="wf-progress h-full w-0 border-r-2 border-black bg-[#00E676] transition-[width] duration-300 ease-out motion-reduce:transition-none" data-wf-progress></div>
-      </div>
-    </div>
-
-    <!-- Steps -->
-    <ol class="wf-steps divide-y-2 divide-black bg-[#FFFDF5]" data-wf-steps>
-      <!-- steps injected by JS -->
-    </ol>
-
-    <!-- Footer / log -->
-    <div class="border-t-2 border-black bg-black px-5 py-3">
-      <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-white/70">
-        <span class="text-[#FFE600]">//</span> <span data-wf-log>Awaiting start.</span>
-      </p>
-    </div>
-  </div>
-
+<section class="ds-aw mx-auto w-full max-w-6xl" aria-label="Agent workflow human review">
   <style>
-    [data-workflow="nb"] .wf-step { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 20px; }
-    [data-workflow="nb"] .wf-node { display: flex; align-items: center; justify-content: center; height: 44px; width: 44px; border: 2px solid #000; background: #fff; color: #000; transition: background-color .25s ease, color .25s ease; }
-    [data-workflow="nb"] .wf-step[data-status="done"] .wf-node { background: #00E676; }
-    [data-workflow="nb"] .wf-step[data-status="running"] .wf-node { background: #FFE600; animation: nb-pulse 1s infinite ease-in-out; }
-    [data-workflow="nb"] .wf-step[data-status="pending"] .wf-node { background: #fff; }
-    @keyframes nb-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,230,0,0); } 50% { box-shadow: 4px 4px 0 0 #000; } }
-    [data-workflow="nb"] .wf-step[data-status="running"] .wf-title { color: #000; }
-    [data-workflow="nb"] .wf-step[data-status="done"] .wf-title { color: #000; }
-    [data-workflow="nb"] .wf-step[data-status="pending"] .wf-title { color: rgba(0,0,0,.5); }
-    [data-workflow="nb"] .wf-pill { display: inline-block; border: 2px solid #000; padding: 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
-    [data-workflow="nb"] .wf-step[data-status="done"] .wf-pill { background: #00E676; color: #000; }
-    [data-workflow="nb"] .wf-step[data-status="running"] .wf-pill { background: #FFE600; color: #000; }
-    [data-workflow="nb"] .wf-step[data-status="pending"] .wf-pill { background: #fff; color: rgba(0,0,0,.6); }
+  .ds-aw { --ink:#20201f; --muted:#5d605b; --field:#f7f7f3; --line:#d9dcd4; --panel:#fff; --focus:#405d43; --strong:#252b25; --primary-text:#fff; --primary-hover:#435447; --control-line:#898f85; --green:#285b40; --green-bg:#e8f2e7; --amber:#80521b; --amber-bg:#faf0dc; container:ds-aw / inline-size; color:var(--ink); color-scheme:light; font:.9375rem/1.5 system-ui,sans-serif; }
+  :where([data-theme="dark"],.dark) .ds-aw {
+    --ink:#edf0eb; --muted:#b1baae; --field:#222823; --line:#435048; --panel:#191d1a; --focus:#a9d7ab; --strong:#d1e5ce; --primary-text:#1a281c; --primary-hover:#bcdaba; --control-line:#7d8c81;
+    --green:#add9b8; --green-bg:#253c30; --amber:#f4d097; --amber-bg:#443520; color-scheme:dark;
+  }
+  .ds-aw :where(h2,h3,h4,p,dl,dd,pre,ol) { margin:0; }
+  .ds-aw .frame { border:1px solid var(--line); border-radius:1rem; overflow:clip; background:var(--panel); }
+  .ds-aw .toolbar,.ds-aw .footer { padding:.8rem clamp(.8rem,2.6cqi,1.35rem); }
+  .ds-aw .toolbar { border-bottom:1px solid var(--line); }
+  .ds-aw .footer { border-top:1px solid var(--line); color:var(--muted); font-size:.8125rem; }
+  .ds-aw .muted { color:var(--muted); }
+  .ds-aw .data { font: .8125rem/1.5 ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .ds-aw [hidden] { display:none !important; }
+  .ds-aw button,.ds-aw select,.ds-aw textarea { font:inherit; color:inherit; }
+  .ds-aw button:not(:disabled),.ds-aw select,.ds-aw summary { cursor:pointer; }
+  .ds-aw :where(button,textarea,select,summary):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+  .ds-aw .action { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; padding:.38rem .78rem; border:1px solid var(--line); border-radius:.5rem; background:var(--panel); font-size:.875rem; font-weight:650; }
+  .ds-aw .action:hover:not(:disabled) { background:var(--field); }
+  .ds-aw .action:disabled { opacity:.55; }
+  .ds-aw .primary { border-color:var(--strong); background:var(--strong); color:var(--primary-text); }
+  .ds-aw .primary:hover:not(:disabled) { background:var(--primary-hover); }
+  .ds-aw .pill { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .55rem; border-radius:1rem; background:var(--field); color:var(--muted); font-size:.75rem; font-weight:650; }
+  .ds-aw .pill::before { content:""; width:.4rem; height:.4rem; border-radius:50%; background:currentColor; flex:none; }
+  .ds-aw .good { background:var(--green-bg); color:var(--green); }
+  .ds-aw .warn { background:var(--amber-bg); color:var(--amber); }
+  .ds-aw .pane { padding:clamp(.9rem,3cqi,1.65rem); min-width:0; }
+  .ds-aw .pane h3 { font-size:1.13rem; font-weight:650; letter-spacing:-.02em; }
+  .ds-aw :where(code,pre,dd) { overflow-wrap:anywhere; }
+  .ds-aw pre { white-space:pre-wrap; font-size:.8125rem; background:var(--field); border-radius:.5rem; padding:.8rem; }
+  @container ds-aw (min-width: 46rem) {
+    .ds-aw .split { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); }
+    .ds-aw .split > :last-child { border-left:1px solid var(--line); }
+  }
+  @container ds-aw (max-width: 45.99rem) {
+    .ds-aw .split > :last-child { border-top:1px solid var(--line); }
+  }
+
+    .ds-aw:has([data-review-form]) { --field:#f7f3e9; --line:#ddd8ca; --muted:#605d54; --strong:#39332a; --focus:#855929; --primary-hover:#584b3b; --control-line:#928775; }
+    :where([data-theme="dark"],.dark) .ds-aw:has([data-review-form]) { --ink:#f3eee5; --muted:#c2b8a8; --field:#29241d; --line:#4f4435; --panel:#201d18; --focus:#ebc38b; --strong:#ebd3b3; --primary-text:#2d2114; --primary-hover:#e0bb90; --control-line:#968673; }
+    .ds-aw .review-document { background:var(--field); }
+    .ds-aw .artifact { border:1px solid var(--line); border-radius:.75rem; background:var(--panel); }
+    .ds-aw .artifact-header { display:flex; gap:.6rem; align-items:center; padding:.8rem 1rem; border-bottom:1px solid var(--line); }
+    .ds-aw .review-meta { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; border-block:1px solid var(--line); padding-block:.85rem; }
+    .ds-aw .review-meta dt { font-size:.78rem; color:var(--muted); }
+    .ds-aw .review-meta dd { font-weight:600; }
+    .ds-aw textarea { display:block; width:100%; background:var(--panel); border:1px solid var(--control-line); border-radius:.5rem; padding:.55rem .68rem; min-height:5.5rem; resize:vertical; }
+    .ds-aw textarea::placeholder { color:var(--muted); }
+    .ds-aw .receipt { padding:.8rem; border:1px solid var(--line); border-radius:.6rem; background:var(--field); }
   </style>
-
+  <div class="frame">
+    <div class="toolbar flex flex-wrap items-center justify-between gap-3">
+      <div><strong>Weekly brief</strong> <span class="data muted">/ REV-018</span></div>
+      <span class="pill warn" data-review-state>Awaiting review</span>
+    </div>
+    <div class="split">
+      <article class="pane review-document flex flex-col gap-4">
+        <div><h3>Proposed action</h3><p class="muted mt-1">Publish the draft to the internal project feed.</p></div>
+        <dl class="review-meta">
+          <div><dt>Requested by</dt><dd>Reporting agent</dd></div>
+          <div><dt>Audience</dt><dd>Project team</dd></div>
+        </dl>
+        <article class="artifact">
+          <header class="artifact-header">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+            <h4 class="font-semibold">Friday project brief</h4>
+          </header>
+          <div class="p-4 space-y-3">
+            <p>The team completed the onboarding draft and incorporated feedback from the design review.</p>
+            <p>Next week, the pilot group will test the setup checklist. The team will collect feedback before expanding the pilot.</p>
+          </div>
+        </article>
+      </article>
+      <aside class="pane">
+        <h3>Review decision</h3>
+        <p class="muted mt-1">Check the wording and intended audience before recording a decision.</p>
+        <form class="mt-4 space-y-3" data-review-form hidden>
+          <label class="block text-sm font-semibold">
+            Review note
+            <textarea class="mt-2" name="note" rows="3" maxlength="600" placeholder="Required when requesting changes"></textarea>
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button class="action primary" type="submit" name="decision" value="approved">Approve draft</button>
+            <button class="action" type="submit" name="decision" value="revision_requested">Request changes</button>
+          </div>
+        </form>
+        <div class="receipt mt-4" data-receipt hidden>
+          <p class="font-semibold" data-confirmation tabindex="-1"></p>
+          <p class="muted mt-1 break-words" data-receipt-note hidden></p>
+          <button class="action mt-3" type="button" data-reset-review>Reset sample</button>
+        </div>
+        <noscript><p class="muted mt-4">Enable JavaScript to record a sample decision.</p></noscript>
+      </aside>
+    </div>
+    <div class="footer">Sample review · Decisions stay in this preview</div>
+  </div>
   <script>
-    (function () {
-      var root = (document.currentScript.closest('[data-workflow="nb"]') || document.body);
-      if (!root) return;
+  (() => {
+    const root = document.currentScript.closest('.ds-aw');
+    const form = root.querySelector('[data-review-form]');
+    const state = root.querySelector('[data-review-state]');
+    const receipt = root.querySelector('[data-receipt]');
+    const confirmation = root.querySelector('[data-confirmation]');
+    const receiptNote = root.querySelector('[data-receipt-note]');
+    const note = form.elements.note;
 
-      var STEPS = [
-        { id: 'plan', label: 'Plan', detail: 'Decompose goal into subtasks', icon: '<path d="M9 4h6a2 2 0 0 1 2 2v3M9 20h6a2 2 0 0 0 2-2v-3"/><rect x="4" y="8" width="6" height="5"/><path d="M10 10.5h4"/>' },
-        { id: 'search', label: 'Search', detail: 'Retrieve context from tools', icon: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>' },
-        { id: 'reason', label: 'Reason', detail: 'Chain logic over evidence', icon: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/>' },
-        { id: 'act', label: 'Act', detail: 'Call tool: write_file()', icon: '<path d="M4 12h11M11 8l4 4-4 4"/><rect x="16" y="6" width="4" height="12"/>' },
-        { id: 'reflect', label: 'Reflect', detail: 'Verify output vs goal', icon: '<path d="M4 6h16M4 12h10M4 18h7"/>' },
-        { id: 'respond', label: 'Respond', detail: 'Stream final answer', icon: '<path d="M4 5h16v10H7l-3 3V5z"/>' }
-      ];
-
-      var ol = root.querySelector('[data-wf-steps]');
-      var progress = root.querySelector('[data-wf-progress]');
-      var countEl = root.querySelector('[data-wf-count]');
-      var runBtn = root.querySelector('[data-wf-run]');
-      var runLabel = root.querySelector('[data-wf-run-label]');
-      var statusLabel = root.querySelector('[data-wf-status-label]');
-      var statusDot = root.querySelector('.wf-status-dot');
-      var logEl = root.querySelector('[data-wf-log]');
-
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var tickMs = reduceMotion ? 0 : 1100;
-
-      STEPS.forEach(function (s, idx) {
-        var li = document.createElement('li');
-        li.className = 'wf-step';
-        li.setAttribute('data-step', s.id);
-        li.setAttribute('data-status', 'pending');
-        li.setAttribute('aria-label', 'Step ' + (idx + 1) + ' of ' + STEPS.length + ': ' + s.label + ', pending');
-        li.innerHTML =
-          '<div class="wf-node">' +
-            '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">' + s.icon + '</svg>' +
-          '</div>' +
-          '<div>' +
-            '<p class="wf-title font-archivo text-[15px] font-extrabold uppercase tracking-tight">' + s.label + '</p>' +
-            '<p class="mt-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-black/50">' + s.detail + '</p>' +
-          '</div>' +
-          '<span class="wf-pill">PENDING</span>';
-        ol.appendChild(li);
-      });
-
-      var stepEls = Array.prototype.slice.call(ol.querySelectorAll('.wf-step'));
-      var running = false;
-      var timer = null;
-
-      function setStatus(el, status) {
-        el.setAttribute('data-status', status);
-        var idx = stepEls.indexOf(el);
-        el.setAttribute('aria-label', 'Step ' + (idx + 1) + ' of ' + STEPS.length + ': ' + STEPS[idx].label + ', ' + status);
-        var pill = el.querySelector('.wf-pill');
-        pill.textContent = status.toUpperCase();
+    note.addEventListener('input', () => note.setCustomValidity(''));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const decision = event.submitter?.value;
+      if (!decision || form.hidden) return;
+      const message = note.value.trim();
+      if (decision === 'revision_requested' && !message) {
+        note.setCustomValidity('Add a note explaining the requested changes.');
+        note.reportValidity();
+        note.setCustomValidity('');
+        return;
       }
+      const approved = decision === 'approved';
+      state.textContent = approved ? 'Approved' : 'Changes requested';
+      state.classList.toggle('good', approved);
+      state.classList.toggle('warn', !approved);
+      confirmation.textContent = approved ? 'Draft approved in this preview.' : 'Revision requested in this preview.';
+      receiptNote.textContent = message;
+      receiptNote.hidden = !message;
+      form.hidden = true;
+      receipt.hidden = false;
+      confirmation.focus();
+      root.dispatchEvent(new CustomEvent('devsnips:review-decision', {
+        bubbles:true, detail:{ reviewId:'REV-018', decision, note:message },
+      }));
+    });
 
-      function renderProgress(done) {
-        var pct = (done / STEPS.length) * 100;
-        progress.style.width = pct + '%';
-        countEl.textContent = done + ' / ' + STEPS.length;
-      }
-
-      function setHeaderState(state) {
-        var map = {
-          idle: { dot: '#00E676', label: 'IDLE · 6 STEPS' },
-          running: { dot: '#FFE600', label: 'RUNNING…' },
-          done: { dot: '#00C2FF', label: 'COMPLETED' }
-        };
-        var m = map[state] || map.idle;
-        if (statusDot) statusDot.style.background = m.dot;
-        if (statusLabel) statusLabel.textContent = m.label;
-      }
-
-      function reset() {
-        stepEls.forEach(function (el) { setStatus(el, 'pending'); });
-        renderProgress(0);
-        setHeaderState('idle');
-        if (logEl) logEl.textContent = 'Awaiting start.';
-      }
-
-      function finish() {
-        running = false;
-        setHeaderState('done');
-        if (runBtn) { runBtn.disabled = false; if (runLabel) runLabel.textContent = 'RUN AGAIN'; }
-        if (logEl) logEl.textContent = 'Run complete. 6/6 steps succeeded.';
-      }
-
-      function run() {
-        if (running) return;
-        running = true;
-        if (runBtn) runBtn.disabled = true;
-        if (runLabel) runLabel.textContent = 'RUNNING';
-        reset();
-        setHeaderState('running');
-        if (logEl) logEl.textContent = 'Starting agent run…';
-
-        var i = 0;
-        function next() {
-          if (i > 0) {
-            setStatus(stepEls[i - 1], 'done');
-            if (logEl) logEl.textContent = 'Completed: ' + STEPS[i - 1].label;
-            renderProgress(i);
-          }
-          if (i >= STEPS.length) { finish(); return; }
-          setStatus(stepEls[i], 'running');
-          if (logEl) logEl.textContent = 'Executing: ' + STEPS[i].label;
-          i++;
-          if (tickMs === 0) { next(); }
-          else { timer = setTimeout(next, tickMs); }
-        }
-        next();
-      }
-
-      if (runBtn) runBtn.addEventListener('click', function () { if (timer) clearTimeout(timer); run(); });
-      reset();
-    })();
+    root.querySelector('[data-reset-review]').addEventListener('click', () => {
+      form.reset();
+      state.textContent = 'Awaiting review';
+      state.classList.remove('good');
+      state.classList.add('warn');
+      receipt.hidden = true;
+      form.hidden = false;
+      note.focus();
+    });
+    form.hidden = false;
+  })();
   </script>
-</div>
+</section>

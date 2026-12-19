@@ -1,227 +1,249 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Product (Tailwind) (Agent Workflow — Vercel) — Preview</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A centered workflow graph with parallel steps, playback controls, progress, and a step inspector. Follow a sample run or inspect each stage independently.">
+  <title>Agent Workflow — Run Inspector · Preview</title>
+  <style>*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mt-2{margin-top:.5rem}.inline{display:inline}.flex{display:flex}.hidden{display:none}.size-4{width:1rem;height:1rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.text-base{font-size:1rem;line-height:1.5rem}.font-semibold{font-weight:600}</style>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fafafa;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
+    body { margin:0; background:#fafafa; }
+    html[data-theme="dark"] body { background:#09090b; }
+    main { display:grid; align-content:center; min-height:100svh; padding:clamp(.5rem,2vw,1.25rem); }
   </style>
 </head>
 <body>
+  <main>
 <!--
-Snippet Name: Agent Workflow — Vercel
-Description: Dark monochrome agent execution stepper that animates Plan → Search → Reason → Act → Reflect → Respond through pending/running/done states with a teal-accented filling connector and a Run button.
+Snippet Name: Agent Workflow — Run Inspector
 Author: DevSnips Contributors
-Usage Example: Drop into a dark product shell as an agent run visualization. The Run button drives the steps through statuses on a timer.
+Usage: Include this section in a page with Tailwind CSS. Keep its inline style and script with the markup.
+The sample runs locally. Replace the research brief and timed stages with your run data and status updates.
 -->
-<div class="relative w-full max-w-2xl" data-workflow="vc">
+<section class="ds-aw mx-auto w-full max-w-6xl" aria-label="Agent workflow run inspector">
+  <style>
+  .ds-aw { --ink:#20201f; --muted:#5d605b; --field:#f7f7f3; --line:#d9dcd4; --panel:#fff; --focus:#405d43; --strong:#252b25; --primary-text:#fff; --primary-hover:#435447; --control-line:#898f85; --green:#285b40; --green-bg:#e8f2e7; --amber:#80521b; --amber-bg:#faf0dc; container:ds-aw / inline-size; color:var(--ink); color-scheme:light; font:.9375rem/1.5 system-ui,sans-serif; }
+  :where([data-theme="dark"],.dark) .ds-aw {
+    --ink:#edf0eb; --muted:#b1baae; --field:#222823; --line:#435048; --panel:#191d1a; --focus:#a9d7ab; --strong:#d1e5ce; --primary-text:#1a281c; --primary-hover:#bcdaba; --control-line:#7d8c81;
+    --green:#add9b8; --green-bg:#253c30; --amber:#f4d097; --amber-bg:#443520; color-scheme:dark;
+  }
+  .ds-aw :where(h2,h3,h4,p,dl,dd,pre,ol) { margin:0; }
+  .ds-aw .frame { border:1px solid var(--line); border-radius:1rem; overflow:clip; background:var(--panel); }
+  .ds-aw .toolbar,.ds-aw .footer { padding:.8rem clamp(.8rem,2.6cqi,1.35rem); }
+  .ds-aw .toolbar { border-bottom:1px solid var(--line); }
+  .ds-aw .footer { border-top:1px solid var(--line); color:var(--muted); font-size:.8125rem; }
+  .ds-aw .muted { color:var(--muted); }
+  .ds-aw .data { font: .8125rem/1.5 ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .ds-aw [hidden] { display:none !important; }
+  .ds-aw button,.ds-aw select,.ds-aw textarea { font:inherit; color:inherit; }
+  .ds-aw button:not(:disabled),.ds-aw select,.ds-aw summary { cursor:pointer; }
+  .ds-aw :where(button,textarea,select,summary):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+  .ds-aw .action { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; padding:.38rem .78rem; border:1px solid var(--line); border-radius:.5rem; background:var(--panel); font-size:.875rem; font-weight:650; }
+  .ds-aw .action:hover:not(:disabled) { background:var(--field); }
+  .ds-aw .action:disabled { opacity:.55; }
+  .ds-aw .primary { border-color:var(--strong); background:var(--strong); color:var(--primary-text); }
+  .ds-aw .primary:hover:not(:disabled) { background:var(--primary-hover); }
+  .ds-aw .pill { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .55rem; border-radius:1rem; background:var(--field); color:var(--muted); font-size:.75rem; font-weight:650; }
+  .ds-aw .pill::before { content:""; width:.4rem; height:.4rem; border-radius:50%; background:currentColor; flex:none; }
+  .ds-aw .good { background:var(--green-bg); color:var(--green); }
+  .ds-aw .warn { background:var(--amber-bg); color:var(--amber); }
+  .ds-aw .pane { padding:clamp(.9rem,3cqi,1.65rem); min-width:0; }
+  .ds-aw .pane h3 { font-size:1.13rem; font-weight:650; letter-spacing:-.02em; }
+  .ds-aw :where(code,pre,dd) { overflow-wrap:anywhere; }
+  .ds-aw pre { white-space:pre-wrap; font-size:.8125rem; background:var(--field); border-radius:.5rem; padding:.8rem; }
+  @container ds-aw (min-width: 46rem) {
+    .ds-aw .split { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); }
+    .ds-aw .split > :last-child { border-left:1px solid var(--line); }
+  }
+  @container ds-aw (max-width: 45.99rem) {
+    .ds-aw .split > :last-child { border-top:1px solid var(--line); }
+  }
 
-  <!-- Conic glow backdrop -->
-  <div class="pointer-events-none absolute -inset-px -z-10 rounded-[14px] opacity-60 [background:radial-gradient(60%_60%_at_50%_0%,rgba(255,255,255,0.10),transparent_70%)]" aria-hidden="true"></div>
-
-  <!-- Panel -->
-  <div class="overflow-hidden rounded-[14px] border border-white/10 bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
-
-    <!-- Header -->
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
-      <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white text-black">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="6" cy="6" r="2.4" /><circle cx="18" cy="6" r="2.4" /><circle cx="12" cy="18" r="2.4" />
-            <path d="M7.6 7.6 10.6 16M16.4 7.6 13.4 16" />
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <p class="font-g text-[13px] font-medium text-white">Agent Run · #4827</p>
-          <p class="vc-mono mt-0.5 text-[11px] text-white/40">
-            <span class="wf-status-dot vc-dot"></span> <span data-wf-status-label>Idle · 6 steps</span>
-          </p>
-        </div>
+  .ds-aw .canvas { display:flex; flex-direction:column; align-items:center; padding:1.3rem .55rem; background-color:var(--field); background-image:radial-gradient(var(--line) .85px,transparent .85px); background-size:15px 15px; }
+  .ds-aw .node { width:min(100%,14.2rem); display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.55rem; min-height:3.1rem; border:1px solid var(--line); border-radius:.6rem; padding:.48rem .6rem; background:var(--panel); text-align:left; }
+  .ds-aw .node:hover,.ds-aw .node[aria-pressed="true"] { border-color:var(--focus); }
+  .ds-aw .node[aria-pressed="true"] { box-shadow:inset 0 0 0 1px var(--focus); }
+  .ds-aw .glyph { display:grid; place-items:center; width:1.65rem; height:1.65rem; border-radius:.35rem; background:var(--field); }
+  .ds-aw .node strong,.ds-aw .node small { display:block; }
+  .ds-aw .node strong { font-size:.84rem; line-height:1.2; }
+  .ds-aw .node small,.ds-aw .node-state { font-size:.69rem; color:var(--muted); }
+  .ds-aw .node[data-state="Complete"] .node-state { color:var(--green); }
+  .ds-aw .node[data-state="Running"] { background:var(--green-bg); }
+  .ds-aw .wire { height:1.1rem; width:1px; background:var(--control-line); }
+  .ds-aw .branches { display:grid; width:min(100%,24rem); grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+  .ds-aw .branches .node { width:100%; }
+  .ds-aw .fork { width:min(calc(50% + .3rem),12.3rem); height:1.5rem; overflow:visible; }
+  .ds-aw .fork path { stroke:var(--control-line); fill:none; vector-effect:non-scaling-stroke; }
+  .ds-aw .merge { transform:rotate(180deg); }
+  .ds-aw .inspect-block { border-top:1px solid var(--line); padding-top:1rem; }
+  .ds-aw .inspect-label { color:var(--muted); font-size:.8125rem; font-weight:600; }
+  .ds-aw progress { display:block; width:100%; height:4px; appearance:none; border:0; background:var(--line); }
+  .ds-aw progress::-webkit-progress-bar { background:var(--line); }
+  .ds-aw progress::-webkit-progress-value { background:var(--green); }
+  .ds-aw progress::-moz-progress-bar { background:var(--green); }
+  @container ds-aw (max-width: 27rem) {
+    .ds-aw .branches .node { grid-template-columns:auto minmax(0,1fr); gap:.25rem .4rem; }
+    .ds-aw .branches .node-state { grid-column:2; }
+  }
+</style>
+  <div class="frame">
+    <div class="toolbar flex flex-wrap items-center justify-between gap-3">
+      <div><strong>Research pipeline</strong> <span class="data muted">/ 0042</span></div>
+      <div class="flex flex-wrap items-center gap-2" data-controls hidden>
+        <span class="pill" data-mode role="status">Ready</span>
+        <button class="action" type="button" data-reset disabled>Reset</button>
+        <button class="action primary" type="button" data-run>Run workflow</button>
       </div>
-      <button type="button" data-wf-run class="flex items-center gap-2 rounded-lg border border-white/10 bg-white px-4 py-2 font-g text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 motion-reduce:transition-none enabled:active:scale-[0.97]">
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8V4z" /></svg>
-        <span data-wf-run-label>Run</span>
-      </button>
     </div>
-
-    <!-- Progress bar -->
-    <div class="border-b border-white/[0.07] px-5 py-4">
-      <div class="flex items-center justify-between">
-        <p class="vc-mono text-[11px] text-white/40">Progress</p>
-        <p class="vc-mono text-[11px] text-white/70" data-wf-count>0 / 6</p>
+    <progress value="0" max="6" aria-label="Completed steps"></progress>
+    <div class="split">
+      <div class="canvas" aria-label="Workflow graph">
+        <button class="node" type="button" data-node="0" aria-pressed="true" data-description="Capture the request and turn it into a brief the workflow can validate." data-output="Brief: compare three onboarding patterns and explain when to use each.">
+  <span class="glyph"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+  <span><strong>Request</strong><small>Input</small></span>
+  <span class="node-state">Queued</span>
+</button>
+        <span class="wire" aria-hidden="true"></span>
+        <button class="node" type="button" data-node="1" aria-pressed="false" data-description="Split the brief into two independent tasks and record the delivery criteria." data-output="Research examples and assess trade-offs in parallel.">
+  <span class="glyph"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h12M4 19h8"/></svg></span>
+  <span><strong>Planner</strong><small>Orchestrator</small></span>
+  <span class="node-state">Queued</span>
+</button>
+        <svg class="fork" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0v8q0 6-3 6H4q-4 0-4 7v7M50 8q0 6 3 6h43q4 0 4 7v7"/></svg>
+        <div class="branches" role="group" aria-label="Parallel steps"><button class="node" type="button" data-node="2" aria-pressed="false" data-description="Find relevant examples in the supplied pattern library." data-output="Three patterns found: guided setup, empty-state prompts, and sample projects.">
+  <span class="glyph"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12m5 11 5 5"/></svg></span>
+  <span><strong>Research</strong><small>Source agent</small></span>
+  <span class="node-state">Queued</span>
+</button><button class="node" type="button" data-node="3" aria-pressed="false" data-description="Compare the patterns against time to first value and setup effort." data-output="Trade-offs recorded for each of the three patterns.">
+  <span class="glyph"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l4-5 4 2 4-6"/></svg></span>
+  <span><strong>Analysis</strong><small>Reasoning agent</small></span>
+  <span class="node-state">Queued</span>
+</button></div>
+        <svg class="fork merge" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0v8q0 6-3 6H4q-4 0-4 7v7M50 8q0 6 3 6h43q4 0 4 7v7"/></svg>
+        <button class="node" type="button" data-node="4" aria-pressed="false" data-description="Check that each recommendation addresses the brief and has a supporting example." data-output="All three recommendations have a supporting example.">
+  <span class="glyph"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></span>
+  <span><strong>Verification</strong><small>Quality check</small></span>
+  <span class="node-state">Queued</span>
+</button>
+        <span class="wire" aria-hidden="true"></span>
+        <button class="node" type="button" data-node="5" aria-pressed="false" data-description="Assemble the reviewed evidence into a recommendation brief." data-output="Brief ready: recommendations, use cases, and supporting examples.">
+  <span class="glyph"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></span>
+  <span><strong>Deliverable</strong><small>Output</small></span>
+  <span class="node-state">Queued</span>
+</button>
       </div>
-      <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-        <div class="wf-progress h-full w-0 rounded-full bg-[#50e3c2] transition-[width] duration-300 ease-out motion-reduce:transition-none" style="box-shadow:0 0 8px #50e3c2" data-wf-progress></div>
-      </div>
+      <aside class="pane flex flex-col gap-4" aria-label="Selected step">
+        <div class="flex flex-wrap items-center justify-between gap-2"><h3>Step details</h3><span class="pill" data-step-state>Queued</span></div>
+        <div class="inspect-block" aria-live="polite">
+          <h4 class="text-base font-semibold" data-step-name>Request</h4>
+          <p class="muted mt-2" data-step-description>Capture the request and turn it into a brief the workflow can validate.</p>
+        </div>
+        <div class="inspect-block">
+          <p class="inspect-label mb-2">Step output</p>
+          <pre data-output-view>Output appears after this step completes.</pre>
+        </div>
+      </aside>
     </div>
-
-    <!-- Steps -->
-    <ol class="wf-steps divide-y divide-white/[0.06]" data-wf-steps>
-      <!-- steps injected by JS -->
-    </ol>
-
-    <!-- Footer / log -->
-    <div class="border-t border-white/[0.07] px-5 py-3">
-      <p class="vc-mono text-[11px] text-white/40">
-        <span class="text-[#50e3c2]">$</span> <span data-wf-log>Awaiting start.</span>
-      </p>
+    <div class="footer flex flex-wrap justify-between gap-2">
+      <span>Sample run · Local simulation</span>
+      <span class="data" data-count>0 / 6 complete</span>
     </div>
   </div>
-
-  <style>
-    [data-workflow="vc"] .vc-mono { font-family: 'Geist Mono', ui-monospace, monospace; }
-    [data-workflow="vc"] .font-g { font-family: 'Geist', sans-serif; }
-    [data-workflow="vc"] .vc-dot { display: inline-block; height: 6px; width: 6px; border-radius: 9999px; background: #50e3c2; margin-right: 5px; box-shadow: 0 0 8px #50e3c2; vertical-align: middle; }
-    [data-workflow="vc"] .wf-step { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 14px 20px; }
-    [data-workflow="vc"] .wf-node { display: flex; align-items: center; justify-content: center; height: 36px; width: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.5); transition: all .25s ease; }
-    [data-workflow="vc"] .wf-step[data-status="done"] .wf-node { background: #50e3c2; color: #000; border-color: #50e3c2; }
-    [data-workflow="vc"] .wf-step[data-status="running"] .wf-node { background: rgba(80,227,194,0.12); color: #50e3c2; border-color: rgba(80,227,194,0.5); animation: vc-pulse 1.4s infinite ease-in-out; }
-    @keyframes vc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(80,227,194,0); } 50% { box-shadow: 0 0 0 4px rgba(80,227,194,0.15); } }
-    [data-workflow="vc"] .wf-step[data-status="done"] .wf-title { color: rgba(255,255,255,0.9); }
-    [data-workflow="vc"] .wf-step[data-status="running"] .wf-title { color: #fff; }
-    [data-workflow="vc"] .wf-step[data-status="pending"] .wf-title { color: rgba(255,255,255,0.4); }
-    [data-workflow="vc"] .wf-pill { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
-    [data-workflow="vc"] .wf-step[data-status="done"] .wf-pill { color: #50e3c2; border-color: rgba(80,227,194,0.4); }
-    [data-workflow="vc"] .wf-step[data-status="running"] .wf-pill { color: #50e3c2; border-color: rgba(80,227,194,0.5); background: rgba(80,227,194,0.08); }
-  </style>
-
   <script>
-    (function () {
-      var root = (document.currentScript.closest('[data-workflow="vc"]') || document.body);
-      if (!root) return;
+  (() => {
+    const root = document.currentScript.closest('.ds-aw');
+    const find = (selector) => root.querySelector(selector);
+    const nodes = Array.from(root.querySelectorAll('[data-node]'));
+    const groups = [[0], [1], [2, 3], [4], [5]];
+    const run = find('[data-run]');
+    const reset = find('[data-reset]');
+    const duration = 1150;
+    let completed = 0;
+    let stage = 0;
+    let selected = 0;
+    let timer;
+    let remaining = duration;
+    let deadline = 0;
+    let mode = 'Ready';
+    let states = nodes.map(() => 'Queued');
 
-      var STEPS = [
-        { id: 'plan', label: 'Plan', detail: 'Decompose goal into subtasks', icon: '<path d="M9 4h6a2 2 0 0 1 2 2v3M9 20h6a2 2 0 0 0 2-2v-3"/><rect x="4" y="8" width="6" height="5"/><path d="M10 10.5h4"/>' },
-        { id: 'search', label: 'Search', detail: 'Retrieve context from tools', icon: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>' },
-        { id: 'reason', label: 'Reason', detail: 'Chain logic over evidence', icon: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/>' },
-        { id: 'act', label: 'Act', detail: 'Call tool: write_file()', icon: '<path d="M4 12h11M11 8l4 4-4 4"/><rect x="16" y="6" width="4" height="12"/>' },
-        { id: 'reflect', label: 'Reflect', detail: 'Verify output vs goal', icon: '<path d="M4 6h16M4 12h10M4 18h7"/>' },
-        { id: 'respond', label: 'Respond', detail: 'Stream final answer', icon: '<path d="M4 5h16v10H7l-3 3V5z"/>' }
-      ];
-
-      var ol = root.querySelector('[data-wf-steps]');
-      var progress = root.querySelector('[data-wf-progress]');
-      var countEl = root.querySelector('[data-wf-count]');
-      var runBtn = root.querySelector('[data-wf-run]');
-      var runLabel = root.querySelector('[data-wf-run-label]');
-      var statusLabel = root.querySelector('[data-wf-status-label]');
-      var logEl = root.querySelector('[data-wf-log]');
-
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var tickMs = reduceMotion ? 0 : 1100;
-
-      STEPS.forEach(function (s, idx) {
-        var li = document.createElement('li');
-        li.className = 'wf-step';
-        li.setAttribute('data-step', s.id);
-        li.setAttribute('data-status', 'pending');
-        li.setAttribute('aria-label', 'Step ' + (idx + 1) + ' of ' + STEPS.length + ': ' + s.label + ', pending');
-        li.innerHTML =
-          '<div class="wf-node">' +
-            '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + s.icon + '</svg>' +
-          '</div>' +
-          '<div>' +
-            '<p class="wf-title font-g text-[14px] font-medium leading-tight">' + s.label + '</p>' +
-            '<p class="vc-mono mt-0.5 text-[11px] text-white/35">' + s.detail + '</p>' +
-          '</div>' +
-          '<span class="wf-pill">Pending</span>';
-        ol.appendChild(li);
+    function render() {
+      nodes.forEach((node, index) => {
+        node.setAttribute('aria-pressed', String(index === selected));
+        node.dataset.state = states[index];
+        node.querySelector('.node-state').textContent = states[index];
       });
-
-      var stepEls = Array.prototype.slice.call(ol.querySelectorAll('.wf-step'));
-      var running = false;
-      var timer = null;
-
-      function setStatus(el, status) {
-        el.setAttribute('data-status', status);
-        var idx = stepEls.indexOf(el);
-        el.setAttribute('aria-label', 'Step ' + (idx + 1) + ' of ' + STEPS.length + ': ' + STEPS[idx].label + ', ' + status);
-        var pill = el.querySelector('.wf-pill');
-        var label = status.charAt(0).toUpperCase() + status.slice(1);
-        pill.textContent = label;
+      const step = nodes[selected];
+      const state = states[selected];
+      const detailName = find('[data-step-name]');
+      const name = step.querySelector('strong').textContent;
+      if (detailName.textContent !== name) {
+        detailName.textContent = name;
+        find('[data-step-description]').textContent = step.dataset.description;
       }
+      find('[data-step-state]').textContent = state;
+      find('[data-step-state]').classList.toggle('good', state === 'Complete');
+      find('[data-output-view]').textContent = state === 'Complete' ? step.dataset.output : 'Output appears after this step completes.';
+      find('progress').value = completed;
+      find('[data-count]').textContent = completed + ' / ' + nodes.length + ' complete';
+      find('[data-mode]').textContent = mode;
+      run.textContent = { Ready:'Run workflow', Running:'Pause', Paused:'Resume', Complete:'Run again' }[mode];
+      if (mode === 'Ready' && document.activeElement === reset) run.focus();
+      reset.disabled = mode === 'Ready';
+    }
 
-      function renderProgress(done) {
-        var pct = (done / STEPS.length) * 100;
-        progress.style.width = pct + '%';
-        countEl.textContent = done + ' / ' + STEPS.length;
-      }
+    function resetRun() {
+      clearTimeout(timer);
+      completed = 0;
+      stage = 0;
+      selected = 0;
+      remaining = duration;
+      mode = 'Ready';
+      states = nodes.map(() => 'Queued');
+      render();
+    }
 
-      function setHeaderState(state) {
-        var map = {
-          idle: 'Idle · 6 steps',
-          running: 'Running…',
-          done: 'Completed'
-        };
-        if (statusLabel) statusLabel.textContent = map[state] || map.idle;
-      }
-
-      function reset() {
-        stepEls.forEach(function (el) { setStatus(el, 'pending'); });
-        renderProgress(0);
-        setHeaderState('idle');
-        if (logEl) logEl.textContent = 'Awaiting start.';
-      }
-
-      function finish() {
-        running = false;
-        setHeaderState('done');
-        if (runBtn) { runBtn.disabled = false; if (runLabel) runLabel.textContent = 'Run again'; }
-        if (logEl) logEl.textContent = 'Run complete. 6/6 steps succeeded.';
-      }
-
-      function run() {
-        if (running) return;
-        running = true;
-        if (runBtn) runBtn.disabled = true;
-        if (runLabel) runLabel.textContent = 'Running';
-        reset();
-        setHeaderState('running');
-        if (logEl) logEl.textContent = 'Starting agent run…';
-
-        var i = 0;
-        function next() {
-          if (i > 0) {
-            setStatus(stepEls[i - 1], 'done');
-            if (logEl) logEl.textContent = 'Completed: ' + STEPS[i - 1].label;
-            renderProgress(i);
-          }
-          if (i >= STEPS.length) { finish(); return; }
-          setStatus(stepEls[i], 'running');
-          if (logEl) logEl.textContent = 'Executing: ' + STEPS[i].label;
-          i++;
-          if (tickMs === 0) { next(); }
-          else { timer = setTimeout(next, tickMs); }
+    function startStage() {
+      const group = groups[stage];
+      group.forEach((index) => { states[index] = 'Running'; });
+      render();
+      deadline = performance.now() + remaining;
+      timer = setTimeout(() => {
+        group.forEach((index) => { states[index] = 'Complete'; });
+        completed += group.length;
+        stage += 1;
+        remaining = duration;
+        if (stage < groups.length) {
+          startStage();
+        } else {
+          mode = 'Complete';
+          render();
         }
-        next();
-      }
+      }, remaining);
+    }
 
-      if (runBtn) runBtn.addEventListener('click', function () { if (timer) clearTimeout(timer); run(); });
-      reset();
-    })();
+    nodes.forEach((node, index) => node.addEventListener('click', () => {
+      selected = index;
+      render();
+    }));
+    run.addEventListener('click', () => {
+      if (mode === 'Running') {
+        clearTimeout(timer);
+        remaining = Math.max(0, deadline - performance.now());
+        mode = 'Paused';
+        groups[stage].forEach((index) => { states[index] = 'Paused'; });
+        render();
+        return;
+      }
+      if (mode === 'Complete') resetRun();
+      mode = 'Running';
+      startStage();
+    });
+    reset.addEventListener('click', resetRun);
+    find('[data-controls]').hidden = false;
+  })();
   </script>
-</div>
+</section>
+  </main>
 </body>
 </html>
