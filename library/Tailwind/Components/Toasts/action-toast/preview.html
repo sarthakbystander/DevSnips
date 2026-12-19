@@ -8,172 +8,459 @@
 </head>
 <body class="grid min-h-screen place-items-center bg-white p-4 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
 <div data-toast-demo="action-toast" class="w-full max-w-sm text-neutral-950 dark:text-neutral-50">
-  <div class="flex flex-wrap items-center justify-center gap-2">
-    <div class="flex w-full items-center gap-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-3 pl-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-      <div class="min-w-0 flex-1">
-        <p class="text-sm font-semibold">Release notes</p>
-        <p data-draft-state class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Active draft</p>
-      </div>
-      <button type="button" data-demo class="inline-flex min-h-11 items-center justify-center rounded-xl border border-neutral-300 bg-white px-3.5 text-sm font-semibold text-neutral-950 shadow-sm motion-safe:transition-colors hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800">Archive</button>
+  <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-3 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+    <span data-file class="grid size-11 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-white text-neutral-600 shadow-sm dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300" aria-hidden="true">
+      <i data-press-light aria-hidden="true"></i>
+      <svg viewBox="0 0 40 42" width="34" height="36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M6 23.5 10.5 17h19l4.5 6.5" class="fill-neutral-100 dark:fill-neutral-700"/>
+        <g data-sheet>
+          <path d="M11 4.5h13l5 5v19H11z" class="fill-white dark:fill-neutral-800"/>
+          <path d="M24 4.5v5h5M15 13.5h10M15 17.5h7" />
+          <path d="M15 21h3" class="stroke-indigo-600 dark:stroke-indigo-400" stroke-width="2" />
+        </g>
+        <path data-archive-lip d="M6 23.5h8l2.3 3h7.4l2.3-3h8l-1.5 9h-25z" class="fill-neutral-100 dark:fill-neutral-700"/>
+        <path d="M15.5 29.5h9" stroke-opacity=".48"/>
+      </svg>
+    </span>
+    <div class="min-w-0 flex-1">
+      <p class="text-sm font-semibold">Release notes</p>
+      <p data-draft-state class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Active draft</p>
     </div>
+    <button type="button" data-demo class="inline-flex min-h-11 items-center justify-center rounded-xl border border-neutral-300 bg-white px-3.5 text-sm font-semibold shadow-sm hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800">Archive</button>
   </div>
-  <div data-notifications role="region" aria-label="Notifications" class="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 inset-x-3 sm:left-auto sm:right-5 sm:w-96">
+  <div data-notifications role="region" aria-label="Notifications" class="pointer-events-none fixed inset-x-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 sm:left-auto sm:right-5 sm:w-96">
     <div data-polite role="status" class="sr-only"></div>
-    <div data-urgent role="alert" class="sr-only"></div>
   </div>
 
   <template data-toast-template>
-    <div data-toast class="pointer-events-auto relative shrink-0 overflow-hidden border border-neutral-200 bg-white shadow-[0_3px_8px_-3px_rgba(0,0,0,.15),0_16px_36px_-18px_rgba(0,0,0,.45)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/60 rounded-2xl">
-      <div class="flex items-center gap-2.5 p-3">
-        <span data-icon class="grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true">
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path /></svg>
+    <div data-toast class="relative">
+      <div data-receipt class="pointer-events-auto relative flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white px-3 py-2.5 shadow-[0_3px_8px_-3px_rgba(0,0,0,.15),0_16px_36px_-18px_rgba(0,0,0,.45)] dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/60">
+        <i data-press-light aria-hidden="true"></i>
+        <span data-imprint aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-lg bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
+          <svg viewBox="0 0 24 28" width="20" height="23" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+            <path data-stamp-outline d="M4 2h12l4 4v19l-2.7-1.6-2.6 1.6-2.7-1.6-2.7 1.6-2.6-1.6L4 25z" class="fill-white dark:fill-neutral-800"/>
+            <path d="M16 2v4h4M8 10h8M8 13h6"/>
+            <path d="m8 17 2 2 4-4" class="stroke-indigo-600 dark:stroke-indigo-400"/>
+            <path data-die-lip d="M2 26h20v1.6H2z" class="fill-neutral-100 dark:fill-neutral-800" stroke="none"/>
+          </svg>
         </span>
-        <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+        <div class="relative min-w-0 flex-1 [overflow-wrap:anywhere]">
           <p data-title class="text-sm font-semibold leading-5"></p>
-          <p data-description class="text-xs leading-5 text-neutral-600 dark:text-neutral-400" hidden></p>
+          <p data-description class="text-xs leading-4 text-neutral-600 dark:text-neutral-400" hidden></p>
         </div>
-        <button type="button" data-action class="shrink-0 rounded-lg px-2.5 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:text-indigo-300 dark:hover:bg-indigo-950" hidden></button>
-        <button type="button" data-close aria-label="Dismiss notification" class="grid size-9 rounded-lg shrink-0 place-items-center text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:text-neutral-300 dark:hover:bg-neutral-800">
-          <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
-        </button>
+        <div class="relative flex shrink-0 items-center border-l border-dashed border-neutral-300 pl-1 dark:border-neutral-700">
+          <button type="button" data-action class="min-h-11 min-w-11 rounded-lg px-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-indigo-950" hidden></button>
+          <button type="button" data-close aria-label="Dismiss notification" class="grid size-11 place-items-center rounded-lg text-neutral-500 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div data-time-rail aria-hidden="true" class="absolute inset-x-3 bottom-0 h-[2px] overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800" hidden>
+          <div data-time-ink class="h-full origin-left rounded-full bg-indigo-500 dark:bg-indigo-400"></div>
+        </div>
       </div>
     </div>
   </template>
 
+  <style>
+    [data-toast-demo="action-toast"] :is([data-demo],[data-close],[data-action]):focus-visible {outline:2px solid #6366f1;outline-offset:2px}
+    [data-toast-demo="action-toast"] [data-file] {position:relative;overflow:hidden}
+    [data-toast-demo="action-toast"] [data-file] svg {position:relative}
+    [data-toast-demo="action-toast"]:is([data-archived],[data-in-transit]) [data-sheet],
+    [data-toast-demo="action-toast"] [data-catching] [data-stamp-outline],
+    [data-toast-demo="action-toast"] [data-catching] [data-stamp-outline] ~ path:not([data-die-lip]) {visibility:hidden}
+    [data-toast-demo="action-toast"] [data-receipt] {touch-action:pan-y;user-select:none}
+    [data-toast-demo="action-toast"] [data-imprint] {transform:rotate(-5deg);box-shadow:inset 0 0 0 1px #8882}
+    [data-toast-demo="action-toast"] [data-press-light] {
+      position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+      background:radial-gradient(ellipse 120px 76px at 26px 64%,#818cf89e,#818cf818 45%,transparent 75%),
+                 linear-gradient(119deg,transparent 9%,#a5b4fc5b 16%,transparent 43%);
+      box-shadow:inset 0 0 0 1px #818cf858;
+    }
+    [data-toast-demo="action-toast"] [data-press-stage] {position:fixed;inset:0;z-index:51;overflow:hidden;pointer-events:none}
+    [data-toast-demo="action-toast"] [data-flight] {position:absolute;left:0;top:0;width:192px;height:192px;max-width:none;pointer-events:none;contain:strict}
+    [data-toast-demo="action-toast"][data-archived] [data-file] {box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+    @media(prefers-reduced-motion:reduce){
+      [data-toast-demo="action-toast"] :is([data-press-stage],[data-press-light]){display:none}
+    }
+  </style>
   <script>
   (() => {
     const root = document.currentScript.closest('[data-toast-demo]');
     const region = root.querySelector('[data-notifications]');
     const template = root.querySelector('[data-toast-template]');
-    const polite = root.querySelector('[data-polite]');
-    const urgent = root.querySelector('[data-urgent]');
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const icons = {
-      info: ['M12 11v5m0-8h.01', 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200']
-    };
-    const visible = new Set();
+    const live = root.querySelector('[data-polite]');
+    const button = root.querySelector('[data-demo]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const file = root.querySelector('[data-file]');
+    const fileSheet = root.querySelector('[data-sheet]');
+    const fileLip = file.querySelector('[data-archive-lip]');
+    const extent = 192;
+    let current, undoReceipt, transport;
 
-    function notify(options) {
-      const element = template.content.firstElementChild.cloneNode(true);
-      const title = element.querySelector('[data-title]');
-      const description = element.querySelector('[data-description]');
-      const icon = element.querySelector('[data-icon]');
-      const focusedOrigin = document.activeElement;
-      const origin = region.contains(focusedOrigin) ? root.querySelector('[data-demo]') : focusedOrigin;
-      let timer;
-      let remaining = 0;
-      let expiresAt = 0;
-      let hovered = false;
+    const between = (a,b,p) => a + (b-a)*p;
+    const phase = (a,b,t) => Math.max(0,Math.min(1,(t-a)/(b-a)));
+    const ease = (a,b,t) => { const v = phase(a,b,t); return v*v*(3-2*v); };
+    const point = box => ({x:(box.left+box.right)/2,y:(box.top+box.bottom)/2,w:box.width,h:box.height});
 
-      function update({ title: heading, description: body = '', tone = 'info' }) {
-        if (!element.isConnected) return;
-        const [path, classes] = icons[tone];
-        title.textContent = heading;
-        description.textContent = body;
-        description.hidden = !body;
-        icon.className = 'grid size-8 shrink-0 place-items-center rounded-full ' + classes;
-        icon.querySelector('path').setAttribute('d', path);
-        element.dataset.tone = tone;
-        const announcement = tone === 'error' || tone === 'warning' ? urgent : polite;
-        announcement.replaceChildren([heading, body].filter(Boolean).join('. '));
-      }
-
-      function dismiss() {
-        if (!element.isConnected) return;
-        const shouldRestoreFocus = element.contains(document.activeElement);
-        clearTimeout(timer);
-        visible.delete(dismiss);
-        element.remove();
-        if (shouldRestoreFocus) origin?.focus();
-      }
-
-      function resume() {
-        if (!element.isConnected || timer !== undefined || remaining <= 0 || hovered || element.contains(document.activeElement)) return;
-        expiresAt = performance.now() + remaining;
-        timer = setTimeout(dismiss, remaining);
-      }
-
-      function pause() {
-        if (timer === undefined) return;
-        clearTimeout(timer);
-        timer = undefined;
-        remaining = Math.max(1, expiresAt - performance.now());
-      }
-
-      function startTimer(duration) {
-        if (!element.isConnected || !Number.isFinite(duration) || duration <= 0) return;
-        remaining = duration;
-        resume();
-      }
-
-      element.querySelector('[data-close]').addEventListener('click', dismiss);
-      element.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          event.stopPropagation();
-          dismiss();
-        }
-      });
-      element.addEventListener('mouseenter', () => { hovered = true; pause(); });
-      element.addEventListener('mouseleave', () => { hovered = false; resume(); });
-      element.addEventListener('focusin', pause);
-      element.addEventListener('focusout', (event) => {
-        if (!element.contains(event.relatedTarget)) queueMicrotask(resume);
-      });
-
-      if (options.action) {
-        const action = element.querySelector('[data-action]');
-        action.textContent = options.action;
-        action.hidden = false;
-        action.addEventListener('click', () => {
-          dismiss();
-          options.onAction?.();
-        });
-      }
-
-      if (visible.size === 1) visible.values().next().value();
-      visible.add(dismiss);
-      region.append(element);
-      update(options);
-      if (!motion.matches) {
-        element.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
-      }
-      startTimer(options.duration);
-      return { dismiss };
+    function occluder(path) {
+      if (!window.Path2D) return null;
+      const shape = new Path2D(), matrix = path.getScreenCTM();
+      if (matrix) shape.addPath(new Path2D(path.getAttribute('d')),matrix);
+      return shape;
     }
 
-    const archiveButton = root.querySelector('[data-demo]');
-    const draftState = root.querySelector('[data-draft-state]');
-    let archived = false;
-    let undoToast;
-
-    function restoreDraft() {
-      archived = false;
-      draftState.textContent = 'Active draft';
-      archiveButton.textContent = 'Archive';
+    function source() {
+      return {...point(fileSheet.getBoundingClientRect()), lip:occluder(fileLip)};
     }
 
-    function showToast(options = {}) {
-      return notify({
-        title: options.title ?? 'Draft archived',
-        description: options.description ?? 'You can restore it from the archive.',
-        duration: options.duration ?? 8000,
-        action: options.action ?? 'Undo',
-        onAction: options.onAction
-      });
+    function receiving(tile) {
+      return {...point(tile.querySelector('[data-stamp-outline]').getBoundingClientRect()),
+                lip:occluder(tile.querySelector('[data-die-lip]'))};
     }
 
-    archiveButton.addEventListener('click', () => {
-      if (archived) {
-        undoToast.dismiss();
-        restoreDraft();
+    // The matte lives underneath real controls, and only the actual die contact lights it.
+    function contact(bed) {
+      if (!bed?.isConnected || motion.matches) return;
+      bed.getAnimations().forEach(a => a.cancel());
+      bed.animate([
+        {clipPath:'polygon(0 0,11% 0,4% 100%,0 100%)',opacity:0},
+        {clipPath:'polygon(0 0,34% 0,22% 100%,0 100%)',opacity:.78,offset:.17},
+        {clipPath:'polygon(0 0,83% 0,100% 100%,0 100%)',opacity:.32,offset:.56},
+        {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)',opacity:0}
+      ],{duration:325,easing:'cubic-bezier(.16,.65,.23,1)'});
+    }
+
+    function paperPose({a,b,gain,kick},p) {
+      const link = .51*ease(.105,.56,p)+.49*ease(.52,.97,p);
+      const swell = Math.sin(Math.PI*ease(.20,.84,p))**1.12;
+      const lane = Math.sin(Math.PI*ease(.25,.84,p))**2;
+      return {
+        x:between(a.x,b.x,ease(.18,.91,p))+kick*lane,
+        y:between(a.y+5*ease(0,.17,p),b.y,link)+gain*6*Math.sin(Math.PI*phase(.86,1,p)),
+        w:between(a.w,b.w,p)+gain*swell*75,
+        h:between(a.h,b.h,p)+gain*swell*76,
+        fold:swell*gain,
+        tilt:-.085*p + gain*(.52*Math.sin(2*Math.PI*p) - .10*swell)*(1-ease(.60,.88,p))
+      };
+    }
+
+    // Draw one contour with fixed witnesses (the folded corner and first typeset rule).
+    // The bend changes its silhouette and lighting together, not the surrounding UI.
+    function renderSheet(s,p) {
+      const {ctx,canvas,ratio,a,b,palette} = s, half = extent/2;
+      const form = paperPose(s,p), {x,y,w,h,fold,tilt} = form;
+      const teeth = ease(.41,.89,p);
+      const stamp = ease(.57,.94,p);
+      const ridge = between(-.15,.24,ease(.18,.85,p));
+      const map = (u,v) => [w*(u + fold*(.32*v*v-.10*v-.055) + fold*.18*(v-ridge)*u),
+                            h*(v + fold*.27*u*u - fold*.095*u - fold*.055)];
+      const path = (pairs,close=false) => {
+        const shape = new Path2D();
+        pairs.forEach(([u,v],i) => shape[i?'lineTo':'moveTo'](...map(u,v)));
+        if (close) shape.closePath();
+        return shape;
+      };
+      const outline = [[-.5,-.5],[.20,-.5],[.5,-.28],[.5,.50]];
+      for (let i=1;i<=11;i++) outline.push([.5-i/12,.5-(i%2)*teeth*.072]);
+      outline.push([-.5,.5]);
+      const sheet = path(outline,true);
+      canvas.style.transform = `translate3d(${x-half}px,${y-half}px,0)`;
+      canvas.dataset.phase = p.toFixed(3);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      ctx.clearRect(0,0,extent,extent);
+      ctx.translate(half,half);
+      ctx.save();
+      // Subtract the actual front-lip contours, not a guessed rectangle.
+      const matte = new Path2D();
+      matte.rect(-half,-half,extent,extent);
+      const inverse = new DOMMatrix().translate(-x,-y);
+      if (p < .42) matte.addPath(a.lip,inverse);
+      if (p > .66) matte.addPath(b.lip,inverse);
+      ctx.clip(matte,'evenodd');
+      ctx.rotate(tilt);
+
+      const stock = ctx.createLinearGradient(-w*.40,-h*.45,w*.42,h*.48);
+      stock.addColorStop(0,palette.crest);
+      stock.addColorStop(.42,palette.paper);
+      stock.addColorStop(1,palette.edge);
+      ctx.fillStyle = stock;
+      ctx.shadowColor = palette.shade;
+      ctx.shadowBlur = 2+fold*16;
+      ctx.shadowOffsetY = fold*9;
+      ctx.fill(sheet);
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 1.15;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = palette.outline;
+      ctx.stroke(sheet);
+
+      ctx.save();
+      ctx.clip(sheet);
+      // Raised stock catches a narrow light band; the far side of the crease stays darker.
+      if (fold > .015) {
+        const foldY = h*ridge, crease = ctx.createLinearGradient(w*-.14,foldY-h*.24,w*.17,foldY+h*.24);
+        crease.addColorStop(0,'transparent');
+        crease.addColorStop(.41,palette.rim);
+        crease.addColorStop(.58,'transparent');
+        crease.addColorStop(.64,palette.crease);
+        crease.addColorStop(1,'transparent');
+        ctx.globalAlpha = fold;
+        ctx.fillStyle = crease;
+        ctx.fillRect(-w,-h,2*w,2*h);
+        ctx.globalAlpha = fold*.55;
+        ctx.strokeStyle = palette.crease;
+        ctx.lineWidth = .8;
+        ctx.stroke(path([[-.5,ridge+.05],[-.19,ridge],[.12,ridge-.03],[.5,ridge-.02]]));
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.strokeStyle = palette.rule;
+      ctx.lineWidth = Math.min(1.85,1+fold);
+      ctx.stroke(path([[-.28,-.18],[.22,-.18]]));
+      ctx.stroke(path([[-.28,-.02],[.10,-.02]]));
+      ctx.strokeStyle = palette.accent;
+      ctx.lineWidth = Math.max(1.3,w*.032);
+      ctx.stroke(path(stamp < .04 ? [[-.28,.19],[-.12,.19]] :
+        [[-.28,.19],[-.28+stamp*.13,.19+stamp*.085],[-.28+stamp*.42,.19-stamp*.15]]));
+      if (fold > .18) {
+        // Registration marks read as part of the same paper at the larger working scale.
+        ctx.globalAlpha = Math.min(.59,fold);
+        ctx.strokeStyle = palette.rule;
+        ctx.lineWidth = .7;
+        ctx.stroke(path([[.30,-.08],[.35,-.08],[.35,.00]]));
+        ctx.stroke(path([[.35,.24],[.35,.33],[.30,.33]]));
+        ctx.stroke(path([[-.34,.32],[-.34,.27],[-.30,.27]]));
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+
+      ctx.fillStyle = palette.edge;
+      ctx.strokeStyle = palette.outline;
+      ctx.lineWidth = .95;
+      const corner = path([[.20,-.5],[.20,-.28],[.50,-.28]],true);
+      ctx.fill(corner);ctx.stroke(corner);
+      ctx.restore();
+    }
+
+    function stopTransport() {
+      if (!transport) return;
+      const s = transport;
+      transport = null;
+      cancelAnimationFrame(s.frame);
+      s.stage.remove();
+      s.seal?.removeAttribute('data-catching');
+      root.removeAttribute('data-in-transit');
+    }
+
+    function advance(t) {
+      const s = transport;
+      if (!s) return;
+      const prev = s.p;
+      s.p = phase(0,1,prev+s.direction*Math.min(40,Math.max(0,t-s.last))/s.duration);
+      s.last = t;
+      renderSheet(s,s.p);
+      if (prev < .88 && s.p >= .88) contact(s.seal?.closest('[data-receipt]')?.querySelector('[data-press-light]'));
+      if (prev > .12 && s.p <= .12) contact(file.querySelector('[data-press-light]'));
+      if (s.p === (s.direction>0 ? 1 : 0)) stopTransport();
+      else s.frame = requestAnimationFrame(advance);
+    }
+
+    function carry(a,b,direction,seal) {
+      if (motion.matches || !b || innerHeight < 280 || innerWidth < 240 || !window.Path2D) {
+        stopTransport(); return;
+      }
+      if (transport) {
+        // Reverse the same curve and fold state; do not spawn another sheet.
+        const s = transport;
+        s.seal?.removeAttribute('data-catching');
+        s.seal = seal;
+        s.seal?.setAttribute('data-catching','');
+        s.direction = direction;
+        s.last = performance.now();
         return;
       }
-      archived = true;
-      draftState.textContent = 'In archive';
-      archiveButton.textContent = 'Restore';
-      undoToast = showToast({ onAction: restoreDraft });
+      if (!a) return;
+      const stage = document.createElement('div'), canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      stage.setAttribute('data-press-stage','');
+      stage.setAttribute('aria-hidden','true');
+      canvas.setAttribute('data-flight','');
+      const ratio = Math.min(devicePixelRatio || 1,2);
+      canvas.width = canvas.height = extent*ratio;
+      stage.append(canvas); root.append(stage);
+      const dark = (document.documentElement.dataset.theme ||
+                   (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+      const palette = dark
+        ? {crest:'#56596d',paper:'#30313b',edge:'#232530',rim:'#eeeaff9e',crease:'#111125bd',outline:'#d3d4e4',rule:'#cdcfe1',accent:'#a5b4fc',shade:'#000b'}
+        : {crest:'#ffffff',paper:'#fafaff',edge:'#dfe2ef',rim:'#ffffffee',crease:'#515a8a52',outline:'#555b73',rule:'#5c6078',accent:'#4f46e5',shade:'#29264a5d'};
+      // Scale the fold to the free lane between the draft controls and the receipt.
+      const gain = Math.min(innerWidth/330,phase(60,153,Math.abs(b.y-a.y)));
+      const kick = Math.abs(b.x-a.x)<110 ? Math.min(76,(innerWidth-a.x)*.29)*gain : 14*gain;
+
+      transport = {stage,canvas,ctx,ratio,palette,a,b,gain,kick,seal,direction,p:direction>0?0:1,
+                   duration:Math.min(670,440+Math.hypot(b.x-a.x,b.y-a.y)*.44),last:performance.now()};
+      root.setAttribute('data-in-transit','');
+      seal?.setAttribute('data-catching','');
+      renderSheet(transport,transport.p);
+      transport.frame = requestAnimationFrame(advance);
+    }
+
+    // Resizing, zooming or scrolling mid-flight should reveal the settled UI,
+    // never leave the stamp drifting in stale coordinates.
+    window.addEventListener('resize',stopTransport,{passive:true});
+    window.addEventListener('scroll',stopTransport,{passive:true,capture:true});
+    document.addEventListener('visibilitychange',() => { if (document.hidden) stopTransport(); });
+    motion.addEventListener('change',() => { if (motion.matches) stopTransport(); });
+
+    function notify({title, description, action, onAction, duration}) {
+      const origin = region.contains(document.activeElement) || document.activeElement === document.body ? button : document.activeElement;
+      current?.dismiss();
+      region.querySelectorAll('[data-receipt-exit]').forEach(el => el.remove());
+      const el = template.content.firstElementChild.cloneNode(true);
+      const face = el.querySelector('[data-receipt]'), imprint = el.querySelector('[data-imprint]');
+      const actionButton = el.querySelector('[data-action]'), detail = el.querySelector('[data-description]');
+      const rail = el.querySelector('[data-time-rail]');
+      el.querySelector('[data-title]').textContent = title;
+      detail.textContent = description; detail.hidden = !description;
+      actionButton.textContent = action; actionButton.hidden = !action;
+      region.append(el);
+      live.textContent = [title,description,action && action+' available'].filter(Boolean).join('. ');
+
+      let done = false, hovered = false, drag = null, clock = null, settle = null;
+      function syncClock() {
+        if (!clock || done) return;
+        const hold = document.hidden || hovered || drag !== null || el.contains(document.activeElement);
+        if (hold && clock.playState === 'running') clock.pause();
+        else if (!hold && clock.playState === 'paused') clock.play();
+      }
+      // The ink itself is the clock: pause, resume and expiry cannot drift from the rail.
+      if (Number.isFinite(duration) && duration > 0) {
+        rail.hidden = false;
+        clock = el.querySelector('[data-time-ink]').animate(
+          [{transform:'scaleX(1)'},{transform:'scaleX(0)'}],
+          {duration,fill:'forwards',easing:motion.matches ? 'steps(8,end)' : 'linear'});
+        clock.onfinish = () => dismiss('expired');
+        syncClock();
+      }
+      document.addEventListener('visibilitychange', syncClock);
+      el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { hovered=true; syncClock(); } });
+      el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { hovered=false; syncClock(); } });
+      el.addEventListener('focusin', syncClock);
+      el.addEventListener('focusout', () => queueMicrotask(syncClock));
+
+      function dismiss(reason, direction = 0) {
+        if (done) return;
+        done = true;
+        if (reason !== 'handoff' && transport?.seal === imprint) stopTransport();
+        document.removeEventListener('visibilitychange',syncClock);
+        const returnFocus = el.contains(document.activeElement);
+        if (clock) {
+          if (reason === 'expired') rail.style.visibility = 'hidden';
+          clock.onfinish = null; clock.cancel();
+        }
+        current = null;
+        live.textContent = '';
+        if (returnFocus && origin?.isConnected) origin.focus({preventScroll:true});
+        const matrix = getComputedStyle(face).transform;
+        settle?.cancel();
+        if (!motion.matches && (reason === 'swipe' || reason === 'expired' || reason === 'close')) {
+          // An exiting receipt no longer owns focus, the clock, or layout space.
+          el.inert = true; el.setAttribute('aria-hidden','true');
+          el.removeAttribute('data-toast'); el.setAttribute('data-receipt-exit','');
+          Object.assign(el.style,{position:'absolute',bottom:'0',width:'100%',pointerEvents:'none'});
+          const slide = direction ? `translateX(${direction * (face.offsetWidth + 28)}px) rotate(${direction * 5}deg)` : 'translateY(7px) scaleY(.80)';
+          const shape = direction ? [] : [{clipPath:'inset(-8px -9px -8px -9px round 1rem)'},{clipPath:'inset(85% 0 0 0 round 1rem)'}];
+          face.animate([{transform:matrix,opacity:1,...shape[0]},{transform:slide,opacity:0,...shape[1]}],
+                       {duration:direction?205:173,easing:'cubic-bezier(.35,.06,.68,1)',fill:'forwards'}).onfinish = () => el.remove();
+        } else el.remove();
+      }
+
+      function handoff() {
+        if (done) return null;
+        const start = receiving(imprint);
+        dismiss('handoff');
+        return start;
+      }
+      actionButton.addEventListener('click', () => {
+        if (done) return;
+        const start = handoff();
+        onAction?.(start);
+      });
+      el.querySelector('[data-close]').addEventListener('click', () => dismiss('close'));
+
+      const pose = x => `translateX(${x}px) rotate(${Math.max(-3,Math.min(3,x/30))}deg)`;
+      face.addEventListener('pointerdown', e => {
+        if (done || !e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+        if (transport?.seal === imprint) stopTransport();
+        const transform = getComputedStyle(face).transform;
+        const offset = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41;
+        settle?.cancel(); face.style.transform = pose(offset);
+        drag = {id:e.pointerId, x:e.clientX, y:e.clientY, offset, dx:offset};
+        face.setPointerCapture(e.pointerId); syncClock();
+      });
+      face.addEventListener('pointermove', e => {
+        if (drag?.id !== e.pointerId) return;
+        const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+        if (!drag.horizontal && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 7) return release(e,true);
+        if (Math.abs(dx) < 6 && !drag.horizontal) return;
+        drag.horizontal = true; drag.dx = drag.offset + dx;
+        face.style.transform = pose(drag.dx);
+      });
+      function release(e,cancelled) {
+        if (drag?.id !== e.pointerId) return;
+        const {dx,horizontal} = drag; drag = null;
+        if (face.hasPointerCapture(e.pointerId)) face.releasePointerCapture(e.pointerId);
+        if (!cancelled && horizontal && Math.abs(dx) >= Math.min(92,face.clientWidth*.25)) {
+          dismiss('swipe',Math.sign(dx)); return;
+        }
+        face.style.transform = '';
+        if (Math.abs(dx) > 1 && !motion.matches) {
+          settle = face.animate([{transform:pose(dx)},{transform:pose(-dx*.055),offset:.72},{transform:pose(0)}],
+                {duration:235,easing:'cubic-bezier(.2,.75,.25,1)'});
+        }
+        syncClock();
+      }
+      face.addEventListener('pointerup', e => release(e,false));
+      face.addEventListener('pointercancel', e => release(e,true));
+      face.addEventListener('lostpointercapture', e => release(e,true));
+      if (!motion.matches) {
+        el.animate([{opacity:.90},{opacity:1}],{duration:145,easing:'ease-out'});
+      }
+      current = {dismiss:() => dismiss(), handoff, close:() => dismiss('close'), imprint};
+      return current;
+    }
+
+    root.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && current) { e.stopPropagation(); current.close(); }
     });
-    window.showToast = showToast;
+    function restore(start) {
+      root.removeAttribute('data-archived');
+      root.querySelector('[data-draft-state]').textContent = 'Active draft';
+      button.textContent = 'Archive';
+      live.textContent = 'Release notes restored.';
+      if (start) carry(source(),start,-1);
+    }
+    button.addEventListener('click', () => {
+      if (root.hasAttribute('data-archived')) {
+        restore(undoReceipt === current ? undoReceipt.handoff() : null);
+      } else {
+        root.setAttribute('data-archived','');
+        root.querySelector('[data-draft-state]').textContent = 'In archive';
+        button.textContent = 'Restore';
+        undoReceipt = notify({title:'Draft archived',description:'Release notes',duration:8000,action:'Undo',onAction:restore});
+        carry(source(),receiving(undoReceipt.imprint),1,undoReceipt.imprint);
+      }
+    });
+    window.showToast = (options = {}) => {
+      stopTransport();
+      const {dismiss} = notify({
+        title:options.title ?? 'Draft archived', description:options.description ?? 'You can restore it from the archive.',
+        action:options.action ?? 'Undo', duration:options.duration ?? 8000, onAction:() => options.onAction?.()
+      });
+      return {dismiss};
+    };
   })();
   </script>
 </div>

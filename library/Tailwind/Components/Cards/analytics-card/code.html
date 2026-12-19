@@ -12,9 +12,14 @@
     <span data-trend class="text-xs text-neutral-600 dark:text-neutral-300"></span>
   </div>
   <div class="mt-3 flex justify-between text-xs tabular-nums text-neutral-600 dark:text-neutral-300">
-    <span data-date></span><output data-value></output>
+    <span class="inline-flex items-center gap-1.5"><span data-read-state class="ds-traffic-tag">Pinned</span><span data-date></span></span>
+    <output data-value class="font-medium text-neutral-800 dark:text-neutral-100" aria-live="off"></output>
   </div>
-  <div data-chart role="group" aria-label="Visitors by date" class="mt-2 flex h-24 items-end gap-0.5"></div>
+  <div data-chart role="group" aria-label="Visitors by date" class="relative mt-2 flex h-24 items-end gap-0.5"></div>
+  <div data-traffic-guide class="mt-2 flex items-center gap-1.5 text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
+    <svg aria-hidden="true" width="15" height="12" viewBox="0 0 15 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 3-3 3 3 3m8-6 3 3-3 3M1 6h13"/></svg>
+    <span>Drag to inspect · release to pin</span>
+  </div>
   <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-neutral-200 pt-3 text-xs text-neutral-600 dark:border-neutral-700 dark:text-neutral-300">
     <div><dt>Page views</dt><dd class="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-white"></dd></div>
     <div><dt>Bounce rate</dt><dd class="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-white"></dd></div>
@@ -40,78 +45,369 @@
       };
       const sum = (values) => values.reduce((total, value) => total + value, 0);
 
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const state = root.querySelector('[data-read-state]');
+      const guide = root.querySelector('[data-traffic-guide]');
+      const label = root.querySelector('[data-date]');
+      const value = root.querySelector('[data-value]');
+      const probe = document.createElement('i');
+      probe.className = 'ds-traffic-probe';
+      probe.setAttribute('aria-hidden', 'true');
+      probe.innerHTML = '<i><b></b></i>';
+      const cap = probe.firstElementChild;
+      const contactLight = cap.firstElementChild;
+      const matte = document.createElement('canvas');
+      matte.className = 'ds-traffic-matte';
+      matte.setAttribute('aria-hidden', 'true');
+      matte.hidden = true;
+      const ink = matte.getContext('2d');
+      const oldPlate = document.createElement('canvas');
+      const oldInk = oldPlate.getContext('2d');
+      const forced = matchMedia('(forced-colors: active)');
+      let rebin = null, rebinFrame = 0, stamp = null;
+      const bars = [], buckets = [];
+      let pinned = 0, inspected = 0, pointer = null, peak = 1, frame = 0, last = 0;
+      let x = NaN, y = 0, vx = 0, vy = 0, tx = 0, ty = 0;
+      function paint() {
+        probe.style.transform = 'translateY(' + y + 'px)';
+        cap.style.transform = 'translateX(' + x + 'px)';
+      }
+      function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; }
+      function settle() { stop(); x = tx; y = ty; vx = vy = 0; paint(); }
+      // One eye line shared by all buckets. Retarget its current position and
+      // velocity instead of replaying an animation on every pointer move.
+      function tick(now) {
+        const dt = Math.min((now - last) / 1000 || 1/60, .032); last = now;
+        for (let i = 0; i < 2; i++) {
+          const h = dt / 2;
+          vx += ((tx - x) * 590 - vx * 45) * h;
+          vy += ((ty - y) * 590 - vy * 45) * h;
+          x += vx * h; y += vy * h;
+        }
+        if (Math.abs(tx-x) + Math.abs(ty-y) < .12 && Math.abs(vx) + Math.abs(vy) < 2) return settle();
+        paint(); frame = requestAnimationFrame(tick);
+      }
+      function measure(immediate = false) {
+        if (!bars[inspected]) return;
+        const box = chart.getBoundingClientRect(), b = bars[inspected].getBoundingClientRect();
+        tx = b.left - box.left + b.width / 2;
+        ty = (1 - buckets[inspected].count / peak) * box.height;
+        if (immediate || reduce.matches || !Number.isFinite(x)) { settle(); return; }
+        if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+      }
+      function show(index, commit = false, immediate = false, strike = true) {
+        if (!bars[index]) return;
+        const changedPin = commit && index !== pinned;
+        inspected = index;
+        if (commit) pinned = index;
+        const preview = inspected !== pinned;
+        bars.forEach((b, i) => {
+          b.toggleAttribute('data-lit', i === inspected);
+          b.setAttribute('aria-pressed', String(i === pinned));
+          b.tabIndex = i === inspected ? 0 : -1;
+        });
+        state.textContent = preview ? 'Preview' : 'Pinned';
+        root.dataset.inspect = preview ? 'preview' : 'pinned';
+        label.textContent = buckets[index].label;
+        value.textContent = format.format(buckets[index].count) + ' visitors';
+        measure(immediate);
+        if (changedPin && strike) contact();
+      }
+      function nearest(clientX) {
+        let winner = 0, best = Infinity;
+        bars.forEach((b, i) => {
+          const r = b.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - clientX);
+          if (d < best) { best = d; winner = i; }
+        });
+        return winner;
+      }
+      function drop(event, cancelled = false) {
+        if (pointer === null || (event && event.pointerId !== pointer)) return;
+        const id = pointer; pointer = null;
+        if (chart.hasPointerCapture(id)) chart.releasePointerCapture(id);
+        const r = chart.getBoundingClientRect();
+        const inside = event && event.clientX >= r.left && event.clientX <= r.right &&
+          event.clientY >= r.top && event.clientY <= r.bottom;
+        if (!cancelled && inside) show(nearest(event.clientX), true);
+        else show(pinned);
+        delete chart.dataset.dragging;
+      }
+      chart.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        clearRebin();
+        pointer = e.pointerId; chart.dataset.dragging = '';
+        chart.setPointerCapture(pointer); show(nearest(e.clientX));
+      });
+      chart.addEventListener('pointermove', e => {
+        if ((pointer === null && (e.pointerType === 'mouse' || e.pointerType === 'pen')) || e.pointerId === pointer) {
+          clearRebin();
+          show(nearest(e.clientX));
+        }
+      });
+      chart.addEventListener('pointerleave', () => { if (pointer === null) show(pinned); });
+      chart.addEventListener('pointerup', e => drop(e));
+      chart.addEventListener('pointercancel', e => drop(e, true));
+      chart.addEventListener('lostpointercapture', e => drop(e, true));
+      chart.addEventListener('focusin', e => {
+        const i = bars.indexOf(e.target);
+        if (i >= 0 && pointer === null) { clearRebin(); show(i); }
+      });
+      chart.addEventListener('focusout', e => {
+        if (pointer === null && !chart.contains(e.relatedTarget)) show(pinned);
+      });
+      chart.addEventListener('click', e => {
+        const i = bars.indexOf(e.target.closest('button'));
+        if (!e.detail && i >= 0) show(i, true); // native keyboard / AT activation
+      });
+      chart.addEventListener('keydown', e => {
+        const i = bars.indexOf(e.target), n = bars.length - 1;
+        if (i < 0) return;
+        const rtl = getComputedStyle(chart).direction === 'rtl';
+        const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+        const next = step !== undefined ? Math.max(0, Math.min(n, i + step)) :
+          e.key === 'Home' ? 0 : e.key === 'End' ? n : null;
+        if (next !== null) { e.preventDefault(); show(next); bars[next].focus({preventScroll:true}); }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        if (rebin && root.contains(document.activeElement)) clearRebin();
+        if (pointer === null && !chart.contains(document.activeElement) && inspected === pinned) return;
+        drop(null, true); show(pinned);
+        if (chart.contains(document.activeElement)) bars[pinned].focus({preventScroll:true});
+      });
+      const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
+      const smooth = n => n * n * (3 - 2 * n);
+      const liveFX = () => ink && oldInk && !reduce.matches && !forced.matches;
+      function contact() {
+        if (!liveFX()) return;
+        stamp?.cancel();
+        stamp = contactLight.animate([
+          {opacity:.78, transform:'scale(.45)'},
+          {opacity:.50, transform:'scale(1)', offset:.27},
+          {opacity:0, transform:'scale(1.48)'}
+        ], {duration:260, easing:'cubic-bezier(.16,.72,.21,1)'});
+      }
+      function clearRebin() {
+        if (!rebin) return;
+        cancelAnimationFrame(rebinFrame);
+        rebin = null; rebinFrame = 0;
+        matte.hidden = true;
+        delete chart.dataset.kinetic;
+      }
+      function geometry() {
+        const box = chart.getBoundingClientRect();
+        return bars.map((b, i) => {
+          const el = b.firstElementChild, r = el.getBoundingClientRect();
+          return {
+            x:r.left-box.left,w:r.width,h:r.height,
+            color:i===inspected?'#f59e0b':i===pinned?'#fbbf24':getComputedStyle(el).backgroundColor
+          };
+        });
+      }
+      function pathBar(ctx, x, y, w, h) {
+        const r = Math.min(3, w/2, h/2);
+        ctx.beginPath(); ctx.moveTo(x,y+h); ctx.lineTo(x,y+r);
+        ctx.quadraticCurveTo(x,y,x+r,y); ctx.lineTo(x+w-r,y);
+        ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+        ctx.lineTo(x+w,y+h); ctx.closePath();
+      }
+      function plate(ctx, list, h) {
+        for (const b of list) {
+          if (b.w < .25 || b.h < .25) continue;
+          pathBar(ctx,b.x,h-b.h,b.w,b.h);
+          ctx.fillStyle=b.color; ctx.fill();
+        }
+      }
+      function capturePrevious(old) {
+        if (!liveFX() || !old.length) return null;
+        const box=chart.getBoundingClientRect(), ratio=Math.min(devicePixelRatio || 1,2);
+        if (!box.width || !box.height) return null;
+        const pw=Math.ceil(box.width*ratio),ph=Math.ceil(box.height*ratio);
+        const drawx=pw/box.width,drawy=ph/box.height;
+        oldPlate.width=pw; oldPlate.height=ph;
+        if (rebin && !matte.hidden) {
+          // If the range changes again, the very next frame starts from the
+          // currently painted composite, not from stale old or new data.
+          oldInk.drawImage(matte,0,0,pw,ph);
+        } else {
+          oldInk.setTransform(drawx,0,0,drawy,0,0);
+          plate(oldInk,old,box.height);
+        }
+        return {w:box.width,h:box.height,pw,ph,drawx,drawy,x:clamp(x,0,box.width),y:clamp(y,0,box.height)};
+      }
+      function region(ctx,lane,right,reverse=false) {
+        const a=reverse?right:lane, b=reverse?lane:right;
+        a.forEach((edge,j)=>j?ctx.lineTo(edge[0],edge[1]):ctx.moveTo(edge[0],edge[1]));
+        for(let j=b.length-1;j>=0;j--)ctx.lineTo(b[j][0],b[j][1]);
+        ctx.closePath();
+      }
+      function advance(now) {
+        const f=rebin;
+        if (!f) return;
+        const time=now-f.start;
+        if (time >= 510) { clearRebin(); contact(); return; }
+        const p=clamp((time-38)/432), push=1-Math.pow(1-p,1.66);
+        const forward=push*(Math.max(f.x,f.w-f.x)+47);
+        const rails=[], lips=[];
+        for (let row=0;row<=f.h;row+=4) {
+          const j=Math.min(f.next.length-1,Math.floor(row/f.h*f.next.length));
+          // Teeth are ordered by real bar heights/deltas and converge at rest.
+          const weight=Math.min(19,Math.abs(f.delta[j])*.36)+5;
+          const tooth=((j%3)-1)*weight*Math.sin(Math.PI*p);
+          const fold=Math.abs(row-f.y)*.16*Math.sin(Math.PI*p);
+          rails.push([f.x-Math.max(0,forward-fold+tooth),row]);
+          lips.push([f.x+Math.max(0,forward-fold-tooth),row]);
+        }
+        if (rails.at(-1)[1]<f.h) { rails.push([rails.at(-1)[0],f.h]); lips.push([lips.at(-1)[0],f.h]); }
+        ink.clearRect(0,0,f.w,f.h);
+        ink.save();
+        ink.beginPath();ink.rect(0,0,f.w,f.h);region(ink,rails,lips);
+        ink.clip('evenodd');ink.drawImage(oldPlate,0,0,f.w,f.h);
+        // A dark seam in the outgoing layer; it is clipped to its silhouettes.
+        if (p>.035 && p<.96) {
+          ink.globalCompositeOperation='source-atop';
+          const shade=ink.createLinearGradient(f.x-forward-19,0,f.x+forward+19,0);
+          shade.addColorStop(0,'transparent');shade.addColorStop(.06,'rgba(117,65,14,.18)');
+          shade.addColorStop(.3,'transparent');shade.addColorStop(.7,'transparent');
+          shade.addColorStop(.94,'rgba(117,65,14,.18)');shade.addColorStop(1,'transparent');
+          ink.fillStyle=shade;ink.fillRect(0,0,f.w,f.h);
+        }
+        ink.restore();
+
+        ink.save();
+        ink.beginPath();region(ink,rails,lips);ink.clip();
+        for (let i=0;i<f.next.length;i++) {
+          const b=f.next[i], centre=b.x+b.w/2;
+          const d=Math.abs(centre-f.x);
+          const pass=forward-d;
+          const local=smooth(clamp((pass+10)/74));
+          const ht=clamp(b.h-f.delta[i]*(1-local),.25,f.h);
+          const top=f.h-ht;
+          pathBar(ink,b.x,top,b.w,ht);ink.fillStyle=b.color;ink.fill();
+          const gold=clamp(1-Math.abs(pass-13)/46)*Math.sin(Math.PI*clamp(p*1.05));
+          if (gold>.015) {
+            ink.save();ink.clip();
+            // Response light stays inside the source bars. The rim is
+            // bright; contact shadow directly under it carries the depth.
+            const metallic=ink.createLinearGradient(0,top,0,top+Math.max(8,ht));
+            metallic.addColorStop(0,'rgba(254,243,199,'+Math.min(.98,gold*1.4)+')');
+            metallic.addColorStop(.064,'rgba(245,158,11,'+Math.min(.96,gold*1.28)+')');
+            metallic.addColorStop(.21,'rgba(180,83,9,'+gold*.65+')');
+            metallic.addColorStop(.53,'rgba(245,158,11,'+gold*.78+')');
+            metallic.addColorStop(1,'rgba(251,191,36,'+gold*.30+')');
+            ink.fillStyle=metallic;ink.fillRect(b.x,top,b.w,ht);ink.restore();
+          }
+        }
+        ink.restore();
+
+        // The short launch corona is tied to the moving readhead origin.
+        // It is not a second marker; the only marker is the focusable
+        // chart's original DOM readhead, above this decorative layer.
+        const charge=clamp(1-time/176);
+        if (charge>0) {
+          const rad=15+16*(1-charge);
+          const glow=ink.createRadialGradient(f.x,f.y,1,f.x,f.y,rad);
+          glow.addColorStop(0,'rgba(251,191,36,'+charge*.7+')');
+          glow.addColorStop(.26,'rgba(245,158,11,'+charge*.29+')');
+          glow.addColorStop(1,'transparent');
+          ink.fillStyle=glow;ink.fillRect(f.x-rad,f.y-rad,rad*2,rad*2);
+        }
+        rebinFrame=requestAnimationFrame(advance);
+      }
+      function animateRebin(source,old) {
+        // The plot marked-up bars always carry the live values and remain
+        // operable. Only their painted fills are occluded for this transfer.
+        clearRebin();
+        if (!source) return;
+        const next=geometry(), oldOrdered=[...old].sort((a,b)=>a.x-b.x);
+        const delta=next.map(b=>{
+          const x=b.x+b.w/2;
+          const predecessor=oldOrdered.reduce((best,prev)=>
+            Math.abs(prev.x+prev.w/2-x)<Math.abs(best.x+best.w/2-x)?prev:best,oldOrdered[0]);
+          return b.h-predecessor.h;
+        });
+        matte.width=source.pw;matte.height=source.ph;
+        ink.setTransform(source.drawx,0,0,source.drawy,0,0);
+        matte.hidden=false; chart.dataset.kinetic='rebin';
+        stamp?.cancel();
+        rebin={...source,next,delta,start:performance.now()};
+        advance(rebin.start);
+      }
       function render() {
-        const days = Number(period.value);
-        const current = visits.slice(-days);
-        const total = sum(current);
-        const previous = sum(visits.slice(-days * 2, -days));
-        const change = (total / previous - 1) * 100;
+        drop(null, true);
+        const old=geometry();
+        const previous=capturePrevious(old);
+        const days = Number(period.value), current = visits.slice(-days), total = sum(current);
+        const change = (total / sum(visits.slice(-days * 2, -days)) - 1) * 100;
         root.querySelector('[data-total]').textContent = format.format(total);
         root.querySelector('[data-trend]').textContent = (change > 0 ? '+' : '') + change.toFixed(1) + '% vs prior period';
-        root.querySelectorAll('dd').forEach((field, index) => {
-          field.textContent = metrics[days][index];
-        });
-
-        // Group longer periods so the chart stays readable at phone widths.
+        root.querySelectorAll('dd').forEach((field, i) => { field.textContent = metrics[days][i]; });
+        // A 90-day view has 30 three-day buckets, exactly as in the source data.
         const interval = days === 90 ? 3 : 1;
-        const buckets = [];
+        bars.length = buckets.length = 0;
         for (let start = 0; start < days; start += interval) {
-          const first = new Date(today);
-          first.setDate(first.getDate() - days + 1 + start);
-          const last = new Date(first);
-          last.setDate(last.getDate() + interval - 1);
-          const label = interval === 1 ? date.format(first) : date.formatRange(first, last);
-          buckets.push({ label, count: sum(current.slice(start, start + interval)) });
+          const first = new Date(today); first.setDate(first.getDate() - days + 1 + start);
+          const last = new Date(first); last.setDate(last.getDate() + interval - 1);
+          buckets.push({ label: interval === 1 ? date.format(first) : date.formatRange(first, last),
+            count: sum(current.slice(start, start + interval)) });
         }
-        const peak = Math.max(...buckets.map((bucket) => bucket.count));
-        chart.replaceChildren();
-        let active;
-        function inspect(bar, bucket) {
-          if (active) {
-            active.setAttribute('aria-pressed', 'false');
-            active.tabIndex = -1;
-          }
-          active = bar;
-          active.tabIndex = 0;
-          active.setAttribute('aria-pressed', 'true');
-          root.querySelector('[data-date]').textContent = bucket.label;
-          root.querySelector('[data-value]').textContent = format.format(bucket.count) + ' visitors';
-        }
-
-        buckets.forEach((bucket, index) => {
-          const bar = document.createElement('button');
+        peak = Math.max(...buckets.map(b => b.count));
+        const fragment = document.createDocumentFragment();
+        buckets.forEach((bucket, i) => {
+          const bar = document.createElement('button'), fill = document.createElement('span');
           bar.type = 'button';
           bar.className = 'flex h-full min-w-0 flex-1 items-end rounded-sm focus-visible:outline-2 focus-visible:outline-amber-600';
           bar.setAttribute('aria-label', bucket.label + ', ' + format.format(bucket.count) + ' visitors');
-          bar.setAttribute('aria-pressed', 'false');
-          bar.tabIndex = -1;
-          const fill = document.createElement('span');
-          fill.className = 'w-full origin-bottom rounded-t-[3px] bg-neutral-300 motion-safe:transition-colors dark:bg-neutral-700';
-          fill.style.height = (bucket.count / peak * 100) + '%';
-          bar.append(fill);
-          chart.append(bar);
-          const choose = () => inspect(bar, bucket);
-          bar.addEventListener('pointerenter', choose);
-          bar.addEventListener('focus', choose);
-          bar.addEventListener('click', choose);
-          if (index === buckets.length - 1) choose();
+          fill.className = 'ds-traffic-fill w-full origin-bottom rounded-t-[3px] bg-neutral-300 dark:bg-neutral-700';
+          const level = bucket.count / peak;
+          fill.style.height = level * 100 + '%';
+          bar.append(fill); fragment.append(bar); bars.push(bar);
         });
+        chart.replaceChildren(fragment, matte, probe);
+        show(bars.length - 1, true, !old.length, false);
+        animateRebin(previous,old);
       }
-
-      chart.addEventListener('keydown', (event) => {
-        const index = Array.from(chart.children).indexOf(event.target);
-        const last = chart.children.length - 1;
-        const target = { ArrowRight: Math.min(last, index + 1), ArrowLeft: Math.max(0, index - 1), Home: 0, End: last }[event.key];
-        if (target !== undefined) {
-          event.preventDefault();
-          chart.children[target].focus();
-        }
-      });
+      const uid = 'ds-traffic-' + Math.random().toString(36).slice(2);
+      guide.id = uid; chart.setAttribute('aria-describedby', uid);
+      guide.querySelector('span').textContent = 'Drag to inspect · release to pin';
+      chart.addEventListener('keydown', () => { guide.querySelector('span').textContent = 'Arrow keys to inspect · Enter to pin · Esc to return'; });
+      chart.addEventListener('pointerdown', () => { guide.querySelector('span').textContent = 'Drag to inspect · release to pin'; });
+      function motionPreference() {
+        if (liveFX()) return;
+        clearRebin(); stamp?.cancel(); measure(true);
+      }
+      reduce.addEventListener('change', motionPreference);
+      forced.addEventListener('change', motionPreference);
       period.addEventListener('change', render);
       render();
+      let lastSize = chart.clientWidth;
+      new ResizeObserver(() => {
+        const width=chart.clientWidth;
+        if (width!==lastSize) { clearRebin();lastSize=width; }
+        if (!rebin) measure(true);
+      }).observe(chart);
     })();
   </script>
   <style>
-    [data-traffic] [aria-pressed="true"] > span { background: #f59e0b; }
+    [data-traffic] [data-chart] { touch-action: pan-y pinch-zoom; cursor: crosshair; isolation: isolate; }
+    [data-traffic] [data-chart] button { cursor: inherit; -webkit-tap-highlight-color: transparent; }
+    [data-traffic] [data-chart][data-dragging] { cursor: ew-resize; }
+    [data-traffic] .ds-traffic-fill { transition: background-color 105ms ease-out; }
+    [data-traffic] .ds-traffic-matte { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+    [data-traffic] [data-kinetic="rebin"] .ds-traffic-fill { opacity:0; }
+    [data-traffic] .ds-traffic-probe > i > b { position:absolute; width:25px; height:25px; left:-11px; top:-11px; border-radius:50%; opacity:0; pointer-events:none; background: radial-gradient(circle,transparent 18%,#fbbf24bb 30%,#f59e0b55 51%,transparent 71%); }
+    [data-traffic] [aria-pressed="true"] > .ds-traffic-fill { background-color: #fbbf24; }
+    [data-traffic] [data-lit] > .ds-traffic-fill { background-color: #f59e0b; }
+    [data-traffic] .ds-traffic-tag { display: inline-flex; justify-content: center; min-width: 3.55rem; border: 1px solid #d4d4d4; border-radius: .375rem; padding: 0 .32rem; font-size: 10px; line-height: 17px; font-weight: 550; }
+    .dark [data-traffic] .ds-traffic-tag { border-color: #525252; }
+    [data-traffic] .ds-traffic-probe { position: absolute; pointer-events: none; z-index: 1; inset: 0 0 auto; height: 1px; background: repeating-linear-gradient(90deg, #b27a2078 0 2px, transparent 2px 6px); }
+    [data-traffic] .ds-traffic-probe > i { position: absolute; top: -3px; left: -3px; width: 7px; height: 7px; border: 2px solid #fff; border-radius: 50%; background: #b45309; box-shadow: 0 0 0 1px #b45309; }
+    .dark [data-traffic] .ds-traffic-probe > i { border-color: #171717; background: #fbbf24; box-shadow: 0 0 0 1px #fbbf24; }
+    @media (prefers-reduced-motion: reduce) { [data-traffic] .ds-traffic-fill { transition: none; } }
+    @media (forced-colors: active) {
+      [data-traffic] [data-lit] > .ds-traffic-fill { background: Highlight; }
+      [data-traffic] .ds-traffic-probe { border-top: 1px dashed CanvasText; }
+      [data-traffic] .ds-traffic-probe > i { outline: 2px solid Highlight; }
+    }
   </style>
 </section>
