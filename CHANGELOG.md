@@ -2,6 +2,10 @@
 
 ## 2026-12-19
 
+### Removed — duplicate React variants
+- Removed 127 React component variant folders whose JSX/TSX production sources were identical after comment normalization, keeping one canonical base implementation in each affected family: Accordion, Alerts, Breadcrumbs, Calendar, Cards, DatePicker, Dialogs, Dropdowns, FormFields, Navbar, Pagination, Sidebar, Tables, Tabs, and Tooltips.
+- This removes labels that implied distinct behavior (`with-error`, `with-actions`, `mobile`, `sticky`, `sortable`, and similar) when the shipped source did not implement any difference. Variants with actual source differences remain available.
+
 ### Removed — low-value Vanilla component demos
 - Removed 12 entries from `Vanilla/Components/Other` that were static page-layout examples, isolated native-element lessons, or decorative one-off mock widgets: `blockquote-citation`, `centered-website`, `diagonal-background`, `fieldset-legend`, `glowing-icon`, `meter-element`, `mixed-column-layout`, `output-element`, `semantic-layout`, `sticky-notes`, `text-with-background-image`, and `weather-widget`.
 - Kept reusable interaction and content patterns in the family, including galleries, navigation helpers, media patterns, timelines, accessibility controls, and password visibility.
