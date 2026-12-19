@@ -106,4 +106,10 @@ check(
   ['pages/index.html', 'pages/about.html', 'pages/pricing.html', 'README.md', 'AGENTS.md']
 );
 
+test('React templates install the files required to build the project', () => {
+  const files = ['index.html', 'src/App.tsx', 'tsconfig.json', 'package.json', 'package-lock.json', '.gitignore', 'metadata.json', 'preview.html', 'unrelated.json'];
+  assert.deepStrictEqual(getSourceFiles(files, 'React', 'template'), files.slice(0, 6));
+  assert.deepStrictEqual(getSourceFiles(files, 'React', 'component'), files.slice(0, 2));
+});
+
 console.log('All downloader tests passed');

@@ -36,12 +36,15 @@ async function downloadFile(repoPath) {
  *
  * @param {string[]} availableFiles - List of files in the component directory
  * @param {string} technology - Technology type
+ * @param {string} [type] - Resource type from the registry
  * @returns {string[]} - Files to install
  */
-function getSourceFiles(availableFiles, technology) {
+function getSourceFiles(availableFiles, technology, type) {
   // SVG artwork is UTF-8 source, like HTML and CSS. Binary assets require
   // a separate download path and are intentionally excluded here.
   const sourceExtensions = ['.html', '.jsx', '.tsx', '.js', '.ts', '.css', '.svg'];
+  const reactProjectFiles = new Set(['package.json', 'package-lock.json', 'tsconfig.json', '.gitignore']);
+  const isReactTemplate = type === 'template' && technology?.toLowerCase() === 'react';
 
   return availableFiles.filter(file => {
     // Never install metadata or preview files
@@ -50,6 +53,7 @@ function getSourceFiles(availableFiles, technology) {
 
     // Install documentation when present in the registry file list
     if (file === 'README.md' || file === 'AGENTS.md') return true;
+    if (isReactTemplate && reactProjectFiles.has(file)) return true;
 
     // Install source code files
     const ext = file.substring(file.lastIndexOf('.'));
