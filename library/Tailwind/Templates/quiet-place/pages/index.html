@@ -1,130 +1,127 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Quiet Place — a calm digital sanctuary for reflection, creativity, and gentle daily rituals." />
-  <title>Quiet Place — Where Calm Meets Creativity</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Take a quiet minute by an illustrated lake, then put a thought into words.">
+  <title>Quiet Place — Make room for quiet</title>
   <link rel="stylesheet" href="../tailwind.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink:#0b302e;
-      --mint:#cfe1de;
-      --coral:#eb6665;
-      --lake:#8eb8b6;
-      --paper:#f5f7f6;
+      --paper: #f7f5ed;
+      --ink: #203b31;
+      --muted: #4f6459;
+      --line: #c8cec0;
+      --forest: #203f36;
+      --light: #fffaf0;
+      --coral: #f2af91;
+      --focus: #98452f;
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
     }
-    html { scroll-behavior:smooth; }
-    body { font-family:"DM Mono",monospace; background:var(--paper); color:var(--ink); }
-    .display { font-family:"Barlow Condensed",sans-serif; }
-    .pixel-art { shape-rendering:geometricPrecision; image-rendering:auto; }
-    .soft-link { transition:opacity .2s ease, transform .2s ease; }
-    .soft-link:hover { opacity:.62; }
-    .cta { transition:transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
-    .cta:hover { transform:translateY(-2px); box-shadow:0 5px 0 rgba(11,48,46,.10); }
-    .cta:active { transform:translateY(0); box-shadow:none; }
-    .hero-canvas { background:var(--mint); }
-    .hero-copy { padding-bottom:24rem; }
-    .landscape-wrap { position:absolute; inset-inline:0; bottom:0; height:48%; min-height:300px; }
-    .mobile-menu { display:none; }
-    .mobile-menu.is-open { display:block; }
-    @media (max-width:767px) {
-      body { padding:12px !important; }
-      .hero-copy { padding-bottom:2rem; }
-      .landscape-wrap { position:relative; height:auto; min-height:0; aspect-ratio:1200/430; margin-top:1.5rem; }
-    }
-    @media (min-width:768px) and (max-width:1023px) {
-      .hero-copy { padding-bottom:20rem; }
-      .landscape-wrap { height:42%; min-height:270px; }
-    }
-    @media (min-width:1024px) {
-      .hero-copy { padding-bottom:23rem; }
-    }
-    @media (min-width:1440px) {
-      .hero-canvas { max-width:1200px; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; }
+    ::selection { background: var(--coral); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    [id] { scroll-margin-block-start: 1.5rem; }
+    .frame { width: min(100% - 3.5rem, 75rem); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 1; top: .75rem; left: .75rem; padding: .75rem; background: var(--light); transform: translateY(-180%); }
+    .skip-link:focus { transform: translateY(0); }
+    .mast { min-height: 5rem; border-bottom: 1px solid var(--line); }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -.03em; }
+    .brand-mark { width: 1.9rem; height: 1.9rem; }
+    .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .925rem; font-weight: 600; }
+    .nav-link:hover, .footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .intro { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.75rem, 4vw, 2.75rem); }
+    h1, .notes-heading { font-family: var(--display); font-weight: 600; letter-spacing: -.025em; line-height: .92; }
+    h1 { max-width: 11ch; font-size: clamp(3.25rem, 9.5vw, 6rem); }
+    .intro-copy { max-width: 30ch; margin-block: 0 .4rem; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.55; }
+    .retreat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(19rem, .46fr); overflow: hidden; border-radius: 1rem; background: var(--forest); }
+    .lake { display: grid; position: relative; isolation: isolate; min-width: 0; min-height: 27rem; overflow: hidden; background: #c4d9ce; }
+    .lake > svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    .lake::after { content: ""; pointer-events: none; position: absolute; inset: .875rem; border: 1px solid #fffaf080; border-radius: .375rem; }
+    .timer { display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: clamp(1.5rem, 3vw, 2.65rem); color: var(--light); }
+    .timer :focus-visible { outline-color: var(--coral); }
+    .timer h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+    .timer fieldset legend { margin-bottom: .45rem; color: #d1e1d7; font-size: .85rem; }
+    .duration { display: block; position: relative; }
+    .duration span { display: grid; min-height: 2.75rem; padding-inline: .65rem; place-items: center; border-radius: .35rem; border: 1px solid #8da99b; font-size: .875rem; white-space: nowrap; cursor: pointer; }
+    .duration input:checked + span { background: #e3eee4; border-color: #e3eee4; color: var(--forest); font-weight: 700; }
+    .duration input:focus-visible + span { outline: 2px solid var(--coral); outline-offset: 3px; }
+    .duration input:not(:checked) + span:hover { background: #36564a; }
+    .duration input:disabled + span { cursor: default; }
+    .clock { font-family: var(--display); font-size: clamp(4.75rem, 8vw, 6rem); font-weight: 600; line-height: .92; font-variant-numeric: tabular-nums; }
+    .timer progress { display: block; width: 100%; height: .25rem; border: 0; border-radius: 2rem; appearance: none; overflow: hidden; background: #58776a; color: var(--coral); }
+    .timer progress::-webkit-progress-bar { background: #58776a; }
+    .timer progress::-webkit-progress-value { background: var(--coral); }
+    .timer progress::-moz-progress-bar { background: var(--coral); }
+    .action { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.875rem; padding: .55rem 1.1rem; border: 1px solid transparent; border-radius: .4rem; font-weight: 700; font-size: .95rem; transition: background-color .18s ease; }
+    .action svg { width: 1rem; height: 1rem; flex: none; }
+    .start { background: var(--coral); color: #2e2821; }
+    .start:hover { background: #ffcfb4; }
+    .reset { border-color: #8da99b; }
+    .reset:hover:enabled { background: #36564a; }
+    .reset:disabled { opacity: .56; }
+    .timer-status { min-height: 1.4em; color: #d1e1d7; line-height: 1.4; font-size: .875rem; }
+    .notes { padding-block: clamp(3.5rem, 8vw, 7rem); }
+    .notes-heading { font-size: clamp(2.75rem, 6vw, 4.25rem); }
+    .notes-copy { max-width: 34ch; margin-top: 1rem; color: var(--muted); line-height: 1.6; }
+    .note-surface { padding: clamp(1rem, 3vw, 1.75rem); background: #e7eee3; border-radius: .85rem; }
+    .note-editor { display: block; width: 100%; min-height: 8rem; margin-block: .7rem .85rem; padding: .9rem; resize: vertical; border: 1px solid #73897b; border-radius: .4rem; background: var(--light); color: var(--ink); caret-color: var(--focus); line-height: 1.6; }
+    .note-editor::placeholder { color: var(--muted); }
+    .save { background: var(--forest); color: var(--light); }
+    .save:hover { background: #37584a; }
+    .note-caption { color: #486153; font-size: .875rem; line-height: 1.5; }
+    .footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+    .footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    @media (max-width: 47.99rem) {
+      .frame { width: calc(100% - 2rem); }
+      .mast { min-height: 4rem; }
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 1.4rem; height: 1.4rem; }
+      .nav-link { font-size: .875rem; }
+      .retreat { grid-template-columns: minmax(0, 1fr); }
+      .lake { min-height: 0; aspect-ratio: 1.65; }
+      .lake::after { inset: .5rem; }
+      .timer { padding: 1.4rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior:auto; }
-      *,*::before,*::after { transition:none!important; animation:none!important; }
+      html { scroll-behavior: auto; }
+      .action { transition: none; }
     }
   </style>
 </head>
-<body class="min-h-screen px-3 py-4 sm:px-6 sm:py-8 lg:px-8 lg:py-12 xl:py-16">
-  <main class="hero-canvas mx-auto w-full max-w-[1200px] overflow-hidden rounded-[8px]">
-    <section id="home" class="relative overflow-hidden">
-      <header class="relative z-40 px-5 py-5 sm:px-8 sm:py-6 lg:px-9 lg:py-7">
-        <div class="flex items-center justify-between gap-5">
-          <a href="#home" class="soft-link flex shrink-0 items-center gap-2 text-[13px] font-medium tracking-[-0.02em] sm:text-sm" aria-label="Quiet Place home">
-            <svg width="15" height="16" viewBox="0 0 13 14" fill="none" aria-hidden="true">
-              <path d="M6.5 1 10 6H8.5l2.5 6.5H2L4.5 6H3L6.5 1Z" fill="currentColor"/>
-              <path d="M1 12.5h11" stroke="currentColor" stroke-width="1"/>
-            </svg>
-            <span>Quiet Place</span>
-          </a>
+<body id="home" class="antialiased">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="mast frame flex items-center justify-between gap-3">
+    <a href="#home" class="brand inline-flex items-center gap-1.5 sm:gap-2">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#203f36"/>
+        <path d="M16 6l5 7h-3l6 7h-6v3h-4v-3H8l6-7h-3l5-7Z" fill="#f7f5ed"/>
+        <path d="M7 26h18" stroke="#f2af91" stroke-width="1.5"/>
+      </svg>
+      Quiet Place
+    </a>
+    <nav class="flex items-center gap-3 sm:gap-7" aria-label="Main navigation">
+      <a class="nav-link" href="#contact">Timer</a>
+      <a class="nav-link" href="#features">Field notes</a>
+    </nav>
+  </header>
 
-          <nav class="hidden items-center gap-8 text-[13px] md:flex lg:gap-10 lg:text-sm" aria-label="Primary navigation">
-            <a class="soft-link" href="#features">Features</a>
-            <a class="soft-link" href="#about">About</a>
-            <a class="soft-link" href="#contact">Contact</a>
-          </nav>
+  <main id="main" class="frame" tabindex="-1">
+    <div class="intro grid items-end gap-4 md:grid-cols-[1fr_30ch] md:gap-8">
+      <h1>Make room<br>for quiet.</h1>
+      <p class="intro-copy">Take a few minutes by the water. Let your thoughts wander, then write down what stays with you.</p>
+    </div>
 
-          <a href="#contact" class="cta hidden rounded-full bg-[#eb6665] px-5 py-3 text-[12px] font-medium text-white sm:inline-flex sm:items-center lg:px-6 lg:text-[13px]">Start Your Journey <span class="ml-1" aria-hidden="true">→</span></a>
-
-          <button id="menuButton" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#e7efed] text-[#173a38] md:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation menu">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </button>
-        </div>
-
-        <nav id="mobileMenu" class="mobile-menu mt-4 rounded-2xl bg-[#e7efed] p-3 md:hidden" aria-label="Mobile navigation">
-          <a class="soft-link block rounded-xl px-4 py-3 text-sm" href="#features">Features</a>
-          <a class="soft-link block rounded-xl px-4 py-3 text-sm" href="#about">About</a>
-          <a class="soft-link block rounded-xl px-4 py-3 text-sm" href="#contact">Contact</a>
-          <a class="mt-1 block rounded-xl bg-[#eb6665] px-4 py-3 text-sm font-medium text-white" href="#contact">Start Your Journey <span aria-hidden="true">→</span></a>
-        </nav>
-      </header>
-
-      <div class="hero-copy relative z-20 mx-auto flex w-full max-w-[900px] flex-col items-center px-5 pt-8 text-center sm:px-8 sm:pt-12 lg:px-10 lg:pt-10 xl:pt-12">
-        <h1 class="display max-w-[850px] text-[clamp(3.35rem,8vw,6.5rem)] font-semibold leading-[.88] tracking-[-0.025em] text-[#0b302e]">
-          Where Calm Meets<br />Creativity.
-        </h1>
-
-        <p class="mt-6 max-w-[700px] text-[14px] leading-[1.7] tracking-[-0.025em] text-[#345451] sm:mt-7 sm:text-[15px] sm:leading-[1.75] lg:mt-6 lg:text-[16px]">
-          In the rush of life, imagine a space that feels like a deep breath — gentle and grounding. Here, you can reflect, create, or simply be, with tools to reconnect with your inner stillness.
-        </p>
-
-        <div id="features" class="mt-10 grid w-full max-w-[850px] grid-cols-1 gap-9 sm:mt-12 sm:grid-cols-3 sm:gap-5 lg:mt-11 lg:gap-10">
-          <article class="flex flex-col items-center px-4">
-            <div class="mb-3 text-[28px] leading-none sm:text-[30px]" aria-hidden="true">🧘</div>
-            <h2 class="text-[15px] font-medium sm:text-base">Mindful Tools</h2>
-            <p class="mt-2.5 max-w-[230px] text-[12px] leading-[1.65] text-[#45625f] sm:text-[13px]">Use journals and mood trackers to build habits for well-being.</p>
-          </article>
-          <article class="flex flex-col items-center px-4">
-            <div class="mb-3 text-[28px] leading-none sm:text-[30px]" aria-hidden="true">▣</div>
-            <h2 class="text-[15px] font-medium sm:text-base">Creative Space</h2>
-            <p class="mt-2.5 max-w-[230px] text-[12px] leading-[1.65] text-[#45625f] sm:text-[13px]">Write, sketch, or dream freely in your own private digital sanctuary.</p>
-          </article>
-          <article class="flex flex-col items-center px-4">
-            <div class="mb-3 text-[28px] leading-none sm:text-[30px]" aria-hidden="true">🌿</div>
-            <h2 class="text-[15px] font-medium sm:text-base">Gentle Reminders</h2>
-            <p class="mt-2.5 max-w-[230px] text-[12px] leading-[1.65] text-[#45625f] sm:text-[13px]">Custom prompts to slow down, reflect, and find clarity every day.</p>
-          </article>
-        </div>
-
-        <div class="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:mt-11 sm:flex-row">
-          <a href="#contact" class="cta inline-flex w-full max-w-[245px] items-center justify-center rounded-full bg-[#eb6665] px-6 py-3.5 text-[12px] font-medium text-white sm:w-auto sm:max-w-none sm:text-[13px]">Start Your Journey <span class="ml-1" aria-hidden="true">→</span></a>
-          <a href="#features" class="cta inline-flex w-full max-w-[245px] items-center justify-center rounded-full bg-[#e7efed] px-6 py-3.5 text-[12px] font-medium text-[#173a38] sm:w-auto sm:max-w-none sm:text-[13px]">Explore Features</a>
-        </div>
-      </div>
-
-      <div class="landscape-wrap pointer-events-none z-10" aria-hidden="true">
-        <svg class="pixel-art h-full w-full" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="landscape-title landscape-desc">
+    <div class="retreat">
+      <figure class="lake">
+        <svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="landscape-title landscape-desc">
           <title id="landscape-title">Quiet lakeside pixel-art landscape</title>
-          <desc id="landscape-desc">Layered pine forests frame a small fisherman beside a calm lake, with clouds, flowers, reeds and water reflections.</desc>
+          <desc id="landscape-desc">Layered pine forests frame a small fisherman beside a calm lake, with morning light, clouds, flowers, reeds and water reflections.</desc>
           <defs>
             <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#9bc2bf"/>
@@ -134,8 +131,38 @@
               <stop offset="0" stop-color="#f7f4e9"/>
               <stop offset="1" stop-color="#fbf8ee"/>
             </linearGradient>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#b5cec1"/>
+              <stop offset="1" stop-color="#f1e7c9"/>
+            </linearGradient>
           </defs>
+          <path d="M0 0h1200v367H0z" fill="url(#sky)"/>
+          <path d="M625 81h30v5h11v9h8v30h-8v9h-11v6h-30v-6h-11v-9h-8V95h8v-9h11Z" fill="#faecc5"/>
+          <path d="M120 326h105v-10h55v-13h60v-16h35v-11h38v12h43v12h36v10h63v15h70v-12h42v-12h53v-14h38v-16h45v13h49v12h54v13h58v20H120z" fill="#92afa3"/>
 
+          <defs>
+            <g id="distant-pine">
+              <path d="M-3 0h6v8h4v9h5v10h5v9h5v11H3v14h-6V47h-19V36h5v-9h5V17h5V8h4Z"/>
+              <path d="M-3 13H1v35h-4zM-11 33h8v3h-8zm12-8h7v3H1zm0 16h11v3H1z" fill="#e7ebcf" opacity=".28"/>
+            </g>
+          </defs>
+          <g fill="#73998c">
+            <use href="#distant-pine" transform="translate(303 278) scale(.8)"/>
+            <use href="#distant-pine" transform="translate(327 261) scale(1.1)"/>
+            <use href="#distant-pine" transform="translate(381 267)"/>
+            <use href="#distant-pine" transform="translate(411 288) scale(.67)"/>
+            <use href="#distant-pine" transform="translate(741 282) scale(.75)"/>
+            <use href="#distant-pine" transform="translate(769 268)"/>
+            <use href="#distant-pine" transform="translate(824 263) scale(1.08)"/>
+            <use href="#distant-pine" transform="translate(859 274) scale(.88)"/>
+          </g>
+          <g fill="#4f7a6d">
+            <use href="#distant-pine" transform="translate(350 245) scale(1.4)"/>
+            <use href="#distant-pine" transform="translate(805 251) scale(1.3)"/>
+          </g>
+          <g fill="#626f59" opacity=".72">
+            <path d="M326 325h14v3h-14zm68-5h9v3h-9zm354 4h12v3h-12zm75-7h13v3h-13z"/>
+          </g>
           <g fill="url(#cloud)" opacity=".95">
             <path d="M275 181h188v-9h-20v-12h-20v-12h-27v-13h-34v10h-20v15h-24v12h-43v9Z"/>
             <path d="M716 187h206v-12h-23v-14h-27v-16h-32v-11h-34v11h-20v14h-31v10h-39v18Z"/>
@@ -230,6 +257,9 @@
               <path d="M6 374h24M152 401h30M203 417h23M332 383h19M451 375h24M579 423h31M733 378h25M889 380h31M1010 401h39M1101 421h29"/>
             </g>
           </g>
+          <g fill="#f7e9ba" opacity=".65">
+            <path d="M618 377h48v2h-48zm8 7h27v2h-27zm-26 10h74v2h-74zm16 9h46v2h-46zm-12 12h67v2h-67zm23 9h40v2h-40z"/>
+          </g>
           <g stroke="#6f9d9a" opacity=".75" stroke-width="2">
             <path d="M468 374h42M460 385h56M473 397h29M467 408h41"/>
           </g>
@@ -238,119 +268,168 @@
             <path d="M1170 365q4-18 9-28M1178 365q8-15 14-22M1190 365q3-15 7-23"/>
           </g>
         </svg>
-      </div>
-    </section>
-
-    <section id="about" class="bg-[#eef3f0] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-      <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16 md:items-start">
-        <div>
-          <p class="text-[12px] uppercase tracking-[0.16em] text-[#66817c] sm:text-[13px]">A little slower</p>
-          <h2 class="display mt-3 text-[clamp(2.75rem,6vw,4.5rem)] leading-[.92]">Make room for quiet.</h2>
-        </div>
-        <div class="max-w-2xl text-[14px] leading-[1.8] text-[#49635f] sm:text-[15px]">
-          <p>Quiet Place is designed for the small rituals that make a day feel more intentional. Keep a thought, sketch an idea, notice a pattern, or simply take a moment away from the noise.</p>
-          <p class="mt-5">The interface stays deliberately gentle: simple tools, soft prompts, and enough empty space for your own thoughts to take up the room.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="bg-[#cfe1de] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-      <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,.65fr)]">
-        <div>
-          <h2 id="quiet-minute-heading" class="display max-w-3xl text-[clamp(3rem,7vw,5.75rem)] leading-[.9]">Take a quiet minute.</h2>
-          <p class="mt-5 max-w-sm text-sm leading-relaxed text-[#365451]">Set the noise aside for a moment. Start the timer, pause whenever you like, and take the rest of the minute at your own pace.</p>
-        </div>
-        <div class="rounded-2xl border border-[#a9c4bf] bg-[#eef3f0] p-5 text-[#173a38] sm:p-7" aria-labelledby="quiet-minute-heading" role="group">
-          <p id="quiet-clock" class="display text-5xl tabular-nums sm:text-6xl" role="timer" aria-label="Time remaining">1:00</p>
-          <div id="quiet-controls" class="mt-5" hidden>
-            <div class="flex flex-wrap gap-2">
-              <button id="quiet-toggle" type="button" class="min-h-11 rounded-full bg-[#173a38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#294e4a]">Start minute</button>
-              <button id="quiet-reset" type="button" class="min-h-11 rounded-full border border-[#a9c4bf] px-5 py-2.5 text-sm font-semibold hover:bg-white">Reset</button>
+      </figure>
+      <section class="timer" id="contact" aria-labelledby="timer-heading">
+        <h2 id="timer-heading">Quiet timer</h2>
+        <div id="timer-controls" class="space-y-4" hidden>
+          <fieldset id="durations">
+            <legend>Duration</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="duration"><input class="sr-only" type="radio" name="duration" value="1" checked><span>1 min</span></label>
+              <label class="duration"><input class="sr-only" type="radio" name="duration" value="3"><span>3 min</span></label>
+              <label class="duration"><input class="sr-only" type="radio" name="duration" value="5"><span>5 min</span></label>
             </div>
+          </fieldset>
+          <div>
+            <p class="clock mb-3" id="quiet-clock" role="timer" aria-label="Time remaining">1:00</p>
+            <progress id="quiet-progress" aria-label="Elapsed time" max="60" value="0"></progress>
           </div>
-          <p id="quiet-status" class="mt-4 text-sm text-[#365451]" role="status">Ready when you are.</p>
-          <noscript><p class="mt-4 text-sm">The timer needs JavaScript. You can still take a quiet moment here.</p></noscript>
+          <div class="flex gap-2">
+            <button class="action start grow" id="quiet-toggle" type="button"><span id="toggle-label">Start timer</span></button>
+            <button class="action reset" id="quiet-reset" type="button" disabled>Reset</button>
+          </div>
+          <p id="quiet-status" class="timer-status" role="status">The timer ends silently.</p>
         </div>
+        <noscript><p class="timer-status">Enable JavaScript to use the timer. The lakeside scene is here either way.</p></noscript>
+      </section>
+    </div>
+
+    <section id="features" class="notes grid items-start gap-6 md:grid-cols-[.8fr_1fr] md:gap-10" aria-labelledby="notes-heading">
+      <div id="about">
+        <h2 id="notes-heading" class="notes-heading">Field notes</h2>
+        <p class="notes-copy">What did you notice when you slowed down? A line or two is plenty.</p>
+      </div>
+      <div class="note-surface">
+        <label for="quiet-note" class="font-semibold">Your note</label>
+        <textarea class="note-editor" id="quiet-note" rows="4" maxlength="4000" placeholder="I noticed…" aria-describedby="note-privacy"></textarea>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button class="action save" type="button" id="save-note" hidden>Save note</button>
+          <p id="note-privacy" class="note-caption">Saved in this browser.</p>
+        </div>
+        <p id="note-status" class="note-caption mt-2" role="status"></p>
+        <noscript><p class="note-caption">Enable JavaScript to keep your note after closing the page.</p></noscript>
       </div>
     </section>
   </main>
+  <footer class="footer frame flex items-center justify-between gap-4 py-4">
+    <span>Quiet Place</span>
+    <a href="#home">Back to top</a>
+  </footer>
 
   <script>
-    const menuButton = document.getElementById('menuButton');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    menuButton?.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('is-open');
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    });
-
-    mobileMenu?.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('is-open');
-        menuButton?.setAttribute('aria-expanded', 'false');
-        menuButton?.setAttribute('aria-label', 'Open navigation menu');
-      });
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !mobileMenu?.classList.contains('is-open')) return;
-      menuButton.click();
-      menuButton.focus();
-    });
-
-    const clock = document.getElementById('quiet-clock');
-    const toggle = document.getElementById('quiet-toggle');
-    const status = document.getElementById('quiet-status');
-    const duration = 60_000;
+    const controls = document.querySelector('#timer-controls');
+    const durations = document.querySelector('#durations');
+    const clock = document.querySelector('#quiet-clock');
+    const progress = document.querySelector('#quiet-progress');
+    const toggle = document.querySelector('#quiet-toggle');
+    const toggleLabel = document.querySelector('#toggle-label');
+    const reset = document.querySelector('#quiet-reset');
+    const timerStatus = document.querySelector('#quiet-status');
+    const readyMessage = timerStatus.textContent;
+    let duration = 60_000;
     let remaining = duration;
-    let endTime = 0;
+    let deadline = 0;
     let interval = null;
 
     function showTime() {
       const seconds = Math.ceil(remaining / 1000);
-      clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+      const minutes = Math.floor(seconds / 60);
+      clock.textContent = minutes + ':' + String(seconds % 60).padStart(2, '0');
+      progress.max = duration / 1000;
+      progress.value = progress.max - seconds;
     }
 
-    function stop() {
+    function stopTimer() {
       clearInterval(interval);
       interval = null;
     }
 
     function updateTime() {
-      remaining = Math.max(0, endTime - performance.now());
+      remaining = Math.max(0, deadline - performance.now());
       showTime();
       if (remaining > 0) return;
-      stop();
-      toggle.textContent = 'Start again';
-      status.textContent = 'Your quiet minute is complete.';
+      stopTimer();
+      durations.disabled = false;
+      toggleLabel.textContent = 'Start again';
+      timerStatus.textContent = 'Your quiet time is complete.';
     }
+
+    function resetTimer() {
+      stopTimer();
+      remaining = duration;
+      durations.disabled = false;
+      if (document.activeElement === reset) toggle.focus();
+      reset.disabled = true;
+      toggleLabel.textContent = 'Start timer';
+      timerStatus.textContent = readyMessage;
+      showTime();
+    }
+
+    durations.addEventListener('change', (event) => {
+      duration = Number(event.target.value) * 60_000;
+      resetTimer();
+    });
 
     toggle.addEventListener('click', () => {
       if (interval !== null) {
         updateTime();
         if (remaining === 0) return;
-        stop();
-        toggle.textContent = 'Resume';
-        status.textContent = 'Paused.';
+        stopTimer();
+        toggleLabel.textContent = 'Resume';
+        timerStatus.textContent = 'Timer paused.';
         return;
       }
       if (remaining === 0) remaining = duration;
-      endTime = performance.now() + remaining;
+      deadline = performance.now() + remaining;
       interval = setInterval(updateTime, 200);
-      toggle.textContent = 'Pause';
-      status.textContent = 'Your quiet minute is running.';
+      durations.disabled = true;
+      reset.disabled = false;
+      toggleLabel.textContent = 'Pause';
+      timerStatus.textContent = 'Timer running.';
       showTime();
     });
 
-    document.getElementById('quiet-reset').addEventListener('click', () => {
-      stop();
-      remaining = duration;
-      toggle.textContent = 'Start minute';
-      status.textContent = 'Timer reset.';
-      showTime();
+    reset.addEventListener('click', resetTimer);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && interval !== null) updateTime();
     });
-    document.getElementById('quiet-controls').hidden = false;
+    controls.hidden = false;
+
+    const note = document.querySelector('#quiet-note');
+    const save = document.querySelector('#save-note');
+    const noteStatus = document.querySelector('#note-status');
+    const noteKey = 'devsnips.quiet-place.note';
+    const notePrivacy = document.querySelector('#note-privacy');
+    let savedNote = '';
+    let storageReady = false;
+
+    if (window.origin === 'null' && window.location.protocol !== 'file:') {
+      notePrivacy.textContent = 'Open the full preview to save notes in this browser.';
+    } else {
+      try {
+        savedNote = localStorage.getItem(noteKey) ?? '';
+        note.value = savedNote;
+        storageReady = true;
+      } catch {
+        notePrivacy.textContent = 'Browser storage is unavailable. You can still write and copy your note.';
+      }
+    }
+
+    note.addEventListener('input', () => {
+      if (storageReady) noteStatus.textContent = note.value === savedNote ? '' : 'Unsaved changes.';
+    });
+
+    save.addEventListener('click', () => {
+      try {
+        if (note.value) localStorage.setItem(noteKey, note.value);
+        else localStorage.removeItem(noteKey);
+        savedNote = note.value;
+        noteStatus.textContent = savedNote ? 'Note saved.' : 'Saved note cleared.';
+      } catch {
+        noteStatus.textContent = 'Could not save. Copy your note to keep it.';
+      }
+    });
+    save.hidden = !storageReady;
   </script>
 </body>
 </html>
