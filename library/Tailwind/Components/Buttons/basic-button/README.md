@@ -8,9 +8,6 @@ Foundation button styles with semantic color variants.
 |---------|-------------|
 | [Primary](./primary/) | Primary action buttons with blue color |
 | [Secondary](./secondary/) | Secondary buttons with multiple color options |
-| [Neutral](./neutral/) | Buttons designed for dark backgrounds |
-| [Sizes](./sizes/) | All button sizes from small to extra large |
-| [Full Width](./full-width/) | Full width and split width buttons |
 
 ## Quick Start
 
@@ -30,4 +27,4 @@ Foundation button styles with semantic color variants.
 
 - [Ghost Button](../ghost-button/) - Transparent buttons with hover effects
 - [Outline Button](../outline-button/) - Bordered buttons
-- [Filled Button](../filled-button/) - Soft background variants
+- [Destructive Button](../destructive-button/) - Destructive action variants

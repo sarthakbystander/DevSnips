@@ -45,7 +45,7 @@ def canonicalize_id(raw_id: str) -> str:
             {
                 "attempted": raw_id,
                 "expected_shape": "<Technology>/<Type>/<Family>/<variant>[/style]",
-                "example": "Tailwind/Components/Accordions/basic-accordion",
+                "example": "Tailwind/Components/Accordions/minimal-accordion",
             },
         )
     # Normalize the technology segment to its canonical on-disk capitalization

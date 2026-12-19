@@ -7,7 +7,6 @@ Icon-only buttons and icon+text combinations for toolbars and navigation.
 | Variant | Description |
 |---------|-------------|
 | [Basic](./basic/) | Basic icon button styles |
-| [Dark](./dark/) | Dark themed icon buttons |
 
 ## Quick Start
 
@@ -27,5 +26,5 @@ Icon-only buttons and icon+text combinations for toolbars and navigation.
 
 ## Related
 
-- [Animated Button](../animated-button/) - Animated icon buttons
+- [Loading Button](../loading-button/) - Loading and progress states
 - [Split Button](../split-button/) - Button with dropdown

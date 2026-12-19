@@ -7,7 +7,6 @@ Buttons with loading states, spinners, and progress indicators.
 | Variant | Description |
 |---------|-------------|
 | [Spinner](./spinner/) | Loading buttons with spinner animations |
-| [Progress](./progress/) | Loading buttons with progress bar |
 
 ## Quick Start
 
@@ -32,5 +31,5 @@ Buttons with loading states, spinners, and progress indicators.
 
 ## Related
 
-- [Animated Button](../animated-button/) - General animations
+- [Icon Button](../icon-button/) - Compact icon controls
 - [Basic Button](../basic-button/) - Core button styles

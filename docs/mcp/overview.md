@@ -121,7 +121,7 @@ search_resources(query?, technology?, type?, category?, family?, tags?, tagsMode
 get_resource(id, include?, maxBytes?)
 ```
 
-- `id`: canonical registry id, e.g. `Tailwind/Components/Accordions/basic-accordion`.
+- `id`: canonical registry id, e.g. `Tailwind/Components/Accordions/minimal-accordion`.
 - `include`: subset of `metadata`, `readme`, `agents`, `files`, `family` (default `metadata`+`readme`+`files`; templates auto-add `agents` when `AGENTS.md` exists).
 - Returns metadata, docs, the file manifest, and a `files_complete` honesty flag — `true` only when the provider can walk the real tree (local checkout). In remote mode a template manifest may list only one level of `src/**`, so you get `files_complete: false` plus a `files_note`.
 

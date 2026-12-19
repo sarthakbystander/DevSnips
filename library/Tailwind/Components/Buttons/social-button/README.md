@@ -7,8 +7,6 @@ Social media login and authentication buttons for OAuth flows.
 | Variant | Description |
 |---------|-------------|
 | [Google](./google/) | Google sign-in buttons |
-| [Facebook](./facebook/) | Facebook sign-in buttons |
-| [GitHub](./github/) | GitHub sign-in buttons |
 
 ## Quick Start
 

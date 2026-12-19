@@ -27,4 +27,4 @@ Transparent outlined buttons. Use border thickness and style utilities to custom
 
 - [Basic Button](../basic-button/) - Solid background buttons
 - [Ghost Button](../ghost-button/) - Transparent hover buttons
-- [Filled Button](../filled-button/) - Soft background variants
+- [Destructive Button](../destructive-button/) - Destructive action variants

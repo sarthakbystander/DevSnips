@@ -82,7 +82,7 @@ No randomness, no embeddings. See `search/engine.py`, `search/scoring.py`,
 get_resource(id, include?, maxBytes?)
 ```
 
-- `id`: canonical registry id, e.g. `Tailwind/Components/Accordions/basic-accordion`.
+- `id`: canonical registry id, e.g. `Tailwind/Components/Accordions/minimal-accordion`.
 - `include`: subset of `metadata`, `readme`, `agents`, `files`, `family` (default
   `metadata`+`readme`+`files`; templates auto-add `agents` when `AGENTS.md` exists).
 - Returns metadata, docs (README/AGENTS), file manifest, and `files_complete` honesty flag.

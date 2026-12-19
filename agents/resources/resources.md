@@ -100,7 +100,7 @@ Validation: `scripts/tooling/validators/validate.py`,
 
 Layout shapes actually present:
 
-- 2-level component: `library/Tailwind/Components/Accordions/basic-accordion/`
+- 2-level component: `library/Tailwind/Components/Accordions/minimal-accordion/`
 - 3-level component (Buttons only): `library/Tailwind/Components/Buttons/basic-button/primary/`
   where `basic-button/` holds `metadata.json` + `README.md` plus its variants.
 - 2-level section: `library/Tailwind/Sections/Blog/minimal/`

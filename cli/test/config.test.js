@@ -187,7 +187,7 @@ check('isResourceInstalled returns correct values', () => {
 check('multiple installations are recorded', () => {
   setup();
   recordInstallation('Vanilla/Components/Buttons/split-button', 'Vanilla HTML/CSS/JS');
-  recordInstallation('Tailwind/Components/Accordions/basic-accordion', 'Tailwind CSS');
+  recordInstallation('Tailwind/Components/Accordions/minimal-accordion', 'Tailwind CSS');
   
   const config = readConfig();
   assert.strictEqual(config.resources.length, 2);

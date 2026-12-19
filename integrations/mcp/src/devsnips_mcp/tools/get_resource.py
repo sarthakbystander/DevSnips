@@ -41,7 +41,7 @@ def register(mcp: Any) -> None:
         and some React template manifests list only one level of `src/**`).
 
         Args:
-            id: canonical registry id, e.g. "Tailwind/Components/Accordions/basic-accordion".
+            id: canonical registry id, e.g. "Tailwind/Components/Accordions/minimal-accordion".
             include: subset of metadata, readme, agents, files, family (default: metadata+readme+files;
                      templates automatically add agents when AGENTS.md exists).
             maxBytes: per-document byte cap for README/AGENTS content.

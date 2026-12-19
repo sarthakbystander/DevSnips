@@ -7,8 +7,6 @@ Floating action buttons (FAB) for primary actions.
 | Variant | Description |
 |---------|-------------|
 | [Standard](./standard/) | Standard circular FABs |
-| [Extended](./extended/) | FAB with icon and text |
-| [Group](./group/) | Grouped FABs for multiple actions |
 
 ## Quick Start
 
@@ -32,4 +30,4 @@ Floating action buttons (FAB) for primary actions.
 ## Related
 
 - [Icon Button](../icon-button/) - Icon-only buttons
-- [Animated Button](../animated-button/) - Animated buttons
+- [Loading Button](../loading-button/) - Action progress and loading states

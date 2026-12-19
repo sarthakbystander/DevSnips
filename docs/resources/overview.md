@@ -28,7 +28,7 @@ In the registry the same hierarchy appears as fields: family records carry `tech
 
 Layout shapes that actually exist on disk (all are valid leaves):
 
-- 2-level component: `library/Tailwind/Components/Accordions/basic-accordion/`
+- 2-level component: `library/Tailwind/Components/Accordions/minimal-accordion/`
 - 3-level component (Tailwind Buttons groups): `library/Tailwind/Components/Buttons/basic-button/primary/` — the `basic-button/` group folder carries its own `metadata.json` + `README.md` but is **not itself a resource**, because it contains leaf children.
 - 2-level section: `library/Tailwind/Sections/Blog/minimal/`
 - 3-level section (multi-concept Tailwind categories): `library/Tailwind/Sections/AI-Product/model-comparison/vercel/`
