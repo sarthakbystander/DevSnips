@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout — DevSnips</title>
   <meta name="description" content="Secure checkout for your DevSnips order — contact, shipping and payment.">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
-  <script>
-    tailwind.config = { theme: { extend: { colors: { ink: '#14110D', paper: '#F5F1EA', bone: '#ECE6DB', stone: '#8A8275', clay: '#B5552D', cream: '#FBF8F1' }, fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } };
-  </script>
   <style>
     :root { color-scheme: light; }
     html, body { background: #F5F1EA; }
@@ -115,19 +112,14 @@
           <!-- payment -->
           <div class="mt-10">
             <h2 class="font-display text-2xl font-medium">Payment</h2>
-            <p class="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/45">This is a template &mdash; do not enter real card details.</p>
-            <div class="mt-4 space-y-5">
-              <div><label for="cn" class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/55">Card number</label><input id="cn" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000" class="field mt-1.5 w-full px-3.5 py-3 font-mono text-[15px]"></div>
-              <div class="grid gap-5 sm:grid-cols-3">
-                <div><label for="ed" class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/55">Expiry</label><input id="ed" type="text" placeholder="MM / YY" class="field mt-1.5 w-full px-3.5 py-3 font-mono text-[15px]"></div>
-                <div><label for="cv" class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/55">CVC</label><input id="cv" type="text" inputmode="numeric" placeholder="123" class="field mt-1.5 w-full px-3.5 py-3 font-mono text-[15px]"></div>
-                <div class="flex items-end"><p class="text-[12px] text-ink/55">Encrypted &amp; never stored.</p></div>
-              </div>
+            <div class="mt-4 border rule-strong bg-cream px-4 py-4">
+              <p class="text-sm font-medium">Sample payment method <span class="ml-1 font-mono text-ink/70">•••• 4242</span></p>
+              <p class="mt-1 text-sm text-ink/70">This demo uses a sample card. No payment is processed.</p>
             </div>
           </div>
 
           <button type="submit" class="group mt-10 flex w-full items-center justify-center gap-3 border border-ink bg-ink px-7 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-paper transition-colors hover:bg-clay hover:border-clay">
-            Place order &mdash; <span data-total>&euro;396.00</span>
+            Preview order &mdash; <span data-total>&euro;396.00</span>
             <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <p data-msg class="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-clay" role="status" aria-live="polite"></p>
@@ -186,7 +178,7 @@
       var msg = form.querySelector('[data-msg]');
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        msg.textContent = 'Order placed — a confirmation has been sent to your inbox.';
+        msg.textContent = 'Order preview complete. No payment was processed and no email was sent.';
       });
     })();
   </script>

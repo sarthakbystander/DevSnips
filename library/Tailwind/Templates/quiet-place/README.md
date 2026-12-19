@@ -47,4 +47,21 @@ Semantic landmarks, labelled navigation, visible focus states, descriptive SVG t
 
 ## Usage
 
-Open `pages/index.html` directly or serve the directory with any static server. Tailwind is loaded from the CDN, so there is no build step.
+Open `pages/index.html` directly or serve the directory with any static server. The pages load the included stylesheet.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- The home page includes the hero illustration as inline artwork. Keep its descriptive title and check contrast when changing the mint and coral palette.
+- The primary action opens an in-page quiet minute. Test start, pause, resume, reset, and completion after changing the timer length or its labels.

@@ -39,7 +39,9 @@ async function downloadFile(repoPath) {
  * @returns {string[]} - Files to install
  */
 function getSourceFiles(availableFiles, technology) {
-  const sourceExtensions = ['.html', '.jsx', '.tsx', '.js', '.ts', '.css'];
+  // SVG artwork is UTF-8 source, like HTML and CSS. Binary assets require
+  // a separate download path and are intentionally excluded here.
+  const sourceExtensions = ['.html', '.jsx', '.tsx', '.js', '.ts', '.css', '.svg'];
 
   return availableFiles.filter(file => {
     // Never install metadata or preview files

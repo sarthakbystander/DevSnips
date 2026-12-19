@@ -48,3 +48,4 @@ No external image assets — the landscape is a handcrafted inline SVG(forest, l
 
 Semantic landmarks, labelled navigation, visible focus states, descriptive SVG title/description, keyboard-friendly buttons/links, touch-friendly controls, `prefers-reduced-motion` handling, mobile-first from 320px through 1920px+. Validate with `python3 scripts/tooling/validators/validate.py` after changes.
 
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.

@@ -1,6 +1,6 @@
 # DevSnips Curated Design Store — Template
 
-A premium **six-page** Tailwind CSS ecommerce template for **DevSnips**, a fictional curated store of considered design objects (vessels, lighting, textiles, furniture). Built in an **Editorial Modern + Monochrome Luxury** design language. Tailwind CSS (via CDN) + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
+A premium **six-page** Tailwind CSS ecommerce template for **DevSnips**, a fictional curated store of considered design objects (vessels, lighting, textiles, furniture). Built in an **Editorial Modern + Monochrome Luxury** design language. Tailwind CSS + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
 
 The store brand is **DevSnips**, and the logo mark is a hairline **[D]** representing DevSnips (`assets/icons/logo.svg`).
 
@@ -67,7 +67,7 @@ Semantic landmarks (`header`, `nav`, `main`, `footer`), skip link, a single `h1`
 
 ## Technology & dependencies
 
-- Tailwind CSS via CDN (`https://cdn.tailwindcss.com`) with a small inline `tailwind.config` theme extension (custom colors + font families)
+- Precompiled Tailwind CSS with a local theme configuration
 - Google Fonts: Fraunces, Inter, JetBrains Mono
 - Vanilla JavaScript (scoped IIFEs, IntersectionObserver for scroll reveal)
 - No build step, no npm, no frameworks
@@ -77,3 +77,20 @@ Semantic landmarks (`header`, `nav`, `main`, `footer`), skip link, a single `h1`
 Open `preview.html` for the template overview, or open any page in `pages/` directly in a browser. All links use relative paths so the template works from the file system.
 
 > DevSnips is a fictional brand created for this DevSnips template. All products, studios and copy are invented.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Start with the collection, product detail, cart, and checkout. Replace the sample inventory and material copy together and test quantity changes, sold-out items, and shipping totals.
+- Checkout displays a sample payment method. Integrate hosted payment fields or a hosted checkout before accepting orders. Set your actual return policy, currency, tax, and contact details before launch.

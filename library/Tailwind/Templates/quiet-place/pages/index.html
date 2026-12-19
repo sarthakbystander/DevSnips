@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Quiet Place — a calm digital sanctuary for reflection, creativity, and gentle daily rituals." />
   <title>Quiet Place — Where Calm Meets Creativity</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -117,7 +117,7 @@
 
         <div class="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:mt-11 sm:flex-row">
           <a href="#contact" class="cta inline-flex w-full max-w-[245px] items-center justify-center rounded-full bg-[#eb6665] px-6 py-3.5 text-[12px] font-medium text-white sm:w-auto sm:max-w-none sm:text-[13px]">Start Your Journey <span class="ml-1" aria-hidden="true">→</span></a>
-          <a href="#about" class="cta inline-flex w-full max-w-[245px] items-center justify-center rounded-full bg-[#e7efed] px-6 py-3.5 text-[12px] font-medium text-[#173a38] sm:w-auto sm:max-w-none sm:text-[13px]">Explore Features</a>
+          <a href="#features" class="cta inline-flex w-full max-w-[245px] items-center justify-center rounded-full bg-[#e7efed] px-6 py-3.5 text-[12px] font-medium text-[#173a38] sm:w-auto sm:max-w-none sm:text-[13px]">Explore Features</a>
         </div>
       </div>
 
@@ -255,12 +255,22 @@
     </section>
 
     <section id="contact" class="bg-[#cfe1de] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-      <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+      <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,.65fr)]">
         <div>
-          <p class="text-[12px] uppercase tracking-[0.16em] text-[#66817c] sm:text-[13px]">Begin gently</p>
-          <h2 class="display mt-3 max-w-3xl text-[clamp(3rem,7vw,5.75rem)] leading-[.9]">Your quiet place is waiting.</h2>
+          <h2 id="quiet-minute-heading" class="display max-w-3xl text-[clamp(3rem,7vw,5.75rem)] leading-[.9]">Take a quiet minute.</h2>
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-[#365451]">Set the noise aside for a moment. Start the timer, pause whenever you like, and take the rest of the minute at your own pace.</p>
         </div>
-        <a href="#home" class="cta inline-flex shrink-0 rounded-full bg-[#eb6665] px-6 py-3.5 text-[12px] font-medium text-white sm:text-[13px]">Start Your Journey <span class="ml-1" aria-hidden="true">→</span></a>
+        <div class="rounded-2xl border border-[#a9c4bf] bg-[#eef3f0] p-5 text-[#173a38] sm:p-7" aria-labelledby="quiet-minute-heading" role="group">
+          <p id="quiet-clock" class="display text-5xl tabular-nums sm:text-6xl" role="timer" aria-label="Time remaining">1:00</p>
+          <div id="quiet-controls" class="mt-5" hidden>
+            <div class="flex flex-wrap gap-2">
+              <button id="quiet-toggle" type="button" class="min-h-11 rounded-full bg-[#173a38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#294e4a]">Start minute</button>
+              <button id="quiet-reset" type="button" class="min-h-11 rounded-full border border-[#a9c4bf] px-5 py-2.5 text-sm font-semibold hover:bg-white">Reset</button>
+            </div>
+          </div>
+          <p id="quiet-status" class="mt-4 text-sm text-[#365451]" role="status">Ready when you are.</p>
+          <noscript><p class="mt-4 text-sm">The timer needs JavaScript. You can still take a quiet moment here.</p></noscript>
+        </div>
       </div>
     </section>
   </main>
@@ -282,6 +292,65 @@
         menuButton?.setAttribute('aria-label', 'Open navigation menu');
       });
     });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !mobileMenu?.classList.contains('is-open')) return;
+      menuButton.click();
+      menuButton.focus();
+    });
+
+    const clock = document.getElementById('quiet-clock');
+    const toggle = document.getElementById('quiet-toggle');
+    const status = document.getElementById('quiet-status');
+    const duration = 60_000;
+    let remaining = duration;
+    let endTime = 0;
+    let interval = null;
+
+    function showTime() {
+      const seconds = Math.ceil(remaining / 1000);
+      clock.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    }
+
+    function stop() {
+      clearInterval(interval);
+      interval = null;
+    }
+
+    function updateTime() {
+      remaining = Math.max(0, endTime - performance.now());
+      showTime();
+      if (remaining > 0) return;
+      stop();
+      toggle.textContent = 'Start again';
+      status.textContent = 'Your quiet minute is complete.';
+    }
+
+    toggle.addEventListener('click', () => {
+      if (interval !== null) {
+        updateTime();
+        if (remaining === 0) return;
+        stop();
+        toggle.textContent = 'Resume';
+        status.textContent = 'Paused.';
+        return;
+      }
+      if (remaining === 0) remaining = duration;
+      endTime = performance.now() + remaining;
+      interval = setInterval(updateTime, 200);
+      toggle.textContent = 'Pause';
+      status.textContent = 'Your quiet minute is running.';
+      showTime();
+    });
+
+    document.getElementById('quiet-reset').addEventListener('click', () => {
+      stop();
+      remaining = duration;
+      toggle.textContent = 'Start minute';
+      status.textContent = 'Timer reset.';
+      showTime();
+    });
+    document.getElementById('quiet-controls').hidden = false;
   </script>
 </body>
 </html>

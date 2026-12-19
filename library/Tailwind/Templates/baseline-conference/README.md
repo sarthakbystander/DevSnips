@@ -1,6 +1,6 @@
 # Baseline — Design & Engineering Conference Template
 
-A premium multi-page website template for a fictional two-day design & engineering conference, built in a bold **Neo-Brutalist** design system. Tailwind CSS (via CDN) + vanilla HTML + scoped vanilla JS. No frameworks, no build step, no local asset directories.
+A premium multi-page website template for a fictional two-day design & engineering conference, built in a bold **Neo-Brutalist** design system. Tailwind CSS + vanilla HTML + scoped vanilla JS. No frameworks, no build step, no local asset directories.
 
 Brand used in the template: **Baseline** — a fictional conference in Lisbon, May 14–15, 2026.
 
@@ -55,4 +55,21 @@ Semantic landmarks (`header`, `nav`, `main`, `footer`), ARIA on the mobile menu 
 
 ## Usage
 
-Open any page in `pages/` directly in a browser. All links use relative paths so the template works from the file system. Tailwind is loaded via CDN — no install required.
+Open any page in `pages/` directly in a browser. The relative links and included stylesheet work from the file system.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Update dates, venue, ticket tiers, schedule, accessibility accommodations, and the code of conduct together so every page tells the same story.
+- Registration is a local demonstration. Connect your booking provider and newsletter separately. Confirm validation, capacity limits, accessibility requests, and genuine confirmation before taking registrations.

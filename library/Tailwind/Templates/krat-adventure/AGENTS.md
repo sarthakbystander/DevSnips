@@ -25,7 +25,7 @@ krat-adventure/
 └── README.md
 ```
 
-No local asset, CSS, or JavaScript directories. Tailwind is loaded through the CDN; photography is referenced from fixed Unsplash image URLsand interaction code is scoped to the page..
+The pages load the included stylesheet. Photography is referenced from fixed Unsplash image URLs, and interaction code is scoped to the page.
 
 
 
@@ -45,7 +45,7 @@ Hero (full-screen campaign introduction with oversized KRAT wordmark), Adventure
 
 ## Do not
 
-- Do not introduce a framework or local asset directories;the template is CDN + Unsplash by design.
+- Keep the site framework-free and preserve the existing image choices.
 
 
 
@@ -53,3 +53,4 @@ Hero (full-screen campaign introduction with oversized KRAT wordmark), Adventure
 
 Semantic landmarks, a skip link, labelled navigation controls, visible keyboard focus, descriptive image alt text, an accessible menu button, Escape-to-close behavior, reduced-motion support. Validate with `python3 scripts/tooling/validators/validate.py` after changes.
 
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.

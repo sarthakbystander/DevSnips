@@ -43,4 +43,21 @@ The layout is mobile-first and designed for 320px through 1920px+. Grids intenti
 
 ## Usage
 
-Open any file in `pages/` directly or serve the template with a static server. Tailwind is loaded through the CDN, so no build step is required.
+Open any file in `pages/` directly or serve the template with a static server. The pages load the included stylesheet.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Start with the home page and project archive. For each project, supply a brief, process imagery, and a clear outcome. Check filters with enough projects to exercise every category.
+- The enquiry form is a local demonstration. Connect a real enquiry destination, update the studio contact details, and test success and failure feedback.

@@ -54,4 +54,4 @@ No `assets/`, `css/`, `js/`, or `images/` directories — visual details use Tai
 
 Semantic landmarks, visible keyboard focus, labelled form controls, descriptive SVG titles, reduced-motion handling, mobile-first responsiveness from 320px through 1920px+. Validate with `python3 scripts/tooling/validators/validate.py` after changes.
 
-
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.

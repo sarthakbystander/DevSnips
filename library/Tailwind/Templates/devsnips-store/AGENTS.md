@@ -4,7 +4,7 @@ Guidance for an AI agent adapting this template. Read this before editing.
 
 ## What this template is
 
-A premium **seven-page** Tailwind CSS ecommerce template for **DevSnips**, a fictional curated store of considered design objects(vessels, lighting, textiles, furniture). Built in an **Editorial Modern + Monochrome Luxury** design language. Tailwind CSS (via CDN) + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
+A premium **seven-page** Tailwind CSS ecommerce template for **DevSnips**, a fictional curated store of considered design objects(vessels, lighting, textiles, furniture). Built in an **Editorial Modern + Monochrome Luxury** design language. Tailwind CSS + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
 
 
 
@@ -56,7 +56,7 @@ Mobile menu, product filter chips + sort + live count, thumbnail gallery, finish
 
 ## Do not
 
-- Do not introduce a framework, backend, or build step. Tailwind CDN + vanilla JS only.
+- Do not introduce a framework, backend, or build step. The pages use precompiled Tailwind CSS and vanilla JavaScript.
 - Do not add drop shadows or gradients; the hairline rule + square geometry system is deliberate.
 
 
@@ -68,3 +68,4 @@ Mobile menu, product filter chips + sort + live count, thumbnail gallery, finish
 
 Semantic landmarks (`header`, `nav`, `main`, `footer`), skip link, a single `h1` per page, ARIA on the mobile menu (`aria-expanded`/`aria-controls`), accordion and stepper, visible focus rings, `prefers-reduced-motion` support. Validate with `python3 scripts/tooling/validators/validate.py` after changes.
 
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.

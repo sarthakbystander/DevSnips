@@ -9,39 +9,10 @@
   <meta property="og:description" content="Nexus AI application dashboard — analytics, AI usage metrics, charts, and recent activity.">
   <meta property="og:image" content="../assets/images/og-image.svg">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F9F7F4',
-            'paper-dark': '#F3EFEA',
-            ink: '#1C1917',
-            'ink-soft': '#44403C',
-            'ink-muted': '#78716C',
-            terracotta: {
-              50: '#FDF2EF', 100: '#FBE5DE', 200: '#F6C8BC', 300: '#EEA898',
-              400: '#E07A5F', 500: '#C85D42', 600: '#A84A34', 700: '#8A3D2C',
-              800: '#6E3226', 900: '#4E251C',
-            },
-            sand: '#E8E2D9',
-            clay: '#D6CCC2',
-          },
-          fontFamily: { display: ['Fraunces', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
-          boxShadow: {
-            'card': '0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.06)',
-            'card-hover': '0 4px 8px rgba(28,25,23,0.08), 0 12px 32px rgba(28,25,23,0.1)',
-            'soft': '0 8px 30px rgba(28,25,23,0.08)',
-          },
-          borderRadius: { 'xl': '0.75rem', '2xl': '1rem', '3xl': '1.5rem' },
-        },
-      },
-    }
-  </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', system-ui, sans-serif; background-color: #F9F7F4; color: #1C1917; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6; }
@@ -111,7 +82,7 @@
     <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-hairline bg-white transition-transform duration-300 lg:translate-x-0 sidebar-closed" aria-label="App navigation">
       <!-- Logo -->
       <div class="flex h-16 items-center justify-between border-b border-hairline px-5">
-        <a href="../preview.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
           <span class="grid h-9 w-9 place-items-center rounded-xl bg-terracotta-400 text-white shadow-sm shadow-terracotta-400/30">
             <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg>
           </span>
@@ -219,7 +190,7 @@
           </button>
 
           <div class="hidden items-center gap-2 text-sm sm:flex">
-            <a href="../preview.html" class="text-ink-muted hover:text-ink">Workspace</a>
+            <a href="index.html" class="text-ink-muted hover:text-ink">Nexus AI</a>
             <span class="text-ink-muted">/</span>
             <span class="font-medium text-ink">Overview</span>
           </div>
@@ -228,7 +199,7 @@
           <div class="ml-auto hidden flex-1 justify-end sm:flex">
             <div class="relative w-full max-w-sm">
               <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" placeholder="Search models, evals, logs…" class="w-full rounded-lg border border-hairline bg-paper py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-400/20"/>
+              <input type="search" aria-label="Search models, evaluations, and logs" placeholder="Search models, evals, logs…" class="w-full rounded-lg border border-hairline bg-paper py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-400/20"/>
             </div>
           </div>
 
@@ -338,7 +309,7 @@
         </section>
 
         <!-- Charts: usage + model mix -->
-        <section class="mt-6 grid gap-4 lg:grid-cols-3">
+        <section class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <!-- Usage chart -->
           <article class="rounded-2xl border border-hairline bg-white p-6 shadow-card lg:col-span-2">
             <div class="flex items-center justify-between">
@@ -426,7 +397,7 @@
         </section>
 
         <!-- Recent activity + cost -->
-        <section class="mt-6 grid gap-4 lg:grid-cols-3">
+        <section class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <!-- Recent activity -->
           <article class="rounded-2xl border border-hairline bg-white p-6 shadow-card lg:col-span-2">
             <div class="flex items-center justify-between">

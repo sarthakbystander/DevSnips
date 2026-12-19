@@ -13,7 +13,7 @@ krat-adventure/
 └── README.md
 ```
 
-There are no local asset, CSS, or JavaScript directories. Tailwind is loaded through the CDN; photography is referenced from fixed Unsplash image URLs and interaction code is scoped to the page. `preview.html` is the template gallery shell (overview + sections index + design-system summary); `pages/index.html` is the live single-page site.
+The pages load the included stylesheet. Photography is referenced from fixed Unsplash image URLs, and interaction code is scoped to the page. The walkthrough is in `preview.html`.
 
 ## Design language
 
@@ -47,3 +47,20 @@ The page is mobile-first and designed from 320px through 1920px+. Desktop compos
 ## Usage
 
 Open `index.html` directly or serve the directory with a static server. No build step is required.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Open `pages/index.html` for the landing page. Keep the adventure cards and featured expedition tied to real routes, difficulty levels, and seasonal information.
+- Replace the sample contact address with your own and check rights for your chosen photography. Export a correctly sized mobile hero and verify that headings and controls remain legible over it.

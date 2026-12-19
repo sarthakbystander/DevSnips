@@ -308,6 +308,14 @@ def build_index():
         if pages_dir.is_dir():
             files += sorted("pages/" + p.name
                             for p in pages_dir.iterdir() if p.is_file())
+        if leaf_rel.startswith("Tailwind/Templates/") and type_val == "template":
+            assets_dir = leaf / "assets"
+            if assets_dir.is_dir():
+                files += sorted(
+                    p.relative_to(leaf).as_posix()
+                    for p in assets_dir.rglob("*.svg")
+                    if p.is_file()
+                )
         # React templates keep their project in src/ (and optionally
         # components/, data/, sections/, styles/ parallel trees). src/ is real
         # code and nests (src/lib/, src/studio/, src/components/…), so it is

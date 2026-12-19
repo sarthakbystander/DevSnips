@@ -4,7 +4,7 @@ Guidance for an AI agent adapting this template. Read this before editing.
 
 ## What this template is
 
-A premium multi-page website template for a fictional two-day design & engineering conference (**Baseline**, Lisbon, May  ́14–15, 2026), built in a bold **Neo-Brutalist** design system. Tailwind CSS (via CDN) + vanilla HTML + scoped vanilla JS. No frameworks, no build step, no local asset directories.
+A premium multi-page website template for a fictional two-day design & engineering conference (**Baseline**, Lisbon, May  ́14–15, 2026), built in a bold **Neo-Brutalist** design system. Tailwind CSS + vanilla HTML + scoped vanilla JS. No frameworks, no build step, no local asset directories.
 
 
 
@@ -44,7 +44,7 @@ No `assets/`, `css/`, `js/`, or `images/` directories — all visuals are Tailwi
 
 ## Do not
 
-- Do not introduce a framework or a build step. Tailwind CDN + vanilla JS only.
+- Do not introduce a framework or a build step. The pages use precompiled Tailwind CSS and vanilla JavaScript.
 - Do not soften the Neo-Brutalist geometry (hard 2px borders, offset shadows, press-down hover) — it is the design language.
 .
 
@@ -53,3 +53,4 @@ No `assets/`, `css/`, `js/`, or `images/` directories — all visuals are Tailwi
 
 Semantic landmarks (`header`, `nav`, `main`, `footer`), ARIA on the mobile menu and schedule tabs (`aria-expanded`, `role="tablist"`, `role="tab"`, `role="tabpanel"`), visible focus rings, `sr-only` labels on icon-only controls, `prefers-reduced-motion` guard that disables hover press animation. Validate with `python3 scripts/tooling/validators/validate.py` after changes.
 
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.

@@ -4,7 +4,7 @@ Guidance for an AI agent adapting this template. Read this before editing.
 
 ## What this template is
 
-A premium, production-ready multi-page website template for an AI SaaS startup (brand: **Nexus AI**, a fictional unified AI inference platform). Built with **Tailwind CSS only** (via CDN), vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
+A premium, production-ready multi-page website template for an AI SaaS startup (brand: **Nexus AI**, a fictional unified AI inference platform). Built with **Tailwind CSS only**, vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
 
 ## Design system
 
@@ -61,3 +61,5 @@ Each page is self-contained static HTML — `components/` files are copy-paste r
 ## Quality bar
 
 Semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`), ARIA labels, `aria-expanded` on toggles, focus-visible rings, `prefers-reduced-motion` respected for dashboard chart animations. Validate with `python3 scripts/tooling/validators/validate.py` after changes; run any related `scripts/qa/resources/_qa_*.py` template harness when present.
+
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.
