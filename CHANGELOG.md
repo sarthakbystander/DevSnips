@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026-12-20
 
 ### Added
 - Added five standalone UI skills for matching references, fixing overflow, improving typography, pairing theme colors and handling asynchronous states. All five are available through `list_skills` and `skill-router`.
