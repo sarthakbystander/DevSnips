@@ -11,6 +11,7 @@
 - Kept reusable interaction and content patterns in the family, including galleries, navigation helpers, media patterns, timelines, accessibility controls, and password visibility.
 - Removed six additional low-value entries: `code-block`, `corner-ribbon`, `device-mockups`, `parallax-scrolling-effect`, `range-slider`, and `skill-bar`.
 - Removed three legacy `Other` entries that relied on old Font Awesome/Bootstrap-era conventions: `media-object`, `social-media-icons`, and `sticky-social-bar`.
+- Added `docs/COMPONENT_CURATION_AUDIT.md` with the current evidence, removal policy, and verification record.
 
 ## 2026-12-16
 
