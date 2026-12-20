@@ -14,7 +14,7 @@ The MCP is a **consumer** of DevSnips, not a second database. It reads the same 
 - Fetch full template source, page by page, into context.
 - Always current inventory — read from the live registry, never hardcoded.
 - Run structured decisions with named plugins through a free local Ollama model (`nimble`), any System One compatible cloud endpoint, or deterministic offline heuristics.
-- Route work to the seven DevSnips skills (`list_skills`) that also run with no AI at all.
+- Discover the available agent skills with `list_skills` and use `skill-router` to select one for a task.
 - One optional runtime dependency (the MCP SDK), no database, no embeddings, no web server. The decision layer uses only the Python standard library.
 
 ## Install
@@ -101,7 +101,7 @@ Every tool returns a JSON string and carries a `registry` provenance block (sour
 | `list_facets` | List current technologies, types, categories, families (with counts) |
 | `list_decision_plugins` | List decision plugins (built-in and custom) and the active model engine |
 | `decide` | Run one decision plugin: typed questions to a local/cloud model, or deterministic offline heuristic |
-| `list_skills` | List the seven DevSnips skills with install commands, triggers and categories |
+| `list_skills` | List agent skills with install commands, triggers and categories |
 
 ### search_resources
 
@@ -168,7 +168,7 @@ Runs one decision plugin over a plain-text brief or release state (max 8,000 cha
 list_skills(category?, query?)
 ```
 
-Lists the skills shipped in `agents/skills/<name>/SKILL.md` with names, categories, summaries, triggers, keywords and install commands. Filter by `core`, `design`, `quality` or `workflow`. For example, `list_skills(query="dark mode")` finds `theme-pairs`. The [standalone guides](../../README.md#standalone-ui-skills) also work independently of the server.
+Lists the skills shipped in `agents/skills/<name>/SKILL.md` with names, categories, summaries, triggers, keywords and install commands. Filter by `core`, `design`, `quality` or `workflow`. For example, `list_skills(query="dark mode")` finds `theme-pairs`. You can also [browse the guides](https://devsnips.site/skills/) without connecting to the server.
 
 See [Decision models: the AI MCP](decision-models.md) for setup, plugin authoring and privacy details.
 
