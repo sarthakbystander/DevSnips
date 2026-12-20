@@ -2,6 +2,10 @@
 
 ## 2026-12-19
 
+### Changed — section audit and preview contrast
+- Added `docs/SECTION_CURATION_AUDIT.md`, documenting the section-family audit across Vanilla, Tailwind CSS, and React. The audit identifies Tailwind style-only repetitions while retaining React and Vanilla variants that represent different compositions or behaviors.
+- Fixed the Tailwind `Stats/editorial` source and preview to remain readable when the preview shell switches to dark mode by adding matching dark text and border tokens to both files.
+
 ### Removed — duplicate React variants
 - Removed 127 React component variant folders whose JSX/TSX production sources were identical after comment normalization, keeping one canonical base implementation in each affected family: Accordion, Alerts, Breadcrumbs, Calendar, Cards, DatePicker, Dialogs, Dropdowns, FormFields, Navbar, Pagination, Sidebar, Tables, Tabs, and Tooltips.
 - This removes labels that implied distinct behavior (`with-error`, `with-actions`, `mobile`, `sticky`, `sortable`, and similar) when the shipped source did not implement any difference. Variants with actual source differences remain available.
