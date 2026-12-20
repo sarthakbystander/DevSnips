@@ -126,6 +126,97 @@ SKILLS: tuple[SkillInfo, ...] = (
         ),
         triggers=("ready to ship", "run the ship gate", "preflight this release", "launch checklist"),
     ),
+    SkillInfo(
+        name="match-reference",
+        title="Match a reference",
+        category="design",
+        summary=(
+            "Recreate a supplied screenshot, mockup or HTML reference in an existing "
+            "interface. Use for visual fidelity work when a reference and target are both "
+            "available."
+        ),
+        keywords=(
+            "match the reference", "match this screenshot", "mockup", "reference html", "pixel perfect",
+            "match the screenshot", "design fidelity", "recreate this screenshot",
+        ),
+        triggers=(
+            "Match this screenshot in our settings page",
+            "Rebuild this card from the reference HTML",
+        ),
+    ),
+    SkillInfo(
+        name="fix-overflow",
+        title="Fix overflow",
+        category="quality",
+        summary=(
+            "Diagnose clipped controls, horizontal overflow, overlapping content and broken "
+            "responsive layouts in web components, grids and embedded previews."
+        ),
+        keywords=(
+            "overflow", "clipped", "clipping", "cut off", "overlap",
+            "horizontal scrollbar", "off screen", "breakpoint", "horizontal scroll", "spills out",
+            "component overflows", "component is clipped", "navbar is clipped",
+        ),
+        triggers=(
+            "Fix the clipped navbar",
+            "The component overflows at tablet width",
+        ),
+    ),
+    SkillInfo(
+        name="type-hierarchy",
+        title="Type hierarchy",
+        category="design",
+        summary=(
+            "Improve heading hierarchy, reading rhythm, line length and wrapping in "
+            "text-heavy screens, cards and dashboards while preserving the existing font "
+            "system."
+        ),
+        keywords=(
+            "type scale", "heading", "line height", "line length", "font size",
+            "text hierarchy", "line breaks", "typographic hierarchy", "body text", "line-height",
+            "type hierarchy", "tabular figures", "numbers jump",
+        ),
+        triggers=(
+            "Fix the heading hierarchy",
+            "The dashboard numbers jump when they update",
+        ),
+    ),
+    SkillInfo(
+        name="theme-pairs",
+        title="Theme pairs",
+        category="design",
+        summary=(
+            "Build or repair light and dark themes by tracing foreground and surface pairs "
+            "through tokens, nested surfaces, controls and interactive states."
+        ),
+        keywords=(
+            "dark mode", "light mode", "theme toggle", "theme switching", "dark theme",
+            "light theme", "washed out", "theme contrast", "theme switch", "theme tokens",
+        ),
+        triggers=(
+            "Fix the theme toggle in this preview",
+            "Text disappears in dark mode",
+        ),
+    ),
+    SkillInfo(
+        name="async-ui",
+        title="Async UI",
+        category="workflow",
+        summary=(
+            "Design and implement loading, empty, stale, retry and failure behavior for "
+            "searches, lists, forms and optimistic updates. Use for UI that depends on "
+            "asynchronous work."
+        ),
+        keywords=(
+            "loading state", "empty state", "error state", "retry", "stale results",
+            "optimistic update", "race condition", "skeleton", "slow network", "double submit",
+            "out of order", "no results",
+        ),
+        triggers=(
+            "Keep search results correct when responses arrive out of order",
+            "Add loading and retry states to this form",
+        ),
+    ),
 )
 
 SKILL_BY_NAME: dict[str, SkillInfo] = {skill.name: skill for skill in SKILLS}

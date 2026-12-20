@@ -37,8 +37,13 @@ class LiveNetworkTests(unittest.TestCase):
     def test_registry_fetches_and_parses(self):
         from devsnips_mcp.models import parse_registry
         payload = self.provider.load_registry()
-        registry = parse_registry(json.loads(payload.data.decode("utf-8")))
-        self.assertGreater(len(registry.by_id), 900)
+        registry_payload = json.loads(payload.data.decode("utf-8"))
+        registry = parse_registry(registry_payload)
+        self.assertEqual(
+            len(registry.by_id),
+            registry_payload["stats"]["totalVariants"],
+        )
+        self.assertGreater(len(registry.by_id), 0)
         self.assertEqual(registry.schema_version, "2.0")
 
     def test_known_source_file_fetches(self):

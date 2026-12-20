@@ -9,7 +9,7 @@ Production-ready **components**, **sections**, and full **multi-page templates**
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/sarthakbystander/DevSnips/actions/workflows/ci.yml/badge.svg)](https://github.com/sarthakbystander/DevSnips/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/sarthakbystander/DevSnips?style=social)](https://github.com/sarthakbystander/DevSnips/stargazers)
-[![Variants](https://img.shields.io/badge/variants-1000%2B-brightgreen)](https://github.com/sarthakbystander/DevSnips)
+[![Variants](https://img.shields.io/badge/variants-hundreds-brightgreen)](https://github.com/sarthakbystander/DevSnips)
 [![npm](https://img.shields.io/npm/v/devsnips)](https://www.npmjs.com/package/devsnips)
 
 <p align="center">
@@ -24,7 +24,7 @@ Most UI libraries give you components. DevSnips gives you a **structured, machin
 
 | | |
 |---|---|
-| **1000+ production-ready variants** | Components, sections, and full templates across three stacks |
+| **Hundreds of production-ready variants** | Components, sections, and full templates across three stacks |
 | **Agent-first design** | Machine-readable registry, MCP server, and official agent skill |
 | **Source you own** | CLI installs real source files into your project — no black-box packages |
 | **Consistent engineering** | Design tokens, accessibility-conscious markup, responsive by default |
@@ -87,6 +87,22 @@ Browse:
 - [Vanilla library](library/Vanilla/Sections/sections-index.html)
 
 ---
+
+## Standalone UI skills
+
+Each skill works with your existing stack. You can use it without installing the component library, CLI or MCP server. Open a guide below or select a single skill from a local checkout.
+
+```bash
+npx skills add ./agents/skills/fix-overflow
+```
+
+| Skill | Example request |
+| --- | --- |
+| [match-reference](agents/skills/match-reference/SKILL.md) | Match this screenshot in our settings page. |
+| [fix-overflow](agents/skills/fix-overflow/SKILL.md) | Fix the clipped navbar. |
+| [type-hierarchy](agents/skills/type-hierarchy/SKILL.md) | Fix the heading hierarchy. |
+| [theme-pairs](agents/skills/theme-pairs/SKILL.md) | Fix the theme toggle in this preview. |
+| [async-ui](agents/skills/async-ui/SKILL.md) | Keep search results correct when responses arrive out of order. |
 
 ## Built for AI Coding Agents
 

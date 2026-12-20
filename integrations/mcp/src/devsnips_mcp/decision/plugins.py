@@ -227,10 +227,11 @@ class SkillRouterPlugin:
         ranks: list[tuple[int, str]] = []
         for name in SKILL_NAMES:
             info = SKILL_BY_NAME[name]
-            score = _score_words(text, info.keywords)
-            if name.lower() in text or info.title.lower() in text:
+            # Specific phrases such as "dark mode" outweigh a generic "contrast" match.
+            score = sum(2 if " " in word else 1 for word in info.keywords if _has(text, word))
+            if _has(text, name) or _has(text, info.title) or any(_has(text, t) for t in info.triggers):
                 score += 4
-            if name == "devsnips" and any(_has(text, w) for w in ("component", "section", "template", "install")):
+            if name == "devsnips" and any(_has(text, w) for w in ("find", "install", "library")):
                 score += 1
             ranks.append((score, name))
         ranks.sort(key=lambda item: (-item[0], SKILL_NAMES.index(item[1])))

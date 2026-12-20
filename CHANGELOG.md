@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added five standalone UI skills for matching references, fixing overflow, improving typography, pairing theme colors and handling asynchronous states. All five are available through `list_skills` and `skill-router`.
+
+### Fixed
+- Updated MCP registry tests to check the actual variant count against registry metadata after library curation. Removed the outdated inventory claim from the README.
+
 ## 2026-12-19
 
 ### Changed — section audit and preview contrast

@@ -168,7 +168,7 @@ Runs one decision plugin over a plain-text brief or release state (max 8,000 cha
 list_skills(category?, query?)
 ```
 
-Lists the seven skills shipped in `agents/skills/<name>/SKILL.md` with names, categories, summaries, triggers, keywords and install command. Categories: `core`, `design`, `quality`, `workflow`.
+Lists the skills shipped in `agents/skills/<name>/SKILL.md` with names, categories, summaries, triggers, keywords and install commands. Filter by `core`, `design`, `quality` or `workflow`. For example, `list_skills(query="dark mode")` finds `theme-pairs`. The [standalone guides](../../README.md#standalone-ui-skills) also work independently of the server.
 
 See [Decision models: the AI MCP](decision-models.md) for setup, plugin authoring and privacy details.
 

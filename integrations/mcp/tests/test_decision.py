@@ -283,13 +283,35 @@ class DecisionToolTests(unittest.TestCase):
         missing = call(self.tools["decide"], plugin="component-choice", state="pick")
         self.assertEqual(missing["error"]["code"], "invalid_argument")
 
+    def test_standalone_skill_routing(self):
+        router = PluginRegistry().get("skill-router")
+        cases = {
+            "Match the reference HTML in our app": "match-reference",
+            "The navbar is clipped on tablets": "fix-overflow",
+            "Improve the heading hierarchy and line length": "type-hierarchy",
+            "Fix text contrast in dark mode": "theme-pairs",
+            "Audit the component for contrast and accessibility": "devsnips-audit",
+            "The component is clipped at tablet width": "fix-overflow",
+            "Find a button component": "devsnips",
+            "Keep stale results visible on retry": "async-ui",
+            "Compare the membership plans": "devsnips-decide",
+        }
+        for prompt, name in cases.items():
+            with self.subTest(prompt=prompt):
+                self.assertEqual(router.heuristic(prompt, {})["primary_skill"], name)
+
     def test_list_skills_filters_and_counts(self):
         payload = call(self.tools["list_skills"])
-        self.assertEqual(payload["total"], 7)
-        self.assertEqual(payload["count"], 7)
+        folders = {p.parent.name for p in (support.REPO_ROOT / "agents/skills").glob("*/SKILL.md")}
+        self.assertCountEqual([item["name"] for item in payload["skills"]], folders)
+        self.assertEqual(payload["total"], len(folders))
+        self.assertEqual(payload["count"], len(folders))
         design = call(self.tools["list_skills"], category="design")
         names = [item["name"] for item in design["skills"]]
-        self.assertEqual(names, ["devsnips-taste", "devsnips-motion", "devsnips-polish"])
+        self.assertCountEqual(names, [
+            "devsnips-taste", "devsnips-motion", "devsnips-polish",
+            "match-reference", "type-hierarchy", "theme-pairs",
+        ])
         query = call(self.tools["list_skills"], query="keyboard")
         self.assertEqual([item["name"] for item in query["skills"]], ["devsnips-audit"])
         bad = call(self.tools["list_skills"], category="bogus")
