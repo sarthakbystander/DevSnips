@@ -10,6 +10,7 @@
 - Removed 12 entries from `Vanilla/Components/Other` that were static page-layout examples, isolated native-element lessons, or decorative one-off mock widgets: `blockquote-citation`, `centered-website`, `diagonal-background`, `fieldset-legend`, `glowing-icon`, `meter-element`, `mixed-column-layout`, `output-element`, `semantic-layout`, `sticky-notes`, `text-with-background-image`, and `weather-widget`.
 - Kept reusable interaction and content patterns in the family, including galleries, navigation helpers, media patterns, timelines, accessibility controls, and password visibility.
 - Removed six additional low-value entries: `code-block`, `corner-ribbon`, `device-mockups`, `parallax-scrolling-effect`, `range-slider`, and `skill-bar`.
+- Removed three legacy `Other` entries that relied on old Font Awesome/Bootstrap-era conventions: `media-object`, `social-media-icons`, and `sticky-social-bar`.
 
 ## 2026-12-16
 
