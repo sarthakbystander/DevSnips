@@ -6,6 +6,11 @@
 - Added `docs/SECTION_CURATION_AUDIT.md`, documenting the section-family audit across Vanilla, Tailwind CSS, and React. The audit identifies Tailwind style-only repetitions while retaining React and Vanilla variants that represent different compositions or behaviors.
 - Fixed the Tailwind `Stats/editorial` source and preview to remain readable when the preview shell switches to dark mode by adding matching dark text and border tokens to both files.
 
+### Removed — duplicate Tailwind section skins
+- Removed 164 Tailwind section leaves that repeated the same section concept only to apply a different visual skin: 140 from the ten 15-skin families, 22 from the reviewed three-skin multi-concept families, and two extra `SaaS/pricing-table` skins.
+- Retained one canonical `minimal` reference for the ten broad families and one canonical `vercel` reference for the reviewed multi-concept families. Specialized SaaS concepts with only one implementation remain available.
+- React’s 56 section leaves and Vanilla’s 65 section leaves were retained because their variants represent meaningful layout, behavior, interaction, or section-pattern differences.
+
 ### Removed — duplicate React variants
 - Removed 127 React component variant folders whose JSX/TSX production sources were identical after comment normalization, keeping one canonical base implementation in each affected family: Accordion, Alerts, Breadcrumbs, Calendar, Cards, DatePicker, Dialogs, Dropdowns, FormFields, Navbar, Pagination, Sidebar, Tables, Tabs, and Tooltips.
 - This removes labels that implied distinct behavior (`with-error`, `with-actions`, `mobile`, `sticky`, `sortable`, and similar) when the shipped source did not implement any difference. Variants with actual source differences remain available.

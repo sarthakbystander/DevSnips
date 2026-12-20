@@ -1,27 +1,27 @@
-# Monochrome Style Kit
+# Minimal Style Kit
 
-A 10-section Tailwind CSS **style kit** that packages every `monochrome` section in DevSnips so an entire website shares one high-contrast, black-and-white visual language.
+A 10-section Tailwind CSS **style kit** that packages the canonical `minimal` sections in DevSnips so an entire website shares one restrained visual language.
 
 ## Who it is for
 
-Teams and AI coding agents who want a unified visual system across marketing, editorial, company, and utility pages (including 404) without manually matching styles across disparate components.
+Teams and AI coding agents who want a unified visual system across marketing, editorial, company, and utility pages (including 404) without manually matching styles across disparate sections.
 
 ## Included resources (10)
 
 - **Proof & metrics**
-  - `Tailwind/Sections/Logos/monochrome`
-  - `Tailwind/Sections/Stats/monochrome`
-  - `Tailwind/Sections/Testimonials/monochrome`
+  - `Tailwind/Sections/Logos/minimal`
+  - `Tailwind/Sections/Stats/minimal`
+  - `Tailwind/Sections/Testimonials/minimal`
 - **Editorial & company**
-  - `Tailwind/Sections/Blog/monochrome`
-  - `Tailwind/Sections/Team/monochrome`
-  - `Tailwind/Sections/FAQ/monochrome`
+  - `Tailwind/Sections/Blog/minimal`
+  - `Tailwind/Sections/Team/minimal`
+  - `Tailwind/Sections/FAQ/minimal`
 - **Convert & contact**
-  - `Tailwind/Sections/Newsletter/monochrome`
-  - `Tailwind/Sections/Contact/monochrome`
+  - `Tailwind/Sections/Newsletter/minimal`
+  - `Tailwind/Sections/Contact/minimal`
 - **Site chrome & utility**
-  - `Tailwind/Sections/Footer/monochrome`
-  - `Tailwind/Sections/404/monochrome`
+  - `Tailwind/Sections/Footer/minimal`
+  - `Tailwind/Sections/404/minimal`
 
 ## Install
 
@@ -43,9 +43,9 @@ Download `monochrome-style.zip` from the [`kits` GitHub Release](https://github.
 
 ## What to change first
 
-1. **Accent & ink scale:** Keep the high-contrast monochrome neutral palette (`black`/`white`/`neutral-*`) intact, or swap the single accent color consistently across CTAs if your brand requires color.
+1. **Accent & ink scale:** Keep the restrained neutral palette intact, or swap the single accent color consistently across CTAs if your brand requires color.
 2. **Typography:** Standardize your display and body fonts in `tailwind.config` so all 10 sections render with identical typographic hierarchy.
-3. **Navigation & routing:** Pair with a matching monochrome navbar (for example `Tailwind/Components/Navbar/minimal`) and wire `Footer/monochrome` + `404/monochrome` links to your site routes.
+3. **Navigation & routing:** Pair with a matching minimal navbar (for example `Tailwind/Components/Navbar/minimal`) and wire `Footer/minimal` + `404/minimal` links to your site routes.
 
 ## License
 
