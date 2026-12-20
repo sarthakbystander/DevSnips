@@ -1,10 +1,23 @@
 <!--
 Snippet Name: Dashboard Overview — Vercel
-Description: Refined dark monochrome analytics dashboard with KPI stat cards, a pure-SVG area+line chart, an activity feed, and a wired 7d/30d/90d range selector that swaps hardcoded datasets. Hairline borders, a single teal accent.
+Description: Refined Vercel-inspired analytics dashboard with KPI stat cards, a pure-SVG area+line chart, an activity feed, and a wired 7d/30d/90d range selector that swaps hardcoded datasets. It adapts between light and dark themes with hairline borders and one teal accent.
 Author: DevSnips Contributors
 Usage Example: Drop into a dark product shell as an analytics overview. The range selector updates KPI values, deltas, and the chart in preview.html.
 -->
 <div class="relative w-full" data-dash="vc">
+  <style>
+    [data-dash="vc"] { --vc-grid: rgba(255,255,255,.06); --vc-prev-line: rgba(255,255,255,.25); --vc-baseline: rgba(255,255,255,.1); --vc-point: #0a0a0a; }
+    [data-dash="vc"][data-theme="light"] { --vc-grid: rgba(24,24,27,.1); --vc-prev-line: rgba(24,24,27,.28); --vc-baseline: rgba(24,24,27,.16); --vc-point: #ffffff; }
+    [data-dash="vc"][data-theme="light"] [class*="bg-[#0a0a0a]"] { background-color:#ffffff !important; }
+    [data-dash="vc"][data-theme="light"] [class*="bg-white/"] { background-color:rgba(24,24,27,.035) !important; }
+    [data-dash="vc"][data-theme="light"] [class*="border-white/"] { border-color:rgba(24,24,27,.14) !important; }
+    [data-dash="vc"][data-theme="light"] [class~="text-white"] { color:#18181b !important; }
+    [data-dash="vc"][data-theme="light"] [class*="text-white/"] { color:#71717a !important; }
+    [data-dash="vc"][data-theme="light"] [class~="bg-white"] { background-color:#18181b !important; color:#ffffff !important; }
+    [data-dash="vc"][data-theme="light"] [class~="text-black"] { color:#ffffff !important; }
+    [data-dash="vc"][data-theme="light"] { color-scheme:light; }
+    [data-dash="vc"][data-theme="dark"] { color-scheme:dark; }
+  </style>
 
   <!-- Panel -->
   <div class="overflow-hidden rounded-[14px] border border-white/10 bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
@@ -242,22 +255,22 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
         // gridlines
         for (var g = 0; g <= 4; g++) {
           var gy = padT + innerH * (g / 4);
-          svg += '<line x1="' + padX + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
+          svg += '<line x1="' + padX + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + gy.toFixed(1) + '" stroke="var(--vc-grid)" stroke-width="1"/>';
         }
         // defs gradient
         svg += '<defs><linearGradient id="vcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#50e3c2" stop-opacity="0.35"/><stop offset="100%" stop-color="#50e3c2" stop-opacity="0"/></linearGradient></defs>';
         // previous line
-        svg += '<path d="' + prevPath + '" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+        svg += '<path d="' + prevPath + '" fill="none" stroke="var(--vc-prev-line)" stroke-width="1.5" stroke-dasharray="3 3"/>';
         // current area
         svg += '<path d="' + areaPath + '" fill="url(#vcArea)"/>';
         // current line
         svg += '<path d="' + curPath + '" fill="none" stroke="#50e3c2" stroke-width="2" stroke-linecap="round"/>';
         // points
         curPts.forEach(function (p) {
-          svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="#0a0a0a" stroke="#50e3c2" stroke-width="2"/>';
+          svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="var(--vc-point)" stroke="#50e3c2" stroke-width="2"/>';
         });
         // baseline
-        svg += '<line x1="' + padX + '" y1="' + (H - padB) + '" x2="' + (W - padX) + '" y2="' + (H - padB) + '" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>';
+        svg += '<line x1="' + padX + '" y1="' + (H - padB) + '" x2="' + (W - padX) + '" y2="' + (H - padB) + '" stroke="var(--vc-baseline)" stroke-width="1"/>';
         chart.innerHTML = svg;
 
         if (axis) axis.innerHTML = d.labels.map(function (l) { return '<span>' + l + '</span>'; }).join('');

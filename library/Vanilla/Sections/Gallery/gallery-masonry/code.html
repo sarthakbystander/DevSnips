@@ -26,6 +26,8 @@
     :root{ --bg:#0a0a0a; --surface:#151515; --foreground:#fafafa; --muted:#a3a3a3;
       --border:#fafafa; --ring:0 0 0 3px #000, 0 0 0 6px var(--primary); }
   }
+  :root[data-theme="light"]{--bg:#fbfbf9;--surface:#fff;--foreground:#0a0a0a;--muted:#525252;--border:#0a0a0a;--ring:0 0 0 3px #fff,0 0 0 6px var(--primary)}
+  :root[data-theme="dark"]{--bg:#0a0a0a;--surface:#151515;--foreground:#fafafa;--muted:#a3a3a3;--border:#fafafa;--ring:0 0 0 3px #000,0 0 0 6px var(--primary)}
   /* ---- base layout + components ---- */
   *{box-sizing:border-box}
   .nb{font-family:var(--ff);background:var(--bg);color:var(--foreground);
@@ -73,13 +75,21 @@
       transition-duration:.001ms!important;animation-iteration-count:1!important}
   }
 
-  .gm .head{text-align:center;margin-bottom:30px}.gm .head h2{margin:12px 0 8px}
-  .gm .cols{column-count:1;column-gap:14px}
-  .gm .tile{break-inside:avoid;margin-bottom:14px;border:3px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center;font-weight:800;color:#fff;transition:transform .14s}
-  .gm .tile:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg)}
-  .gm .t1{aspect-ratio:4/3;background:var(--primary)}.gm .t2{aspect-ratio:1;background:var(--accent);color:#0a0a0a}
-  .gm .t3{aspect-ratio:4/5;background:var(--pink)}.gm .t4{aspect-ratio:4/3;background:var(--lime);color:#0a0a0a}
-  .gm .t5{aspect-ratio:1;background:var(--cyan);color:#0a0a0a}.gm .t6{aspect-ratio:4/3;background:var(--primary)}
+  .gm .head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}.gm .head h2{margin:10px 0 8px}.gm .head .lead{max-width:38ch;font-size:.95rem}
+  .gm .cols{column-count:1;column-gap:16px}
+  .gm .tile{break-inside:avoid;margin:0 0 16px;border:2px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;background:var(--surface);transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s;display:block}
+  .gm .tile:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
+  .gm .tile__art{position:relative;display:grid;place-items:center;min-height:150px;color:#fff;font-size:clamp(2rem,6vw,4rem);font-weight:900;letter-spacing:-.08em;overflow:hidden}
+  .gm .tile__art::before,.gm .tile__art::after{content:"";position:absolute;border:2px solid currentColor;opacity:.45;transform:rotate(-14deg)}
+  .gm .tile__art::before{width:58%;height:68%;border-radius:45% 55% 42% 58%;box-shadow:18px -12px 0 -8px currentColor}
+  .gm .tile__art::after{width:35%;height:35%;border-radius:50%;transform:rotate(22deg) translate(55px,30px)}
+  .gm .tile__art span{position:relative;z-index:1;text-shadow:2px 2px 0 rgba(0,0,0,.22)}
+  .gm .tile__meta{display:flex;justify-content:space-between;gap:14px;padding:13px 15px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+  .gm .tile__meta small{color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.04em}
+  .gm .t1 .tile__art{aspect-ratio:4/3;background:linear-gradient(135deg,#4f46e5,#8b5cf6 55%,#ec4899)}.gm .t2 .tile__art{aspect-ratio:1;background:linear-gradient(145deg,#facc15,#fb923c)}
+  .gm .t3 .tile__art{aspect-ratio:4/5;background:linear-gradient(145deg,#ec4899,#be185d)}.gm .t4 .tile__art{aspect-ratio:4/3;background:linear-gradient(145deg,#84cc16,#16a34a)}
+  .gm .t5 .tile__art{aspect-ratio:1;background:linear-gradient(145deg,#22d3ee,#2563eb)}.gm .t6 .tile__art{aspect-ratio:4/3;background:linear-gradient(145deg,#111827,#475569)}
+  @media(max-width:639px){.gm .head{display:block}.gm .head .lead{margin-top:14px}.gm .tile__art{min-height:130px}}
   @media(min-width:640px){.gm .cols{column-count:2}}
   @media(min-width:1000px){.gm .cols{column-count:3}}</style>
 </head>
@@ -88,16 +98,25 @@
 
   <section class="gm" aria-labelledby="gm-title">
     <div class="container">
-      <div class="head"><span class="eyebrow">Gallery</span><h2 id="gm-title">A masonry of moments.</h2></div>
+      <div class="head"><div><span class="eyebrow">Gallery / Selected work</span><h2 id="gm-title">A masonry of moments.</h2></div><p class="lead">A flexible image wall for case studies, campaigns, and visual notes. Replace the art blocks with your own images without changing the layout.</p></div>
       <div class="cols">
-        <div class="tile t1" role="img" aria-label="Gallery image 1">01</div>
-        <div class="tile t2" role="img" aria-label="Gallery image 2">02</div>
-        <div class="tile t3" role="img" aria-label="Gallery image 3">03</div>
-        <div class="tile t4" role="img" aria-label="Gallery image 4">04</div>
-        <div class="tile t5" role="img" aria-label="Gallery image 5">05</div>
-        <div class="tile t6" role="img" aria-label="Gallery image 6">06</div>
+        <figure class="tile t1"><div class="tile__art" role="img" aria-label="Abstract product interface artwork"><span>01</span></div><figcaption class="tile__meta"><span>Product study</span><small>Interface</small></figcaption></figure>
+        <figure class="tile t2"><div class="tile__art" role="img" aria-label="Abstract orange and yellow campaign artwork"><span>02</span></div><figcaption class="tile__meta"><span>Afterlight</span><small>Campaign</small></figcaption></figure>
+        <figure class="tile t3"><div class="tile__art" role="img" aria-label="Abstract pink editorial artwork"><span>03</span></div><figcaption class="tile__meta"><span>Soft signal</span><small>Editorial</small></figcaption></figure>
+        <figure class="tile t4"><div class="tile__art" role="img" aria-label="Abstract green studio artwork"><span>04</span></div><figcaption class="tile__meta"><span>Field notes</span><small>Studio</small></figcaption></figure>
+        <figure class="tile t5"><div class="tile__art" role="img" aria-label="Abstract blue motion artwork"><span>05</span></div><figcaption class="tile__meta"><span>Blue hour</span><small>Motion</small></figcaption></figure>
+        <figure class="tile t6"><div class="tile__art" role="img" aria-label="Abstract slate archive artwork"><span>06</span></div><figcaption class="tile__meta"><span>Archive 24</span><small>Archive</small></figcaption></figure>
       </div>
     </div>
   </section>
+<script>
+  (() => {
+    const applyTheme = (theme) => { document.documentElement.dataset.theme = theme; };
+    applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    window.addEventListener('message', (event) => {
+      if (event.data?.type === 'devsnips:preview-theme') applyTheme(event.data.theme === 'dark' ? 'dark' : 'light');
+    });
+  })();
+</script>
 </body>
 </html>
