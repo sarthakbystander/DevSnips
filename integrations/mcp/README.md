@@ -78,12 +78,12 @@ Requires Python 3.10+.
 ### Option 1 — from PyPI (published releases)
 
 ```bash
-pip install devsnips-mcp
+python -m pip install --upgrade devsnips-mcp
 ```
 
 ### Option 2 — directly from the DevSnips repository
 
-Use this command for the 0.2.0 tools from `main` before a PyPI release.
+Use this command to try development changes. For the released 0.2.0 package, use [PyPI](https://pypi.org/project/devsnips-mcp/0.2.0/). See the [MCP guide](../../docs/mcp/overview.md) for client setup, offline configuration and troubleshooting.
 
 ```bash
 pip install --upgrade "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
@@ -114,7 +114,7 @@ command (and any `env` overrides) in the client's MCP configuration.
 }
 ```
 
-### Cursor / Windsurf / VS Code (`.mcp.json` or settings)
+### Cursor and Windsurf
 
 ```json
 {

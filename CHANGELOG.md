@@ -2,6 +2,9 @@
 
 ## 2026-12-21
 
+### Changed
+- Documented hosted and local MCP setup, tool usage, offline behavior and troubleshooting. The Python 0.2.0 release is available on PyPI.
+
 ### Added
 - Added `plan_page`, `extract_design_system`, `review_ui` and `get_skill` to the local Python MCP (0.2.0). The package includes the skill guides and a fallback planning index for offline use. CSS and HTML analysis runs on the user's machine.
 - Added three free tools to the remote MCP. `plan_page` selects components for one stack, `extract_design_system` finds reusable CSS tokens and `review_ui` checks markup, color contrast and measured overflow.

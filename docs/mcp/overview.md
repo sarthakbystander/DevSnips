@@ -1,6 +1,15 @@
 # DevSnips MCP
 
-Use the free, read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server to search UI resources, read source files and load skills in your coding agent.
+Connect your coding agent to DevSnips with the [Model Context Protocol (MCP)](https://modelcontextprotocol.io). Both servers are free and read-only. Use them to search the library, read source, load skill guides, plan pages and review UI.
+
+| | Cloud MCP | Local Python MCP |
+| --- | --- | --- |
+| Connection | Hosted Streamable HTTP endpoint | Client starts a local stdio process |
+| Setup | Add the URL in your client | Install `devsnips-mcp` 0.2.0 or later with Python 3.10+ |
+| Tools | Nine library, skill and design tools | The same nine plus two decision tools |
+| Registry | Published DevSnips snapshot | Checkout, GitHub or cache |
+| Data handling | Tool inputs go to the hosted service | CSS and HTML analysis runs on your machine. Your client and any configured decision model have their own data handling |
+| Offline | Requires a connection | Use a checkout for full source access, or bundled guides and planning metadata for a smaller offline workflow |
 
 ## Connect online
 
@@ -11,6 +20,34 @@ https://mcp.devsnips.site/mcp
 ```
 
 No DevSnips account, API key or local server is required. Try asking your agent to find a React pricing section, read the source and apply the `type-hierarchy` skill.
+
+### Cloud setup by client
+
+**Codex CLI**
+
+```bash
+codex mcp add devsnips-cloud --url https://mcp.devsnips.site/mcp
+codex mcp list
+```
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http devsnips-cloud https://mcp.devsnips.site/mcp
+claude mcp list
+```
+
+**VS Code** in `.vscode/mcp.json`
+
+```json
+{
+  "servers": {
+    "devsnips-cloud": { "type": "http", "url": "https://mcp.devsnips.site/mcp" }
+  }
+}
+```
+
+See [Codex MCP](https://developers.openai.com/codex/mcp), [Claude Code MCP](https://code.claude.com/docs/en/mcp) and [VS Code MCP](https://code.visualstudio.com/docs/agent-customization/mcp-servers) for client-specific settings. If you connect both servers, use distinct names such as `devsnips-cloud` and `devsnips-local`.
 
 | Remote tool | Use |
 | --- | --- |
@@ -54,12 +91,13 @@ Requires Python 3.10+.
 ### Option 1 — from PyPI (published releases)
 
 ```bash
-pip install devsnips-mcp
+python -m pip install --upgrade devsnips-mcp
+python -m pip show devsnips-mcp
 ```
 
 ### Option 2 — directly from the DevSnips repository
 
-Use this command to get the new tools from `main` before a PyPI release.
+Use this command to try development changes from `main`. Stable releases are available on [PyPI](https://pypi.org/project/devsnips-mcp/).
 
 ```bash
 pip install --upgrade "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
@@ -74,7 +112,26 @@ python -m devsnips_mcp
 
 ## Connect from a client
 
-Clients that support stdio MCP servers launch the server as a subprocess. All major clients use the same `command`/`args` shape; they differ only in the config file location and whether `env` is honored.
+Clients that support stdio start the process on demand. Install into the Python environment your client will use. If the client cannot find `devsnips-mcp`, set `command` to the absolute path of that environment’s Python executable and `args` to `["-m", "devsnips_mcp"]`.
+
+### Codex CLI and Claude Code
+
+```bash
+codex mcp add devsnips-local -- devsnips-mcp
+claude mcp add --transport stdio devsnips-local -- devsnips-mcp
+```
+
+Run the command for your client. Reopen the client or session after changing its config.
+
+### VS Code in `.vscode/mcp.json`
+
+```json
+{
+  "servers": {
+    "devsnips-local": { "type": "stdio", "command": "devsnips-mcp", "args": [] }
+  }
+}
+```
 
 ### Claude Desktop — `claude_desktop_config.json`
 
@@ -99,11 +156,34 @@ Clients that support stdio MCP servers launch the server as a subprocess. All ma
 ```json
 { "mcpServers": { "devsnips": {
     "command": "devsnips-mcp", "args": [],
-    "env": { "DEVSNIPS_MCP_SOURCE": "local", "DEVSNIPS_MCP_LOCAL_ROOT": "/path/to/DevSnips" }
+    "env": {
+      "DEVSNIPS_MCP_SOURCE": "local",
+      "DEVSNIPS_MCP_LOCAL_ROOT": "/path/to/DevSnips",
+      "DEVSNIPS_DECISION_BASE_URL": "off"
+    }
 } } }
 ```
 
-`local` mode is fully offline and can enumerate the complete file tree of a template. The default `auto` mode prefers a local checkout when one is detected, otherwise fetches from GitHub.
+Point `DEVSNIPS_MCP_LOCAL_ROOT` at the checkout containing `snippets-index.json` and `library/`. In Windows JSON, use forward slashes such as `C:/projects/DevSnips` or escape backslashes. This setup reads files locally and disables model requests for the decision tools. Your coding client may still require a network connection for its own model.
+
+The default `auto` mode prefers a local checkout when it can find one, then uses GitHub. A fresh installation includes the skill guides and an index for planning when the default registry is unreachable. For offline resource searches and source reads, use a checkout or populate the cache while online.
+
+## Try a complete workflow
+
+1. **Confirm the connection.** Ask your agent to call `list_facets` for available technologies and `get_skill` with `name: "match-reference"`.
+2. **Extract tokens.** Send a small stylesheet to `extract_design_system`. Use the returned `designTokens` names in your page plan.
+3. **Plan a page.** Call `plan_page` with `brief: "Minimal portfolio with a gallery"`, `technology: "React"`, and `exclude: ["navbar", "footer"]` if those already exist. Use `sections` when the order is known. Check the returned `missing` list, then pass each matched `source` object to `get_resource_file`.
+4. **Review the result.** Give `review_ui` a rendered HTML fragment, CSS, effective foreground/background pairs or browser widths. For overflow, pass `target`, `viewport`, `clientWidth` and `scrollWidth` for 320, 375 and 768 px. Verify themes and interactive states in the browser.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Cloud tools do not appear | Use the HTTPS URL ending in `/mcp`, select Streamable HTTP, and reload your client. Check [service health](https://mcp.devsnips.site/health). |
+| Local command is missing | Check `python -m pip show devsnips-mcp` in the intended environment. Configure the absolute Python path if your client uses a different PATH. |
+| Only seven local tools appear | Upgrade to 0.2.0 or later in the environment that launches the server and restart the client. |
+| Offline plan works but source fails | Check `registry.source`. A bundled snapshot supplies planning metadata. Configure a checkout for full source access. |
+| A decision uses heuristics | Check `list_decision_plugins` and the `engine` field. With the endpoint off or unavailable, the tool uses its offline fallback. |
 
 ## How it reads data (providers)
 
