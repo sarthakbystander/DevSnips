@@ -3,6 +3,7 @@
 ## 2026-12-21
 
 ### Added
+- Added `plan_page`, `extract_design_system`, `review_ui` and `get_skill` to the local Python MCP (0.2.0). The package includes the skill guides and a fallback planning index for offline use. CSS and HTML analysis runs on the user's machine.
 - Added three free tools to the remote MCP. `plan_page` selects components for one stack, `extract_design_system` finds reusable CSS tokens and `review_ui` checks markup, color contrast and measured overflow.
 - Added a free, read-only remote MCP at `https://mcp.devsnips.site/mcp`. Agents can search the library, browse families, read source files and load complete skill guides without installing DevSnips locally.
 - Added an upstream snapshot build and tests for the Cloudflare Worker. The local Python MCP remains available for offline use and decision plugins.

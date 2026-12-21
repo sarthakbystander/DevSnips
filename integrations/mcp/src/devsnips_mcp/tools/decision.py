@@ -10,7 +10,7 @@ from typing import Any
 
 from ..decision import QUESTION_TYPES, run_plugin
 from ..errors import INVALID_ARGUMENT, DevSnipsError
-from ..skills import SKILLS, SKILL_BY_NAME
+from ..skills import SKILL_BY_NAME, SKILLS
 from . import get_context, run_guarded
 
 MAX_STATE_CHARS = 8000

@@ -80,7 +80,25 @@ class StdioSmokeTests(unittest.TestCase):
         names = {tool["name"] for tool in listing["result"]["tools"]}
         self.assertEqual(names, {"search_resources", "get_resource",
                                  "get_resource_file", "list_facets",
-                                 "list_decision_plugins", "decide", "list_skills"})
+                                 "list_decision_plugins", "decide", "list_skills",
+                                 "get_skill", "plan_page", "extract_design_system", "review_ui"})
+
+        def invoke(number, tool_name, **arguments):
+            self._send({"jsonrpc": "2.0", "id": number, "method": "tools/call",
+                        "params": {"name": tool_name, "arguments": arguments}})
+            reply = self._recv()
+            self.assertEqual(reply["id"], number)
+            return json.loads(reply["result"]["content"][0]["text"])
+
+        guide = invoke(10, "get_skill", name="match-reference")
+        self.assertIn("Compare at the same scale", guide["content"])
+        theme = invoke(11, "extract_design_system", css=":root{--paper:#fff}")
+        page = invoke(12, "plan_page", brief="Minimal hero", technology="vanilla",
+                      designTokens=theme["designTokens"])
+        self.assertEqual(page["reuse"], ["var(--paper)"])
+        self.assertEqual(page["sections"][0]["source"]["file"], "code.html")
+        audit = invoke(13, "review_ui", html="<button></button>")
+        self.assertEqual(audit["findings"][0]["code"], "action-name")
 
         self._send({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                     "params": {"name": "search_resources",

@@ -30,7 +30,7 @@ The remote service uses a snapshot of the public repository. Check the [deployed
 
 ## Local server
 
-Choose the Python server for offline use, local checkouts, decision models and custom plugins. The rest of this page covers that server, which connects over stdio.
+Python 0.2.0 provides all nine tools above over stdio, plus `list_decision_plugins` and `decide`. The local server analyzes your CSS, HTML, color pairs and viewport measurements on your machine. It also includes complete skill guides.
 
 ```
 AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<file>
@@ -42,10 +42,10 @@ The MCP is a **consumer** of DevSnips, not a second database. It reads the same 
 
 - Let an AI coding agent find the right component or section inside your editor.
 - Fetch full template source, page by page, into context.
-- Always current inventory — read from the live registry, never hardcoded.
+- Plan a page against your checkout or the configured registry. If the default GitHub source and cache are unavailable in `auto` mode, `plan_page` can use bundled metadata and reports `registry.source` as `snapshot` with `stale` set to true. Offline source reads still require a checkout or cached files.
 - Run structured decisions with named plugins through a free local Ollama model (`nimble`), any System One compatible cloud endpoint, or deterministic offline heuristics.
 - Discover the available agent skills with `list_skills` and use `skill-router` to select one for a task.
-- One optional runtime dependency (the MCP SDK), no database, no embeddings, no web server. The decision layer uses only the Python standard library.
+- Run locally with the MCP SDK, tinycss2 and ColorAide. Set `DEVSNIPS_DECISION_BASE_URL=off` to use the decision plugins without a model endpoint.
 
 ## Install
 
@@ -59,10 +59,10 @@ pip install devsnips-mcp
 
 ### Option 2 — directly from the DevSnips repository
 
-Installs the latest `main` without waiting for a PyPI release:
+Use this command to get the new tools from `main` before a PyPI release.
 
 ```bash
-pip install "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
+pip install --upgrade "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
 ```
 
 Run directly to confirm it starts:
@@ -121,7 +121,7 @@ One directory of small files with JSON sidecar metadata: atomic writes, LRU evic
 
 ## Tools and contracts
 
-Every tool returns a JSON string and carries a `registry` provenance block (source, ref, origin, schema_version, last_updated, fetched_at, stale, variant_count, warnings). A failure is always a structured `{ error: { code, message, details } }` payload — never an exception across the transport.
+Every tool returns a JSON string. Registry-backed results include a `registry` provenance block. Tool failures use a structured `{ error: { code, message, details } }` payload.
 
 | Tool | What it does |
 |---|---|
@@ -132,6 +132,10 @@ Every tool returns a JSON string and carries a `registry` provenance block (sour
 | `list_decision_plugins` | List decision plugins (built-in and custom) and the active model engine |
 | `decide` | Run one decision plugin: typed questions to a local/cloud model, or deterministic offline heuristic |
 | `list_skills` | List agent skills with install commands, triggers and categories |
+| `get_skill` | Read a bundled guide by name, such as `match-reference` |
+| `extract_design_system` | Parse CSS variables, theme overrides and repeated values. Pass `designTokens` to the planner |
+| `plan_page` | Select a stack, infer or specify section order, exclude existing sections and get source requests |
+| `review_ui` | Check rendered HTML, CSS, color pairs and supplied browser widths. The tool does not launch a browser |
 
 ### search_resources
 

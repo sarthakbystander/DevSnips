@@ -17,9 +17,9 @@ snapshot. Use the local server below for decision plugins and offline workflows.
 
 ## Local Python server
 
-It is a **consumer of the existing DevSnips registry** (`snippets-index.json`), never a
-second source of truth. It adds no database, no web server, no embeddings, and only one
-runtime dependency (the MCP SDK).
+Python 0.2.0 includes all nine remote tools plus two decision tools. It reads
+`snippets-index.json` and runs over stdio with the MCP SDK. CSS parsing and color
+analysis run locally using tinycss2 and ColorAide.
 
 ```
 AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<file>
@@ -29,6 +29,10 @@ AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<fil
 
 | Tool | Purpose |
 | --- | --- |
+| `plan_page` | Choose ordered sections, source files and install commands for a single stack |
+| `extract_design_system` | Find CSS variables, theme overrides, repeated values and reuse suggestions |
+| `review_ui` | Check supplied HTML, CSS, color pairs and measured overflow |
+| `get_skill` | Read the full guide for a name from `list_skills` offline |
 | `search_resources` | Deterministic keyword/filter search over the whole library |
 | `get_resource` | Metadata, README, template AGENTS.md and file manifest for one resource |
 | `get_resource_file` | One allowlisted source/doc file from a resource |
@@ -79,10 +83,10 @@ pip install devsnips-mcp
 
 ### Option 2 — directly from the DevSnips repository
 
-Installs the latest `main` without waiting for a PyPI release:
+Use this command for the 0.2.0 tools from `main` before a PyPI release.
 
 ```bash
-pip install "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
+pip install --upgrade "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
 ```
 
 Run the server directly:
@@ -170,8 +174,26 @@ is reserved for a future DevSnips registry API.
 
 ## Tool usage
 
-Search first, then fetch — every response carries a `registry` provenance block
-(source, ref, last-updated, stale flag, variant count).
+### Plan and review a page
+
+1. Call `extract_design_system(css=":root { --surface: white } .dark { --surface: #111 }")`.
+   Pass the returned `designTokens` names into the planner.
+2. Call `plan_page(brief="Portfolio with a gallery", technology="React", exclude=["navbar"], designTokens=["--surface"])`.
+   Set `sections` to request a specific order. Check for missing roles and pass each
+   matched `source` to `get_resource_file`.
+3. Read `get_skill(name="match-reference")` for a guide to comparing the implementation.
+4. Call `review_ui` with rendered HTML, CSS, `contrastPairs` or browser `measurements`.
+   For example, pass `[{"target":"main","viewport":320,"clientWidth":320,"scrollWidth":405}]`
+   as `measurements`. Repeat at 375 and 768 px. The tool checks the evidence you
+   supply without running scripts or opening a browser.
+
+The local server keeps CSS and HTML analysis on your machine. Registry tools
+report the data source in `registry`. If the default GitHub registry and its cache
+are unavailable in `auto` mode, `plan_page` can use the index bundled with the
+package. It flags that data as `source: snapshot` and `stale: true`. The package
+includes skill guides and metadata. To read source code offline, use a local
+checkout or a populated file cache. Set `DEVSNIPS_DECISION_BASE_URL=off` to
+disable model requests from the separate decision tools.
 
 ### search_resources
 

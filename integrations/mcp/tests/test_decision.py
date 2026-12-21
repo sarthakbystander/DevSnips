@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import support  # noqa: F401  (bootstrap: puts src/ on sys.path)
+import support
 
 from devsnips_mcp.config import Settings
 from devsnips_mcp.decision import (

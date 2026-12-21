@@ -80,17 +80,16 @@ class SystemOneClient:
             with urllib.request.urlopen(request, timeout=self.settings.decision_timeout_s) as response:
                 body = response.read()
         except urllib.error.HTTPError as exc:
-            detail = ""
             try:
                 detail = exc.read(400).decode("utf-8", errors="replace")
-            except Exception:  # noqa: BLE001 - best effort error detail
-                pass
+            except Exception:  # noqa: BLE001 - best effort when an HTTP error body is unreadable
+                detail = ""
             raise DevSnipsError(
                 DECISION_FAILED,
                 f"Decision model endpoint returned HTTP {exc.code}",
                 {"url": url, "detail": detail, "hint": local_hint()},
             ) from exc
-        except Exception as exc:  # noqa: BLE001 - network errors share one code
+        except Exception as exc:  # network errors share one code
             raise DevSnipsError(
                 DECISION_UNAVAILABLE,
                 f"Could not reach decision model endpoint at {url}",

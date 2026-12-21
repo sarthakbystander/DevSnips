@@ -21,11 +21,11 @@ from .types import QUESTION_TYPES, DecisionQuestion
 
 __all__ = [
     "BUILTIN_PLUGINS",
+    "ENTRY_POINT_GROUP",
+    "QUESTION_TYPES",
     "ComponentChoicePlugin",
     "DecisionQuestion",
-    "ENTRY_POINT_GROUP",
     "PluginRegistry",
-    "QUESTION_TYPES",
     "ShipGatePlugin",
     "SkillRouterPlugin",
     "SystemOneClient",

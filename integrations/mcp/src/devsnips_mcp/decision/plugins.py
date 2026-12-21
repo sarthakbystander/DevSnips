@@ -21,7 +21,7 @@ from __future__ import annotations
 import importlib.util
 import logging
 import re
-from typing import Any, Protocol
+from typing import Any, ClassVar, Protocol
 
 from ..config import Settings
 from ..errors import (
@@ -43,8 +43,11 @@ class DecisionPlugin(Protocol):
     name: str
     title: str
     description: str
-    use_cases: tuple[str, ...]
-    skills: tuple[str, ...]
+    @property
+    def use_cases(self) -> tuple[str, ...]: ...
+
+    @property
+    def skills(self) -> tuple[str, ...]: ...
 
     def build_questions(self, state: str, context: dict[str, Any]) -> list[DecisionQuestion]: ...
 
@@ -129,7 +132,7 @@ class UiDirectionPlugin:
     DIRECTIONS = ("minimal", "editorial", "bold", "playful", "technical", "luxury")
     DENSITIES = ("airy", "balanced", "compact")
 
-    DIRECTION_WORDS: dict[str, tuple[str, ...]] = {
+    DIRECTION_WORDS: ClassVar[dict[str, tuple[str, ...]]] = {
         "minimal": ("minimal", "clean", "simple", "quiet", "calm", "whitespace", "restrained", "swiss"),
         "editorial": ("editorial", "magazine", "typography", "serif", "article", "blog", "journal", "portfolio"),
         "bold": ("bold", "loud", "brutalist", "vibrant", "punchy", "dramatic", "statement", "high contrast"),

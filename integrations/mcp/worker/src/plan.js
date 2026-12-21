@@ -1,5 +1,6 @@
 import { z } from "zod";
 import data from "../build/catalog.json" with { type: "json" };
+import pagePatterns from "../../src/devsnips_mcp/page_patterns.json" with { type: "json" };
 import { technology, tokens } from "./catalog.js";
 
 const slots = z.array(z.string().trim().min(1).max(60)).max(12);
@@ -15,43 +16,10 @@ export const planSchema = z.strictObject({
 
 // Separate the vocabulary of briefs from evidence that a resource actually serves a role.
 // Family-level tags can describe sibling resources, so only canonical paths qualify a match.
-const roles = {
-  navbar: [/\b(navbar|nav|navigation|header|menu)\b/, /^(navbar\/|navigation\/.*navbar)/, "Keep the current routes and keyboard-accessible mobile menu."],
-  sidebar: [/\bsidebar\b/, /^(sidebar\/|navigation\/.*sidebar)/, "Keep selected routes visible and provide a narrow-screen drawer."],
-  hero: [/\b(hero|masthead)\b/, /(^hero\/|[-/]hero[-/])/, "Use one H1, a concrete benefit and one primary action."],
-  logos: [/\b(logos?|logo cloud|trusted by)\b/, /^(logos\/|logo-cloud\/|saas\/logo-cloud\/)/, "Use only approved customer marks."],
-  gallery: [/\b(gallery|projects|work samples)\b/, /^gallery\//, "Pair each project with a caption and destination."],
-  features: [/\b(features?|benefits|capabilities)\b/, /^(features\/(?!feature-comparison)|[^/]+\/feature-grid\/)/, "Tie each feature to a user outcome."],
-  workflow: [/\b(how it works|workflow|process|steps)\b/, /^(process\/|saas\/product-workflow\/|ai-product\/agent-workflow\/)/, "Show the shortest path to the first useful result."],
-  integrations: [/\bintegrations?\b/, /^(integrations\/|products\/product-integrations)/, "List integrations that are currently supported."],
-  comparison: [/\bcomparison\b/, /^(comparison\/|features\/feature-comparison)/, "Compare the same attributes in a consistent order."],
-  stats: [/\b(stats|metrics|kpis?|statistics)\b/, /^(stats\/|statistics\/|saas\/metrics\/|cards\/dashboard-stat-card)/, "Show a time window and units for each metric."],
-  dashboard: [/\b(dashboard|overview)\b/, /^app-ui\/dashboard-overview\//, "Connect metrics to real data and include empty and error states."],
-  table: [/\b(table|orders|transactions|invoices)\b/, /^tables\/(?!pricing)/, "Preserve headers, sort controls and access to the final column."],
-  kanban: [/\b(kanban|task board)\b/, /^app-ui\/kanban-board\//, "Support moving a card without dragging."],
-  chat: [/\b(chat|chatbot)\b/, /^ai-product\/ai-chat-interface\//, "Include pending, cancelled and failed message states."],
-  blog: [/\b(blog|articles|posts)\b/, /^(blog\/|content\/content-(blog-grid|featured-articles))/, "Link each title to the article and include a publish date."],
-  team: [/\b(team|founders)\b/, /^team\//, "Show names and roles with portrait alternatives."],
-  testimonials: [/\b(testimonials?|reviews?|social proof|quotes?)\b/, /^(testimonials\/|saas\/testimonials\/)/, "Use verified quotes and attribution."],
-  pricing: [/\b(pricing|plans|prices)\b/, /^(pricing\/|saas\/(usage-)?pricing-)/, "Make billing periods explicit and connect plan actions."],
-  faq: [/\b(faqs?|frequently asked questions)\b/, /^faq\//, "Keep answers keyboard accessible and expose disclosure state."],
-  newsletter: [/\b(newsletter|subscribe)\b/, /^(newsletter\/|cta\/cta-newsletter)/, "Give the email field a label and show submission feedback."],
-  contact: [/\b(contact|get in touch)\b/, /^contact\//, "Connect real contact channels and handle validation errors."],
-  cta: [/\b(cta|call to action|trial)\b/, /^(cta\/(?!cta-newsletter)|saas\/trial-cta\/)/, "Repeat the primary action with the same destination."],
-  footer: [/\bfooter\b/, /^(footer\/|saas\/enterprise-footer\/)/, "Keep secondary links grouped and avoid duplicating the app footer."],
-};
+const roles = Object.fromEntries(Object.entries(pagePatterns.roles).map(([role, [brief, path, action]]) =>
+  [role, [new RegExp(brief), new RegExp(path), action]]));
 const roleNames = Object.keys(roles);
-const patterns = [
-  [/\b(kanban|task board)\b/, ["sidebar", "kanban"]],
-  [/\b(chat|chatbot)\b/, ["sidebar", "chat"]],
-  [/\b(dashboard|admin|analytics console)\b/, ["sidebar", "dashboard", "table"]],
-  [/\b(portfolio|gallery)\b/, ["navbar", "hero", "gallery", "contact", "footer"]],
-  [/\b(blog|publication|magazine)\b/, ["navbar", "blog", "newsletter", "footer"]],
-  [/\bpricing page\b/, ["navbar", "pricing", "faq", "footer"]],
-  [/\bcontact page\b/, ["navbar", "contact", "footer"]],
-  [/\b(landing|saas|homepage|home page|marketing|product page|website)\b/,
-    ["navbar", "hero", "features", "testimonials", "pricing", "faq", "footer"]],
-];
+const patterns = pagePatterns.patterns.map(([pattern, slots]) => [new RegExp(pattern), slots]);
 const lower = value => value.toLowerCase().replace(/[-_]/g, " ");
 const identify = value => roleNames.find(role => roles[role][0].test(lower(value))) ?? lower(value);
 const rows = data.items.flatMap(item => {

@@ -31,10 +31,11 @@ def run_guarded(tool_name: str, fn: Callable[[], dict[str, Any]]) -> str:
 
 def register_all(mcp: Any) -> None:
     """Register every v1 tool on the server object."""
-    from . import decide, get_resource, get_resource_file, list_facets, search_resources
+    from . import decide, get_resource, get_resource_file, list_facets, search_resources, workflow
 
     search_resources.register(mcp)
     get_resource.register(mcp)
     get_resource_file.register(mcp)
     list_facets.register(mcp)
     decide.register(mcp)
+    workflow.register(mcp)
