@@ -170,7 +170,9 @@ def resolves(token: str) -> bool:
 
 
 def main():
-    files = sorted({p for glob in DOC_GLOBS for p in ROOT.glob(glob)})
+    # Installed dependencies contain third-party documentation about other repositories.
+    files = sorted({p for glob in DOC_GLOBS for p in ROOT.glob(glob)
+                    if not {".venv", "node_modules"}.intersection(p.relative_to(ROOT).parts)})
     if not files:
         print(f"No files matched {DOC_GLOBS}", file=sys.stderr)
         return 1

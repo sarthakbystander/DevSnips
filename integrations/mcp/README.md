@@ -10,7 +10,8 @@ Add **DevSnips** as a Streamable HTTP server at `https://mcp.devsnips.site/mcp`.
 No Python installation, DevSnips account or API key is needed.
 Try asking your agent to find a Tailwind pricing section and read its `code.html`.
 
-The [remote Worker](worker/README.md) provides `search_resources`, `get_resource`,
+The [remote Worker](worker/README.md) provides `plan_page`, `extract_design_system`,
+`review_ui`, `search_resources`, `get_resource`,
 `get_resource_file`, `list_facets`, `list_skills` and `get_skill` from a deployed
 snapshot. Use the local server below for decision plugins and offline workflows.
 

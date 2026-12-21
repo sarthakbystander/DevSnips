@@ -7,7 +7,8 @@ the DevSnips UI library to AI coding agents over stdio or Streamable HTTP.
 
 Use `https://mcp.devsnips.site/mcp` with a Streamable HTTP client. The Cloudflare
 Worker in `integrations/mcp/worker/` serves a build-time snapshot of the public
-library and skills. Its six tools are `search_resources`, `get_resource`,
+library and skills. Its nine tools are `plan_page`, `extract_design_system`,
+`review_ui`, `search_resources`, `get_resource`,
 `get_resource_file`, `list_facets`, `list_skills` and `get_skill`. Test it with
 `npm test` and `npm run check` in that directory. See
 [Worker setup](../../integrations/mcp/worker/README.md) for deployment details.

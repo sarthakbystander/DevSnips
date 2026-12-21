@@ -1,6 +1,12 @@
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { facets, listSkills, resource, search, skill, status } from "./catalog.js";
+import { planPage, planSchema } from "./plan.js";
+import { extractDesignSystem, designSchema } from "./design.js";
+import { reviewUI, reviewSchema } from "./review.js";
+import pkg from "../package.json" with { type: "json" };
+
+const { version } = pkg;
 
 const term = z.string().trim().min(1).max(100);
 const id = z.string().trim().min(1).max(200);
@@ -8,6 +14,12 @@ const technology = term.optional().describe("React, Tailwind CSS or Vanilla HTML
 const maxBytes = z.number().int().min(1).max(524288).optional();
 const terms = z.array(term).max(12).optional();
 const tools = [
+  ["plan_page", "Compose a page brief into ordered, stack-specific sections, real source requests, install commands and explicit gaps. Pass only a public or sanitized brief.",
+    planSchema, planPage],
+  ["extract_design_system", "Find scoped theme variables, repeated values and reuse suggestions in sanitized CSS. Pass the returned designTokens to plan_page. Never send private code or secrets.",
+    designSchema, extractDesignSystem],
+  ["review_ui", "Review sanitized rendered HTML, CSS, measured color pairs and viewport widths. Returns prioritized fixes and verification gaps. Never send private markup, user data or secrets.",
+    reviewSchema, reviewUI],
   ["search_resources", "Find UI components, sections and templates. Returns canonical IDs, source manifests and CLI commands.",
     z.strictObject({
       query: z.string().max(240).optional(), technology,
@@ -34,7 +46,7 @@ const tools = [
 ];
 
 function makeServer(assets) {
-  const server = new McpServer({ name: status.name, version: "0.1.0" });
+  const server = new McpServer({ name: status.name, version });
   for (const [name, description, inputSchema, run] of tools) {
     server.registerTool(name, {
       description, inputSchema,
@@ -44,7 +56,7 @@ function makeServer(assets) {
       try {
         result = await run(args, assets);
       } catch {
-        result = { error: { code: "registry_unavailable", message: "Unable to read this snapshot. Try again later." } };
+        result = { error: { code: "tool_failed", message: "Unable to complete this tool call. Check the input or retry with a smaller example." } };
       }
       return { isError: Boolean(result.error), content: [{ type: "text", text: JSON.stringify(result) }] };
     });
@@ -59,7 +71,9 @@ export default {
     if (origin !== null && origin !== "https://mcp.devsnips.site" && origin !== "https://devsnips.site") {
       return new Response("Forbidden", { status: 403 });
     }
-    if (url.pathname === "/health" && request.method === "GET") return Response.json(status);
+    if (url.pathname === "/health" && request.method === "GET") {
+      return Response.json({ ...status, version, tools: tools.map(([name]) => name) });
+    }
     if (url.pathname !== "/mcp") return new Response("Not found", { status: 404 });
     const handler = createMcpHandler(() => makeServer(env.ASSETS), {
       legacy: "stateless", maxRequestBodySize: 32768, maxSubscriptions: 0,

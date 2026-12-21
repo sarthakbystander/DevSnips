@@ -31,8 +31,8 @@ test("stateless HTTP lists read-only tools and can call one", async () => {
   }));
   assert.equal(init.serverInfo.name, "devsnips");
   const { tools } = await result(await rpc("tools/list"));
-  assert.deepEqual(tools.map(t => t.name).sort(), ["get_resource", "get_resource_file", "get_skill",
-    "list_facets", "list_skills", "search_resources"]);
+  assert.deepEqual(tools.map(t => t.name).sort(), ["extract_design_system", "get_resource", "get_resource_file",
+    "get_skill", "list_facets", "list_skills", "plan_page", "review_ui", "search_resources"]);
   assert.ok(tools.every(t => t.annotations.readOnlyHint));
   const call = await result(await rpc("tools/call", {
     name: "search_resources", arguments: { query: "accordion", limit: 1 },

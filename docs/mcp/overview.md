@@ -14,12 +14,17 @@ No DevSnips account, API key or local server is required. Try asking your agent 
 
 | Remote tool | Use |
 | --- | --- |
+| `extract_design_system` | Inspect sanitized CSS for scoped variables, repeated values and reuse suggestions |
+| `plan_page` | Turn a brief into ordered sections, real file requests and install commands for one stack |
+| `review_ui` | Find issues in rendered HTML, CSS and supplied browser measurements, with specific fixes |
 | `list_facets` | Browse technologies, resource types and families |
 | `search_resources` | Search the deployed library by keyword and filters |
 | `get_resource` | Inspect a resource's metadata, documentation and file manifest |
 | `get_resource_file` | Read a listed text file such as `code.html` or `code.tsx` |
 | `list_skills` | Find skill guides by name, task or category |
 | `get_skill` | Read a complete guide by name without installing it |
+
+For example, ask your agent to plan a minimal React pricing page, keep the existing header and footer, and reuse the project's theme variables. Have it fetch each matched source and flag missing sections. After implementation, ask it to measure overflow at 320, 375 and 768 px and check text in both themes. The review tool evaluates supplied evidence. Your agent still needs to render the interface and test keyboard behavior.
 
 The remote service uses a snapshot of the public repository. Check the [deployed inventory](https://mcp.devsnips.site/health) for its registry date. Tool inputs travel to Cloudflare. Keep secrets and private code out of requests.
 

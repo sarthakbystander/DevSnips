@@ -4,7 +4,7 @@ const { aliases, families, items, postings, registry, skills, stats } = data;
 const stop = new Set(data.stopwords);
 const ids = new Map(items.map((item, index) => [item.id.toLowerCase(), index]));
 const normalize = (value) => value.normalize("NFKC").toLowerCase().trim();
-const technology = (value = "") => {
+export const technology = (value = "") => {
   const key = normalize(value).replace(/[\s/-]/g, "");
   return Object.hasOwn(aliases, key) ? aliases[key][0] : value.trim();
 };
@@ -12,7 +12,7 @@ const error = (code, message) => ({ error: { code, message } });
 const metadata = ({ familyIndex, ...item }) => item;
 const includes = (fields, term) => fields.some(field => normalize(field).includes(term));
 
-function tokens(query) {
+export function tokens(query) {
   const words = normalize(query).split(/[^a-z0-9]+/).filter(word => word.length >= 2 && !stop.has(word));
   return [...new Set(words.map(word => word.length >= 5 ? word.replace(/s$/, "") : word))];
 }
