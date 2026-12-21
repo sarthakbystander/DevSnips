@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21
+
+### Added
+- Added a free, read-only remote MCP at `https://mcp.devsnips.site/mcp`. Agents can search the library, browse families, read source files and load complete skill guides without installing DevSnips locally.
+- Added an upstream snapshot build and tests for the Cloudflare Worker. The local Python MCP remains available for offline use and decision plugins.
+
 ## 2026-12-20
 
 ### Added

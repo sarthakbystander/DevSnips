@@ -1,6 +1,31 @@
 # DevSnips MCP
 
-`devsnips-mcp` is the AI MCP: a read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for the DevSnips UI library, plus a free decision-model layer and the DevSnips skill catalog. It runs over stdio, needs no account or key, and keeps working when no model is available. This page covers what it does, how to connect, the tool contracts, decision models, plugins, and the security model.
+Use the free, read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server to search UI resources, read source files and load skills in your coding agent.
+
+## Connect online
+
+In your client's MCP settings, add a server named `devsnips`, select **Streamable HTTP** and paste this URL.
+
+```text
+https://mcp.devsnips.site/mcp
+```
+
+No DevSnips account, API key or local server is required. Try asking your agent to find a React pricing section, read the source and apply the `type-hierarchy` skill.
+
+| Remote tool | Use |
+| --- | --- |
+| `list_facets` | Browse technologies, resource types and families |
+| `search_resources` | Search the deployed library by keyword and filters |
+| `get_resource` | Inspect a resource's metadata, documentation and file manifest |
+| `get_resource_file` | Read a listed text file such as `code.html` or `code.tsx` |
+| `list_skills` | Find skill guides by name, task or category |
+| `get_skill` | Read a complete guide by name without installing it |
+
+The remote service uses a snapshot of the public repository. Check the [deployed inventory](https://mcp.devsnips.site/health) for its registry date. Tool inputs travel to Cloudflare. Keep secrets and private code out of requests.
+
+## Local server
+
+Choose the Python server for offline use, local checkouts, decision models and custom plugins. The rest of this page covers that server, which connects over stdio.
 
 ```
 AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<file>

@@ -2,7 +2,19 @@
 
 A lightweight, read-only [MCP](https://modelcontextprotocol.io) server that exposes the
 [DevSnips](https://github.com/sarthakbystander/DevSnips) UI library — components, sections
-and templates — to AI coding agents over stdio.
+and templates — to AI coding agents.
+
+## Connect online
+
+Add **DevSnips** as a Streamable HTTP server at `https://mcp.devsnips.site/mcp`.
+No Python installation, DevSnips account or API key is needed.
+Try asking your agent to find a Tailwind pricing section and read its `code.html`.
+
+The [remote Worker](worker/README.md) provides `search_resources`, `get_resource`,
+`get_resource_file`, `list_facets`, `list_skills` and `get_skill` from a deployed
+snapshot. Use the local server below for decision plugins and offline workflows.
+
+## Local Python server
 
 It is a **consumer of the existing DevSnips registry** (`snippets-index.json`), never a
 second source of truth. It adds no database, no web server, no embeddings, and only one
@@ -12,7 +24,7 @@ runtime dependency (the MCP SDK).
 AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<file>
 ```
 
-## What it does
+### Local tools
 
 | Tool | Purpose |
 | --- | --- |

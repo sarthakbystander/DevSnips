@@ -1,7 +1,18 @@
 # DevSnips — MCP integration
 
 Everything an agent needs to know about `devsnips-mcp`, the read-only MCP server that exposes
-the DevSnips UI library to AI coding agents over stdio.
+the DevSnips UI library to AI coding agents over stdio or Streamable HTTP.
+
+## Remote access
+
+Use `https://mcp.devsnips.site/mcp` with a Streamable HTTP client. The Cloudflare
+Worker in `integrations/mcp/worker/` serves a build-time snapshot of the public
+library and skills. Its six tools are `search_resources`, `get_resource`,
+`get_resource_file`, `list_facets`, `list_skills` and `get_skill`. Test it with
+`npm test` and `npm run check` in that directory. See
+[Worker setup](../../integrations/mcp/worker/README.md) for deployment details.
+
+## Local Python integration
 
 Implementation: `integrations/mcp/`. Package: `devsnips-mcp` (PyPI). Console script
 `devsnips-mcp`; module form `python -m devsnips_mcp`.
@@ -214,10 +225,8 @@ mypy src/devsnips_mcp
   real stdio subprocess smoke test when the SDK is installed.
 - Live network: opt-in via `DEVSNIPS_MCP_NETWORK_TESTS=1`.
 
-Current expected result: 101 tests pass, 3 skipped (live-network opt-in).
+## Boundaries
 
-## Not in the MCP (v1)
-
-Verified absent; do not document these as features: any write/install tool, HTTP/SSE
-transport, hosted server, embeddings/vector search, a second registry, PyPI publishing
-tooling, or a Registry API. `http` source is reserved but has no provider implementation yet.
+Neither transport has a write or install tool. The hosted service uses the same
+registry as the Python server. The Python `http` registry source setting is separate
+from the remote MCP transport.
