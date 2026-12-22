@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+### Changed
+- Redesigned the DevSnips MCP page with client-specific cloud setup, a copyable endpoint, local Python configuration, and examples for page planning, CSS token extraction, and UI review.
+
 ## 2026-12-21
 
 ### Changed
