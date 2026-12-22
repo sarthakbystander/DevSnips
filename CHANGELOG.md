@@ -3,6 +3,7 @@
 ## 2026-12-22
 
 ### Changed
+- Added client logos to MCP setup and grouped the tool reference by task, with color cues and explicit Cloud and Local availability.
 - Redesigned the DevSnips MCP page with client-specific cloud setup, a copyable endpoint, local Python configuration, and examples for page planning, CSS token extraction, and UI review.
 
 ## 2026-12-21
