@@ -10,177 +10,716 @@
 <div data-selection-toolbar="selection-toolbar" class="w-full max-w-md text-neutral-950 dark:text-neutral-50">
   <article class="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-5">
     <h2 class="text-base font-semibold tracking-tight">A quieter workspace</h2>
-    <p data-passage class="mt-2 text-sm leading-7 selection:bg-indigo-200 text-neutral-600 dark:text-neutral-400 dark:selection:bg-indigo-800">Reserve time for <em>focused work</em>. Clear the queue, close the tabs you no longer need, and leave a short note about where to pick up next.</p>
-    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-      <button type="button" data-select-all class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 text-sm font-semibold text-neutral-950 shadow-sm hover:bg-neutral-100 motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800">Select passage</button>
-      <span data-highlight-count class="text-xs tabular-nums text-neutral-600 dark:text-neutral-400" hidden></span>
+    <p data-passage class="mt-2 text-sm leading-7 text-neutral-600 selection:bg-indigo-200 dark:text-neutral-400 dark:selection:bg-indigo-800">Reserve time for <em>focused work</em>. Clear the queue, close the tabs you no longer need, and leave a short note about where to pick up next.</p>
+    <div class="mt-3 flex items-center justify-between gap-2">
+      <button type="button" data-select-all class="ds-st-button shrink-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 shadow-sm hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:bg-neutral-800">Select passage</button>
+      <div class="flex min-w-0 items-center gap-1 font-medium tabular-nums text-neutral-600 dark:text-neutral-400">
+        <span data-highlight-count class="text-xs leading-tight" hidden></span>
+        <button type="button" data-st-undo class="ds-st-button rounded-xl px-2 text-xs hover:bg-neutral-100 dark:hover:bg-neutral-800" aria-label="Undo last highlight" hidden>Undo</button>
+      </div>
     </div>
-    <label data-copy-fallback class="mt-3 text-xs font-medium text-neutral-600 dark:text-neutral-400" hidden>
-      Copy this text manually
-      <textarea data-copy-text rows="2" readonly class="mt-1 w-full rounded-lg border border-neutral-300 bg-neutral-50 p-2 text-sm dark:border-neutral-700 dark:bg-neutral-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400"></textarea>
-    </label>
+    <p data-st-status role="status" class="sr-only"></p>
   </article>
 
-  <div data-st-toolbar role="group" aria-label="Selection actions" class="fixed z-40 max-w-[calc(100vw_-_1rem)] rounded-xl p-1 border border-neutral-200 bg-white text-neutral-950 shadow-[0_12px_30px_-10px_rgba(0,0,0,.25),0_2px_6px_-3px_rgba(0,0,0,.16)] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:shadow-black/60" hidden>
-    <div class="flex flex-wrap gap-0.5">
-      <button type="button" data-st-highlight class="inline-flex items-center justify-center gap-2 rounded-xl border text-sm font-semibold motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 min-h-10 border-transparent bg-amber-50 px-2.5 text-amber-900 shadow-none hover:bg-amber-100 dark:border-transparent dark:bg-amber-950 dark:text-amber-200 dark:hover:bg-amber-900">Highlight</button>
-      <button type="button" data-st-copy class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 text-sm font-semibold text-neutral-950 shadow-sm hover:bg-neutral-100 motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800 min-h-10 border-transparent bg-transparent px-2.5 shadow-none dark:border-transparent dark:bg-transparent">Copy</button>
-      <button type="button" data-st-share class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 text-sm font-semibold text-neutral-950 shadow-sm hover:bg-neutral-100 motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-400 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800 min-h-10 border-transparent bg-transparent px-2.5 shadow-none dark:border-transparent dark:bg-transparent">Share quote</button>
+  <svg data-st-ink class="fixed left-0 top-0" aria-hidden="true" focusable="false" hidden>
+    <path data-ink-contour></path>
+    <path data-ink-bridge pathLength="1"></path>
+    <path data-ink-lead pathLength="1"></path>
+    <circle data-ink-point r="2"></circle>
+  </svg>
+
+  <div data-st-layer class="fixed left-0 top-0 z-40" hidden inert>
+    <div data-st-surface class="relative rounded-xl border border-neutral-200 bg-white text-neutral-950 shadow-[0_12px_30px_-10px_rgba(0,0,0,.27),0_2px_6px_-3px_rgba(0,0,0,.16)] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:shadow-black/60">
+      <div data-st-toolbar role="toolbar" aria-label="Selection actions" aria-keyshortcuts="Alt+F10" class="relative flex flex-wrap gap-0.5 p-1">
+        <button type="button" data-st-highlight class="ds-st-button gap-1.5 rounded-lg bg-amber-50 px-2.5 text-amber-900 hover:bg-amber-100 dark:bg-amber-950 dark:text-amber-200 dark:hover:bg-amber-900">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 6.5-6.5 3 3L7 16H4zm6.5-6.5 2.3-2.3a1.2 1.2 0 0 1 1.7 0l1.3 1.3a1.2 1.2 0 0 1 0 1.7l-2.3 2.3M3 16h5"/></svg>
+          Highlight
+        </button>
+        <button type="button" data-st-copy tabindex="-1" class="ds-st-button gap-1.5 rounded-lg px-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 5a1 1 0 0 0-1-1H6a2 2 0 0 0-2 2v6a1 1 0 0 0 1 1"/></svg>
+          Copy
+        </button>
+        <button type="button" data-st-share tabindex="-1" class="ds-st-button gap-1.5 rounded-lg px-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h3v4H4v-3a4 4 0 0 1 3-4m6 3h3v4h-4v-3a4 4 0 0 1 3-4"/></svg>
+          Share quote
+        </button>
+      </div>
+      <div data-copy-fallback class="relative w-72 max-w-full p-2.5" hidden>
+        <label class="block text-xs font-semibold" data-st-copy-label>
+          Copy this text manually
+          <textarea data-copy-text rows="2" readonly class="mt-1 block w-full resize-none rounded-lg border border-neutral-300 bg-neutral-50 p-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 dark:border-neutral-700 dark:bg-neutral-950 dark:focus-visible:outline-indigo-400"></textarea>
+        </label>
+        <button type="button" data-st-copy-done class="ds-st-button mt-1 rounded-lg px-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">Done</button>
+      </div>
     </div>
   </div>
-  <p data-st-status role="status" class="sr-only"></p>
+
+  <style>
+    [data-selection-toolbar] [hidden] { display: none !important; }
+    [data-selection-toolbar] .ds-st-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      font-weight: 600;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 100ms ease, transform 140ms cubic-bezier(.16, 1, .3, 1);
+    }
+    [data-selection-toolbar] .ds-st-button:not(.text-xs) { font-size: .875rem; }
+    [data-selection-toolbar] .ds-st-button:active { transform: scale(.96); }
+    [data-selection-toolbar] .ds-st-button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+    [data-selection-toolbar] [data-passage] mark {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    [data-selection-toolbar] [data-passage] mark[data-st-matte] {
+      background-image: linear-gradient(100deg, var(--st-amber) 0 82%, var(--st-lift) 92%, var(--st-amber));
+      background-repeat: no-repeat;
+      animation: ds-st-matte 260ms cubic-bezier(.16, 1, .3, 1) var(--st-delay, 0ms) both;
+    }
+    [data-selection-toolbar] {
+      --st-ink: #4f46e5;
+      --st-amber-ink: #b45309;
+      --st-underpaint: #c7d2fe;
+      --st-amber: #fde68a;
+      --st-lift: #fef3c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      [data-selection-toolbar] {
+        --st-ink: #a5b4fc;
+        --st-amber-ink: #fbbf24;
+        --st-underpaint: #3730a3;
+        --st-amber: #78350f;
+        --st-lift: #92400e;
+      }
+    }
+    [data-theme="dark"] [data-selection-toolbar], .dark [data-selection-toolbar] {
+      --st-ink: #a5b4fc;
+      --st-amber-ink: #fbbf24;
+      --st-underpaint: #3730a3;
+      --st-amber: #78350f;
+      --st-lift: #92400e;
+    }
+    [data-theme="light"] [data-selection-toolbar] {
+      --st-ink: #4f46e5;
+      --st-amber-ink: #b45309;
+      --st-underpaint: #c7d2fe;
+      --st-amber: #fde68a;
+      --st-lift: #fef3c7;
+    }
+    [data-selection-toolbar] [data-st-ink] {
+      z-index: 39;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      color: var(--st-ink);
+    }
+    [data-selection-toolbar] [data-st-ink][data-tone="amber"] { color: var(--st-amber-ink); }
+    [data-selection-toolbar] [data-st-ink] path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.15px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    [data-selection-toolbar] [data-st-ink] [data-ink-lead] {
+      stroke-width: 2.15px;
+    }
+    [data-selection-toolbar] [data-st-ink] circle { fill: currentColor; }
+    [data-selection-toolbar] [data-st-layer] {
+      width: max-content;
+      max-width: calc(100vw - 16px);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    [data-selection-toolbar] [data-st-surface] {
+      transform-origin: var(--st-tip, 50%) var(--st-origin, bottom);
+    }
+    [data-selection-toolbar] [data-st-surface]::before {
+      position: absolute;
+      left: var(--st-tip, 50%);
+      top: 100%;
+      width: 8px;
+      height: 8px;
+      border: inherit;
+      border-top-color: transparent;
+      border-left-color: transparent;
+      border-radius: 0 0 2px 0;
+      background: inherit;
+      transform: translate(-50%, -50%) rotate(45deg);
+      pointer-events: none;
+      content: "";
+    }
+    [data-selection-toolbar] [data-st-layer][data-side="below"] [data-st-surface] { --st-origin: top; }
+    [data-selection-toolbar] [data-st-layer][data-side="below"] [data-st-surface]::before {
+      top: 0;
+      transform: translate(-50%, -50%) rotate(225deg);
+    }
+    [data-selection-toolbar] [data-copy-text] { user-select: text; -webkit-user-select: text; }
+    @media (max-width: 22rem) {
+      [data-selection-toolbar] [data-st-toolbar] svg { display: none; }
+    }
+    @media (max-width: 19rem) {
+      [data-selection-toolbar] [data-st-toolbar] .ds-st-button { padding-inline: .4rem; }
+    }
+    @keyframes ds-st-matte {
+      0% { background-color: var(--st-underpaint); background-size: 0% 100%; }
+      65% { background-color: var(--st-underpaint); background-size: 100% 100%; }
+      100% { background-color: var(--st-amber); background-size: 130% 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-selection-toolbar] .ds-st-button { transition: none; }
+      [data-selection-toolbar] .ds-st-button:active { transform: none; }
+      [data-selection-toolbar] [data-passage] mark[data-st-matte] { animation: none; background-image: none; }
+      [data-selection-toolbar] [data-st-ink] { display: none; }
+    }
+  </style>
 
   <script>
   (() => {
     const root = document.currentScript.closest('[data-selection-toolbar]');
-    const passage = root.querySelector('[data-passage]');
-    const toolbar = root.querySelector('[data-st-toolbar]');
-    const select = root.querySelector('[data-select-all]');
-    const highlight = root.querySelector('[data-st-highlight]');
-    const status = root.querySelector('[data-st-status]');
-    const count = root.querySelector('[data-highlight-count]');
-    const fallback = root.querySelector('[data-copy-fallback]');
-    const fallbackText = root.querySelector('[data-copy-text]');
-    let selectedRange;
-    let skipSelection = false;
-    let timer;
+    const find = name => root.querySelector('[data-' + name + ']');
+    const passage = find('passage');
+    const heading = root.querySelector('h2');
+    const layer = find('st-layer');
+    const surface = find('st-surface');
+    const toolbar = find('st-toolbar');
+    const ink = find('st-ink');
+    const contour = root.querySelector('[data-ink-contour]');
+    const bridge = root.querySelector('[data-ink-bridge]');
+    const lead = root.querySelector('[data-ink-lead]');
+    const point = root.querySelector('[data-ink-point]');
+    const hideInk = hidden => ink.toggleAttribute('hidden', hidden);
+    const select = find('select-all');
+    const highlight = find('st-highlight');
+    const count = find('highlight-count');
+    const undo = find('st-undo');
+    const status = find('st-status');
+    const fallback = find('copy-fallback');
+    const fallbackText = find('copy-text');
+    const actions = Array.from(toolbar.querySelectorAll('button'));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const getSelection = () => window.getSelection();
+    const history = [];
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, Math.max(min, max)));
 
-    function position() {
-      if (!selectedRange || toolbar.hidden) return;
-      const rect = selectedRange.getBoundingClientRect();
-      const box = toolbar.getBoundingClientRect();
-      const { clientWidth: width, clientHeight: height } = document.documentElement;
-      if (rect.bottom < 0 || rect.top > height) {
-        toolbar.hidden = true;
+    let saved, backward = false, version = 0, mode = 'actions', pointer = 'mouse', drag = null;
+    let prospective = false, deferred = 0, snapPosition = false;
+    let motion = 0, time = 0, placement;
+    let dockAt = -Infinity, action, impulse = .25, lastPointer;
+    const target = { x: 0, y: 0, tip: 0, scale: .96, opacity: 0, aperture: 0 };
+    const pose = { ...target };
+    const axes = Object.keys(target);
+    const speed = Object.fromEntries(axes.map(axis => [axis, 0]));
+    const lightTouch = () => pointer === 'touch' || root.dataset.stMotion === 'lite';
+
+    function owns(range) {
+      return range && !range.collapsed && passage.contains(range.startContainer) &&
+        passage.contains(range.endContainer) && range.toString().trim();
+    }
+
+    // Each visible run comes from the Range, not a guessed paragraph rectangle. Join
+    // overlapping boxes from nested inline elements but leave bidi/line gaps alone.
+    function runs(rects) {
+      const lines = [];
+      for (const rect of rects.slice(0, 48)) {
+        const mid = (rect.top + rect.bottom) / 2;
+        let line = lines.find(item => Math.abs(item.mid - mid) < 4);
+        if (!line) { line = { mid, boxes: [] }; lines.push(line); }
+        line.boxes.push(rect);
+      }
+      return lines.sort((a, b) => a.mid - b.mid).flatMap(line => {
+        const out = [];
+        line.boxes.sort((a, b) => a.left - b.left).forEach(rect => {
+          const last = out[out.length - 1];
+          if (last && rect.left <= last.right + 2) {
+            last.right = Math.max(last.right, rect.right);
+            last.top = Math.min(last.top, rect.top);
+            last.bottom = Math.max(last.bottom, rect.bottom);
+          } else out.push({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom });
+        });
+        return out;
+      });
+    }
+
+    function edgePath(boxes, progress = 1, reverse = false) {
+      const rowOrder = reverse ? [...boxes].reverse() : boxes;
+      return rowOrder.map((box, i) => {
+        const fraction = clamp(progress * (boxes.length + .6) - i * .72, 0, 1);
+        if (!fraction) return '';
+        const y = (box.bottom + 2).toFixed(1);
+        const x = reverse ? box.right : box.left;
+        const end = x + (reverse ? -1 : 1) * (box.right - box.left) * fraction;
+        return 'M' + x.toFixed(1) + ',' + y + 'H' + end.toFixed(1);
+      }).join('');
+    }
+
+    // Route through gutters between the selected text and the real panel, avoiding
+    // the heading/Select control rather than tracing a bright line across their ink.
+    function tether(y, tip) {
+      const { below, anchor, height, obstacle, left, maxX, width } = placement;
+      const destination = below ? y - 4 : y + height + 4;
+      const start = below ? anchor.bottom + 3 : anchor.top - 3;
+      const dir = below ? 1 : -1;
+      if ((destination - start) * dir < 2) return '';
+      const source = clamp(tip, anchor.left, anchor.right), span = destination - start;
+      const crosses = obstacle && Math.min(start, destination) < obstacle.bottom + 2 &&
+        Math.max(start, destination) > obstacle.top - 2 && Math.min(source, tip) < obstacle.right + 5 &&
+        Math.max(source, tip) > obstacle.left - 5;
+      if (!crosses) {
+        return 'M' + source + ',' + start + 'C' + source + ',' + (start + .54 * span) + ' ' +
+          tip + ',' + (destination - .34 * span) + ' ' + tip + ',' + destination;
+      }
+      const low = dir > 0 ? obstacle.top - 3 : obstacle.bottom + 3;
+      const high = dir > 0 ? obstacle.bottom + 3 : obstacle.top - 3;
+      const l = obstacle.left - 7, r = obstacle.right + 7;
+      const lane = clamp(Math.abs(l - source) + Math.abs(l - tip) < Math.abs(r - source) + Math.abs(r - tip) ? l : r,
+        left + 2, maxX + width - 2);
+      if ((low - start) * dir < 0 || (destination - high) * dir < 0) return '';
+      return 'M' + source + ',' + start + 'C' + source + ',' + low + ' ' + lane + ',' + (start + (low - start) * .35) +
+        ' ' + lane + ',' + low + 'L' + lane + ',' + high + 'C' + lane + ',' + (high + (destination - high) * .65) +
+        ' ' + tip + ',' + high + ' ' + tip + ',' + destination;
+    }
+
+    function renderInk(now, y, tip) {
+      const age = now - dockAt;
+      if (reduce.matches || (!action && (!placement || !saved || mode !== 'actions' || !target.opacity))) {
+        hideInk(true);
         return;
       }
-      const above = rect.top - box.height - 8;
-      const top = above >= 8 ? above : rect.bottom + 8;
-      toolbar.style.left = Math.max(8, Math.min(rect.left + (rect.width - box.width) / 2, width - box.width - 8)) + 'px';
-      toolbar.style.top = Math.max(8, Math.min(top, height - box.height - 8)) + 'px';
+      hideInk(false);
+      if (action) {
+        const phase = clamp((now - action.at) / action.duration, 0, 1);
+        const sweep = 1 - Math.pow(1 - phase, 2);
+        const retreat = action.kind === 'undo';
+        ink.dataset.tone = 'amber';
+        contour.setAttribute('d', edgePath(action.boxes, retreat ? 1 - sweep : sweep, retreat));
+        contour.style.strokeWidth = '1.15px';
+        contour.setAttribute('opacity', String((1 - phase) * (retreat ? .8 : 1)));
+        bridge.setAttribute('d', '');
+        lead.setAttribute('d', '');
+        point.setAttribute('opacity', '0');
+        return;
+      }
+      const lite = lightTouch();
+      const wave = clamp(age / 192, 0, 1);
+      const active = !drag && age >= 0 && age < 192;
+      const transient = active ? Math.sin(wave * Math.PI) : 0;
+      ink.dataset.tone = 'indigo';
+      contour.setAttribute('d', placement.edge);
+      contour.style.strokeWidth = (drag && !lite ? 1.1 + impulse * .65 : 1.1) + 'px';
+      contour.setAttribute('opacity', String(drag ? .48 + impulse * .43 : .29 + transient * .47));
+      const path = tether(y, tip);
+      bridge.setAttribute('d', path);
+      bridge.setAttribute('stroke-dasharray', path.length > 115 ? '.021 .019' : 'none');
+      bridge.setAttribute('opacity', String(lite ? .30 : (drag ? .42 + impulse * .32 : .32 + transient * .40)));
+      lead.setAttribute('d', !lite && active ? path : '');
+      lead.setAttribute('stroke-dasharray', '.2 1');
+      lead.setAttribute('stroke-dashoffset', String(-wave * .94));
+      lead.setAttribute('opacity', String(.9 * transient));
+      const activeEnd = placement.focus;
+      point.setAttribute('cx', String(activeEnd.x));
+      point.setAttribute('cy', String(activeEnd.y));
+      point.setAttribute('r', String(drag && !lite ? 1.7 + impulse * 1.9 : 1.6));
+      point.setAttribute('opacity', String(drag && !lite ? .85 : transient * .66));
+    }
+
+    function paint(now = performance.now()) {
+      if (!placement) { if (action) renderInk(now); return; }
+      const { left, top, maxX, maxY, width, height, below } = placement;
+      const x = clamp(pose.x, left, maxX), y = clamp(pose.y, top, maxY);
+      const tip = clamp(pose.tip - x, 13, width - 13);
+      layer.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      layer.style.opacity = clamp(pose.opacity, 0, 1);
+      surface.style.transform = 'scale(' + pose.scale + ')';
+      surface.style.setProperty('--st-tip', tip + 'px');
+
+      const phase = clamp((now - dockAt - 22) / 105, 0, 1);
+      const physical = !drag && !lightTouch() && !layer.contains(document.activeElement) && target.aperture === 1;
+      // Give the travelling seam a two-frame lead; skip the latch when focus needs its ring immediately.
+      const openingLimit = physical ? .24 + .76 * phase * phase * (3 - 2 * phase) : 1;
+      const a = clamp(pose.aperture, 0, openingLimit);
+      if (reduce.matches || a >= .965 || mode === 'manual') {
+        surface.style.clipPath = '';
+        actions.forEach(button => { button.style.opacity = ''; });
+      } else {
+        // Keep every label in its final layout. The matte opens out from the contact
+        // point; the only surface underneath it is the usable HTML toolbar.
+        const xReveal = 1 - Math.pow(1 - a, 1.55);
+        const yReveal = 1 - Math.pow(1 - a, 2.5);
+        const pad = -20 * a;
+        const mantle = (1 - yReveal) * (height - 3) + pad;
+        const l = (tip - 7) * (1 - xReveal) + pad, r = (width - tip - 7) * (1 - xReveal) + pad;
+        surface.style.clipPath = 'inset(' + (below ? pad : mantle) + 'px ' + r + 'px ' +
+          (below ? mantle : pad) + 'px ' + l + 'px round ' + (2 + 10 * a) + 'px)';
+        actions.forEach((button, i) => {
+          const bias = Math.abs(tip / width - (i + .5) / actions.length);
+          button.style.opacity = clamp((a - .25 - bias * .22) / .36, 0, 1);
+        });
+      }
+      renderInk(now, y, x + tip);
+    }
+
+    function finishFrame() {
+      paint();
+      if (!target.opacity) layer.hidden = true;
+    }
+
+    // One damped spring per axis. Retargeting keeps the current pose and velocity.
+    // Substeps keep it stable on slower devices; it sleeps when all axes settle.
+    function tick(now) {
+      const elapsed = Math.min(.032, Math.max(0, (now - (time || now - 16)) / 1000));
+      time = now;
+      const steps = Math.max(1, Math.ceil(elapsed * 120)), dt = elapsed / steps;
+      let moving = false;
+      for (const axis of axes) {
+        const detail = axis === 'scale' || axis === 'opacity' || axis === 'aperture';
+        for (let i = 0; i < steps; i++) {
+          speed[axis] += ((axis === 'aperture' ? 820 : 620) * (target[axis] - pose[axis]) - (axis === 'scale' ? 35 : 43) * speed[axis]) * dt;
+          pose[axis] += speed[axis] * dt;
+        }
+        const epsilon = detail ? .0005 : .1;
+        if (Math.abs(target[axis] - pose[axis]) > epsilon || Math.abs(speed[axis]) > epsilon * 12) moving = true;
+        else { pose[axis] = target[axis]; speed[axis] = 0; }
+      }
+      if (action && now - action.at >= action.duration) action = undefined;
+      paint(now);
+      if (moving || action || (target.opacity && !drag && now - dockAt < 192)) motion = requestAnimationFrame(tick);
+      else { motion = 0; time = 0; finishFrame(); }
+    }
+
+    function animate() {
+      if (reduce.matches) {
+        if (motion) cancelAnimationFrame(motion);
+        motion = 0; time = 0; action = undefined;
+        axes.forEach(axis => { pose[axis] = target[axis]; speed[axis] = 0; });
+        finishFrame();
+      } else if (!motion) motion = requestAnimationFrame(tick);
+    }
+
+    function vanish(immediate = false) {
+      layer.inert = true;
+      layer.style.pointerEvents = 'none';
+      target.opacity = 0;
+      target.scale = .96;
+      target.aperture = 0;
+      dockAt = -Infinity;
+      if (!action) hideInk(true);
+      if (immediate || layer.hidden) {
+        if (motion) cancelAnimationFrame(motion);
+        motion = 0; time = 0; pose.opacity = 0; speed.opacity = 0;
+        layer.hidden = true;
+        if (action) animate();
+      } else animate();
+    }
+
+    function place(snap = false) {
+      if (!saved) return;
+      const viewport = window.visualViewport;
+      const left = (viewport?.offsetLeft || 0) + 8, top = (viewport?.offsetTop || 0) + 8;
+      const right = Math.min(document.documentElement.clientWidth,
+        (viewport?.offsetLeft || 0) + (viewport?.width || document.documentElement.clientWidth)) - 8;
+      const bottom = Math.min(document.documentElement.clientHeight,
+        (viewport?.offsetTop || 0) + (viewport?.height || document.documentElement.clientHeight)) - 8;
+      const rects = Array.from(saved.getClientRects()).filter(rect =>
+        rect.width > 0 && rect.height > 0 && rect.right >= left - 8 && rect.left <= right + 8 &&
+        rect.bottom >= top - 8 && rect.top <= bottom + 8);
+      if (!rects.length) { vanish(true); return; }
+
+      const caret = saved.cloneRange();
+      caret.collapse(backward);
+      const focus = caret.getClientRects()[0] || rects[backward ? 0 : rects.length - 1];
+      const row = rects.filter(rect => Math.abs((rect.top + rect.bottom - focus.top - focus.bottom) / 2) < rect.height / 2);
+      const edges = row.length ? row : [rects[backward ? 0 : rects.length - 1]];
+      const lineLeft = Math.min(...edges.map(rect => rect.left));
+      const lineRight = Math.max(...edges.map(rect => rect.right));
+      const middle = (lineLeft + lineRight) / 2;
+      // Center short selections; let a long line bend gently toward the active end.
+      const tip = clamp(middle + clamp((focus.left - middle) * .35, -24, 24), left, right);
+      const head = Math.min(...rects.map(rect => rect.top));
+      const tail = Math.max(...rects.map(rect => rect.bottom));
+      const fresh = layer.hidden;
+      layer.style.maxWidth = Math.max(0, right - left) + 'px';
+      layer.hidden = false;
+      const width = layer.offsetWidth, height = layer.offsetHeight;
+      const touch = pointer === 'touch';
+      const gap = touch ? 14 : 9;
+      const maxX = right - width, maxY = bottom - height;
+      const page = passage.getBoundingClientRect();
+      // Keep the tray roughly over the passage without clipping its pointer on a narrow screen.
+      const x = clamp(tip - width / 2, Math.max(left, Math.min(page.left - 32, maxX)),
+        Math.min(maxX, Math.max(left, page.right + 32 - width)));
+      const title = heading.getBoundingClientRect();
+      const titleInk = document.createRange();
+      titleInk.selectNodeContents(heading);
+      const control = select.parentElement.getBoundingClientRect();
+      let above = Math.min(head, page.top) - gap - height, below = Math.max(tail, page.bottom) + gap;
+      if (x < title.right && x + width > title.left && above < title.bottom && above + height > title.top) {
+        above = title.top - gap - height;
+      }
+      if (x < control.right && x + width > control.left && below < control.bottom && below + height > control.top) {
+        below = control.bottom + gap;
+      }
+      const fitsAbove = above >= top, fitsBelow = below <= maxY;
+      const useBelow = (fitsBelow && (touch || !fitsAbove)) ||
+        (!fitsAbove && !fitsBelow && bottom - tail > head - top);
+      const boxes = runs(rects);
+      const anchor = useBelow ? boxes[boxes.length - 1] : boxes[0];
+      const controlInk = select.getBoundingClientRect();
+      const headingInk = titleInk.getBoundingClientRect();
+      const obstacle = useBelow
+        ? (page.bottom - tail > 16 ? { left: page.left, right: page.right, top: tail + 7, bottom: controlInk.bottom } : controlInk)
+        : (head - page.top > 16 ? { left: page.left, right: page.right, top: headingInk.top, bottom: head - 7 } : headingInk);
+      placement = { left, top, maxX, maxY, width, height, below: useBelow, anchor, obstacle,
+        edge: edgePath(boxes), focus: { x: clamp(focus.left, lineLeft, lineRight), y: focus.bottom + 2 } };
+      layer.dataset.side = useBelow ? 'below' : 'above';
+      target.x = x;
+      target.y = clamp(useBelow ? below : above, top, maxY);
+      target.tip = tip;
+      target.opacity = drag && mode === 'actions' ? .82 : 1;
+      target.scale = drag && mode === 'actions' ? .988 : 1;
+      const opening = mode === 'actions' && !drag && target.aperture !== 1;
+      target.aperture = drag && mode === 'actions' ? (lightTouch() ? .30 : .15 + impulse * .07) : 1;
+      if (opening && !snap) dockAt = performance.now();
+      if (snap || mode === 'manual') { pose.aperture = target.aperture; speed.aperture = 0; }
+      layer.inert = !!drag;
+      layer.style.pointerEvents = drag ? 'none' : '';
+
+      if (fresh || snap) {
+        pose.x = target.x;
+        pose.y = target.y;
+        pose.tip = target.tip;
+        speed.x = 0; speed.y = 0; speed.tip = 0;
+      }
+      if (fresh) {
+        pose.y += useBelow ? -5 : 5;
+        pose.scale = .96; pose.opacity = 0;
+        speed.scale = 0; speed.opacity = 0;
+        if (!snap) { pose.aperture = 0; speed.aperture = 0; }
+      }
+      paint();
+      animate();
     }
 
     function refresh() {
-      if (skipSelection) return;
-      const selection = window.getSelection();
-      const range = selection.rangeCount ? selection.getRangeAt(0) : null;
-      if (range && !range.collapsed && passage.contains(range.commonAncestorContainer) && range.toString().trim()) {
-        selectedRange = range.cloneRange();
-        toolbar.hidden = false;
-        position();
-      } else if (!toolbar.contains(document.activeElement)) {
-        selectedRange = undefined;
-        toolbar.hidden = true;
+      deferred = 0;
+      const snap = snapPosition;
+      snapPosition = false;
+      if (mode === 'manual') { place(snap); return; }
+      const selection = getSelection();
+      const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+      if (owns(range)) {
+        if (!saved || saved.startContainer !== range.startContainer || saved.startOffset !== range.startOffset ||
+          saved.endContainer !== range.endContainer || saved.endOffset !== range.endOffset) {
+          saved = range.cloneRange();
+          ++version;
+          updateMessage();
+        }
+        backward = selection.anchorNode === range.endContainer && selection.anchorOffset === range.endOffset;
+        place(snap);
+      } else if (!drag && !toolbar.contains(document.activeElement)) {
+        if (saved) ++version;
+        saved = undefined;
+        vanish();
       }
     }
 
-    function dismiss(restoreFocus = false) {
-      clearTimeout(timer);
-      toolbar.hidden = true;
-      fallback.hidden = true;
-      selectedRange = undefined;
-      window.getSelection().removeAllRanges();
-      if (restoreFocus) select.focus({ preventScroll: true });
+    function schedule(snap = false) {
+      snapPosition ||= snap;
+      if (snap && action) { action = undefined; if (!saved) hideInk(true); }
+      if (!deferred) deferred = requestAnimationFrame(refresh);
     }
 
-    select.addEventListener('click', () => {
+    function updateMessage(message = '') {
+      if (message) status.textContent = message;
+      count.hidden = !message && !history.length;
+      count.textContent = message || history.length + (history.length === 1 ? ' highlight' : ' highlights');
+      undo.hidden = !history.length;
+    }
+
+    function setFocus(index) {
+      // Keyboard focus should never wait for a visual mask to uncover its ring.
+      pose.aperture = 1; target.aperture = 1; speed.aperture = 0;
+      paint();
+      actions.forEach((button, i) => { button.tabIndex = i === index ? 0 : -1; });
+      actions[index].focus({ preventScroll: true });
+    }
+
+    function dismiss(restoreFocus = false, clearSelection = true) {
+      const selection = getSelection();
+      if (restoreFocus) select.focus({ preventScroll: true });
+      if (clearSelection && owns(selection?.rangeCount ? selection.getRangeAt(0) : null)) selection.removeAllRanges();
+      saved = undefined;
+      ++version;
+      drag = null;
+      prospective = false;
+      const wasManual = mode === 'manual';
+      mode = 'actions';
+      fallback.hidden = true;
+      toolbar.hidden = false;
+      actions.forEach((button, i) => { button.tabIndex = i === 0 ? 0 : -1; });
+      vanish(wasManual);
+    }
+
+    select.addEventListener('click', event => {
+      if (mode === 'manual') dismiss(true);
+      if (!event.detail) pointer = 'mouse';
+      const selection = getSelection();
       const range = document.createRange();
       range.selectNodeContents(passage);
-      const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
       refresh();
-      highlight.focus({ preventScroll: true });
+      if (!layer.hidden) setFocus(0);
     });
-    document.addEventListener('selectionchange', () => {
-      clearTimeout(timer);
-      timer = setTimeout(refresh, 80);
+
+    document.addEventListener('selectionchange', () => schedule());
+    window.addEventListener('resize', () => schedule(true));
+    window.addEventListener('scroll', () => schedule(true), { capture: true, passive: true });
+    window.visualViewport?.addEventListener('resize', () => schedule(true));
+    window.visualViewport?.addEventListener('scroll', () => schedule(true));
+    reduce.addEventListener('change', animate);
+
+    document.addEventListener('pointerdown', event => {
+      if (layer.contains(event.target)) {
+        // Do not let pressing an action collapse the DOM Range before click.
+        if (mode === 'actions') event.preventDefault();
+        return;
+      }
+      pointer = event.pointerType;
+      if (event.button === 0 && passage.contains(event.target)) {
+        if (mode === 'manual') dismiss();
+        ++version;
+        drag = event.pointerId;
+        prospective = true;
+        impulse = .22;
+        lastPointer = { x: event.clientX, y: event.clientY, t: event.timeStamp };
+        action = undefined;
+        if (saved) place();
+      } else if (!root.contains(event.target) && (saved || !layer.hidden)) dismiss(false);
     });
-    window.addEventListener('resize', refresh);
-    window.addEventListener('scroll', refresh, { capture: true, passive: true });
-    document.addEventListener('pointerdown', (event) => {
-      if (!root.contains(event.target) && (!toolbar.hidden || !fallback.hidden)) dismiss();
-      else if (!fallback.hidden && !fallback.contains(event.target)) fallback.hidden = true;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && (!toolbar.hidden || !fallback.hidden)) {
-        dismiss(toolbar.contains(document.activeElement) || fallback.contains(document.activeElement));
+    document.addEventListener('pointermove', event => {
+      if (event.pointerId !== drag || !lastPointer || reduce.matches || lightTouch()) return;
+      const dt = Math.max(8, event.timeStamp - lastPointer.t);
+      const speedPx = Math.hypot(event.clientX - lastPointer.x, event.clientY - lastPointer.y) / dt;
+      const pressure = event.pointerType === 'pen' ? event.pressure : .32;
+      impulse = .46 * impulse + .54 * clamp(speedPx * .58 + pressure * .58, 0, 1);
+      lastPointer = { x: event.clientX, y: event.clientY, t: event.timeStamp };
+      schedule();
+    }, { passive: true });
+    function endDrag(event) {
+      if (event.pointerId !== drag) return;
+      drag = null;
+      prospective = false;
+      schedule();
+    }
+    document.addEventListener('pointerup', endDrag);
+    document.addEventListener('pointercancel', endDrag);
+    document.addEventListener('keydown', event => {
+      if ((!saved && layer.hidden) || event.defaultPrevented || event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dismiss(layer.contains(document.activeElement));
+      } else if (event.altKey && event.key === 'F10' && !layer.hidden && !layer.inert && mode === 'actions') {
+        event.preventDefault();
+        setFocus(Math.max(0, actions.findIndex(button => button.tabIndex === 0)));
       }
     });
-    toolbar.addEventListener('mousedown', (event) => event.preventDefault());
+
+    toolbar.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      const i = actions.indexOf(document.activeElement);
+      const rtl = getComputedStyle(toolbar).direction === 'rtl';
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? actions.length - 1 :
+        (i + (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight') ? 1 : -1) + actions.length) % actions.length;
+      event.preventDefault();
+      setFocus(next);
+    });
+
+    root.addEventListener('focusout', event => {
+      if (!root.contains(event.relatedTarget) && event.relatedTarget && !prospective && (saved || mode === 'manual')) dismiss(false);
+    });
+
+    function markInk(kind, marks) {
+      if (reduce.matches || !marks.length) return;
+      const boxes = runs(marks.flatMap(mark => Array.from(mark.getClientRects())));
+      if (!boxes.length) return;
+      action = { kind, boxes, at: performance.now(), duration: lightTouch() ? 170 : kind === 'undo' ? 210 : 330 };
+      if (kind === 'mark') {
+        marks.slice().reverse().forEach((mark, i) => {
+          mark.style.setProperty('--st-delay', Math.min(72, i * 24) + 'ms');
+          mark.dataset.stMatte = '';
+          mark.addEventListener('animationend', () => { delete mark.dataset.stMatte; }, { once: true });
+        });
+      }
+      animate();
+    }
 
     highlight.addEventListener('click', () => {
-      if (!selectedRange) return;
-      const range = selectedRange;
+      if (!saved || drag) return;
       const walker = document.createTreeWalker(passage, NodeFilter.SHOW_TEXT);
       const parts = [];
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        if (!range.intersectsNode(node) || node.parentElement.closest('mark')) continue;
-        const start = node === range.startContainer ? range.startOffset : 0;
-        const end = node === range.endContainer ? range.endOffset : node.length;
-        if (end > start && node.data.slice(start, end).trim()) parts.push({ node, start, end });
+        if (!saved.intersectsNode(node) || node.parentElement.closest('mark')) continue;
+        const start = node === saved.startContainer ? saved.startOffset : 0;
+        const end = node === saved.endContainer ? saved.endOffset : node.length;
+        if (end > start) parts.push({ node, start, end });
       }
-
-      parts.reverse().forEach(({ node, start, end }) => {
+      const added = parts.reverse().map(({ node, start, end }) => {
         const portion = document.createRange();
         portion.setStart(node, start);
         portion.setEnd(node, end);
         const mark = document.createElement('mark');
         mark.className = 'rounded-sm bg-amber-200 text-neutral-950 dark:bg-amber-900 dark:text-amber-100';
         portion.surroundContents(mark);
+        return mark;
       });
-      const marks = passage.querySelectorAll('mark').length;
-      count.hidden = marks === 0;
-      count.textContent = marks + (marks === 1 ? ' highlight' : ' highlights');
-      status.textContent = parts.length ? 'Passage highlighted' : 'This selection is already highlighted';
-      dismiss(toolbar.contains(document.activeElement));
+      if (added.length) history.push(added);
+      updateMessage(added.length ? '' : 'Already highlighted');
+      if (added.length) status.textContent = 'Passage highlighted';
+      dismiss(layer.contains(document.activeElement));
+      markInk('mark', added);
     });
 
-    async function copy(text, message) {
-      if (!selectedRange) return;
-      const range = selectedRange;
-      const focused = document.activeElement;
-      let copied = false;
+    undo.addEventListener('click', () => {
+      const marks = history.pop() || [];
+      if (!history.length && document.activeElement === undo) select.focus({ preventScroll: true });
+      dismiss(false);
+      markInk('undo', marks);
+      marks.forEach(mark => mark.replaceWith(...mark.childNodes));
+      passage.normalize();
+      updateMessage('Highlight removed');
+    });
 
+    async function copy(quote) {
+      if (!saved || drag) return;
+      const ticket = ++version;
+      const title = heading.textContent;
+      const text = quote ? '“' + saved.toString().trim() + '” — ' + title : saved.toString();
       try {
         await navigator.clipboard.writeText(text);
-        copied = true;
+        if (ticket !== version) return;
+        updateMessage(quote ? 'Quote copied' : 'Copied');
+        dismiss(layer.contains(document.activeElement));
       } catch {
-        if (selectedRange !== range) return;
+        if (ticket !== version) return;
+        mode = 'manual';
         fallbackText.value = text;
         fallback.hidden = false;
-        skipSelection = true;
+        toolbar.hidden = true;
+        place(true);
         fallbackText.focus({ preventScroll: true });
         fallbackText.select();
-        try { copied = document.execCommand('copy'); } catch { copied = false; }
-        if (!copied) {
-          toolbar.hidden = true;
-          selectedRange = undefined;
-          status.textContent = 'Copy the selected text manually';
-        } else {
-          fallback.hidden = true;
-          focused.focus({ preventScroll: true });
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
-        skipSelection = false;
-      }
-      if (copied && selectedRange === range) {
-        status.textContent = message;
-        dismiss(toolbar.contains(document.activeElement));
+        status.textContent = 'Copy the selected text manually';
       }
     }
 
-    root.querySelector('[data-st-copy]').addEventListener('click', () => {
-      if (selectedRange) copy(selectedRange.toString(), 'Copied to clipboard');
-    });
-    root.querySelector('[data-st-share]').addEventListener('click', () => {
-      if (selectedRange) {
-        const title = root.querySelector('h2').textContent;
-        copy('“' + selectedRange.toString().trim() + '” — ' + title, 'Share quote copied');
-      }
-    });
+    find('st-copy').addEventListener('click', () => copy(false));
+    find('st-share').addEventListener('click', () => copy(true));
+    find('st-copy-done').addEventListener('click', () => dismiss(true));
   })();
   </script>
 </div>
