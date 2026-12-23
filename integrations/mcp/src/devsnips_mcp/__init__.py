@@ -1,4 +1,4 @@
-"""devsnips_mcp — a read-only MCP server for the DevSnips UI library."""
+"""devsnips_mcp — a read-only MCP server for DevSnips, the source-first UI library for marketing sites."""
 from __future__ import annotations
 
 __version__ = "0.2.0"

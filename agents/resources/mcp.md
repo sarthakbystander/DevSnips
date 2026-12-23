@@ -1,7 +1,8 @@
 # DevSnips — MCP integration
 
 Everything an agent needs to know about `devsnips-mcp`, the read-only MCP server that exposes
-the DevSnips UI library to AI coding agents over stdio or Streamable HTTP.
+DevSnips — the source-first UI library for marketing sites — to AI coding agents over stdio
+or Streamable HTTP.
 
 ## Remote access
 

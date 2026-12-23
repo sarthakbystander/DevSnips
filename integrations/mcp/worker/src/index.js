@@ -20,7 +20,7 @@ const tools = [
     designSchema, extractDesignSystem],
   ["review_ui", "Review sanitized rendered HTML, CSS, measured color pairs and viewport widths. Returns prioritized fixes and verification gaps. Never send private markup, user data or secrets.",
     reviewSchema, reviewUI],
-  ["search_resources", "Find UI components, sections and templates. Returns canonical IDs, source manifests and CLI commands.",
+  ["search_resources", "Find DevSnips marketing sections, templates, and supporting components. Returns canonical IDs, source manifests and CLI commands.",
     z.strictObject({
       query: z.string().max(240).optional(), technology,
       type: z.enum(["component", "section", "template"]).optional(),

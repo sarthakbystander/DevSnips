@@ -35,11 +35,12 @@ SKILLS: tuple[SkillInfo, ...] = (
         title="DevSnips",
         category="core",
         summary=(
-            "Discover, select, install, adapt and verify DevSnips components, "
-            "sections and templates without inventing inventory or paths."
+            "Discover, select, install, adapt and verify DevSnips marketing UI — "
+            "landing pages, sections, templates and supporting components — without "
+            "inventing inventory or paths."
         ),
-        keywords=("component", "section", "template", "library", "install", "find ui", "devsnips"),
-        triggers=("use DevSnips", "find a component", "install a section", "build this with DevSnips"),
+        keywords=("marketing", "landing page", "component", "section", "template", "library", "install", "find ui", "devsnips"),
+        triggers=("use DevSnips", "find a component", "install a section", "build this landing page with DevSnips"),
         version="1.0.1",
     ),
     SkillInfo(

@@ -1,6 +1,6 @@
 # DevSnips MCP
 
-Connect your coding agent to DevSnips with the [Model Context Protocol (MCP)](https://modelcontextprotocol.io). Both servers are free and read-only. Use them to search the library, read source, load skill guides, plan pages and review UI.
+Connect your coding agent to DevSnips with the [Model Context Protocol (MCP)](https://modelcontextprotocol.io). DevSnips is the source-first UI library for marketing sites: landing pages, product pages, pricing, launch pages, agency sites, and campaign pages. Both servers are free and read-only. Use them to search the library, read source, load skill guides, plan pages and review UI.
 
 | | Cloud MCP | Local Python MCP |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ The MCP is a **consumer** of DevSnips, not a second database. It reads the same 
 
 ## Why use it
 
-- Let an AI coding agent find the right component or section inside your editor.
+- Let an AI coding agent find the right marketing section, template, or supporting component inside your editor.
 - Fetch full template source, page by page, into context.
 - Plan a page against your checkout or the configured registry. If the default GitHub source and cache are unavailable in `auto` mode, `plan_page` can use bundled metadata and reports `registry.source` as `snapshot` with `stale` set to true. Offline source reads still require a checkout or cached files.
 - Run structured decisions with named plugins through a free local Ollama model (`nimble`), any System One compatible cloud endpoint, or deterministic offline heuristics.

@@ -1,8 +1,9 @@
 # devsnips-mcp
 
-A lightweight, read-only [MCP](https://modelcontextprotocol.io) server that exposes the
-[DevSnips](https://github.com/sarthakbystander/DevSnips) UI library — components, sections
-and templates — to AI coding agents.
+A lightweight, read-only [MCP](https://modelcontextprotocol.io) server that exposes
+[DevSnips](https://github.com/sarthakbystander/DevSnips) — the source-first UI library for
+marketing sites — to AI coding agents. Use it to find landing-page sections, product-page
+templates, pricing blocks, and the components those pages use.
 
 ## Connect online
 

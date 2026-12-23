@@ -5,8 +5,9 @@ No local Python package, API key or DevSnips account is required. A browser GET 
 `/mcp` returns 405 because the server uses stateless POST requests. Use
 [health](https://mcp.devsnips.site/health) to inspect the deployed inventory.
 
-Try asking your agent to find a React pricing section, read its source and adapt it to your
-project's typography. Use `list_skills` and `get_skill` to load a skill guide directly.
+DevSnips is the source-first UI library for marketing sites. Try asking your agent to find a
+React pricing section, read its source and adapt it to your project's typography. Use
+`list_skills` and `get_skill` to load a skill guide directly.
 
 ## Design workflow
 
