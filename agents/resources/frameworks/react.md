@@ -8,13 +8,8 @@ model, required-file rules, and cross-framework comparison, start with
 
 `library/React/` contains the three content types as sibling trees:
 
-- `library/React/Components/` — 22 component families, 293 variants
-  (Accordion, Alerts, Breadcrumbs, Buttons, Calendar, Cards, Checkboxes,
-  DatePicker, Dialogs, Dropdowns, FormFields, Inputs, Navbar, Pagination,
-  Radios, Selects, Sidebar, Switches, Tables, Tabs, Textareas, Tooltips).
-- `library/React/Sections/` — 13 section families, 56 variants
-  (CTA, Comparison, Contact, FAQ, Features, Hero, Integrations, Logo-Cloud,
-  Newsletter, Pricing, Stats, Team, Testimonials).
+- `library/React/Components/` — developer-tools UI primitives plus flagship `Transitions/` (`border-spotlight-grid`, `corner-peel-compare`, `glyph-matrix-reveal`, `gooey-metaball-menu`, `perspective-glare-card`). Read `snippets-index.json` for exact current counts.
+- `library/React/Sections/` — curated section families (`CTA`, `Comparison`, `Contact`, `FAQ`, `Features`, `Hero`, `Integrations`, `Pricing`, `Stats`). Read `snippets-index.json` for exact current counts.
 - `library/React/Templates/` — 1 template (`northwind-studio`).
 
 Framework-level documents:
@@ -98,11 +93,9 @@ Tailwind application, not a snippet collection:
 - Build setup: `package.json` (react 18, react-router-dom, framer-motion,
   vite, tailwindcss, typescript; scripts `dev`/`build`/`preview`),
   `tsconfig.json`, `tailwind.config.ts`, `postcss.config.js`.
-- App code in `src/`: `main.tsx`, `App.tsx`, `pages/` (Home, Work, About,
-  Contact routes), `sections/`, `components/`, `data/`, `styles/globals.css`.
+- App code in `src/`: Vite + React + TypeScript application source.
 - Root `index.html` (Vite entry) + `preview.html` + `README.md` +
-  `metadata.json` (`type: "template"`, `pages: 4`,
-  `style: "diy-zine-street-art"`) + `AGENTS.md` (required for templates —
+  `metadata.json` (`type: "template"`) + `AGENTS.md` (required for templates —
   enforced by `scripts/tooling/validators/validate.py`).
 
 ## How React resources are validated

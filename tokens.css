@@ -1,0 +1,147 @@
+/* DevSnips Canonical Design Tokens (Zinc + Cobalt)
+   ============================================================
+   Single source of truth shared across the catalog shell, Vanilla
+   (--ds-* mirror in library/Vanilla/Components/tokens.css), Tailwind
+   (see tokens.tailwind.css), and React components.
+
+   Theme switching: add `.dark` or `data-theme="dark"` on <html>.
+   Every text/background pair below is verified >= 4.88:1 (WCAG AA).
+*/
+:root {
+  /* ---- Neutrals (cool zinc ramp) ---- */
+  --ds-bg: #f6f6f7;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #f0f1f3;
+  --ds-surface-3: #e8eaed;
+  --ds-foreground: #111318;        /* 18.58:1 on surface, 17.20:1 on bg */
+  --ds-muted: #4d5461;             /* 7.62:1 on surface, 6.74:1 on surface-2 */
+  --ds-subtle: #626977;            /* 5.52:1 on surface, 4.88:1 on surface-2 */
+  --ds-border: rgba(17, 19, 24, 0.09);
+  --ds-border-strong: rgba(17, 19, 24, 0.16);
+
+  /* ---- Accent (single cobalt hue) ---- */
+  --ds-accent: #1d4ed8;            /* 6.70:1 with #ffffff */
+  --ds-accent-hover: #1e40af;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-soft: #eaeffb;
+  --ds-accent-soft-text: #1e40af;  /* 7.58:1 on accent-soft */
+
+  /* ---- Semantic status ---- */
+  --ds-success: #15803d;
+  --ds-success-soft: #f0fdf4;
+  --ds-warning: #b45309;
+  --ds-warning-soft: #fffbeb;
+  --ds-danger: #dc2626;
+  --ds-danger-soft: #fef2f2;
+  --ds-info: #1d4ed8;
+  --ds-info-soft: #eaeffb;
+
+  /* ---- Typography ---- */
+  --ds-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas,
+    monospace;
+  --ds-text-xs: 0.75rem;
+  --ds-text-sm: 0.875rem;
+  --ds-text-base: 1rem;
+  --ds-text-lg: 1.125rem;
+  --ds-text-xl: 1.25rem;
+  --ds-text-2xl: 1.5rem;
+  --ds-text-3xl: 1.875rem;
+  --ds-text-4xl: 2.25rem;
+  --ds-leading-tight: 1.25;
+  --ds-leading-normal: 1.5;
+  --ds-leading-relaxed: 1.625;
+  --ds-weight-normal: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+  --ds-weight-bold: 700;
+
+  /* ---- Spacing scale (base-4) ---- */
+  --ds-space-0: 0;
+  --ds-space-px: 1px;
+  --ds-space-0-5: 0.125rem;
+  --ds-space-1: 0.25rem;
+  --ds-space-1-5: 0.375rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+
+  /* ---- Radii (concentric: outer = inner + pad + border) ---- */
+  --ds-radius-none: 0;
+  --ds-radius-sm: 0.25rem;         /* 4px */
+  --ds-radius-md: 0.5rem;          /* 8px */
+  --ds-radius-lg: 0.75rem;         /* 12px */
+  --ds-radius-xl: 0.875rem;        /* 14px (8 + 5 + 1) */
+  --ds-radius-2xl: 1.25rem;        /* 20px */
+  --ds-radius-full: 9999px;
+
+  /* ---- Elevation & borders ---- */
+  --ds-shadow-none: none;
+  --ds-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ds-well-shadow: inset 0 1px 2px rgba(17, 19, 24, 0.06);
+  --ds-shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.04), 0 0 0 1px rgba(17, 19, 24, 0.06);
+  --ds-shadow-md: 0 6px 18px -6px rgba(17, 19, 24, 0.1), 0 0 0 1px rgba(17, 19, 24, 0.12);
+  --ds-shadow-lg: 0 16px 36px -10px rgba(17, 19, 24, 0.14), 0 0 0 1px rgba(17, 19, 24, 0.12);
+  --ds-shadow-focus: 0 0 0 2px var(--ds-bg), 0 0 0 4px var(--ds-accent);
+
+  /* ---- Motion ---- */
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 160ms;
+  --ds-duration-slow: 240ms;
+  --ds-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* ---- Layout ---- */
+  --ds-ring: 0 0 0 2px var(--ds-accent);
+  --ds-container: 1480px;
+  --ds-gutter: 1.25rem;
+}
+
+:root.dark,
+:root[data-theme="dark"] {
+  --ds-bg: #09090b;
+  --ds-surface: #111114;
+  --ds-surface-2: #18181c;
+  --ds-surface-3: #222227;
+  --ds-foreground: #f4f4f6;        /* 18.11:1 on bg, 17.16:1 on surface */
+  --ds-muted: #a1a1aa;             /* 7.35:1 on surface, 6.91:1 on surface-2 */
+  --ds-subtle: #8b8b96;            /* 5.59:1 on surface, 5.25:1 on surface-2 */
+  --ds-border: rgba(255, 255, 255, 0.09);
+  --ds-border-strong: rgba(255, 255, 255, 0.18);
+
+  --ds-accent: #60a5fa;            /* 7.83:1 with #09090b */
+  --ds-accent-hover: #93c5fd;
+  --ds-accent-fg: #09090b;
+  --ds-accent-soft: #182436;
+  --ds-accent-soft-text: #93c5fd;  /* 8.66:1 on accent-soft */
+
+  --ds-success: #4ade80;
+  --ds-success-soft: #052e16;
+  --ds-warning: #fbbf24;
+  --ds-warning-soft: #422006;
+  --ds-danger: #f87171;
+  --ds-danger-soft: #450a0a;
+  --ds-info: #60a5fa;
+  --ds-info-soft: #182436;
+
+  --ds-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ds-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  --ds-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --ds-shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.16);
+  --ds-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0.01ms;
+    --ds-duration-normal: 0.01ms;
+    --ds-duration-slow: 0.01ms;
+  }
+}

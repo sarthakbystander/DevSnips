@@ -378,6 +378,9 @@ def main():
     # `deep_check.py` run; its findings now merge into this single gate so a
     # contributor cannot pass `validate.py` while failing the stricter layer.
     _run_deep_check()
+    # Craft & hygiene gates: fail on dangling `related` slugs; warn on missing
+    # dark:/reduced-motion outside documented dark-first/custom-CSS allowances.
+    _check_craft_quality()
     # Kits manifest, schema, resource-reference, and index freshness checks.
     _run_kits_check()
     # Quality-bar scan (Vanilla components). Non-fatal warnings are fine; only
@@ -414,6 +417,58 @@ def _run_deep_check():
     problems.extend(dc_problems)
     for w in dc_warnings:
         print("  deep-check warning: %s" % w)
+
+
+def _check_craft_quality():
+    """Enforce related-slug hygiene and surface dark-mode / motion-reduce coverage."""
+    DARK_FIRST_ALLOWLIST = {
+        "Tailwind/Components/Accordions/dark-accordion",
+        "Tailwind/Components/Buttons/pixel-prompt-button",
+        "Tailwind/Components/Navigation/dock-navigation",
+        "Tailwind/Components/Progress/usage-meter",
+    }
+    if not INDEX.exists():
+        return
+    idx = json.loads(INDEX.read_text(encoding="utf-8"))
+    valid_keys = set()
+    for fam in idx.get("families", []):
+        fp = fam["path"].rstrip("/")
+        valid_keys.add(fp)
+        valid_keys.add(fp.split("/")[-1].lower())
+        for v in fam.get("variants", []):
+            vp = v["path"].rstrip("/")
+            valid_keys.add(vp)
+            valid_keys.add(vp.split("/")[-1].lower())
+
+    tw_total = tw_dark = motion_warns = 0
+    for fam in idx.get("families", []):
+        for v in fam.get("variants", []):
+            vp = v["path"].rstrip("/")
+            leaf = ROOT / "library" / vp
+            mf = leaf / "metadata.json"
+            if mf.exists():
+                meta = _read_meta(mf)
+                for r in (meta.get("related") or []):
+                    if isinstance(r, str):
+                        rk = r.rstrip("/")
+                        if rk not in valid_keys and rk.split("/")[-1].lower() not in valid_keys:
+                            problems.append(
+                                "Metadata dangling `related` slug '%s' in %s" % (r, vp))
+            if fam.get("tech") == TAILWIND and fam.get("type") == "component":
+                cf = leaf / "code.html"
+                if cf.exists():
+                    tw_total += 1
+                    txt = cf.read_text(encoding="utf-8")
+                    if "dark:" in txt:
+                        tw_dark += 1
+                    elif vp not in DARK_FIRST_ALLOWLIST:
+                        print("  craft warning: missing `dark:` variant in %s" % vp)
+                    anim = ("requestAnimationFrame" in txt) or ("animate-" in txt)
+                    if anim and "prefers-reduced-motion" not in txt and "motion-reduce:" not in txt:
+                        motion_warns += 1
+                        print("  craft warning: animated Tailwind component missing reduced-motion guard: %s" % vp)
+    print("  craft: related slugs OK | tailwind dark: %d/%d | motion-reduce warnings: %d" % (
+        tw_dark, tw_total, motion_warns))
 
 
 def _run_kits_check():

@@ -416,7 +416,17 @@
         );
       }
       start = performance.now();
-      frame = requestAnimationFrame(draw);
+      if (!document.hidden) frame = requestAnimationFrame(draw);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (button.dataset.state !== 'loading') return;
+      if (document.hidden && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!document.hidden && !frame) {
+        frame = requestAnimationFrame(draw);
+      }
     });
   })();
 </script>

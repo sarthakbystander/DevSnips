@@ -11,32 +11,33 @@
    Light + dark via prefers-color-scheme. WCAG AA contrast on all text.
 */
 :root {
-  /* ---- Color: neutrals (monochrome zinc/obsidian ramp) ---- */
-  --ds-bg: #fafafa;
+  /* ---- Color: neutrals (aligned with root tokens.css zinc ramp) ---- */
+  --ds-bg: #f6f6f7;
   --ds-surface: #ffffff;
-  --ds-surface-2: #f4f4f5;        /* outer tray / raised panel */
-  --ds-surface-3: #e4e4e7;        /* recessed well / muted panel */
-  --ds-foreground: #09090b;       /* primary text — near-black */
-  --ds-muted: #52525b;            /* secondary text */
-  --ds-subtle: #a1a1aa;           /* tertiary / placeholder */
-  --ds-border: rgba(9, 9, 11, 0.09);        /* hairline 1px rule */
-  --ds-border-strong: rgba(9, 9, 11, 0.16); /* emphasis rule */
+  --ds-surface-2: #f0f1f3;        /* outer tray / raised panel */
+  --ds-surface-3: #e8eaed;        /* recessed well / muted panel */
+  --ds-foreground: #111318;       /* primary text — near-black */
+  --ds-muted: #4d5461;            /* secondary text */
+  --ds-subtle: #626977;           /* tertiary / placeholder (WCAG AA) */
+  --ds-border: rgba(17, 19, 24, 0.09);        /* hairline 1px rule */
+  --ds-border-strong: rgba(17, 19, 24, 0.16); /* emphasis rule */
 
-  /* ---- Color: accent (single) ---- */
-  --ds-accent: #2563eb;           /* primary action — blue-600 */
-  --ds-accent-hover: #1d4ed8;    /* blue-700 */
+  /* ---- Color: accent (single cobalt hue) ---- */
+  --ds-accent: #1d4ed8;           /* primary action — blue-700 (6.70:1) */
+  --ds-accent-hover: #1e40af;     /* blue-800 */
   --ds-accent-fg: #ffffff;        /* text on accent */
-  --ds-accent-soft: #eff6ff;      /* accent tint surface */
+  --ds-accent-soft: #eaeffb;      /* accent tint surface */
+  --ds-accent-soft-text: #1e40af;
 
   /* ---- Color: semantic status (WCAG AA on light) ---- */
-  --ds-success: #16a34a;          /* green-600 */
+  --ds-success: #15803d;          /* green-700 */
   --ds-success-soft: #f0fdf4;
-  --ds-warning: #d97706;          /* amber-600 (AA on white) */
+  --ds-warning: #b45309;          /* amber-700 (AA on white) */
   --ds-warning-soft: #fffbeb;
   --ds-danger: #dc2626;           /* red-600 */
   --ds-danger-soft: #fef2f2;
-  --ds-info: #2563eb;
-  --ds-info-soft: #eff6ff;
+  --ds-info: #1d4ed8;
+  --ds-info-soft: #eaeffb;
 
   /* ---- Typography ---- */
   --ds-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Inter,
@@ -109,31 +110,32 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ds-bg: #0a0a0b;
-    --ds-surface: #111113;
-    --ds-surface-2: #18181b;
-    --ds-surface-3: #222226;
-    --ds-foreground: #fafafa;
+    --ds-bg: #09090b;
+    --ds-surface: #111114;
+    --ds-surface-2: #18181c;
+    --ds-surface-3: #222227;
+    --ds-foreground: #f4f4f6;
     --ds-muted: #a1a1aa;
-    --ds-subtle: #71717a;
+    --ds-subtle: #8b8b96;
     --ds-border: rgba(255, 255, 255, 0.09);
-    --ds-border-strong: rgba(255, 255, 255, 0.16);
-    --ds-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --ds-border-strong: rgba(255, 255, 255, 0.18);
+    --ds-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     --ds-well-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
-    --ds-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-    --ds-shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 10px -2px rgba(0, 0, 0, 0.4);
-    --ds-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 24px -4px rgba(0, 0, 0, 0.55);
-    --ds-accent: #3b82f6;
-    --ds-accent-hover: #60a5fa;
-    --ds-accent-fg: #ffffff;
-    --ds-accent-soft: #172554;
-    --ds-success: #15803d;
+    --ds-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --ds-shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 26px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    --ds-shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.18);
+    --ds-accent: #60a5fa;
+    --ds-accent-hover: #93c5fd;
+    --ds-accent-fg: #09090b;
+    --ds-accent-soft: #182436;
+    --ds-accent-soft-text: #93c5fd;
+    --ds-success: #4ade80;
     --ds-success-soft: #052e16;
-    --ds-warning: #f59e0b;
+    --ds-warning: #fbbf24;
     --ds-warning-soft: #422006;
-    --ds-danger: #ef4444;
+    --ds-danger: #f87171;
     --ds-danger-soft: #450a0a;
-    --ds-info: #3b82f6;
-    --ds-info-soft: #172554;
+    --ds-info: #60a5fa;
+    --ds-info-soft: #182436;
   }
 }

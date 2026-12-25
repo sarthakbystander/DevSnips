@@ -1,13 +1,13 @@
 # DevSnips
 
 <p align="center">
-  <strong>Source-first UI for marketing sites.</strong><br>
-  Landing pages · Product pages · Pricing · Launch pages · Agency sites · Campaign pages
+  <strong>Source-first Developer Tools UI.</strong><br>
+  Command palettes · Docs &amp; sidebars · Data tables · Settings · Signature motion · App templates
 </p>
 
 <p align="center">
   Vanilla HTML/CSS/JS · Tailwind CSS · React<br>
-  Free and open source. The CLI installs real source files you own.
+  Free and open source (MIT). One canonical token system. The CLI installs real source files you own.
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -16,23 +16,23 @@
 [![npm](https://img.shields.io/npm/v/devsnips)](https://www.npmjs.com/package/devsnips)
 
 <p align="center">
-  <img src="https://devsnips.site/og-home.jpg" alt="DevSnips — marketing UI for landing pages, product pages, and campaign sites" width="100%">
+  <img src="https://devsnips.site/og-home.jpg" alt="DevSnips — source-first developer tools UI in Tailwind, Vanilla, and React" width="100%">
 </p>
 
 <p align="center">
-  <code>Navbar</code> → <code>Hero</code> → <code>Proof</code> → <code>Offer</code> → <code>Convert</code> → <code>Footer</code>
+  <code>tokens.css</code> → <code>Components</code> → <code>Sections</code> → <code>Templates</code> → <code>Kits</code>
 </p>
 
 ---
 
-## Ship a page
+## Install &amp; browse
 
 ```mermaid
 flowchart LR
-  A[Marketing brief] --> B[Pick a kit, template, or sections]
-  B --> C[Install source]
-  C --> D[Adapt copy and brand]
-  D --> E[Ship the page]
+  A[Product or dev-tools brief] --> B[Search snippets-index.json or catalog]
+  B --> C[Install source via CLI]
+  C --> D[Wire tokens.css / tokens.tailwind.css]
+  D --> E[Ship dual-theme accessible UI]
 ```
 
 ```bash
@@ -42,12 +42,12 @@ npx devsnips add kit tailwind-starter
 Or install one resource:
 
 ```bash
-npx devsnips add Tailwind/Sections/Marketing/hero-landing/vercel
-npx devsnips add React/Sections/Hero/minimal
-npx devsnips add Vanilla/Sections/Hero/hero-minimal
+npx devsnips add Tailwind/Components/Input/fluid-search
+npx devsnips add Vanilla/Components/Buttons/carbon-fluid-button
+npx devsnips add React/Components/Transitions/corner-peel-compare
 ```
 
-Files land in `./devsnips/` as plain source. Requires Node.js 18+. [CLI docs](cli/README.md) · [Kits](docs/kits/overview.md)
+Files land in `./devsnips/` as plain source. Requires Node.js 18+. [Unified Catalog](index.html) · [Design Tokens](tokens.css) · [Tailwind v4 `@theme`](tokens.tailwind.css) · [CLI docs](cli/README.md) · [Kits](docs/kits/overview.md)
 
 ---
 
@@ -55,10 +55,13 @@ Files land in `./devsnips/` as plain source. Requires Node.js 18+. [CLI docs](cl
 
 | | |
 |---|---|
-| **Sections** | Heroes, features, pricing, testimonials, FAQs, CTAs, logos, contact, footers |
-| **Templates** | Full marketing sites you can rebrand and ship |
-| **Kits** | A complete landing page in one command |
-| **Components** | Buttons, navbars, forms, and other pieces those pages use |
+| **Components** | Dev-tools primitives (command palettes, sidebars, docs navbars, filterable/sortable tables, settings, forms, toasts) plus signature motion pieces (`fluid-search`, `carbon-fluid-button`, `pixel-prompt-button`, `dock-navigation`, `corner-peel-compare`, `border-spotlight-grid`, `glyph-matrix-reveal`, `perspective-glare-card`, `gooey-metaball-menu`) |
+| **Sections** | AI-product, app-UI, developer, comparison, features, pricing, FAQ, and layout sections |
+| **Templates** | Full application &amp; site starting points (`atlas-analytics`, `meridian`, `ai-saas-platform`, `baseline-conference`, `documentation-site`, `saas-dashboard`, `northwind-studio`, and more) |
+| **Kits** | Curated multi-resource bundles installed in one command |
+| **Tokens** | Shared zinc + cobalt design system in [tokens.css](tokens.css) and [tokens.tailwind.css](tokens.tailwind.css) with WCAG AA verified light/dark pairs |
+
+Live inventory counts live in [snippets-index.json](snippets-index.json) (never hardcoded in docs).
 
 <p align="center">
   <a href="library/Tailwind/index.html">Tailwind</a> ·

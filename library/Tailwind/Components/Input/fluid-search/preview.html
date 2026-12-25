@@ -260,11 +260,19 @@
       }
 
       function flow(open) {
-        if (motion.matches || !ctx) return;
+        if (motion.matches || !ctx || document.hidden) return;
         opening = open;
         start = performance.now();
         if (!raf) raf = requestAnimationFrame(paint);
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          if (ctx) ctx.clearRect(0, 0, form.clientWidth, form.clientHeight);
+        }
+      });
 
       function toggle(open, focus = true) {
         if (open === isOpen()) {
