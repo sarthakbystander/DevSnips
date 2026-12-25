@@ -47,7 +47,7 @@ Example: `library/React/Sections/Hero/minimal/metadata.json`
 
 ### React template
 
-Example: `library/React/Templates/spray-art-school/metadata.json`
+Example: `library/React/Templates/northwind-studio/metadata.json`
 
 `name`, `slug`, `technology: "react"`, `category: "Templates"`, `subcategory`, `type: "template"`, `pages`, `style`, `responsive`, `darkMode`, `lightMode`, `framework`, `language`, `languages[]`, `styling`, `tags[]`, `description`, `features[]`, `related[]`, `searchTerms[]`
 

@@ -38,7 +38,7 @@ Inside a leaf, file names are fixed lowercase constants:
 Template support directories, observed: `pages/` (Tailwind, Vanilla), `assets/` (Tailwind,
 Vanilla), `css/` and `js/` (`library/Vanilla/Templates/saas-dashboard/`), and `src/` with
 `components/`, `data/`, `pages/`, `sections/`, `styles/`
-(`library/React/Templates/spray-art-school/`).
+(`library/React/Templates/northwind-studio/`).
 
 React template project config files follow the toolchain's own conventions: `index.html`,
 `package.json`, `package-lock.json`, `postcss.config.js`, `tailwind.config.ts`, `tsconfig.json`,
@@ -77,7 +77,7 @@ React template project config files follow the toolchain's own conventions: `ind
 - Template `AGENTS.md` files use a consistent section shape: what the template is, design
   system, file layout, how to adapt it, and guardrails. See
   `library/Tailwind/Templates/meridian/AGENTS.md` and
-  `library/React/Templates/spray-art-school/AGENTS.md`.
+  `library/React/Templates/northwind-studio/AGENTS.md`.
 - The optional `code.html` snippet header comment is
   `Snippet Name / Description / Author: DevSnips Contributors / Usage Example`
   (`docs/CONTRIBUTING.md`, `library/Tailwind/Components/STYLE_TOKENS.md`).

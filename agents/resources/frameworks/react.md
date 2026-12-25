@@ -15,7 +15,7 @@ model, required-file rules, and cross-framework comparison, start with
 - `library/React/Sections/` — 13 section families, 56 variants
   (CTA, Comparison, Contact, FAQ, Features, Hero, Integrations, Logo-Cloud,
   Newsletter, Pricing, Stats, Team, Testimonials).
-- `library/React/Templates/` — 1 template (`spray-art-school`).
+- `library/React/Templates/` — 1 template (`northwind-studio`).
 
 Framework-level documents:
 
@@ -92,7 +92,7 @@ Known inconsistency (do not "fix" silently): section metadata uses
 
 ## Templates
 
-`library/React/Templates/spray-art-school/` is a complete Vite + TypeScript +
+`library/React/Templates/northwind-studio/` is a complete Vite + TypeScript +
 Tailwind application, not a snippet collection:
 
 - Build setup: `package.json` (react 18, react-router-dom, framer-motion,

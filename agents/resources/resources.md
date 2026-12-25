@@ -83,7 +83,7 @@ Observed examples:
 
 - Component: `library/React/Components/Buttons/solid-button/`
 - Section: `library/React/Sections/Hero/minimal/`
-- Template: `library/React/Templates/spray-art-school/`
+- Template: `library/React/Templates/northwind-studio/`
 
 ### 4.2 Tailwind
 
@@ -152,7 +152,7 @@ family. Verified key sets:
 - **React section** — `library/React/Sections/Hero/minimal/metadata.json`:
   `id, name, technology:"React", category:"Sections", subcategory (family), family, direction,
   type:"section", tags[], responsive, browserSupport, dependencies[]`.
-- **React template** — `library/React/Templates/spray-art-school/metadata.json`:
+- **React template** — `library/React/Templates/northwind-studio/metadata.json`:
   `name, slug, technology:"react", category:"Templates", subcategory, type:"template", pages,
   style, responsive, darkMode, lightMode, framework, language, languages[], styling, tags[],
   description, features[], related[], searchTerms[]`.
@@ -235,7 +235,7 @@ necessarily erase it from the index.
 - Distinct from the repository root `AGENTS.md` and from `agents/`. It is resource-level
   guidance for adapting *that* template.
 - Examples: `library/Tailwind/Templates/meridian/AGENTS.md`,
-  `library/React/Templates/spray-art-school/AGENTS.md`,
+  `library/React/Templates/northwind-studio/AGENTS.md`,
   `library/Vanilla/Templates/agency/AGENTS.md`.
 - Installed by the CLI when listed in the registry `files` (`cli/src/install/downloader.js`).
 
@@ -307,7 +307,7 @@ Destination layout is computed by `cli/src/install/writer.js` `calculateDestinat
 - Consume-side agent workflow: `agents/skills/devsnips/SKILL.md`.
 - Conventional dependencies, from real metadata: Tailwind CSS via CDN, Google Fonts, Pico CSS
   (CDN, e.g. `library/Vanilla/Templates/agency/`), React + React Router + Framer Motion
-  (`library/React/Templates/spray-art-school/`). Adding anything else is out of convention.
+  (`library/React/Templates/northwind-studio/`). Adding anything else is out of convention.
 - **Accessibility is part of the quality bar, not a field.** Native semantics first; ARIA only
   to supplement. See `docs/COMPONENT_STRUCTURE.md` ("Accessibility expectations") and
   `agents/skills/devsnips/references/accessibility_responsive_checklist.md`.
