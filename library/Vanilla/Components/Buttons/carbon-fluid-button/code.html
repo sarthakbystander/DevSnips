@@ -1,0 +1,422 @@
+<!-- Snippet Name: Carbon Fluid Button | Use Case: Buttons | Description: An interactive carbon loading button with a pixel-wave canvas progress animation, percentage readout, and checkmark completion state. -->
+<style>
+  /* DevSnips design tokens (Swiss) — edit tokens.css to re-theme */
+  :root {
+    --ds-bg: #fafafa;
+    --ds-surface: #ffffff;
+    --ds-surface-2: #f4f4f5;
+    --ds-surface-3: #e4e4e7;
+    --ds-foreground: #09090b;
+    --ds-muted: #52525b;
+    --ds-subtle: #a1a1aa;
+    --ds-border: rgba(9, 9, 11, 0.09);
+    --ds-border-strong: rgba(9, 9, 11, 0.16);
+    --ds-accent: #2563eb;
+    --ds-accent-hover: #1d4ed8;
+    --ds-accent-fg: #ffffff;
+    --ds-font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --ds-weight-medium: 500;
+    --ds-radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ds-bg: #0a0a0b;
+      --ds-surface: #111113;
+      --ds-surface-2: #18181b;
+      --ds-surface-3: #222226;
+      --ds-foreground: #fafafa;
+      --ds-muted: #a1a1aa;
+      --ds-subtle: #71717a;
+      --ds-border: rgba(255, 255, 255, 0.09);
+      --ds-border-strong: rgba(255, 255, 255, 0.16);
+      --ds-accent: #3b82f6;
+      --ds-accent-hover: #60a5fa;
+      --ds-accent-fg: #ffffff;
+    }
+  }
+
+  .carbon-fluid-btn,
+  .carbon-fluid-btn *,
+  .carbon-fluid-btn *::before,
+  .carbon-fluid-btn *::after {
+    box-sizing: border-box;
+  }
+
+  /* Center only when opened standalone (no sibling page markup in <body>). */
+  body:has(> .carbon-fluid-btn):not(:has(> :not(style, script, .carbon-fluid-btn))) {
+    box-sizing: border-box;
+    margin: 0;
+    min-height: 100dvh;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 16px;
+    background: var(--ds-bg, #fafafa);
+  }
+
+  .carbon-fluid-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(304px, 100%);
+    height: 60px;
+    padding: 0 20px;
+    border: 1px solid #343434;
+    border-radius: var(--ds-radius-lg, 12px);
+    background: linear-gradient(180deg, #272727, #141414);
+    color: #fafafa;
+    box-shadow:
+      0 1px 1px rgba(0, 0, 0, 0.133),
+      0 5px 12px rgba(0, 0, 0, 0.133),
+      inset 0 1px rgba(255, 255, 255, 0.125);
+    cursor: pointer;
+    font-family: var(--ds-font-sans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    font-size: 17px;
+    font-weight: 550;
+    line-height: 1.2;
+    letter-spacing: -0.35px;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.16s,
+      background 0.25s,
+      border-color 0.25s;
+  }
+
+  @media (hover: hover) {
+    .carbon-fluid-btn:hover {
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.2),
+        inset 0 1px rgba(255, 255, 255, 0.188);
+    }
+  }
+
+  .carbon-fluid-btn:active {
+    transform: translateY(2px) scale(0.965);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.2),
+      inset 0 2px 5px rgba(0, 0, 0, 0.467);
+  }
+
+  .carbon-fluid-btn:focus-visible {
+    outline: 2px solid var(--ds-muted, #666666);
+    outline-offset: 4px;
+  }
+
+  .carbon-fluid-btn__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .carbon-fluid-btn__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .carbon-fluid-btn__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow:
+      0 1px 4px rgba(0, 0, 0, 0.8),
+      0 0 8px rgba(0, 0, 0, 0.533);
+  }
+
+  .carbon-fluid-btn__status {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: var(--ds-weight-medium, 500);
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    color: #dddddd;
+  }
+
+  .carbon-fluid-btn svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+  }
+
+  .carbon-fluid-btn[data-state='loading'] {
+    cursor: progress;
+  }
+
+  .carbon-fluid-btn[data-state='done'] {
+    background: linear-gradient(180deg, #303030, #171717);
+    border-color: #454545;
+    box-shadow:
+      0 4px 12px rgba(37, 37, 37, 0.149),
+      inset 0 1px rgba(255, 255, 255, 0.157);
+  }
+
+  .carbon-fluid-btn[data-state='done'] .carbon-fluid-btn__status {
+    color: #ededed;
+  }
+
+  .carbon-fluid-btn[data-state='done'] svg path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 0;
+    animation: carbon-fluid-check 0.32s 0.06s both ease-out;
+  }
+
+  .carbon-fluid-btn[data-state='done'] .carbon-fluid-btn__label {
+    text-shadow: none;
+  }
+
+  .carbon-fluid-btn__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .carbon-fluid-btn {
+      border-color: var(--ds-border-strong, rgba(255, 255, 255, 0.16));
+      box-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        inset 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .carbon-fluid-btn[data-state='done'] {
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.45),
+        inset 0 1px rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  @keyframes carbon-fluid-check {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carbon-fluid-btn {
+      transition: none;
+    }
+
+    .carbon-fluid-btn[data-state='done'] svg path {
+      animation: none;
+    }
+  }
+</style>
+
+<button type="button" class="carbon-fluid-btn" data-carbon-fluid-button data-state="idle">
+  <canvas class="carbon-fluid-btn__canvas" data-canvas aria-hidden="true"></canvas>
+  <span class="carbon-fluid-btn__content">
+    <span class="carbon-fluid-btn__label" data-label>Browse components</span>
+    <span class="carbon-fluid-btn__status" data-status aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </svg>
+    </span>
+  </span>
+  <span class="carbon-fluid-btn__sr" data-announce aria-live="polite"></span>
+</button>
+
+<script>
+  (() => {
+    const script = document.currentScript;
+    const button = script && script.previousElementSibling && script.previousElementSibling.matches('[data-carbon-fluid-button]')
+      ? script.previousElementSibling
+      : document.querySelector('[data-carbon-fluid-button]');
+    if (!button) return;
+
+    const canvas = button.querySelector('[data-canvas]');
+    const ctx = canvas.getContext('2d');
+    const label = button.querySelector('[data-label]');
+    const status = button.querySelector('[data-status]');
+    const announce = button.querySelector('[data-announce]');
+    const idleLabel = label.textContent.trim();
+    const idleIcon = status.firstElementChild ? status.firstElementChild.cloneNode(true) : null;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let w = 0;
+    let h = 0;
+    let d = 1;
+    let start = 0;
+    let frame = 0;
+    let resetTimer = 0;
+
+    function createCheckIcon() {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.8');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', 'm5 12 4 4L19 6');
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function resize() {
+      if (!ctx) return;
+      w = button.clientWidth;
+      h = button.clientHeight;
+      d = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * d);
+      canvas.height = Math.round(h * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(resize).observe(button);
+    }
+    resize();
+
+    const hash = (x, y) => {
+      const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+      return n - Math.floor(n);
+    };
+    const clamp = (x) => Math.max(0, Math.min(1, x));
+
+    function draw(t) {
+      if (!button.isConnected || !ctx) {
+        frame = 0;
+        clearTimeout(resetTimer);
+        return;
+      }
+      if (!w || !h) resize();
+
+      const reduced = motion.matches;
+      const p = clamp((t - start) / 3800);
+      ctx.clearRect(0, 0, w, h);
+
+      const s = 6;
+      const front = p * (w + 32) - 16;
+      const seconds = (t - start) / 1000;
+
+      for (let iy = -2; iy < Math.ceil(h / s) + 2; iy++) {
+        for (let ix = -3; ix < Math.ceil((w + 15) / s); ix++) {
+          const r = hash(ix, iy);
+          const phase = r * 6.283;
+          const baseX = ix * s;
+          const baseY = iy * s;
+          const flow = reduced ? 0 : seconds * 13;
+          let x = (((baseX + flow + 15) % (w + 30)) + (w + 30)) % (w + 30) - 15;
+          let y = baseY;
+          const wave = reduced ? 0 : 8 * Math.sin(y * 0.105 - t * 0.006) + 4 * Math.sin(y * 0.24 + t * 0.004);
+          let dist = front + wave - x;
+          const edge = Math.exp(-Math.pow(dist / 17, 2));
+
+          if (!reduced) {
+            x += Math.sin(seconds * 3 + iy * 0.65 + ix * 0.12) * 1.4 + edge * Math.sin(seconds * 5 + phase) * 3;
+            y += Math.sin(seconds * 2.7 + x * 0.045 + iy * 0.4) * 1.8 + edge * Math.cos(seconds * 4 + phase) * 2.5;
+          }
+
+          dist = front + wave - x;
+          const fill = clamp((dist + (r - 0.5) * 14) / 14);
+          if (fill <= 0) continue;
+
+          const pulse = reduced ? 0 : Math.sin(seconds * 3.2 + x * 0.06 + iy * 0.6);
+          const shade = Math.round(37 + r * 32 + edge * (17 + r * 42) + pulse * 5);
+          const size = s - 1.05 + edge * (reduced ? 0 : Math.sin(seconds * 4 + phase) * 0.8);
+
+          ctx.globalAlpha = fill;
+          const tint = clamp((p - 0.12 - r * 0.36) * 1.65) * fill;
+          const grain = 0.5 + 0.5 * Math.sin(ix * 0.23 + iy * 0.48 + seconds * 0.65);
+          const carbon = Math.round(Math.max(15, Math.min(135, shade + tint * (grain * 56 - 18))));
+          ctx.fillStyle = `rgb(${carbon},${carbon},${carbon})`;
+          ctx.fillRect(x, y, size, size);
+
+          if (r > 0.48) {
+            ctx.fillStyle = `rgba(255,255,255,${0.09 + edge * 0.16})`;
+            ctx.fillRect(x, y, size, 0.85);
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, 'rgba(255,255,255,0.024)');
+      g.addColorStop(0.45, 'rgba(0,0,0,0.047)');
+      g.addColorStop(1, 'rgba(0,0,0,0.125)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      const barTone = Math.round(130 + 55 * p);
+      ctx.fillStyle = `rgb(${barTone},${barTone},${barTone})`;
+      ctx.fillRect(0, h - 2, Math.max(0, p * w), 2);
+      status.textContent = `${Math.floor(p * 100)}%`;
+
+      if (p < 1) {
+        frame = requestAnimationFrame(draw);
+      } else {
+        frame = 0;
+        button.dataset.state = 'done';
+        button.removeAttribute('aria-busy');
+        label.textContent = 'Ready';
+        if (announce) announce.textContent = 'Ready';
+        if (!reduced && typeof button.animate === 'function') {
+          button.animate(
+            [
+              { transform: 'scale(0.985)' },
+              { transform: 'scale(1.025)' },
+              { transform: 'scale(1)' },
+            ],
+            { duration: 340, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+          );
+        }
+        status.replaceChildren(createCheckIcon());
+        resetTimer = window.setTimeout(() => {
+          if (!button.isConnected) return;
+          ctx.clearRect(0, 0, w, h);
+          button.dataset.state = 'idle';
+          label.textContent = idleLabel;
+          if (announce) announce.textContent = '';
+          if (idleIcon) {
+            status.replaceChildren(idleIcon.cloneNode(true));
+          } else {
+            status.textContent = '';
+          }
+        }, 2200);
+      }
+    }
+
+    button.addEventListener('click', () => {
+      if (button.dataset.state !== 'idle') return;
+      const reduced = motion.matches;
+      button.dataset.state = 'loading';
+      button.setAttribute('aria-busy', 'true');
+      label.textContent = 'Loading components';
+      if (announce) announce.textContent = 'Loading components';
+      if (!reduced && typeof button.animate === 'function') {
+        button.animate(
+          [
+            { transform: 'translateY(2px) scale(0.965)' },
+            { transform: 'translateY(-1px) scale(1.012)' },
+            { transform: 'translateY(0) scale(1)' },
+          ],
+          { duration: 250, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+        );
+      }
+      start = performance.now();
+      frame = requestAnimationFrame(draw);
+    });
+  })();
+</script>

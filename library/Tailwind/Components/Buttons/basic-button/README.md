@@ -7,7 +7,6 @@ Foundation button styles with semantic color variants.
 | Variant | Description |
 |---------|-------------|
 | [Primary](./primary/) | Primary action buttons with blue color |
-| [Secondary](./secondary/) | Secondary buttons with multiple color options |
 
 ## Quick Start
 
@@ -26,5 +25,4 @@ Foundation button styles with semantic color variants.
 ## Related
 
 - [Ghost Button](../ghost-button/) - Transparent buttons with hover effects
-- [Outline Button](../outline-button/) - Bordered buttons
 - [Destructive Button](../destructive-button/) - Destructive action variants

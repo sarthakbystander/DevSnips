@@ -45,7 +45,7 @@ Download `monochrome-style.zip` from the [`kits` GitHub Release](https://github.
 
 1. **Accent & ink scale:** Keep the restrained neutral palette intact, or swap the single accent color consistently across CTAs if your brand requires color.
 2. **Typography:** Standardize your display and body fonts in `tailwind.config` so all 10 sections render with identical typographic hierarchy.
-3. **Navigation & routing:** Pair with a matching minimal navbar (for example `Tailwind/Components/Navbar/minimal`) and wire `Footer/minimal` + `404/minimal` links to your site routes.
+3. **Navigation & routing:** Pair with a matching navbar (for example `Tailwind/Components/Navbar/vercel`) and wire `Footer/minimal` + `404/minimal` links to your site routes.
 
 ## License
 

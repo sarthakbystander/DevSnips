@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fluid Search | DevSnips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="grid min-h-dvh place-items-center bg-[#f4f4f3] p-5 font-sans text-[#252525] antialiased dark:bg-neutral-950 dark:text-neutral-100">
+  <form
+    data-fluid-search
+    data-open="false"
+    role="search"
+    class="group/search relative isolate h-[58px] w-full max-w-[360px] font-sans text-sm leading-normal text-[#252525] dark:text-neutral-100"
+  >
+    <svg
+      aria-hidden="true"
+      class="pointer-events-none absolute h-0 w-0"
+    >
+      <defs>
+        <filter
+          id="fluid-search-goo"
+          data-goo-filter
+          x="-30%"
+          y="-80%"
+          width="160%"
+          height="260%"
+          color-interpolation-filters="sRGB"
+        >
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <div
+      data-shapes
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 [filter:url(#fluid-search-goo)]"
+    >
+      <div
+        data-shape
+        class="absolute left-0 top-[3px] h-[52px] w-[52px] rounded-[28px] bg-[#202123] transition-[width,left] duration-[650ms] ease-[cubic-bezier(0.22,1.35,0.35,1)] motion-reduce:transition-none"
+      ></div>
+      <div
+        data-shape
+        class="absolute left-0 top-[3px] h-[52px] w-[128px] rounded-[28px] bg-[#202123] transition-[width,left] duration-[650ms] ease-[cubic-bezier(0.22,1.35,0.35,1)] group-data-[open=true]/search:left-[64px] group-data-[open=true]/search:w-[calc(100%-64px)] motion-reduce:transition-none"
+      ></div>
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-0 top-[3px] h-[52px] w-[128px] rounded-[28px] bg-[linear-gradient(165deg,rgba(255,255,255,0.043),transparent_45%)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.149),inset_0_-2px_3px_rgba(0,0,0,0.4),0_7px_16px_rgba(0,0,0,0.086)] [transition:width_650ms_cubic-bezier(0.22,1.35,0.35,1),left_650ms_cubic-bezier(0.22,1.35,0.35,1),opacity_300ms] group-data-[open=true]/search:left-[64px] group-data-[open=true]/search:w-[calc(100%-64px)] group-focus-within/search:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.208),0_0_0_3px_rgba(37,37,37,0.071),0_8px_20px_rgba(0,0,0,0.133)] motion-reduce:transition-none dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),inset_0_0_0_1px_rgba(255,255,255,0.1),inset_0_-2px_3px_rgba(0,0,0,0.45),0_8px_20px_rgba(0,0,0,0.45)] dark:group-focus-within/search:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28),0_0_0_3px_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.5)]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-0 top-[3px] h-[52px] w-[52px] rounded-[28px] bg-[linear-gradient(165deg,rgba(255,255,255,0.043),transparent_45%)] opacity-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.149),inset_0_-2px_3px_rgba(0,0,0,0.4),0_7px_16px_rgba(0,0,0,0.086)] [transition:width_650ms_cubic-bezier(0.22,1.35,0.35,1),left_650ms_cubic-bezier(0.22,1.35,0.35,1),opacity_300ms] group-data-[open=true]/search:opacity-100 motion-reduce:transition-none dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),inset_0_0_0_1px_rgba(255,255,255,0.1),inset_0_-2px_3px_rgba(0,0,0,0.45),0_8px_20px_rgba(0,0,0,0.45)]"
+    ></div>
+
+    <canvas
+      data-pixel-wave
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-[1] h-full w-full"
+    ></canvas>
+
+    <button
+      data-trigger
+      type="button"
+      aria-label="Open search"
+      aria-expanded="false"
+      aria-controls="fluid-search-field"
+      class="group/trigger absolute left-0 top-[3px] z-[2] flex h-[52px] w-[128px] cursor-pointer items-center gap-[10px] overflow-hidden rounded-[28px] border-0 bg-transparent px-4 text-[#f7f7f7] transition-[width] duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#888] group-data-[open=true]/search:w-[52px] motion-reduce:transition-none"
+    >
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        class="shrink-0 transition-transform duration-[450ms] group-active/trigger:scale-[0.88] group-data-[open=true]/search:-rotate-12 motion-reduce:transition-none"
+      >
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 4 4" />
+      </svg>
+      <span
+        class="whitespace-nowrap font-medium [transition:opacity_150ms,transform_300ms] group-data-[open=true]/search:translate-x-3 group-data-[open=true]/search:opacity-0 motion-reduce:transition-none"
+      >
+        Search
+      </span>
+    </button>
+
+    <div
+      id="fluid-search-field"
+      data-field
+      inert
+      class="invisible absolute left-[64px] right-0 top-[3px] z-[2] flex h-[52px] -translate-x-[15px] items-center gap-2 pl-[18px] pr-3 opacity-0 motion-safe:[transition:opacity_200ms,transform_400ms,visibility_200ms] group-data-[open=true]/search:visible group-data-[open=true]/search:translate-x-0 group-data-[open=true]/search:opacity-100 motion-safe:group-data-[open=true]/search:[transition:opacity_200ms_170ms,transform_400ms_170ms,visibility_0ms] motion-reduce:transition-none"
+    >
+      <input
+        data-input
+        type="text"
+        inputmode="search"
+        enterkeyhint="search"
+        aria-label="Search query"
+        placeholder="Search anything…"
+        autocomplete="off"
+        class="w-full min-w-0 border-0 bg-transparent text-sm text-white caret-[#d2d2d2] outline-none placeholder:text-[#939498]"
+      />
+      <kbd
+        data-key
+        aria-hidden="true"
+        class="shrink-0 rounded-[5px] border border-white/[0.125] px-[5px] py-[3px] font-sans text-[11px] leading-none text-[#aaa]"
+      >
+        ESC
+      </kbd>
+      <button
+        data-clear
+        type="button"
+        aria-label="Clear search"
+        hidden
+        class="hidden h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-full border-0 bg-white/[0.05] text-[#bcbcbc] [transition:transform_200ms,background-color_200ms] hover:bg-white/[0.14] active:scale-[0.88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#888] motion-reduce:transition-none"
+      >
+        ×
+      </button>
+    </div>
+
+    <div
+      data-status
+      role="status"
+      class="absolute left-0 right-0 top-[76px] break-words text-xs text-neutral-600 dark:text-neutral-400"
+    ></div>
+  </form>
+  <script>
+    (() => {
+      const script = document.currentScript;
+      const form = script && script.previousElementSibling && script.previousElementSibling.matches('[data-fluid-search]')
+        ? script.previousElementSibling
+        : document.querySelector('[data-fluid-search]');
+      if (!form) return;
+
+      const trigger = form.querySelector('[data-trigger]');
+      const field = form.querySelector('[data-field]');
+      const input = form.querySelector('[data-input]');
+      const clear = form.querySelector('[data-clear]');
+      const key = form.querySelector('[data-key]');
+      const status = form.querySelector('[data-status]');
+      const shapesWrap = form.querySelector('[data-shapes]');
+      const gooFilter = form.querySelector('[data-goo-filter]');
+      const shapeEls = form.querySelectorAll('[data-shape]');
+      const canvas = form.querySelector('[data-pixel-wave]');
+      const ctx = canvas.getContext('2d');
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Ensure unique filter and control IDs when multiple snippets share a page.
+      const uid = (window.__dsFluidSearchSeq = (window.__dsFluidSearchSeq || 0) + 1);
+      if (gooFilter && shapesWrap && (uid > 1 || document.getElementById(gooFilter.id) !== gooFilter)) {
+        const gooId = `fluid-search-goo-${uid}`;
+        gooFilter.id = gooId;
+        shapesWrap.style.filter = `url(#${gooId})`;
+      }
+      if (field && (uid > 1 || document.getElementById(field.id) !== field)) {
+        const fieldId = `fluid-search-field-${uid}`;
+        field.id = fieldId;
+        trigger.setAttribute('aria-controls', fieldId);
+      }
+
+      let raf = 0;
+      let start = 0;
+      let opening = true;
+
+      const clamp = (x) => Math.max(0, Math.min(1, x));
+      const hash = (x, y) => {
+        const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+        return n - Math.floor(n);
+      };
+
+      const isOpen = () => form.dataset.open === 'true';
+
+      function paint(now) {
+        if (!form.isConnected || !ctx) {
+          raf = 0;
+          return;
+        }
+        const w = form.clientWidth;
+        const h = form.clientHeight;
+        const d = Math.min(window.devicePixelRatio || 1, 2);
+        if (motion.matches) {
+          ctx.clearRect(0, 0, w, h);
+          raf = 0;
+          return;
+        }
+        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+          canvas.width = Math.round(w * d);
+          canvas.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const p = clamp((now - start) / 950);
+        const t = (now - start) / 1000;
+        const f = form.getBoundingClientRect();
+
+        ctx.save();
+        ctx.beginPath();
+        for (const el of shapeEls) {
+          const r = el.getBoundingClientRect();
+          ctx.roundRect(r.left - f.left, r.top - f.top, r.width, r.height, r.height / 2);
+        }
+        ctx.clip();
+
+        const s = 6;
+        const front = opening ? p * (w + 70) - 35 : (1 - p) * (w + 70) - 35;
+        const envelope = Math.pow(Math.sin(Math.PI * p), 0.65);
+
+        for (let iy = -2; iy < h / s + 2; iy++) {
+          for (let ix = -5; ix < w / s + 5; ix++) {
+            const r = hash(ix, iy);
+            const phase = r * 6.283;
+            let x = ix * s + (opening ? 1 : -1) * t * 28;
+            let y = iy * s;
+            const wave = 9 * Math.sin(y * 0.105 - t * 9) + 4 * Math.sin(y * 0.24 + t * 6);
+            const dist = (front + wave - x) * (opening ? 1 : -1);
+            const edge = Math.exp(-Math.pow(dist / 25, 2));
+            x += Math.sin(t * 8 + iy * 0.65 + ix * 0.12) * 1.7 + edge * Math.sin(t * 12 + phase) * 3;
+            y += Math.sin(t * 7 + x * 0.045 + iy * 0.4) * 1.8 + edge * Math.cos(t * 10 + phase) * 2.5;
+            const fill = clamp((dist + (r - 0.5) * 16) / 16);
+            const trail = Math.exp(-Math.max(0, dist) / 110);
+            const alpha = envelope * Math.max(edge * 0.85, fill * trail * 0.8);
+            if (alpha < 0.01) continue;
+            const pulse = Math.sin(t * 8 + x * 0.06 + iy * 0.6);
+            const shade = Math.round(38 + r * 40 + edge * (20 + r * 48) + pulse * 7);
+            const size = s - 1 + edge * Math.sin(t * 10 + phase) * 0.8;
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+            ctx.fillRect(x, y, size, size);
+            if (r > 0.48) {
+              ctx.fillStyle = `rgba(255,255,255,${0.09 + edge * 0.19})`;
+              ctx.fillRect(x, y, size, 0.85);
+            }
+          }
+        }
+
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        if (p < 1) {
+          raf = requestAnimationFrame(paint);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          raf = 0;
+        }
+      }
+
+      function flow(open) {
+        if (motion.matches || !ctx) return;
+        opening = open;
+        start = performance.now();
+        if (!raf) raf = requestAnimationFrame(paint);
+      }
+
+      function toggle(open, focus = true) {
+        if (open === isOpen()) {
+          if (open && focus) input.focus({ preventScroll: true });
+          return;
+        }
+        flow(open);
+        form.dataset.open = String(open);
+        trigger.setAttribute('aria-expanded', String(open));
+        trigger.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+        field.inert = !open;
+        if (focus) {
+          if (open) {
+            input.focus({ preventScroll: true });
+          } else {
+            trigger.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function update() {
+        const hasValue = Boolean(input.value);
+        clear.hidden = !hasValue;
+        clear.classList.toggle('hidden', !hasValue);
+        clear.classList.toggle('grid', hasValue);
+        key.hidden = hasValue;
+        key.classList.toggle('hidden', hasValue);
+        status.textContent = '';
+      }
+
+      trigger.addEventListener('click', () => toggle(!isOpen()));
+      input.addEventListener('input', update);
+      clear.addEventListener('click', () => {
+        input.value = '';
+        update();
+        input.focus({ preventScroll: true });
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const query = input.value.trim();
+        if (query) {
+          status.textContent = `Search submitted: ${query}`;
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen()) {
+          toggle(false);
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !e.defaultPrevented) {
+          e.preventDefault();
+          toggle(true);
+        }
+      });
+      document.addEventListener('pointerdown', (e) => {
+        if (!form.contains(e.target) && !input.value) {
+          toggle(false, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
