@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager Table | DevSnips</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f6f6f7] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
+  <div class="w-full max-w-5xl mx-auto min-w-0">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden dark:bg-zinc-950 dark:border-white/10">
+      <table class="w-full">
+        <thead>
+          <tr class="bg-gray-50 border-b border-gray-200 dark:bg-zinc-900 dark:border-white/10">
+            <th class="px-4 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Name</th>
+            <th class="px-4 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Modified</th>
+            <th class="px-4 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Size</th>
+            <th class="px-4 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Type</th>
+            <th class="px-4 py-3.5 text-right text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-white/10">
+          <tr class="hover:bg-blue-50/50 transition-colors cursor-pointer motion-reduce:transition-none">
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center dark:bg-blue-950">
+                  <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-900 dark:text-zinc-100">Project Documents</p>
+                  <p class="text-xs text-gray-500 dark:text-zinc-400">12 files</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Mar 10, 2026</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">—</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Folder</td>
+            <td class="px-4 py-3.5 text-right">
+              <button class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:text-zinc-500 dark:hover:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50/50 transition-colors cursor-pointer motion-reduce:transition-none">
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center">
+                  <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-900 dark:text-zinc-100">Q4_Report.pdf</p>
+                  <p class="text-xs text-gray-500 dark:text-zinc-400">Annual financial report</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Mar 8, 2026</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">2.4 MB</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">PDF Document</td>
+            <td class="px-4 py-3.5 text-right">
+              <button class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:text-zinc-500 dark:hover:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50/50 transition-colors cursor-pointer motion-reduce:transition-none">
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center dark:bg-emerald-950">
+                  <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-900 dark:text-zinc-100">Marketing_Strategy.xlsx</p>
+                  <p class="text-xs text-gray-500 dark:text-zinc-400">Q2 campaign planning</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Mar 5, 2026</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">156 KB</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Spreadsheet</td>
+            <td class="px-4 py-3.5 text-right">
+              <button class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:text-zinc-500 dark:hover:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50/50 transition-colors cursor-pointer motion-reduce:transition-none">
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-violet-100 rounded-lg flex items-center justify-center">
+                  <svg class="w-5 h-5 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-900 dark:text-zinc-100">Product_Demo.mp4</p>
+                  <p class="text-xs text-gray-500 dark:text-zinc-400">Demo walkthrough</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Mar 3, 2026</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">124.5 MB</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Video</td>
+            <td class="px-4 py-3.5 text-right">
+              <button class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:text-zinc-500 dark:hover:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-blue-50/50 transition-colors cursor-pointer motion-reduce:transition-none">
+            <td class="px-4 py-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center dark:bg-amber-950">
+                  <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-900 dark:text-zinc-100">Team_Photo.jpg</p>
+                  <p class="text-xs text-gray-500 dark:text-zinc-400">Company retreat 2026</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Feb 28, 2026</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">4.2 MB</td>
+            <td class="px-4 py-3.5 text-sm text-gray-600 dark:text-zinc-400">Image</td>
+            <td class="px-4 py-3.5 text-right">
+              <button class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:text-zinc-500 dark:hover:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

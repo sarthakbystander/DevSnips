@@ -69,11 +69,11 @@ Files land in `./devsnips/` as plain source. Requires Node.js 18+. [CLI docs](cl
 Featured templates:
 
 - [AI SaaS Platform](library/Tailwind/Templates/ai-saas-platform/preview.html)
-- [Northline Atelier](library/Tailwind/Templates/northline-atelier/preview.html)
-- [Baseline Conference](library/Tailwind/Templates/baseline-conference/pages/index.html)
-- [Agency](library/Vanilla/Templates/agency/preview.html)
-- [Product Launch](library/Vanilla/Templates/product-launch/preview.html)
-- [SPRAY Art School](library/React/Templates/spray-art-school/preview.html)
+- [Atlas Analytics](library/Tailwind/Templates/atlas-analytics/preview.html)
+- [Meridian](library/Tailwind/Templates/meridian/preview.html)
+- [Documentation Site](library/Vanilla/Templates/documentation-site/preview.html)
+- [SaaS Dashboard](library/Vanilla/Templates/saas-dashboard/preview.html)
+- [Northwind Studio](library/React/Templates/northwind-studio/preview.html)
 
 ---
 

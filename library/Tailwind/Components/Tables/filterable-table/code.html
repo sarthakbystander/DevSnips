@@ -1,83 +1,83 @@
-<div data-filterable-table class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-  <div class="p-4 border-b border-gray-200 bg-gray-50">
+<div data-filterable-table class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden dark:bg-zinc-950 dark:border-white/10">
+  <div class="p-4 border-b border-gray-200 bg-gray-50 dark:border-white/10 dark:bg-zinc-900">
     <div class="flex flex-wrap gap-3">
-      <select id="statusFilter" class="px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white">
+      <select id="statusFilter" class="px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white dark:border-white/10 dark:text-zinc-100 dark:bg-zinc-950">
         <option value="">All Status</option>
         <option value="active">Active</option>
         <option value="pending">Pending</option>
         <option value="completed">Completed</option>
         <option value="cancelled">Cancelled</option>
       </select>
-      <select id="priorityFilter" class="px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white">
+      <select id="priorityFilter" class="px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white dark:border-white/10 dark:text-zinc-100 dark:bg-zinc-950">
         <option value="">All Priority</option>
         <option value="critical">Critical</option>
         <option value="high">High</option>
         <option value="medium">Medium</option>
         <option value="low">Low</option>
       </select>
-      <select id="categoryFilter" class="px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white">
+      <select id="categoryFilter" class="px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 bg-white dark:border-white/10 dark:text-zinc-100 dark:bg-zinc-950">
         <option value="">All Categories</option>
         <option value="bug">Bug</option>
         <option value="feature">Feature</option>
         <option value="enhancement">Enhancement</option>
         <option value="documentation">Documentation</option>
       </select>
-      <button class="px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="1">
+      <button class="px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-100" data-bind="1">
         Reset Filters
       </button>
     </div>
   </div>
   <table class="w-full" id="taskTable">
     <thead>
-      <tr class="bg-gray-50 border-b border-gray-200">
-        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Task</th>
-        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Priority</th>
-        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Category</th>
-        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Assignee</th>
-        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Due Date</th>
-        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Status</th>
+      <tr class="bg-gray-50 border-b border-gray-200 dark:bg-zinc-900 dark:border-white/10">
+        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Task</th>
+        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Priority</th>
+        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Category</th>
+        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Assignee</th>
+        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Due Date</th>
+        <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Status</th>
       </tr>
     </thead>
-    <tbody class="divide-y divide-gray-100" id="tableBody">
-      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none" data-status="active" data-priority="critical" data-category="bug">
+    <tbody class="divide-y divide-gray-100 dark:divide-white/10" id="tableBody">
+      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900" data-status="active" data-priority="critical" data-category="bug">
         <td class="px-5 py-4">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0 dark:bg-red-950">
+              <svg class="w-4 h-4 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-gray-900 task-title">Fix authentication bypass in API gateway</p>
-              <p class="text-xs text-gray-500">SEC-2026-042</p>
+              <p class="text-sm font-medium text-gray-900 task-title dark:text-zinc-100">Fix authentication bypass in API gateway</p>
+              <p class="text-xs text-gray-500 dark:text-zinc-400">SEC-2026-042</p>
             </div>
           </div>
         </td>
         <td class="px-5 py-4">
-          <span class="px-2.5 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded-full">Critical</span>
+          <span class="px-2.5 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded-full dark:bg-red-950 dark:text-red-300">Critical</span>
         </td>
         <td class="px-5 py-4">
-          <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full">Bug</span>
+          <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-full dark:bg-zinc-800 dark:text-zinc-300">Bug</span>
         </td>
         <td class="px-5 py-4">
           <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop" alt="James" class="w-8 h-8 rounded-full object-cover">
         </td>
-        <td class="px-5 py-4 text-sm text-gray-600">Mar 14, 2026</td>
+        <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 14, 2026</td>
         <td class="px-5 py-4">
-          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Active</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-emerald-950 dark:text-emerald-300">Active</span>
         </td>
       </tr>
-      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none" data-status="pending" data-priority="high" data-category="feature">
+      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900" data-status="pending" data-priority="high" data-category="feature">
         <td class="px-5 py-4">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0 dark:bg-blue-950">
+              <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-gray-900 task-title">Implement dark mode toggle</p>
-              <p class="text-xs text-gray-500">FEAT-2026-089</p>
+              <p class="text-sm font-medium text-gray-900 task-title dark:text-zinc-100">Implement dark mode toggle</p>
+              <p class="text-xs text-gray-500 dark:text-zinc-400">FEAT-2026-089</p>
             </div>
           </div>
         </td>
@@ -85,55 +85,55 @@
           <span class="px-2.5 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">High</span>
         </td>
         <td class="px-5 py-4">
-          <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">Feature</span>
+          <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full dark:bg-blue-950 dark:text-blue-300">Feature</span>
         </td>
         <td class="px-5 py-4">
           <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="Sarah" class="w-8 h-8 rounded-full object-cover">
         </td>
-        <td class="px-5 py-4 text-sm text-gray-600">Mar 20, 2026</td>
+        <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 20, 2026</td>
         <td class="px-5 py-4">
-          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Pending</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">Pending</span>
         </td>
       </tr>
-      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none" data-status="completed" data-priority="medium" data-category="enhancement">
+      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900" data-status="completed" data-priority="medium" data-category="enhancement">
         <td class="px-5 py-4">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0">
+            <div class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0 dark:bg-purple-950">
               <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-gray-900 task-title">Optimize database queries for reports</p>
-              <p class="text-xs text-gray-500">ENH-2026-056</p>
+              <p class="text-sm font-medium text-gray-900 task-title dark:text-zinc-100">Optimize database queries for reports</p>
+              <p class="text-xs text-gray-500 dark:text-zinc-400">ENH-2026-056</p>
             </div>
           </div>
         </td>
         <td class="px-5 py-4">
-          <span class="px-2.5 py-1 bg-yellow-100 text-yellow-700 text-xs font-semibold rounded-full">Medium</span>
+          <span class="px-2.5 py-1 bg-yellow-100 text-yellow-700 text-xs font-semibold rounded-full dark:bg-amber-950 dark:text-amber-300">Medium</span>
         </td>
         <td class="px-5 py-4">
-          <span class="px-2.5 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">Enhancement</span>
+          <span class="px-2.5 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full dark:bg-purple-950 dark:text-purple-300">Enhancement</span>
         </td>
         <td class="px-5 py-4">
           <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop" alt="Michael" class="w-8 h-8 rounded-full object-cover">
         </td>
-        <td class="px-5 py-4 text-sm text-gray-600">Mar 8, 2026</td>
+        <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 8, 2026</td>
         <td class="px-5 py-4">
-          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Completed</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Completed</span>
         </td>
       </tr>
-      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none" data-status="active" data-priority="high" data-category="feature">
+      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900" data-status="active" data-priority="high" data-category="feature">
         <td class="px-5 py-4">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0 dark:bg-blue-950">
+              <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-gray-900 task-title">Add export to PDF functionality</p>
-              <p class="text-xs text-gray-500">FEAT-2026-102</p>
+              <p class="text-sm font-medium text-gray-900 task-title dark:text-zinc-100">Add export to PDF functionality</p>
+              <p class="text-xs text-gray-500 dark:text-zinc-400">FEAT-2026-102</p>
             </div>
           </div>
         </td>
@@ -141,32 +141,32 @@
           <span class="px-2.5 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">High</span>
         </td>
         <td class="px-5 py-4">
-          <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">Feature</span>
+          <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full dark:bg-blue-950 dark:text-blue-300">Feature</span>
         </td>
         <td class="px-5 py-4">
           <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop" alt="Emma" class="w-8 h-8 rounded-full object-cover">
         </td>
-        <td class="px-5 py-4 text-sm text-gray-600">Mar 25, 2026</td>
+        <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 25, 2026</td>
         <td class="px-5 py-4">
-          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Active</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-emerald-950 dark:text-emerald-300">Active</span>
         </td>
       </tr>
-      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none" data-status="cancelled" data-priority="low" data-category="documentation">
+      <tr class="task-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900" data-status="cancelled" data-priority="low" data-category="documentation">
         <td class="px-5 py-4">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0 dark:bg-zinc-800">
+              <svg class="w-4 h-4 text-gray-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm font-medium text-gray-900 task-title">Update API documentation</p>
-              <p class="text-xs text-gray-500">DOC-2026-023</p>
+              <p class="text-sm font-medium text-gray-900 task-title dark:text-zinc-100">Update API documentation</p>
+              <p class="text-xs text-gray-500 dark:text-zinc-400">DOC-2026-023</p>
             </div>
           </div>
         </td>
         <td class="px-5 py-4">
-          <span class="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-semibold rounded-full">Low</span>
+          <span class="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-semibold rounded-full dark:bg-zinc-800 dark:text-zinc-400">Low</span>
         </td>
         <td class="px-5 py-4">
           <span class="px-2.5 py-1 bg-teal-100 text-teal-700 text-xs font-medium rounded-full">Documentation</span>
@@ -174,9 +174,9 @@
         <td class="px-5 py-4">
           <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop" alt="David" class="w-8 h-8 rounded-full object-cover">
         </td>
-        <td class="px-5 py-4 text-sm text-gray-600">Mar 5, 2026</td>
+        <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 5, 2026</td>
         <td class="px-5 py-4">
-          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">Cancelled</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-zinc-400">Cancelled</span>
         </td>
       </tr>
     </tbody>

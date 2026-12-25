@@ -14,26 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
-    body {
-      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
-      -webkit-font-smoothing: antialiased;
-    }
-    body.ds-preview-dark {
-      color-scheme: dark;
-      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
-    }
-    @media (prefers-color-scheme: dark) {
-      body.ds-preview-adaptive {
-        color-scheme: dark;
-        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
-      }
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
+<body class="min-h-screen bg-[#f6f6f7] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
+  <div class="w-full max-w-5xl mx-auto min-w-0">
     <!--
     Snippet Name: Upload Progress
     Description: Multi-file upload list where each file shows an animated progress bar, then transitions to a success check. Files can be removed before completing.
@@ -64,19 +49,19 @@
         function addFile(name) {
           const item = el('div', 'upload-item flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm');
           item.innerHTML = `
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </span>
             <div class="min-w-0 flex-1">
               <div class="mb-1.5 flex items-center justify-between gap-2">
-                <p class="upload-name truncate text-sm font-medium text-gray-900"></p>
-                <span class="upload-pct text-xs font-semibold tabular-nums text-gray-500">0%</span>
+                <p class="upload-name truncate text-sm font-medium text-gray-900 dark:text-zinc-100"></p>
+                <span class="upload-pct text-xs font-semibold tabular-nums text-gray-500 dark:text-zinc-400">0%</span>
               </div>
-              <div class="relative h-1.5 w-full overflow-hidden rounded-full bg-gray-100" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="relative h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-zinc-800" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="upload-fill absolute inset-y-0 left-0 w-0 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 transition-[width] duration-300 ease-out motion-reduce:transition-none"></div>
               </div>
             </div>
-            <button type="button" class="upload-remove shrink-0 rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-label="Remove file">
+            <button type="button" class="upload-remove shrink-0 rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 motion-reduce:transition-none enabled:active:scale-[0.97] dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-300" aria-label="Remove file">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>`;
 

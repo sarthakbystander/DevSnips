@@ -14,51 +14,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
-    body {
-      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
-      -webkit-font-smoothing: antialiased;
-    }
-    body.ds-preview-dark {
-      color-scheme: dark;
-      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
-    }
-    @media (prefers-color-scheme: dark) {
-      body.ds-preview-adaptive {
-        color-scheme: dark;
-        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
-      }
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
-    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+<body class="min-h-screen bg-[#f6f6f7] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
+  <div class="w-full max-w-5xl mx-auto min-w-0">
+    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm dark:bg-zinc-950 dark:border-white/10">
       <div class="flex items-start justify-between mb-4">
-        <div class="p-2.5 rounded-xl bg-blue-50">
-          <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60">
+          <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
         </div>
-        <span class="flex items-center gap-1 text-sm font-medium text-green-600 bg-green-50 px-2.5 py-1 rounded-full">
+        <span class="flex items-center gap-1 text-sm font-medium text-green-600 bg-green-50 px-2.5 py-1 rounded-full dark:bg-emerald-950/60">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
           </svg>
           12.5%
         </span>
       </div>
-
-      <p class="text-sm text-gray-500 font-medium mb-1">Total Revenue</p>
+      
+      <p class="text-sm text-gray-500 font-medium mb-1 dark:text-zinc-400">Total Revenue</p>
       <div class="flex items-baseline gap-2">
-        <span class="text-3xl font-bold text-gray-900">$48,294</span>
-        <span class="text-sm text-gray-400">this month</span>
+        <span class="text-3xl font-bold text-gray-900 dark:text-zinc-100">$48,294</span>
+        <span class="text-sm text-gray-400 dark:text-zinc-500">this month</span>
       </div>
-
-      <div class="mt-4 pt-4 border-t border-gray-100">
+      
+      <div class="mt-4 pt-4 border-t border-gray-100 dark:border-white/10">
         <div class="flex items-center justify-between text-sm">
-          <span class="text-gray-500">vs last month</span>
-          <span class="font-semibold text-gray-900">$42,928</span>
+          <span class="text-gray-500 dark:text-zinc-400">vs last month</span>
+          <span class="font-semibold text-gray-900 dark:text-zinc-100">$42,928</span>
         </div>
       </div>
     </div>

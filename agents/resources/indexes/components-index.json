@@ -7,12 +7,12 @@
   "pathConvention": "Paths are tech-first WITHOUT the `library/` prefix (matching snippets-index.json). The on-disk location of every entry is `library/<path>`. Install an entry with `npx devsnips add <id>` when it carries an `install` field.",
   "stats": {
     "families": 49,
-    "resources": 137,
-    "installable": 137,
+    "resources": 150,
+    "installable": 150,
     "byTechnology": {
-      "React": 41,
-      "Tailwind CSS": 57,
-      "Vanilla HTML/CSS/JS": 39
+      "React": 44,
+      "Tailwind CSS": 66,
+      "Vanilla HTML/CSS/JS": 40
     }
   },
   "families": [
@@ -295,7 +295,7 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 10,
+      "variantsCount": 12,
       "variants": [
         {
           "id": "React/Components/Buttons/command-button",
@@ -394,6 +394,39 @@
             "keyboard accessible"
           ],
           "install": "npx devsnips add React/Components/Buttons/destructive-button"
+        },
+        {
+          "id": "React/Components/Buttons/export-button",
+          "name": "Export Button",
+          "type": "component",
+          "path": "React/Components/Buttons/export-button/",
+          "description": "A menu trigger for export destinations. `formats` is a list of export targets; opens a keyboard-navigable menu (aria-haspopup=\"menu\"). Arrow keys move, Enter exports, Escape closes.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "button",
+            "react",
+            "tailwind",
+            "export",
+            "menu",
+            "table",
+            "toolbar",
+            "interactive"
+          ],
+          "features": [
+            "responsive",
+            "light/dark",
+            "reduced-motion",
+            "focus-visible",
+            "semantic HTML",
+            "keyboard accessible"
+          ],
+          "install": "npx devsnips add React/Components/Buttons/export-button"
         },
         {
           "id": "React/Components/Buttons/filter-button",
@@ -556,6 +589,39 @@
             "keyboard accessible"
           ],
           "install": "npx devsnips add React/Components/Buttons/outline-button"
+        },
+        {
+          "id": "React/Components/Buttons/refresh-button",
+          "name": "Refresh Button",
+          "type": "component",
+          "path": "React/Components/Buttons/refresh-button/",
+          "description": "Re-fetch with in-flight feedback. `onRefresh` may return a Promise; while pending, the refresh icon spins (respecting reduced motion), the button is disabled, and `aria-busy` is set. Icon-only mode for compact toolbars.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "button",
+            "react",
+            "tailwind",
+            "refresh",
+            "reload",
+            "feedback",
+            "interactive",
+            "icon"
+          ],
+          "features": [
+            "responsive",
+            "light/dark",
+            "reduced-motion",
+            "focus-visible",
+            "semantic HTML",
+            "keyboard accessible"
+          ],
+          "install": "npx devsnips add React/Components/Buttons/refresh-button"
         },
         {
           "id": "React/Components/Buttons/solid-button",
@@ -1713,8 +1779,40 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 3,
+      "variantsCount": 4,
       "variants": [
+        {
+          "id": "React/Components/Selects/async-select",
+          "name": "Async Select",
+          "type": "component",
+          "path": "React/Components/Selects/async-select/",
+          "description": "Custom select that loads options asynchronously via a loadOptions callback.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "select",
+            "async",
+            "form",
+            "react",
+            "tailwind",
+            "accessible",
+            "interactive"
+          ],
+          "features": [
+            "responsive",
+            "light/dark",
+            "reduced-motion",
+            "focus-visible",
+            "semantic HTML",
+            "keyboard accessible"
+          ],
+          "install": "npx devsnips add React/Components/Selects/async-select"
+        },
         {
           "id": "React/Components/Selects/combobox",
           "name": "Combobox",
@@ -2433,7 +2531,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 3,
+      "variantsCount": 4,
       "variants": [
         {
           "id": "Tailwind/Components/Accordions/dark-accordion",
@@ -2530,6 +2628,36 @@
             "independent toggles"
           ],
           "install": "npx devsnips add Tailwind/Components/Accordions/nested-accordion"
+        },
+        {
+          "id": "Tailwind/Components/Accordions/settings-accordion",
+          "name": "Settings Accordion",
+          "type": "component",
+          "path": "Tailwind/Components/Accordions/settings-accordion/",
+          "description": "Application settings accordion whose panels hold form controls, toggles, and a danger zone. Single-open sections grouped like a real settings page.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "accordion",
+            "settings",
+            "forms",
+            "toggles",
+            "admin",
+            "account"
+          ],
+          "features": [
+            "form controls in panels",
+            "toggle switches",
+            "danger zone",
+            "section icons",
+            "single-open mode",
+            "labeled inputs"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Accordions/settings-accordion"
         }
       ],
       "tags": [
@@ -3507,7 +3635,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 7,
+      "variantsCount": 10,
       "variants": [
         {
           "id": "Tailwind/Components/Input/checkbox-styled",
@@ -3612,6 +3740,30 @@
           "install": "npx devsnips add Tailwind/Components/Input/markdown-editor"
         },
         {
+          "id": "Tailwind/Components/Input/otp-6-digit",
+          "name": "Verification code",
+          "type": "component",
+          "path": "Tailwind/Components/Input/otp-6-digit/",
+          "description": "A six-digit field that supports paste, mobile autofill, and leading zeros.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "input",
+            "otp",
+            "verification",
+            "code",
+            "auth"
+          ],
+          "styles": [
+            "Default"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Input/otp-6-digit"
+        },
+        {
           "id": "Tailwind/Components/Input/outlined",
           "name": "Outlined Input",
           "type": "component",
@@ -3634,6 +3786,54 @@
             "Validation"
           ],
           "install": "npx devsnips add Tailwind/Components/Input/outlined"
+        },
+        {
+          "id": "Tailwind/Components/Input/password-toggle",
+          "name": "Password Toggle Input",
+          "type": "component",
+          "path": "Tailwind/Components/Input/password-toggle/",
+          "description": "A labeled password field with a keyboard-accessible visibility toggle.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "input",
+            "password",
+            "toggle",
+            "visibility",
+            "strength"
+          ],
+          "styles": [
+            "Visibility toggle"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Input/password-toggle"
+        },
+        {
+          "id": "Tailwind/Components/Input/search-with-autocomplete",
+          "name": "Search with suggestions",
+          "type": "component",
+          "path": "Tailwind/Components/Input/search-with-autocomplete/",
+          "description": "A native search field with suggestions that update when you choose a category.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "input",
+            "search",
+            "autocomplete",
+            "dropdown",
+            "suggestions"
+          ],
+          "styles": [
+            "Default"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Input/search-with-autocomplete"
         },
         {
           "id": "Tailwind/Components/Input/tag-input",
@@ -3842,7 +4042,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 4,
+      "variantsCount": 6,
       "variants": [
         {
           "id": "Tailwind/Components/Modals/command-palette",
@@ -3887,6 +4087,27 @@
           "install": "npx devsnips add Tailwind/Components/Modals/confirmation-modal"
         },
         {
+          "id": "Tailwind/Components/Modals/delete-confirmation-modal",
+          "name": "Delete Confirmation Modal",
+          "type": "component",
+          "path": "Tailwind/Components/Modals/delete-confirmation-modal/",
+          "description": "Destructive action modal with danger header, item preview, and checkbox confirmation for secure deletion workflows.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "modal",
+            "delete",
+            "destructive",
+            "danger",
+            "confirmation"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Modals/delete-confirmation-modal"
+        },
+        {
           "id": "Tailwind/Components/Modals/settings-modal",
           "name": "Settings Modal",
           "type": "component",
@@ -3927,6 +4148,27 @@
             "sidebar"
           ],
           "install": "npx devsnips add Tailwind/Components/Modals/slide-over"
+        },
+        {
+          "id": "Tailwind/Components/Modals/update-available-modal",
+          "name": "Update Available Modal",
+          "type": "component",
+          "path": "Tailwind/Components/Modals/update-available-modal/",
+          "description": "Software update notification modal with version info, changelog, file size, and update/later action buttons.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "modal",
+            "update",
+            "software",
+            "release",
+            "notification"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Modals/update-available-modal"
         }
       ],
       "tags": [
@@ -4585,7 +4827,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 3,
+      "variantsCount": 6,
       "variants": [
         {
           "id": "Tailwind/Components/Tables/expandable-table",
@@ -4617,6 +4859,35 @@
           "install": "npx devsnips add Tailwind/Components/Tables/expandable-table"
         },
         {
+          "id": "Tailwind/Components/Tables/file-manager-table",
+          "name": "File Manager Table",
+          "type": "component",
+          "path": "Tailwind/Components/Tables/file-manager-table/",
+          "description": "File explorer table with file type icons, modification dates, file sizes, and type labels. Features color-coded file type indicators and hover states.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "table",
+            "files",
+            "documents",
+            "explorer",
+            "manager",
+            "media"
+          ],
+          "features": [
+            "file icons",
+            "file sizes",
+            "modification dates",
+            "type labels",
+            "hover states"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Tables/file-manager-table"
+        },
+        {
           "id": "Tailwind/Components/Tables/filterable-table",
           "name": "Filterable Table",
           "type": "component",
@@ -4644,6 +4915,64 @@
             "priority badges"
           ],
           "install": "npx devsnips add Tailwind/Components/Tables/filterable-table"
+        },
+        {
+          "id": "Tailwind/Components/Tables/searchable-table",
+          "name": "Searchable Table",
+          "type": "component",
+          "path": "Tailwind/Components/Tables/searchable-table/",
+          "description": "Article library table with real-time search functionality. Filters by title, excerpt, author, and category with smooth animations and a no-results empty state.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "table",
+            "search",
+            "searchable",
+            "articles",
+            "blog",
+            "filter"
+          ],
+          "features": [
+            "real-time search",
+            "multi-column filter",
+            "empty state",
+            "article thumbnails",
+            "category badges"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Tables/searchable-table"
+        },
+        {
+          "id": "Tailwind/Components/Tables/selectable-table",
+          "name": "Selectable Table",
+          "type": "component",
+          "path": "Tailwind/Components/Tables/selectable-table/",
+          "description": "Employee selection table with bulk actions. Features select all checkbox, individual row selection, animated bulk action button, and row highlighting on selection.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "table",
+            "selectable",
+            "checkbox",
+            "bulk",
+            "selection",
+            "actions"
+          ],
+          "features": [
+            "checkbox selection",
+            "select all",
+            "bulk actions",
+            "animated button",
+            "row highlighting"
+          ],
+          "install": "npx devsnips add Tailwind/Components/Tables/selectable-table"
         },
         {
           "id": "Tailwind/Components/Tables/sortable-table",
@@ -5266,7 +5595,7 @@
       ]
     },
     {
-      "name": "Notification Badge",
+      "name": "Badges",
       "path": "Vanilla/Components/Badges/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
@@ -5743,7 +6072,7 @@
       ]
     },
     {
-      "name": "Circular Progress Bar",
+      "name": "Loaders",
       "path": "Vanilla/Components/Loaders/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
@@ -6195,7 +6524,7 @@
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 5,
+      "variantsCount": 6,
       "variants": [
         {
           "id": "Vanilla/Components/Other/dark-mode-toggle",
@@ -6327,6 +6656,30 @@
             "focus-visible"
           ],
           "install": "npx devsnips add Vanilla/Components/Other/skip-link"
+        },
+        {
+          "id": "Vanilla/Components/Other/timeline",
+          "name": "Timeline",
+          "type": "component",
+          "path": "Vanilla/Components/Other/timeline/",
+          "description": "Timeline.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "date",
+            "layout",
+            "color",
+            "border",
+            "media-query",
+            "pseudo-class"
+          ],
+          "features": [
+            "focus-visible"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Other/timeline"
         }
       ],
       "subcategory": "other",

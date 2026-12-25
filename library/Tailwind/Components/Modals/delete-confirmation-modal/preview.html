@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Confirmation Modal | DevSnips</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] dark:bg-[#0a0a0b] dark:text-[#fafafa] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased ds-preview-adaptive">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden">
+      <!-- Backdrop -->
+      <div data-delete-confirmation-modal>
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity motion-reduce:transition-none" data-bind="1"></div>
+
+      <!-- Modal Container -->
+      <div class="fixed inset-0 flex items-center justify-center p-4">
+        <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="alertdialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-desc">
+
+          <!-- Danger Header Bar -->
+          <div class="bg-gradient-to-r from-red-500 to-rose-600 p-4 rounded-t-2xl">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </div>
+              <h3 id="delete-modal-title" class="text-lg font-semibold text-white">Delete Item Permanently</h3>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6">
+            <p id="delete-modal-desc" class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">You are about to permanently delete this item from your account. This action cannot be reversed and all associated data will be lost.</p>
+
+            <!-- Item Preview -->
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-4 mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center">
+                  <svg class="w-6 h-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p class="font-medium text-gray-900 dark:text-white">Project_Documents_v2.zip</p>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">245.8 MB • Last modified 3 days ago</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkbox Confirmation -->
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="delete-confirm-checkbox" class="mt-1 w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+              <span class="text-sm text-gray-600 dark:text-gray-400">I understand that this action is irreversible and I want to proceed with deletion.</span>
+            </label>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-end gap-3 p-6 pt-0">
+            <button class="px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 motion-reduce:transition-none enabled:active:scale-[0.97]" data-bind="2">Keep Item</button>
+            <button class="px-5 py-2.5 text-sm font-medium text-white bg-red-600 rounded-xl hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 shadow-lg shadow-red-500/30 disabled:opacity-50 disabled:cursor-not-allowed motion-reduce:transition-none enabled:active:scale-[0.97]" id="delete-btn" disabled>Delete Forever</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo Trigger Button -->
+    <button class="px-6 py-3 bg-red-600 text-white font-medium rounded-xl hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="delete-modal" data-bind="3">Open Delete Modal</button>
+    <script>
+      (function () {
+        const root = document.currentScript.closest('[data-delete-confirmation-modal]') || document.body;
+
+        function bind(selector, handler) {
+          root.querySelectorAll(selector).forEach(function (el) {
+            el.addEventListener('click', handler);
+          });
+      }
+
+        bind('[data-bind="1"]', function (event) { closeModal('delete-modal') });
+        bind('[data-bind="2"]', function (event) { closeModal('delete-modal') });
+        bind('#delete-btn', function (event) { closeModal('delete-modal') });
+        bind('[data-bind="3"]', function (event) { openModal('delete-modal') });
+        const menus = [
+          { id: 'delete-modal', close: function () { closeModal('delete-modal') } },
+        ];
+        const observer = new MutationObserver(function () {
+          root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
+            const menu = document.getElementById(trigger.getAttribute('aria-controls'));
+            if (menu) {
+              trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
+            }
+          });
+        });
+        menus.forEach(function (m) {
+          const menu = document.getElementById(m.id);
+          if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape') return;
+          menus.forEach(function (m) {
+            const menu = document.getElementById(m.id);
+            if (menu && !menu.classList.contains('hidden')) {
+              m.close();
+              const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
+              if (trigger) trigger.focus();
+            }
+          });
+        });
+      })();
+    </script>
+
+    </div>
+
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const checkbox = document.getElementById('delete-confirm-checkbox');
+        const deleteBtn = document.getElementById('delete-btn');
+        if (checkbox && deleteBtn) {
+          checkbox.addEventListener('change', function() {
+            deleteBtn.disabled = !this.checked;
+          });
+        }
+      });
+    </script>
+  </div>
+</body>
+</html>

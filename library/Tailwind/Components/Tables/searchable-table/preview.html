@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Searchable Table | DevSnips</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f6f6f7] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
+  <div class="w-full max-w-5xl mx-auto min-w-0">
+    <div data-searchable-table class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden dark:bg-zinc-950 dark:border-white/10">
+      <div class="p-4 border-b border-gray-200 dark:border-white/10">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search articles by title, author, or category..." class="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent dark:bg-zinc-900 dark:border-white/10 dark:text-zinc-100 dark:placeholder:text-zinc-400 dark:focus:ring-blue-400">
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full" id="articleTable">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 dark:bg-zinc-900 dark:border-white/10">
+              <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Article</th>
+              <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Author</th>
+              <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Category</th>
+              <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Views</th>
+              <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Published</th>
+              <th class="px-5 py-3.5 text-left text-xs font-bold text-gray-600 uppercase tracking-wider dark:text-zinc-400">Read Time</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/10" id="tableBody">
+            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900 article-title dark:text-zinc-100">Building Scalable Microservices with Kubernetes</p>
+                    <p class="text-xs text-gray-500 article-excerpt dark:text-zinc-400">A comprehensive guide to designing and deploying microservices architecture</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-2">
+                  <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover">
+                  <span class="text-sm text-gray-700 dark:text-zinc-300">Alex Rivera</span>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <span class="px-2.5 py-1 bg-violet-100 text-violet-700 text-xs font-medium rounded-full">DevOps</span>
+              </td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">24,892</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 10, 2026</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">12 min</td>
+            </tr>
+            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900 article-title dark:text-zinc-100">Advanced React Patterns for Enterprise Apps</p>
+                    <p class="text-xs text-gray-500 article-excerpt dark:text-zinc-400">Master compound components, render props, and hooks patterns</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-2">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="Sarah Chen" class="w-8 h-8 rounded-full object-cover">
+                  <span class="text-sm text-gray-700 dark:text-zinc-300">Sarah Chen</span>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full dark:bg-blue-950 dark:text-blue-300">Frontend</span>
+              </td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">18,456</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 8, 2026</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">8 min</td>
+            </tr>
+            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900 article-title dark:text-zinc-100">PostgreSQL Performance Tuning Deep Dive</p>
+                    <p class="text-xs text-gray-500 article-excerpt dark:text-zinc-400">Optimization techniques for high-traffic databases</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-2">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop" alt="James Park" class="w-8 h-8 rounded-full object-cover">
+                  <span class="text-sm text-gray-700 dark:text-zinc-300">James Park</span>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 text-xs font-medium rounded-full dark:bg-emerald-950 dark:text-emerald-300">Database</span>
+              </td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">15,234</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 5, 2026</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">15 min</td>
+            </tr>
+            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900 article-title dark:text-zinc-100">Securing Cloud Infrastructure Best Practices</p>
+                    <p class="text-xs text-gray-500 article-excerpt dark:text-zinc-400">Essential security measures for AWS, GCP, and Azure</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-2">
+                  <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop" alt="Emma Liu" class="w-8 h-8 rounded-full object-cover">
+                  <span class="text-sm text-gray-700 dark:text-zinc-300">Emma Liu</span>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <span class="px-2.5 py-1 bg-rose-100 text-rose-700 text-xs font-medium rounded-full">Security</span>
+              </td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">12,890</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 3, 2026</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">10 min</td>
+            </tr>
+            <tr class="article-row hover:bg-gray-50 transition-colors motion-reduce:transition-none dark:hover:bg-zinc-900">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=80&h=80&fit=crop" alt="Article thumbnail" class="w-12 h-12 rounded-lg object-cover">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900 article-title dark:text-zinc-100">TypeScript 5.0: New Features and Migration</p>
+                    <p class="text-xs text-gray-500 article-excerpt dark:text-zinc-400">Everything you need to know about the latest TypeScript release</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-2">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop" alt="Michael Zhang" class="w-8 h-8 rounded-full object-cover">
+                  <span class="text-sm text-gray-700 dark:text-zinc-300">Michael Zhang</span>
+                </div>
+              </td>
+              <td class="px-5 py-4">
+                <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full dark:bg-blue-950 dark:text-blue-300">Frontend</span>
+              </td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">21,567</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">Mar 1, 2026</td>
+              <td class="px-5 py-4 text-sm text-gray-600 dark:text-zinc-400">6 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="noResults" class="hidden py-12 text-center">
+        <svg class="w-16 h-16 mx-auto text-gray-300 mb-4 dark:text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <p class="text-gray-500 font-medium dark:text-zinc-400">No articles found</p>
+        <p class="text-gray-400 text-sm mt-1 dark:text-zinc-500">Try adjusting your search terms</p>
+      </div>
+    <script>
+      (function () {
+        const root = document.currentScript.closest('[data-searchable-table]');
+
+        function bind(selector, handler, event) {
+          root.querySelectorAll(selector).forEach(function (el) {
+            el.addEventListener(event || 'click', handler);
+          });
+         }
+
+        bind('#searchInput', function (event) { filterTable() }, 'keyup');
+      })();
+    </script>
+    </div>
+
+    <script>
+    function filterTable() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toLowerCase();
+      const rows = document.querySelectorAll('.article-row');
+      let visibleCount = 0;
+      
+      rows.forEach(row => {
+        const title = row.querySelector('.article-title')?.textContent.toLowerCase() || '';
+        const excerpt = row.querySelector('.article-excerpt')?.textContent.toLowerCase() || '';
+        const author = row.cells[1]?.textContent.toLowerCase() || '';
+        const category = row.cells[2]?.textContent.toLowerCase() || '';
+        
+        if (title.includes(filter) || excerpt.includes(filter) || author.includes(filter) || category.includes(filter)) {
+          row.style.display = '';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+      
+      document.getElementById('noResults').classList.toggle('hidden', visibleCount > 0);
+    }
+    </script>
+  </div>
+</body>
+</html>

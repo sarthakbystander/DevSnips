@@ -3,29 +3,29 @@
   "lastUpdated": "2026-12-25",
   "description": "DevSnips component library index - organized as design system families with production-ready variants",
   "stats": {
-    "totalFamilies": 116,
-    "totalVariants": 320,
+    "totalFamilies": 102,
+    "totalVariants": 251,
     "totalSubVariants": 0,
-    "totalStyles": 396,
+    "totalStyles": 327,
     "technologies": [
       "Tailwind CSS",
       "Vanilla HTML/CSS/JS",
       "React"
     ],
     "tailwindByType": {
-      "component": 57,
-      "section": 35,
-      "template": 10
+      "component": 66,
+      "section": 30,
+      "template": 5
     },
     "vanillaByType": {
-      "component": 39,
-      "section": 65,
-      "template": 14
+      "component": 40,
+      "section": 31,
+      "template": 13
     },
     "reactByType": {
-      "component": 41,
-      "section": 56,
-      "template": 3
+      "component": 44,
+      "section": 20,
+      "template": 2
     }
   },
   "families": [
@@ -35,8 +35,8 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete accordion component family with 15 production-ready variants covering every use case from basic documentation to timelines and settings panels",
-      "variantsCount": 3,
+      "description": "Expandable disclosure panels for docs trees, status metrics, and application settings.",
+      "variantsCount": 4,
       "variants": [
         {
           "name": "Dark Accordion",
@@ -127,6 +127,34 @@
             "metadata.json",
             "preview.html"
           ]
+        },
+        {
+          "name": "Settings Accordion",
+          "path": "Tailwind/Components/Accordions/settings-accordion/",
+          "type": "component",
+          "description": "Application settings accordion whose panels hold form controls, toggles, and a danger zone. Single-open sections grouped like a real settings page.",
+          "tags": [
+            "accordion",
+            "settings",
+            "forms",
+            "toggles",
+            "admin",
+            "account"
+          ],
+          "features": [
+            "form controls in panels",
+            "toggle switches",
+            "danger zone",
+            "section icons",
+            "single-open mode",
+            "labeled inputs"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
         }
       ],
       "tags": [
@@ -203,7 +231,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete button component family with 15 production-ready variants covering every use case from basic to 3D effects",
+      "description": "Action buttons covering primary, destructive, ghost, icon, loading, prompt, and split controls.",
       "variantsCount": 7,
       "variants": [
         {
@@ -487,7 +515,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete card component family with 40 production-ready variants covering every use case from profile and pricing cards to dashboard stats and CTA",
+      "description": "Developer-tools cards for analytics trends, activity feeds, files, notifications, and KPI metrics.",
       "variantsCount": 5,
       "variants": [
         {
@@ -815,7 +843,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete dropdown component family with 30 production-ready variants covering every use case from basic menus to mega menus, command palettes, and context menus",
+      "description": "Menus and pickers including action, command, context, filter, sort, date, and multi-select controls.",
       "variantsCount": 8,
       "variants": [
         {
@@ -1067,8 +1095,8 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete input component family with 35 production-ready variants covering every input type from text to file uploads",
-      "variantsCount": 7,
+      "description": "Form and search inputs including command search, autocomplete, markdown editor, file upload, OTP, tags, and toggles.",
+      "variantsCount": 10,
       "variants": [
         {
           "name": "Checkbox",
@@ -1165,6 +1193,28 @@
           ]
         },
         {
+          "name": "Verification code",
+          "path": "Tailwind/Components/Input/otp-6-digit/",
+          "type": "component",
+          "description": "A six-digit field that supports paste, mobile autofill, and leading zeros.",
+          "tags": [
+            "input",
+            "otp",
+            "verification",
+            "code",
+            "auth"
+          ],
+          "styles": [
+            "Default"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
           "name": "Outlined Input",
           "path": "Tailwind/Components/Input/outlined/",
           "type": "component",
@@ -1178,6 +1228,50 @@
           "styles": [
             "Email",
             "Validation"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
+          "name": "Password Toggle Input",
+          "path": "Tailwind/Components/Input/password-toggle/",
+          "type": "component",
+          "description": "A labeled password field with a keyboard-accessible visibility toggle.",
+          "tags": [
+            "input",
+            "password",
+            "toggle",
+            "visibility",
+            "strength"
+          ],
+          "styles": [
+            "Visibility toggle"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
+          "name": "Search with suggestions",
+          "path": "Tailwind/Components/Input/search-with-autocomplete/",
+          "type": "component",
+          "description": "A native search field with suggestions that update when you choose a category.",
+          "tags": [
+            "input",
+            "search",
+            "autocomplete",
+            "dropdown",
+            "suggestions"
+          ],
+          "styles": [
+            "Default"
           ],
           "files": [
             "README.md",
@@ -1389,8 +1483,8 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete modal component family with 30 production-ready variants covering every use case from basic to advanced interactions",
-      "variantsCount": 4,
+      "description": "Overlays for command palettes, confirmations, destructive delete guards, settings, slide-overs, and release updates.",
+      "variantsCount": 6,
       "variants": [
         {
           "name": "Command Palette",
@@ -1431,6 +1525,25 @@
           ]
         },
         {
+          "name": "Delete Confirmation Modal",
+          "path": "Tailwind/Components/Modals/delete-confirmation-modal/",
+          "type": "component",
+          "description": "Destructive action modal with danger header, item preview, and checkbox confirmation for secure deletion workflows.",
+          "tags": [
+            "modal",
+            "delete",
+            "destructive",
+            "danger",
+            "confirmation"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
           "name": "Settings Modal",
           "path": "Tailwind/Components/Modals/settings-modal/",
           "type": "component",
@@ -1460,6 +1573,25 @@
             "task",
             "details",
             "sidebar"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
+          "name": "Update Available Modal",
+          "path": "Tailwind/Components/Modals/update-available-modal/",
+          "type": "component",
+          "description": "Software update notification modal with version info, changelog, file size, and update/later action buttons.",
+          "tags": [
+            "modal",
+            "update",
+            "software",
+            "release",
+            "notification"
           ],
           "files": [
             "README.md",
@@ -1579,7 +1711,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Navigation bars â€” transparent, sticky, mega menu, dashboard, glass, and floating styles.",
+      "description": "Dual-theme developer-tools navbar layouts covering docs search, workspace headers, and sticky product bars.",
       "variantsCount": 3,
       "variants": [
         {
@@ -1700,7 +1832,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete navigation component family with 35 production-ready variants covering every use case from basic navbars to sidebars, breadcrumbs, pagination, and mega navigation",
+      "description": "Application navigation including breadcrumbs, collapsible and dashboard sidebars, docs navbar, dock, and pagination.",
       "variantsCount": 6,
       "variants": [
         {
@@ -1956,7 +2088,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete progress component family with 8 production-ready variants covering loading and completion states from linear bars and spinners to skeletons, steppers, timelines, and multi-file uploads",
+      "description": "Loading and quota feedback covering skeletons, upload queues, and plan-usage meters.",
       "variantsCount": 3,
       "variants": [
         {
@@ -2104,8 +2236,8 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete table component family with 20 production-ready variants covering every use case from basic data tables to expandable rows, filters, sorting, and pagination",
-      "variantsCount": 3,
+      "description": "Data tables with expandable rows, filtering, sorting, live search, bulk selection, and file browsing.",
+      "variantsCount": 6,
       "variants": [
         {
           "name": "Expandable Table",
@@ -2135,6 +2267,33 @@
           ]
         },
         {
+          "name": "File Manager Table",
+          "path": "Tailwind/Components/Tables/file-manager-table/",
+          "type": "component",
+          "description": "File explorer table with file type icons, modification dates, file sizes, and type labels. Features color-coded file type indicators and hover states.",
+          "tags": [
+            "table",
+            "files",
+            "documents",
+            "explorer",
+            "manager",
+            "media"
+          ],
+          "features": [
+            "file icons",
+            "file sizes",
+            "modification dates",
+            "type labels",
+            "hover states"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
           "name": "Filterable Table",
           "path": "Tailwind/Components/Tables/filterable-table/",
           "type": "component",
@@ -2153,6 +2312,60 @@
             "reset button",
             "task icons",
             "priority badges"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
+          "name": "Searchable Table",
+          "path": "Tailwind/Components/Tables/searchable-table/",
+          "type": "component",
+          "description": "Article library table with real-time search functionality. Filters by title, excerpt, author, and category with smooth animations and a no-results empty state.",
+          "tags": [
+            "table",
+            "search",
+            "searchable",
+            "articles",
+            "blog",
+            "filter"
+          ],
+          "features": [
+            "real-time search",
+            "multi-column filter",
+            "empty state",
+            "article thumbnails",
+            "category badges"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
+          "name": "Selectable Table",
+          "path": "Tailwind/Components/Tables/selectable-table/",
+          "type": "component",
+          "description": "Employee selection table with bulk actions. Features select all checkbox, individual row selection, animated bulk action button, and row highlighting on selection.",
+          "tags": [
+            "table",
+            "selectable",
+            "checkbox",
+            "bulk",
+            "selection",
+            "actions"
+          ],
+          "features": [
+            "checkbox selection",
+            "select all",
+            "bulk actions",
+            "animated button",
+            "row highlighting"
           ],
           "files": [
             "README.md",
@@ -2282,7 +2495,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete tab component family with 15 production-ready variants covering documentation, dashboards, settings, mobile navigation, and animated indicators",
+      "description": "Tab interfaces for segmented controls, workspace settings panels, and documentation sidebars.",
       "variantsCount": 3,
       "variants": [
         {
@@ -2387,7 +2600,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete toast notification family with 7 production-ready variants covering every feedback use case from basic auto-dismiss to persistent progress and stacked queues",
+      "description": "Transient notifications for undo actions, async promise states, and semantic status feedback.",
       "variantsCount": 3,
       "variants": [
         {
@@ -2519,7 +2732,7 @@
       "tech": "Tailwind CSS",
       "type": "component",
       "category": "Components",
-      "description": "Complete tooltip component family with 7 production-ready variants covering every use case from basic hover hints to directional positioning, selection-triggered toolbars, rich help content, delayed reveal, icon-button labeling, and status indicators.",
+      "description": "Accessible hints for icon-only toolbar controls and floating text-selection toolbars.",
       "variantsCount": 2,
       "variants": [
         {
@@ -3618,7 +3831,7 @@
       "type": "section",
       "category": "Sections",
       "description": "SaaS sections â€” heroes, pricing, testimonials, metrics, CTAs, and footers for SaaS sites.",
-      "variantsCount": 14,
+      "variantsCount": 9,
       "variants": [
         {
           "name": "Dashboard Preview Hero — Sharp Glassmorphism",
@@ -3689,72 +3902,6 @@
           ]
         },
         {
-          "name": "SaaS Feature Grid — Neo-Brutalism",
-          "path": "Tailwind/Sections/SaaS/feature-grid/neo-brutalism/",
-          "type": "section",
-          "description": "Brutalist 6-up feature grid with hard black borders, rotating bright accent panels, numbered monospace tags, offset shadows, and a zig-zag offset layout. Each card has a thick icon tile, a punchy feature title, and a body line. Press-down hover states animate the shadow.",
-          "tags": [
-            "features",
-            "feature-grid",
-            "neo-brutalism",
-            "brutalist",
-            "saas",
-            "bento",
-            "offset-shadows"
-          ],
-          "features": [
-            "6-up feature grid",
-            "rotating bright accent panels",
-            "numbered monospace tags",
-            "zig-zag offset layout",
-            "thick icon tiles",
-            "offset shadows",
-            "press-down hover states"
-          ],
-          "styles": [
-            "neo-brutalism"
-          ],
-          "files": [
-            "code.html",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Startup Launch Hero — Neo-Brutalism",
-          "path": "Tailwind/Sections/SaaS/launch-hero/neo-brutalism/",
-          "type": "section",
-          "description": "Brutalist launch hero with a giant boxed headline, a black launch badge with a countdown ticker, dual offset-shadow CTAs, a diagonal grid background, and a stacked product-card collage with bright accent panels. Press-down hover states and monospace labels give it a raw, modern startup announcement feel.",
-          "tags": [
-            "hero",
-            "launch",
-            "neo-brutalism",
-            "brutalist",
-            "countdown",
-            "saas",
-            "announcement",
-            "offset-shadows"
-          ],
-          "features": [
-            "giant boxed headline with yellow accent",
-            "live countdown ticker script",
-            "dual offset-shadow CTAs",
-            "diagonal grid background",
-            "stacked product-card collage",
-            "bright accent panels",
-            "press-down hover states",
-            "monospace labels"
-          ],
-          "styles": [
-            "neo-brutalism"
-          ],
-          "files": [
-            "code.html",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
           "name": "Customer Logo Cloud — Vercel",
           "path": "Tailwind/Sections/SaaS/logo-cloud/vercel/",
           "type": "section",
@@ -3780,40 +3927,6 @@
           ],
           "styles": [
             "vercel"
-          ],
-          "files": [
-            "code.html",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "SaaS Metrics / Stats — Neo-Brutalism",
-          "path": "Tailwind/Sections/SaaS/metrics/neo-brutalism/",
-          "type": "section",
-          "description": "Brutalist metrics section with a giant stat block, an offset grid of stat cards with rotating accent panels, a live count-up ticker on mount, a diagonal grid background, and a bold section divider. Press-down hover and monospace labels give it a raw, editorial dashboard feel.",
-          "tags": [
-            "metrics",
-            "stats",
-            "numbers",
-            "neo-brutalism",
-            "brutalist",
-            "count-up",
-            "saas",
-            "offset-shadows"
-          ],
-          "features": [
-            "giant featured stat block",
-            "offset grid of stat cards",
-            "rotating bright accent panels",
-            "live count-up ticker on mount",
-            "diagonal grid background",
-            "bold section divider",
-            "press-down hover states",
-            "monospace labels"
-          ],
-          "styles": [
-            "neo-brutalism"
           ],
           "files": [
             "code.html",
@@ -3984,71 +4097,6 @@
           ],
           "styles": [
             "sharp-glassmorphism"
-          ],
-          "files": [
-            "code.html",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Testimonial Grid — Sharp Glassmorphism",
-          "path": "Tailwind/Sections/SaaS/testimonials/sharp-glassmorphism/",
-          "type": "section",
-          "description": "Frosted-glass asymmetric testimonial grid over an animated gradient mesh — one large featured quote tile with gradient quote mark, two medium quote tiles, and two compact stat-quote tiles. Avatar initials chips, role labels, and luminous top edges with hover lift.",
-          "tags": [
-            "testimonials",
-            "social-proof",
-            "sharp-glassmorphism",
-            "glassmorphism",
-            "saas",
-            "quotes",
-            "gradient-mesh"
-          ],
-          "features": [
-            "asymmetric testimonial layout",
-            "large featured quote tile with gradient quote mark",
-            "medium and compact quote tiles",
-            "avatar initials chips",
-            "role and company labels",
-            "luminous top edges",
-            "hover lift states"
-          ],
-          "styles": [
-            "sharp-glassmorphism"
-          ],
-          "files": [
-            "code.html",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Free Trial CTA — Neo-Brutalism",
-          "path": "Tailwind/Sections/SaaS/trial-cta/neo-brutalism/",
-          "type": "section",
-          "description": "Brutalist full-bleed free trial CTA banner with a giant headline, a no-credit-card checklist strip, dual offset-shadow CTAs, a diagonal grid background, and a rotated guarantee sticker. Press-down hover states and bright accent blocks give it a loud, confident close.",
-          "tags": [
-            "cta",
-            "trial",
-            "neo-brutalism",
-            "brutalist",
-            "saas",
-            "banner",
-            "offset-shadows",
-            "conversion"
-          ],
-          "features": [
-            "full-bleed CTA banner",
-            "giant headline with accent block",
-            "no-credit-card checklist strip",
-            "dual offset-shadow CTAs",
-            "diagonal grid background",
-            "rotated guarantee sticker",
-            "press-down hover states"
-          ],
-          "styles": [
-            "neo-brutalism"
           ],
           "files": [
             "code.html",
@@ -4537,223 +4585,6 @@
       ]
     },
     {
-      "name": "Baseline Conference (Template)",
-      "path": "Tailwind/Templates/baseline-conference/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "description": "Multi-page design & engineering conference website template in a bold Neo-Brutalist design system â€” six connected pages (home, speakers, schedule, venue, register, code of conduct) sharing one cream + black + bright-accent language with hard borders and offset shadows. Tailwind CDN + vanilla JS, fully responsive from 320px up.",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "name": "Baseline Design & Engineering Conference",
-          "path": "Tailwind/Templates/baseline-conference/",
-          "type": "template",
-          "description": "A premium multi-page website template for a design & engineering conference, built in a bold Neo-Brutalist design system. Six connected pages (home, speakers, schedule, venue, register, code of conduct) sharing one cream + black + bright-accent language with hard borders and offset shadows. Precompiled Tailwind CSS + vanilla JS, fully responsive from 320px up.",
-          "tags": [
-            "conference",
-            "event",
-            "neo-brutalism",
-            "landing-page",
-            "schedule",
-            "tickets",
-            "template",
-            "tailwind",
-            "multipage"
-          ],
-          "features": [
-            "6 connected pages sharing one Neo-Brutalist design system",
-            "shared sticky navbar with mobile menu (scoped vanilla JS)",
-            "shared footer with newsletter and social links",
-            "hero with oversized type and offset ticket card",
-            "speakers grid with filterable track chips (scoped JS)",
-            "two-day schedule with day tabs and session cards (scoped JS)",
-            "venue page with CSS-map illustration and travel info",
-            "ticketed register page with order summary and validation",
-            "code-of-conduct long-form article layout",
-            "fully responsive (mobile-first, 320px to 1920px+)",
-            "accessible: semantic HTML, ARIA, focus rings, reduced-motion safe"
-          ],
-          "styles": [
-            "neo-brutalism"
-          ],
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "tailwind.config.js",
-            "tailwind.css",
-            "pages/conduct.html",
-            "pages/index.html",
-            "pages/register.html",
-            "pages/schedule.html",
-            "pages/speakers.html",
-            "pages/venue.html"
-          ]
-        }
-      ],
-      "tags": [
-        "conference",
-        "event",
-        "neo-brutalism",
-        "landing-page",
-        "schedule",
-        "tickets",
-        "template",
-        "tailwind",
-        "multipage"
-      ],
-      "searchTerms": [
-        "conference website template",
-        "event landing page",
-        "neo-brutalism template",
-        "design conference template",
-        "speaker schedule template",
-        "ticket registration page",
-        "tailwind event template",
-        "multi-page conference template"
-      ]
-    },
-    {
-      "name": "DevSnips Curated Design Store",
-      "path": "Tailwind/Templates/devsnips-store/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "description": "A premium six-page Tailwind CSS ecommerce template for DevSnips, a fictional curated store of considered design objects. Editorial Modern meets Monochrome Luxury â€” a warm neutral palette (ink, paper, bone, cream) with a single clay accent, a high-contrast Fraunces serif for display, Inter for body and JetBrains Mono for labels. Six connected pages (home, shop, product, cart, checkout, journal) plus an about/atelier page share one design system of hairline rules, square geometry and generous whitespace. Tailwind CDN + scoped vanilla JS, fully responsive from 320px up.",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "name": "DevSnips Curated Design Store",
-          "path": "Tailwind/Templates/devsnips-store/",
-          "type": "template",
-          "description": "A premium six-page Tailwind CSS ecommerce template for DevSnips, a fictional curated store of considered design objects. Editorial Modern meets Monochrome Luxury — a warm neutral palette (ink, paper, bone, cream) with a single clay accent, a high-contrast Fraunces serif for display, Inter for body and JetBrains Mono for labels. Six connected pages (home, shop, product, cart, checkout, journal) plus an about/atelier page share one design system of hairline rules, square geometry and generous whitespace. Precompiled Tailwind CSS + scoped vanilla JS, fully responsive from 320px up.",
-          "tags": [
-            "ecommerce",
-            "shopping",
-            "store",
-            "editorial",
-            "monochrome-luxury",
-            "design-objects",
-            "homewares",
-            "tailwind",
-            "multipage",
-            "template"
-          ],
-          "features": [
-            "6 connected pages sharing one editorial-luxury design system",
-            "shared sticky navbar (centered [D] logo, cart badge, scoped mobile menu) and footer",
-            "editorial issue-cover hero with oversized serif headline, featured object panel and numbered collection index",
-            "product grid with hover-reveal detail strips and inline SVG object illustrations",
-            "material-spectrum swatch visualization and a quiet metrics band",
-            "shop page with category filter chips, sort dropdown and live result count (scoped JS)",
-            "product page with thumbnail gallery, finish swatches, quantity stepper and single-open care-guide accordion (CSS-grid, ARIA, keyboard)",
-            "receipt-style cart order summary with working quantity steppers, line totals, shipping estimate and empty state (scoped JS)",
-            "stepper-led checkout with contact, shipping, payment and a fixed order summary",
-            "editorial journal index with featured entry, tag filters and magazine-style article cards",
-            "atelier/about page with principles, process timeline and maker studio cards",
-            "consistent token system: warm neutrals, hairline rules, square radii, single clay accent, no gradients/shadows",
-            "semantic HTML, skip link, ARIA, visible focus states and prefers-reduced-motion support",
-            "precompiled Tailwind CSS with customizable theme tokens"
-          ],
-          "styles": [
-            "editorial-modern-monochrome-luxury"
-          ],
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "tailwind.config.js",
-            "tailwind.css",
-            "pages/about.html",
-            "pages/cart.html",
-            "pages/checkout.html",
-            "pages/index.html",
-            "pages/journal.html",
-            "pages/product.html",
-            "pages/shop.html",
-            "assets/icons/logo.svg",
-            "assets/images/og-image.svg"
-          ]
-        }
-      ],
-      "tags": [
-        "ecommerce",
-        "shopping",
-        "store",
-        "editorial",
-        "monochrome-luxury",
-        "design-objects",
-        "homewares",
-        "tailwind",
-        "multipage",
-        "template"
-      ]
-    },
-    {
-      "name": "Krat Adventure Wilderness",
-      "path": "Tailwind/Templates/krat-adventure/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "description": "A cinematic wilderness landing page inspired by premium outdoor editorial campaigns, combining oversized typography, saturated photography, asymmetrical adventure cards, field-note details, and a deep navy palette.",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "name": "Krat Adventure Wilderness",
-          "path": "Tailwind/Templates/krat-adventure/",
-          "type": "template",
-          "description": "A cinematic wilderness landing page inspired by premium outdoor editorial campaigns, combining oversized typography, saturated photography, asymmetrical adventure cards, field-note details, and a deep navy palette.",
-          "tags": [
-            "adventure",
-            "travel",
-            "wilderness",
-            "editorial",
-            "cinematic",
-            "outdoor",
-            "dark",
-            "tailwind"
-          ],
-          "features": [
-            "cinematic full-screen hero with oversized editorial typography",
-            "asymmetrical three-card adventure grid",
-            "responsive field-notes editorial section",
-            "featured expedition image with route statistics",
-            "staggered journal cards",
-            "full-screen navigation overlay",
-            "scroll progress indicator and subtle hover motion",
-            "mobile-first layouts from 320px through 1920px+",
-            "semantic HTML, keyboard focus states, skip link, alt text, and reduced-motion support",
-            "precompiled Tailwind CSS with customizable theme tokens"
-          ],
-          "styles": [
-            "cinematic-editorial"
-          ],
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "tailwind.config.js",
-            "tailwind.css",
-            "pages/index.html"
-          ]
-        }
-      ],
-      "tags": [
-        "adventure",
-        "travel",
-        "wilderness",
-        "editorial",
-        "cinematic",
-        "outdoor",
-        "dark",
-        "tailwind"
-      ]
-    },
-    {
       "name": "Meridian Incident Command Platform (Template)",
       "path": "Tailwind/Templates/meridian/",
       "tech": "Tailwind CSS",
@@ -4842,129 +4673,6 @@
         "incident command template",
         "tailwind developer template",
         "pagerduty alternative landing page"
-      ]
-    },
-    {
-      "name": "Northline Atelier Architecture Studio",
-      "path": "Tailwind/Templates/northline-atelier/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "description": "A premium four-page architecture studio template pairing an editorial grid with warm neutrals, quiet typography, generous whitespace, and restrained interactions. Built as a responsive Tailwind CSS site without local assets.",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "name": "Northline Atelier Architecture Studio",
-          "path": "Tailwind/Templates/northline-atelier/",
-          "type": "template",
-          "description": "A premium four-page architecture studio template pairing an editorial grid with warm neutrals, quiet typography, generous whitespace, and restrained interactions. Built as a responsive Tailwind CSS site without local assets.",
-          "tags": [
-            "architecture",
-            "studio",
-            "portfolio",
-            "soft-modern",
-            "minimal",
-            "editorial",
-            "tailwind",
-            "multipage"
-          ],
-          "features": [
-            "4 connected pages sharing one Soft Modern design system",
-            "editorial home page with featured project and studio metrics",
-            "responsive project archive with category filters",
-            "studio page with practice principles and team profiles",
-            "contact page with project enquiry form and studio details",
-            "inline SVG project diagrams and architectural motifs",
-            "mobile-first layouts from 320px through 1920px+",
-            "semantic HTML, accessible labels, focus states, and reduced-motion support"
-          ],
-          "styles": [
-            "soft-modern"
-          ],
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "tailwind.config.js",
-            "tailwind.css",
-            "pages/contact.html",
-            "pages/index.html",
-            "pages/projects.html",
-            "pages/studio.html"
-          ]
-        }
-      ],
-      "tags": [
-        "architecture",
-        "studio",
-        "portfolio",
-        "soft-modern",
-        "minimal",
-        "editorial",
-        "tailwind",
-        "multipage"
-      ]
-    },
-    {
-      "name": "Quiet Place",
-      "path": "Tailwind/Templates/quiet-place/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "description": "A calm, illustration-led Tailwind landing page inspired by a quiet lakeside sanctuary, pairing a muted mint canvas, condensed editorial typography, soft coral CTAs, and a detailed inline SVG pixel-art landscape.",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "name": "Quiet Place",
-          "path": "Tailwind/Templates/quiet-place/",
-          "type": "template",
-          "description": "An illustrated Tailwind retreat with a silent timer and browser-local field notes. A pixel-art lake, warm paper, forest green, and coral give the single-page template its character.",
-          "tags": [
-            "wellness",
-            "mindfulness",
-            "creative",
-            "cozy",
-            "pixel-art",
-            "illustration",
-            "soft-modern",
-            "landing-page",
-            "tailwind"
-          ],
-          "features": [
-            "responsive single-page retreat with an illustrated lakeside scene",
-            "handcrafted inline SVG artwork with no external image dependencies",
-            "one-, three-, and five-minute silent timer with pause, resume, and reset",
-            "field notes saved in the visitor’s browser when storage is available",
-            "semantic HTML, labelled keyboard controls, and accessible status updates",
-            "reduced-motion support",
-            "precompiled Tailwind CSS and standalone interactive preview"
-          ],
-          "styles": [
-            "soft-modern"
-          ],
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "export-preview.js",
-            "metadata.json",
-            "preview.html",
-            "tailwind.config.js",
-            "tailwind.css",
-            "pages/index.html"
-          ]
-        }
-      ],
-      "tags": [
-        "wellness",
-        "mindfulness",
-        "creative",
-        "cozy",
-        "pixel-art",
-        "illustration",
-        "soft-modern",
-        "landing-page",
-        "tailwind"
       ]
     },
     {
@@ -5303,7 +5011,7 @@
       ]
     },
     {
-      "name": "Notification Badge",
+      "name": "Badges",
       "path": "Vanilla/Components/Badges/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
@@ -5756,7 +5464,7 @@
       ]
     },
     {
-      "name": "Circular Progress Bar",
+      "name": "Loaders",
       "path": "Vanilla/Components/Loaders/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
@@ -6186,7 +5894,7 @@
       "type": "component",
       "category": "Components",
       "description": "Vanilla misc components - a large collection of UI elements including carousels, timelines, calendars, code blocks, countdown timers, social media, layouts, semantic elements, and more.",
-      "variantsCount": 5,
+      "variantsCount": 6,
       "variants": [
         {
           "name": "Dark Mode Toggle",
@@ -6298,6 +6006,28 @@
             "color",
             "keyboard",
             "semantic",
+            "pseudo-class"
+          ],
+          "features": [
+            "focus-visible"
+          ],
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ]
+        },
+        {
+          "name": "Timeline",
+          "path": "Vanilla/Components/Other/timeline/",
+          "type": "component",
+          "description": "Timeline.",
+          "tags": [
+            "date",
+            "layout",
+            "color",
+            "border",
+            "media-query",
             "pseudo-class"
           ],
           "features": [
@@ -6532,31 +6262,8 @@
       "type": "section",
       "category": "Sections",
       "description": "Contact sections: split form, routing cards, and office locations with time zones.",
-      "variantsCount": 3,
+      "variantsCount": 1,
       "variants": [
-        {
-          "name": "Contact Cards",
-          "path": "Vanilla/Sections/Contact/contact-cards/",
-          "type": "section",
-          "description": "Contact routing cards (sales/security/careers).",
-          "tags": [
-            "contact",
-            "cards"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
         {
           "name": "Contact Form",
           "path": "Vanilla/Sections/Contact/contact-form/",
@@ -6566,30 +6273,6 @@
             "contact",
             "form",
             "split"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Office Locations",
-          "path": "Vanilla/Sections/Contact/contact-office-locations/",
-          "type": "section",
-          "description": "Office location cards with time zones.",
-          "tags": [
-            "contact",
-            "offices",
-            "locations"
           ],
           "features": [
             "responsive",
@@ -6628,32 +6311,8 @@
       "type": "section",
       "category": "Sections",
       "description": "Content sections: blog grid, featured articles, documentation preview, and resources.",
-      "variantsCount": 4,
+      "variantsCount": 2,
       "variants": [
-        {
-          "name": "Blog Grid",
-          "path": "Vanilla/Sections/Content/content-blog-grid/",
-          "type": "section",
-          "description": "3-up blog post cards with category badges.",
-          "tags": [
-            "blog",
-            "grid",
-            "cards"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
         {
           "name": "Documentation Preview",
           "path": "Vanilla/Sections/Content/content-documentation-preview/",
@@ -6663,30 +6322,6 @@
             "docs",
             "documentation",
             "sidebar"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Featured Articles",
-          "path": "Vanilla/Sections/Content/content-featured-articles/",
-          "type": "section",
-          "description": "Featured article + side list of recent posts.",
-          "tags": [
-            "blog",
-            "featured",
-            "editorial"
           ],
           "features": [
             "responsive",
@@ -6749,54 +6384,8 @@
       "type": "section",
       "category": "Sections",
       "description": "Call-to-action sections: banner, split, download with QR, and newsletter signup.",
-      "variantsCount": 4,
+      "variantsCount": 1,
       "variants": [
-        {
-          "name": "Banner CTA",
-          "path": "Vanilla/Sections/CTA/cta-banner/",
-          "type": "section",
-          "description": "Bold banner CTA on a colored panel with blobs.",
-          "tags": [
-            "cta",
-            "banner",
-            "gradient"
-          ],
-          "features": [
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Download CTA",
-          "path": "Vanilla/Sections/CTA/cta-download/",
-          "type": "section",
-          "description": "Download CTA with store buttons and a QR mock.",
-          "tags": [
-            "cta",
-            "download",
-            "qr"
-          ],
-          "features": [
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
         {
           "name": "Newsletter CTA",
           "path": "Vanilla/Sections/CTA/cta-newsletter/",
@@ -6806,29 +6395,6 @@
             "cta",
             "newsletter",
             "form"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Split CTA",
-          "path": "Vanilla/Sections/CTA/cta-split/",
-          "type": "section",
-          "description": "Two-pane split CTA (offer + actions).",
-          "tags": [
-            "cta",
-            "split"
           ],
           "features": [
             "responsive",
@@ -6937,7 +6503,7 @@
       "type": "section",
       "category": "Sections",
       "description": "Feature presentation sections: grid, icons, bento, timeline, and comparison table.",
-      "variantsCount": 5,
+      "variantsCount": 3,
       "variants": [
         {
           "name": "Bento Features",
@@ -7009,54 +6575,6 @@
             "code.html",
             "metadata.json"
           ]
-        },
-        {
-          "name": "Icon Features",
-          "path": "Vanilla/Sections/Features/feature-icons/",
-          "type": "section",
-          "description": "Compact icon + text feature list in a 4-col grid.",
-          "tags": [
-            "features",
-            "icons",
-            "compact"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Feature Timeline",
-          "path": "Vanilla/Sections/Features/feature-timeline/",
-          "type": "section",
-          "description": "Vertical/zig-zag timeline doubling as a feature walk.",
-          "tags": [
-            "features",
-            "timeline",
-            "steps"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
         }
       ],
       "subcategory": "features",
@@ -7081,32 +6599,8 @@
       "type": "section",
       "category": "Sections",
       "description": "Footer sections: minimal, multi-column, and large newsletter footer.",
-      "variantsCount": 3,
+      "variantsCount": 2,
       "variants": [
-        {
-          "name": "Large Footer",
-          "path": "Vanilla/Sections/Footer/footer-large/",
-          "type": "section",
-          "description": "Large colored footer with newsletter + link groups.",
-          "tags": [
-            "footer",
-            "large",
-            "newsletter"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
         {
           "name": "Minimal Footer",
           "path": "Vanilla/Sections/Footer/footer-minimal/",
@@ -7170,134 +6664,14 @@
       ]
     },
     {
-      "name": "Gallery",
-      "path": "Vanilla/Sections/Gallery/",
-      "tech": "Vanilla HTML/CSS/JS",
-      "type": "section",
-      "category": "Sections",
-      "description": "Gallery sections: masonry, portfolio with filters, and project case-study cards.",
-      "variantsCount": 3,
-      "variants": [
-        {
-          "name": "Masonry Gallery",
-          "path": "Vanilla/Sections/Gallery/gallery-masonry/",
-          "type": "section",
-          "description": "CSS masonry gallery with varied aspect ratios.",
-          "tags": [
-            "gallery",
-            "masonry",
-            "images"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Portfolio",
-          "path": "Vanilla/Sections/Gallery/gallery-portfolio/",
-          "type": "section",
-          "description": "Portfolio grid with category filters.",
-          "tags": [
-            "portfolio",
-            "gallery",
-            "filters"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Projects",
-          "path": "Vanilla/Sections/Gallery/gallery-projects/",
-          "type": "section",
-          "description": "Project case-study cards with tags.",
-          "tags": [
-            "projects",
-            "gallery",
-            "cards"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        }
-      ],
-      "subcategory": "gallery",
-      "tags": [
-        "gallery",
-        "neo-brutalist",
-        "vanilla",
-        "responsive",
-        "dark-mode"
-      ],
-      "searchTerms": [
-        "gallery",
-        "neo brutalist",
-        "section",
-        "vanilla"
-      ]
-    },
-    {
       "name": "Hero",
       "path": "Vanilla/Sections/Hero/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "section",
       "category": "Sections",
       "description": "10 production-ready hero sections (minimal, startup, SaaS, product, gradient, image, split, bento, center, animated).",
-      "variantsCount": 10,
+      "variantsCount": 4,
       "variants": [
-        {
-          "name": "Animated Hero",
-          "path": "Vanilla/Sections/Hero/hero-animated/",
-          "type": "section",
-          "description": "Animated rotating-word hero with floating blobs.",
-          "tags": [
-            "hero",
-            "animated",
-            "text-cycle"
-          ],
-          "features": [
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
         {
           "name": "Bento Hero",
           "path": "Vanilla/Sections/Hero/hero-bento/",
@@ -7307,77 +6681,6 @@
             "hero",
             "bento",
             "grid"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Center Hero",
-          "path": "Vanilla/Sections/Hero/hero-center/",
-          "type": "section",
-          "description": "Center-stage hero with social proof avatars.",
-          "tags": [
-            "hero",
-            "center",
-            "social-proof"
-          ],
-          "features": [
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Gradient Hero",
-          "path": "Vanilla/Sections/Hero/hero-gradient/",
-          "type": "section",
-          "description": "Bold gradient-text hero on a spinning conic backdrop.",
-          "tags": [
-            "hero",
-            "gradient",
-            "colorful",
-            "animated"
-          ],
-          "features": [
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Image Hero",
-          "path": "Vanilla/Sections/Hero/hero-image/",
-          "type": "section",
-          "description": "Image-led hero with a floating product tag.",
-          "tags": [
-            "hero",
-            "image",
-            "split"
           ],
           "features": [
             "responsive",
@@ -7465,55 +6768,6 @@
             "code.html",
             "metadata.json"
           ]
-        },
-        {
-          "name": "Split Hero",
-          "path": "Vanilla/Sections/Hero/hero-split/",
-          "type": "section",
-          "description": "Two-pane split hero comparing value vs. included features.",
-          "tags": [
-            "hero",
-            "split",
-            "comparison"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Startup Hero",
-          "path": "Vanilla/Sections/Hero/hero-startup/",
-          "type": "section",
-          "description": "Split startup hero with inline stats and a product preview pane.",
-          "tags": [
-            "hero",
-            "startup",
-            "split",
-            "stats"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
         }
       ],
       "subcategory": "hero",
@@ -7538,32 +6792,8 @@
       "type": "section",
       "category": "Sections",
       "description": "Social-proof logo sections: static cloud, infinite marquee, and client cards.",
-      "variantsCount": 3,
+      "variantsCount": 1,
       "variants": [
-        {
-          "name": "Client Logos",
-          "path": "Vanilla/Sections/Logos/logo-clients/",
-          "type": "section",
-          "description": "Client cards with a short quote each.",
-          "tags": [
-            "logos",
-            "clients",
-            "cards"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
         {
           "name": "Logo Cloud",
           "path": "Vanilla/Sections/Logos/logo-cloud/",
@@ -7573,29 +6803,6 @@
             "logos",
             "cloud",
             "social-proof"
-          ],
-          "features": [
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Trusted By",
-          "path": "Vanilla/Sections/Logos/logo-trusted-by/",
-          "type": "section",
-          "description": "Infinite marquee of client names with edge fades.",
-          "tags": [
-            "logos",
-            "marquee",
-            "animated"
           ],
           "features": [
             "light/dark",
@@ -7877,134 +7084,13 @@
       ]
     },
     {
-      "name": "Process",
-      "path": "Vanilla/Sections/Process/",
-      "tech": "Vanilla HTML/CSS/JS",
-      "type": "section",
-      "category": "Sections",
-      "description": "Process sections: alternating timeline, horizontal workflow, numbered steps, and how-it-works.",
-      "variantsCount": 4,
-      "variants": [
-        {
-          "name": "How It Works",
-          "path": "Vanilla/Sections/Process/process-how-it-works/",
-          "type": "section",
-          "description": "Split how-it-works with numbered steps and a preview.",
-          "tags": [
-            "process",
-            "how-it-works",
-            "split"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Process Steps",
-          "path": "Vanilla/Sections/Process/process-steps/",
-          "type": "section",
-          "description": "Numbered step cards in a 4-col grid.",
-          "tags": [
-            "process",
-            "steps",
-            "numbered"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Process Timeline",
-          "path": "Vanilla/Sections/Process/process-timeline/",
-          "type": "section",
-          "description": "Alternating vertical timeline of process steps.",
-          "tags": [
-            "process",
-            "timeline",
-            "steps"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Process Workflow",
-          "path": "Vanilla/Sections/Process/process-workflow/",
-          "type": "section",
-          "description": "Horizontal (stacked on mobile) workflow with arrows.",
-          "tags": [
-            "process",
-            "workflow",
-            "flow"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        }
-      ],
-      "subcategory": "process",
-      "tags": [
-        "process",
-        "neo-brutalist",
-        "vanilla",
-        "responsive",
-        "dark-mode"
-      ],
-      "searchTerms": [
-        "process",
-        "neo brutalist",
-        "section",
-        "vanilla"
-      ]
-    },
-    {
       "name": "Products",
       "path": "Vanilla/Sections/Products/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "section",
       "category": "Sections",
       "description": "Product sections: showcase, dashboard preview, mobile app, integrations, roadmap, and changelog.",
-      "variantsCount": 6,
+      "variantsCount": 4,
       "variants": [
         {
           "name": "Changelog",
@@ -8078,30 +7164,6 @@
           ]
         },
         {
-          "name": "Mobile App Showcase",
-          "path": "Vanilla/Sections/Products/product-mobile-app/",
-          "type": "section",
-          "description": "Mobile app showcase with two phone mockups and store buttons.",
-          "tags": [
-            "product",
-            "mobile",
-            "phones"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
           "name": "Roadmap",
           "path": "Vanilla/Sections/Products/product-roadmap/",
           "type": "section",
@@ -8110,30 +7172,6 @@
             "product",
             "roadmap",
             "columns"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Product Showcase",
-          "path": "Vanilla/Sections/Products/product-showcase/",
-          "type": "section",
-          "description": "Split product showcase with checklist and device frame.",
-          "tags": [
-            "product",
-            "showcase",
-            "split"
           ],
           "features": [
             "responsive",
@@ -8172,32 +7210,8 @@
       "type": "section",
       "category": "Sections",
       "description": "Statistics sections: animated counters, achievement band, and KPI cards with progress bars.",
-      "variantsCount": 3,
+      "variantsCount": 2,
       "variants": [
-        {
-          "name": "Achievement Numbers",
-          "path": "Vanilla/Sections/Statistics/stats-achievement-numbers/",
-          "type": "section",
-          "description": "Bold achievement stats on a colored band.",
-          "tags": [
-            "stats",
-            "achievements",
-            "band"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
         {
           "name": "Stats Grid",
           "path": "Vanilla/Sections/Statistics/stats-grid/",
@@ -8263,110 +7277,13 @@
       ]
     },
     {
-      "name": "Team",
-      "path": "Vanilla/Sections/Team/",
-      "tech": "Vanilla HTML/CSS/JS",
-      "type": "section",
-      "category": "Sections",
-      "description": "Team sections: member grid, leadership cards, and advisor strip.",
-      "variantsCount": 3,
-      "variants": [
-        {
-          "name": "Advisors",
-          "path": "Vanilla/Sections/Team/team-advisors/",
-          "type": "section",
-          "description": "Compact advisor strip with initials and prior roles.",
-          "tags": [
-            "team",
-            "advisors",
-            "strip"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Team Grid",
-          "path": "Vanilla/Sections/Team/team-grid/",
-          "type": "section",
-          "description": "Team member grid with avatar placeholders and social links.",
-          "tags": [
-            "team",
-            "grid",
-            "members"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Leadership",
-          "path": "Vanilla/Sections/Team/team-leadership/",
-          "type": "section",
-          "description": "Leadership cards with initials, role and tenure.",
-          "tags": [
-            "team",
-            "leadership",
-            "exec"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        }
-      ],
-      "subcategory": "team",
-      "tags": [
-        "team",
-        "neo-brutalist",
-        "vanilla",
-        "responsive",
-        "dark-mode"
-      ],
-      "searchTerms": [
-        "team",
-        "neo brutalist",
-        "section",
-        "vanilla"
-      ]
-    },
-    {
       "name": "Testimonials",
       "path": "Vanilla/Sections/Testimonials/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "section",
       "category": "Sections",
       "description": "Testimonial sections: cards, auto-rotating carousel, masonry wall, and video layout.",
-      "variantsCount": 4,
+      "variantsCount": 1,
       "variants": [
         {
           "name": "Testimonial Cards",
@@ -8377,77 +7294,6 @@
             "testimonials",
             "cards",
             "ratings"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Testimonial Carousel",
-          "path": "Vanilla/Sections/Testimonials/testimonials-carousel/",
-          "type": "section",
-          "description": "Auto-rotating carousel with dots and arrows.",
-          "tags": [
-            "testimonials",
-            "carousel",
-            "slider"
-          ],
-          "features": [
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Testimonial Masonry",
-          "path": "Vanilla/Sections/Testimonials/testimonials-masonry/",
-          "type": "section",
-          "description": "Masonry wall of testimonials of varying heights.",
-          "tags": [
-            "testimonials",
-            "masonry",
-            "wall"
-          ],
-          "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "ARIA",
-            "focus-visible",
-            "semantic HTML"
-          ],
-          "files": [
-            "README.md",
-            "code.html",
-            "metadata.json"
-          ]
-        },
-        {
-          "name": "Video Testimonial",
-          "path": "Vanilla/Sections/Testimonials/testimonials-video/",
-          "type": "section",
-          "description": "Video testimonial layout with play button and stats.",
-          "tags": [
-            "testimonials",
-            "video",
-            "feature"
           ],
           "features": [
             "responsive",
@@ -8754,81 +7600,6 @@
         "technical",
         "developer documentation",
         "devsnips docs"
-      ]
-    },
-    {
-      "name": "Event Conference",
-      "path": "Vanilla/Templates/event-conference/",
-      "tech": "Vanilla HTML/CSS/JS",
-      "type": "template",
-      "category": "Templates",
-      "description": "Event Conference with animations and hover interactions.",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "name": "Event Conference",
-          "path": "Vanilla/Templates/event-conference/",
-          "type": "template",
-          "description": "A dense, structured single-track conference website template built with semantic HTML, CSS, and vanilla JavaScript. Light, neutral, and typography-driven: a sticky header with brand mark, date, anchor nav, theme toggle, and responsive mobile drawer; an editorial hero with a clamp() headline, facts grid (dates / location / talks / capacity), and a live countdown card; an about section with highlights table and a four-up stat row; a speakers grid (avatar initials, name, role, talk); a two-day schedule with an ARIA tablist (arrow-key nav, Home/End) and a time-rail slot list; a venue section with details table; a capped sponsorship tier list; and a three-tier register panel (early-bird / standard / workshop) + footer. Split into modular files: code.html + style.css (the --ds-* design-token system from design-tokens.md, light-default + calm opt-in dark mode, reduced-motion guard) + script.js (theme toggle, mobile nav, schedule tabs, live countdown, reveal), with preview.html as a self-contained single-file preview. No React, Vue, Next.js, Tailwind, Bootstrap, or backend.",
-          "tags": [
-            "event",
-            "conference",
-            "schedule",
-            "speakers",
-            "tickets",
-            "countdown",
-            "tabs",
-            "tablist",
-            "venue",
-            "sponsors",
-            "pricing",
-            "design-system",
-            "css-variables",
-            "responsive",
-            "dark-mode",
-            "accessibility",
-            "vanilla-js",
-            "editorial",
-            "minimal",
-            "light-default"
-          ],
-          "features": [
-            "sticky header with brand mark, date, anchor nav, theme toggle, and responsive mobile drawer (aria-expanded)",
-            "editorial hero with clamp() headline and facts grid (dates / location / talks / capacity)",
-            "live countdown card counting down to event start (days/hours/mins/secs), paused when tab hidden",
-            "about section with highlights table and four-up stat row",
-            "speakers grid (avatar initials, name, role, talk title)",
-            "two-day schedule with ARIA tablist (arrow-key + Home/End navigation) and time-rail slot list",
-            "venue section with details table (venue / address / transit / doors / access)",
-            "capped sponsorship tier list (Partner / Supporter)",
-            "three-tier register panel (early-bird / standard / workshop) with feature lists",
-            "light-default theme with calm opt-in dark mode (no-flash pre-paint script + persisted toggle)",
-            "IntersectionObserver scroll-reveal (.reveal -> .is-visible, reduced-motion safe)",
-            "DevSnips --ds-* shared design-token layer (design-tokens.md) with template tokens on top",
-            "hairline 1px borders, small controlled radii, restrained shadows, single controlled accent",
-            "modular file split (code.html + style.css + script.js)"
-          ],
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "pages/code.html",
-            "pages/script.js",
-            "pages/style.css"
-          ]
-        }
-      ],
-      "subcategory": "event-conference",
-      "tags": [
-        "animation",
-        "hover-effect",
-        "gradient",
-        "shadow",
-        "typing-effect",
-        "flexbox",
-        "grid",
-        "center"
       ]
     },
     {
@@ -9689,7 +8460,7 @@
       "type": "component",
       "category": "Components",
       "description": "",
-      "variantsCount": 10,
+      "variantsCount": 12,
       "variants": [
         {
           "name": "Command Button",
@@ -9765,6 +8536,37 @@
             "danger",
             "delete",
             "action",
+            "interactive"
+          ],
+          "features": [
+            "responsive",
+            "light/dark",
+            "reduced-motion",
+            "focus-visible",
+            "semantic HTML",
+            "keyboard accessible"
+          ],
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
+          "name": "Export Button",
+          "path": "React/Components/Buttons/export-button/",
+          "type": "component",
+          "description": "A menu trigger for export destinations. `formats` is a list of export targets; opens a keyboard-navigable menu (aria-haspopup=\"menu\"). Arrow keys move, Enter exports, Escape closes.",
+          "tags": [
+            "button",
+            "react",
+            "tailwind",
+            "export",
+            "menu",
+            "table",
+            "toolbar",
             "interactive"
           ],
           "features": [
@@ -9918,6 +8720,37 @@
             "outline",
             "action",
             "interactive"
+          ],
+          "features": [
+            "responsive",
+            "light/dark",
+            "reduced-motion",
+            "focus-visible",
+            "semantic HTML",
+            "keyboard accessible"
+          ],
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
+        {
+          "name": "Refresh Button",
+          "path": "React/Components/Buttons/refresh-button/",
+          "type": "component",
+          "description": "Re-fetch with in-flight feedback. `onRefresh` may return a Promise; while pending, the refresh icon spins (respecting reduced motion), the button is disabled, and `aria-busy` is set. Icon-only mode for compact toolbars.",
+          "tags": [
+            "button",
+            "react",
+            "tailwind",
+            "refresh",
+            "reload",
+            "feedback",
+            "interactive",
+            "icon"
           ],
           "features": [
             "responsive",
@@ -11066,8 +9899,38 @@
       "type": "component",
       "category": "Components",
       "description": "",
-      "variantsCount": 3,
+      "variantsCount": 4,
       "variants": [
+        {
+          "name": "Async Select",
+          "path": "React/Components/Selects/async-select/",
+          "type": "component",
+          "description": "Custom select that loads options asynchronously via a loadOptions callback.",
+          "tags": [
+            "select",
+            "async",
+            "form",
+            "react",
+            "tailwind",
+            "accessible",
+            "interactive"
+          ],
+          "features": [
+            "responsive",
+            "light/dark",
+            "reduced-motion",
+            "focus-visible",
+            "semantic HTML",
+            "keyboard accessible"
+          ],
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ]
+        },
         {
           "name": "Combobox",
           "path": "React/Components/Selects/combobox/",
@@ -11771,7 +10634,7 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 2,
       "variants": [
         {
           "name": "Comparison — Bento",
@@ -11790,22 +10653,6 @@
           ]
         },
         {
-          "name": "Comparison — Dark Premium",
-          "path": "React/Sections/Comparison/dark-premium/",
-          "type": "section",
-          "description": "A permanently dark product-decision layout that turns each option into a stacked evaluation panel beside a narrative lead.",
-          "tags": [
-            "comparison",
-            "decision",
-            "dark"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
           "name": "Comparison — Minimal",
           "path": "React/Sections/Comparison/minimal/",
           "type": "section",
@@ -11814,22 +10661,6 @@
             "comparison",
             "matrix",
             "saas"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Comparison — Neo-Brutalist",
-          "path": "React/Sections/Comparison/neo-brutalist/",
-          "type": "section",
-          "description": "A rigid comparison matrix using uniform 2px borders, hard offset elevation, mono labels, square geometry, and a decisive action strip.",
-          "tags": [
-            "comparison",
-            "neo-brutalist",
-            "matrix"
           ],
           "files": [
             "code.tsx",
@@ -11856,40 +10687,8 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 1,
       "variants": [
-        {
-          "name": "Contact — Bento",
-          "path": "React/Sections/Contact/bento/",
-          "type": "section",
-          "description": "A 12-column bento contact composition: a 7-column hero cell with the primary contact form beside a 5-column contact-information cell of email, address, and hours.",
-          "tags": [
-            "contact",
-            "inquiry form",
-            "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Contact — Dark Premium",
-          "path": "React/Sections/Contact/dark-premium/",
-          "type": "section",
-          "description": "A permanently dark editorial contact funnel: a large multi-line statement headline and ruled contact metadata on the left, one refined form surface on the right.",
-          "tags": [
-            "contact",
-            "inquiry form",
-            "dark premium"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
         {
           "name": "Contact — Minimal",
           "path": "React/Sections/Contact/minimal/",
@@ -11899,22 +10698,6 @@
             "contact",
             "inquiry form",
             "editorial"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Contact — Neo-Brutalist",
-          "path": "React/Sections/Contact/neo-brutalist/",
-          "type": "section",
-          "description": "A contact billboard with an oversized three-line headline, a hard-bordered form block of square corners and 4px offset shadows, and a rigid contact-information matrix.",
-          "tags": [
-            "contact",
-            "inquiry form",
-            "neo-brutalist"
           ],
           "files": [
             "code.tsx",
@@ -11940,7 +10723,7 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 2,
       "variants": [
         {
           "name": "CTA — Bento",
@@ -11959,22 +10742,6 @@
           ]
         },
         {
-          "name": "CTA — Dark Premium",
-          "path": "React/Sections/CTA/dark-premium/",
-          "type": "section",
-          "description": "A permanently dark conversion section with an asymmetric 5/7 split - editorial headline left, a raised ship-status panel of pipeline telemetry right.",
-          "tags": [
-            "call to action",
-            "conversion",
-            "dark premium"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
           "name": "CTA — Minimal",
           "path": "React/Sections/CTA/minimal/",
           "type": "section",
@@ -11983,22 +10750,6 @@
             "call to action",
             "conversion",
             "minimal"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "CTA — Neo-Brutalist",
-          "path": "React/Sections/CTA/neo-brutalist/",
-          "type": "section",
-          "description": "A rigid conversion split with a hard-bordered headline block, stacked flat-fill metric blocks, uniform 2px borders, and press-down buttons.",
-          "tags": [
-            "call to action",
-            "conversion",
-            "neo-brutalist"
           ],
           "files": [
             "code.tsx",
@@ -12024,40 +10775,8 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 1,
       "variants": [
-        {
-          "name": "FAQ — Bento",
-          "path": "React/Sections/FAQ/bento/",
-          "type": "section",
-          "description": "A 12-column bento FAQ composition: a heading cell and a 7-column accordion cell as the focus of the grid, above a contact cell and a quick-reference facts cell.",
-          "tags": [
-            "faq",
-            "accordion",
-            "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "FAQ — Dark Premium",
-          "path": "React/Sections/FAQ/dark-premium/",
-          "type": "section",
-          "description": "An editorial 4/8 FAQ split on a permanently dark canvas: oversized heading block left, a single raised question-list panel right, with a ruled contact action beneath.",
-          "tags": [
-            "faq",
-            "accordion",
-            "dark premium"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
         {
           "name": "FAQ — Minimal",
           "path": "React/Sections/FAQ/minimal/",
@@ -12067,22 +10786,6 @@
             "faq",
             "accordion",
             "minimal"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "FAQ — Neo-Brutalist",
-          "path": "React/Sections/FAQ/neo-brutalist/",
-          "type": "section",
-          "description": "FAQ items as square 2px-bordered interface blocks with hard offset shadows, mono index numbers, and press-down triggers.",
-          "tags": [
-            "faq",
-            "accordion",
-            "neo-brutalist"
           ],
           "files": [
             "code.tsx",
@@ -12108,24 +10811,8 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 8,
+      "variantsCount": 4,
       "variants": [
-        {
-          "name": "Features — Alternating",
-          "path": "React/Sections/Features/alternating/",
-          "type": "section",
-          "description": "An editorial walk through three features: alternating 5/7 rows pairing copy with a bordered product artifact, stacking copy-first below lg.",
-          "tags": [
-            "features",
-            "alternating rows",
-            "minimal"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
         {
           "name": "Features — Bento",
           "path": "React/Sections/Features/bento/",
@@ -12134,22 +10821,6 @@
           "tags": [
             "features",
             "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Features — Editorial",
-          "path": "React/Sections/Features/editorial/",
-          "type": "section",
-          "description": "An asymmetric 4/8 editorial split: a quiet heading block beside a numbered feature list separated by hairline rules - typography only, no cards.",
-          "tags": [
-            "features",
-            "numbered list",
-            "minimal"
           ],
           "files": [
             "code.tsx",
@@ -12174,21 +10845,6 @@
           ]
         },
         {
-          "name": "Features — Neo-Brutalist",
-          "path": "React/Sections/Features/neo-brutalist/",
-          "type": "section",
-          "description": "Four square feature blocks with uniform 2px borders, hard 4px offset shadows, mono index numbers, and a single flat accent fill.",
-          "tags": [
-            "features",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
           "name": "Features — Split",
           "path": "React/Sections/Features/split/",
           "type": "section",
@@ -12196,22 +10852,6 @@
           "tags": [
             "features",
             "split layout",
-            "minimal"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Features — Spotlight",
-          "path": "React/Sections/Features/spotlight/",
-          "type": "section",
-          "description": "One large featured capability with a real query-plan artifact, above a quieter row of three supporting features separated by a single hairline.",
-          "tags": [
-            "features",
-            "spotlight",
             "minimal"
           ],
           "files": [
@@ -12258,7 +10898,7 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 3,
       "variants": [
         {
           "name": "Hero — Bento",
@@ -12307,22 +10947,6 @@
             "metadata.json",
             "preview.html"
           ]
-        },
-        {
-          "name": "Hero — Neo-Brutalist",
-          "path": "React/Sections/Hero/neo-brutalist/",
-          "type": "section",
-          "description": "An asymmetric 7/5 hero split with a hard-bordered metric panel and flat accent stat blocks - square corners, 2px borders, press-down buttons.",
-          "tags": [
-            "hero",
-            "landing page",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
         }
       ],
       "subcategory": "Hero",
@@ -12342,7 +10966,7 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 3,
       "variants": [
         {
           "name": "Integrations — Bento",
@@ -12391,22 +11015,6 @@
             "metadata.json",
             "preview.html"
           ]
-        },
-        {
-          "name": "Integrations — Neo-Brutalist",
-          "path": "React/Sections/Integrations/neo-brutalist/",
-          "type": "section",
-          "description": "A system-rack composition: an oversized heading, a flat accent-filled center block with spec rows, and a rigid grid of 2px-bordered module blocks.",
-          "tags": [
-            "integrations",
-            "ecosystem",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
         }
       ],
       "subcategory": "Integrations",
@@ -12420,200 +11028,14 @@
       ]
     },
     {
-      "name": "Logo Cloud",
-      "path": "React/Sections/Logo-Cloud/",
-      "tech": "React",
-      "type": "section",
-      "category": "Sections",
-      "description": "",
-      "variantsCount": 4,
-      "variants": [
-        {
-          "name": "Logo Cloud — Bento",
-          "path": "React/Sections/Logo-Cloud/bento/",
-          "type": "section",
-          "description": "A 12-column bento brand grid: a hero cell giving the anchor brand a larger presence, a statement cell with the integration count, and seven supporting brand cells.",
-          "tags": [
-            "logo cloud",
-            "social proof",
-            "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Logo Cloud — Dark Premium",
-          "path": "React/Sections/Logo-Cloud/dark-premium/",
-          "type": "section",
-          "description": "An asymmetric 4/8 dark brand wall: header block left, a single raised panel of hairline-separated invented wordmarks right.",
-          "tags": [
-            "logo cloud",
-            "social proof",
-            "dark premium"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Logo Cloud — Minimal",
-          "path": "React/Sections/Logo-Cloud/minimal/",
-          "type": "section",
-          "description": "A compact ruled brand wall: a left-aligned header above a full-width hairline-separated row of uniformly styled invented wordmarks.",
-          "tags": [
-            "logo cloud",
-            "social proof",
-            "minimal"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Logo Cloud — Neo-Brutalist",
-          "path": "React/Sections/Logo-Cloud/neo-brutalist/",
-          "type": "section",
-          "description": "A brand matrix of six square 2px-bordered cells with hard offset shadows, mono index numbers, uppercase mono wordmarks, and one flat accent fill.",
-          "tags": [
-            "logo cloud",
-            "social proof",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        }
-      ],
-      "subcategory": "Logo-Cloud",
-      "tags": [
-        "bento grid",
-        "dark premium",
-        "logo cloud",
-        "minimal",
-        "neo-brutalist",
-        "social proof"
-      ]
-    },
-    {
-      "name": "Newsletter",
-      "path": "React/Sections/Newsletter/",
-      "tech": "React",
-      "type": "section",
-      "category": "Sections",
-      "description": "",
-      "variantsCount": 4,
-      "variants": [
-        {
-          "name": "Newsletter — Bento",
-          "path": "React/Sections/Newsletter/bento/",
-          "type": "section",
-          "description": "A 12-column bento signup grid: a 7-column hero cell with the primary signup form, a supporting cell listing what subscribers receive, two topic cells, and a bottom strip.",
-          "tags": [
-            "newsletter",
-            "email signup",
-            "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Newsletter — Dark Premium",
-          "path": "React/Sections/Newsletter/dark-premium/",
-          "type": "section",
-          "description": "An editorial 4/8 dark signup: oversized heading block and ruled metadata left, the form in a single raised panel right.",
-          "tags": [
-            "newsletter",
-            "email signup",
-            "dark",
-            "editorial split"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Newsletter — Minimal",
-          "path": "React/Sections/Newsletter/minimal/",
-          "type": "section",
-          "description": "A restrained editorial signup: eyebrow, controlled headline, one description, a horizontal email form, and a small privacy note - hairlines only.",
-          "tags": [
-            "newsletter",
-            "email signup",
-            "editorial"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Newsletter — Neo-Brutalist",
-          "path": "React/Sections/Newsletter/neo-brutalist/",
-          "type": "section",
-          "description": "A signup billboard: oversized statement headline, ruled metadata strip, a large bordered email field, and a heavy press-down subscribe button.",
-          "tags": [
-            "newsletter",
-            "email signup",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        }
-      ],
-      "subcategory": "Newsletter",
-      "tags": [
-        "bento grid",
-        "dark",
-        "editorial",
-        "editorial split",
-        "email signup",
-        "neo-brutalist",
-        "newsletter"
-      ]
-    },
-    {
       "name": "Pricing",
       "path": "React/Sections/Pricing/",
       "tech": "React",
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 2,
       "variants": [
-        {
-          "name": "Pricing — Bento",
-          "path": "React/Sections/Pricing/bento/",
-          "type": "section",
-          "description": "Pricing as a 12-column cell grid: a hero cell with the recommended plan and its included list, two compact plan cells beside it, and a full-width guarantee strip.",
-          "tags": [
-            "pricing",
-            "plans",
-            "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
         {
           "name": "Pricing — Dark Premium",
           "path": "React/Sections/Pricing/dark-premium/",
@@ -12645,22 +11067,6 @@
             "metadata.json",
             "preview.html"
           ]
-        },
-        {
-          "name": "Pricing — Neo-Brutalist",
-          "path": "React/Sections/Pricing/neo-brutalist/",
-          "type": "section",
-          "description": "Three square plan blocks with uniform 2px borders, hard offset shadows, mono uppercase labels, and press-down CTAs - the featured plan carries the single accent fill.",
-          "tags": [
-            "pricing",
-            "plans",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
         }
       ],
       "subcategory": "Pricing",
@@ -12680,24 +11086,8 @@
       "type": "section",
       "category": "Sections",
       "description": "",
-      "variantsCount": 4,
+      "variantsCount": 2,
       "variants": [
-        {
-          "name": "Stats — Bento",
-          "path": "React/Sections/Stats/bento/",
-          "type": "section",
-          "description": "Statistics as a 12-column cell grid: an anchor-metric hero cell, a highlight cell carrying the single accent, and two supporting cells below.",
-          "tags": [
-            "stats",
-            "metrics",
-            "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
         {
           "name": "Stats — Dark Premium",
           "path": "React/Sections/Stats/dark-premium/",
@@ -12729,22 +11119,6 @@
             "metadata.json",
             "preview.html"
           ]
-        },
-        {
-          "name": "Stats — Neo-Brutalist",
-          "path": "React/Sections/Stats/neo-brutalist/",
-          "type": "section",
-          "description": "Four square stat blocks with uniform 2px borders, hard offset shadows, mono uppercase labels, and a 700-weight numerical voice - one filled accent block.",
-          "tags": [
-            "stats",
-            "metrics",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
         }
       ],
       "subcategory": "Stats",
@@ -12755,178 +11129,6 @@
         "minimal",
         "neo-brutalist",
         "stats"
-      ]
-    },
-    {
-      "name": "Team",
-      "path": "React/Sections/Team/",
-      "tech": "React",
-      "type": "section",
-      "category": "Sections",
-      "description": "",
-      "variantsCount": 4,
-      "variants": [
-        {
-          "name": "Team — Bento",
-          "path": "React/Sections/Team/bento/",
-          "type": "section",
-          "description": "A 12-column team grid: four member cards with initials avatars, roles, and bios, above a ruled metadata strip of shared standards.",
-          "tags": [
-            "team",
-            "bento",
-            "grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Team — Dark Premium",
-          "path": "React/Sections/Team/dark-premium/",
-          "type": "section",
-          "description": "A dark team composition: member cards with bios, locations, and profile links as raised surfaces one elevation step above the canvas.",
-          "tags": [
-            "team",
-            "dark",
-            "editorial",
-            "premium"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Team — Minimal",
-          "path": "React/Sections/Team/minimal/",
-          "type": "section",
-          "description": "A ruled four-column team list: members separated by hairlines on a border-t grid, with names, roles, and bios carried by typography alone.",
-          "tags": [
-            "team",
-            "editorial",
-            "minimal"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Team — Neo-Brutalist",
-          "path": "React/Sections/Team/neo-brutalist/",
-          "type": "section",
-          "description": "A rigid team split: hard-bordered member blocks with uniform 2px borders and offset shadows beside a ruled metadata strip.",
-          "tags": [
-            "team",
-            "neo-brutalist",
-            "structured"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        }
-      ],
-      "subcategory": "Team",
-      "tags": [
-        "bento",
-        "dark",
-        "editorial",
-        "grid",
-        "minimal",
-        "neo-brutalist",
-        "premium",
-        "structured",
-        "team"
-      ]
-    },
-    {
-      "name": "Testimonials",
-      "path": "React/Sections/Testimonials/",
-      "tech": "React",
-      "type": "section",
-      "category": "Sections",
-      "description": "",
-      "variantsCount": 4,
-      "variants": [
-        {
-          "name": "Testimonials — Bento",
-          "path": "React/Sections/Testimonials/bento/",
-          "type": "section",
-          "description": "A 12-column bento proof grid: a hero quote cell with the longest testimonial, an evidence cell with a single outcome stat, and three single-quote cells.",
-          "tags": [
-            "testimonials",
-            "social proof",
-            "bento grid"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Testimonials — Dark Premium",
-          "path": "React/Sections/Testimonials/dark-premium/",
-          "type": "section",
-          "description": "A dark customer-story split: an evidence card with company facts and outcome metrics beside a two-paragraph first-person narrative with a pull-quote line.",
-          "tags": [
-            "testimonials",
-            "social proof",
-            "dark premium"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Testimonials — Minimal",
-          "path": "React/Sections/Testimonials/minimal/",
-          "type": "section",
-          "description": "An even grid of six peer testimonials as real figure/blockquote pairs - every voice the same weight, separated by whitespace alone.",
-          "tags": [
-            "testimonials",
-            "social proof",
-            "minimal"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        },
-        {
-          "name": "Testimonials — Neo-Brutalist",
-          "path": "React/Sections/Testimonials/neo-brutalist/",
-          "type": "section",
-          "description": "Three square testimonial cards with uniform 2px borders, hard offset shadows, mono index numbers, and one flat accent fill.",
-          "tags": [
-            "testimonials",
-            "social proof",
-            "neo-brutalist"
-          ],
-          "files": [
-            "code.tsx",
-            "metadata.json",
-            "preview.html"
-          ]
-        }
-      ],
-      "subcategory": "Testimonials",
-      "tags": [
-        "bento grid",
-        "dark premium",
-        "minimal",
-        "neo-brutalist",
-        "social proof",
-        "testimonials"
       ]
     },
     {
@@ -13100,116 +11302,6 @@
         "typescript",
         "vite"
       ]
-    },
-    {
-      "name": "Suna Studio",
-      "path": "React/Templates/suna-ai-studio/",
-      "tech": "React",
-      "type": "template",
-      "category": "Templates",
-      "description": "",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "name": "Suna Studio",
-          "path": "React/Templates/suna-ai-studio/",
-          "type": "template",
-          "description": "A production-ready single-page React + TypeScript AI music studio that generates real songs through Suna AI's public Hugging Face Space via @gradio/client. A prompt-first composer (Simple/Custom modes, six artist presets, editable lyrics, a Turbo/High-Fidelity synthesis engine switch, 24-68s length, optional sing-to-masterpiece vocal upload with a vocal/band mix) feeds the Space's live generate_suna_track endpoint; results land in a session-only library with a Spotify-style near-black player bar (play/pause, seek, volume, MediaSession metadata), interactive mobile player sheet, telemetry and sung-lyric sheets, and WAV-master downloads. Deep-current cinematic dark palette - near-black blue canvas with a hand-built living ocean backdrop (swaying god-rays, drifting bioluminescent dust, breathing caustic light), floating glass composer under a large serif display hero with an accent-word emphasis, slim icon rail, poster-strip session gallery, and a restrained ice-cyan accent - with honest live states and no fake progress bars.",
-          "tags": [
-            "ai-music",
-            "music-generation",
-            "audio",
-            "player",
-            "gradio",
-            "workspace",
-            "single-page",
-            "dark",
-            "cinematic",
-            "glassmorphism",
-            "react",
-            "typescript",
-            "vite",
-            "tailwind",
-            "template"
-          ],
-          "features": [
-            "real AI music generation through Suna AI's public Space via @gradio/client v2 (/gradio_api/info availability probe, /generate_suna_track endpoint)",
-            "prompt-first composer with Simple and Custom modes, ⌘/Ctrl+Enter submit, and 500-character prompt budget",
-            "six artist presets (Indila Chanson, Matushka Folk-Pop, Power Ballad, Arena Rock, Afro-Latin Pop, Slap House) with the Space's exact API enum values",
-            "editable lyrics editor with songbook autofill that matches the Space's preset-change behavior",
-            "Turbo (8-step) / High-Fidelity (16-step) synthesis engine switch and 24-68s length slider mirroring the Space's controls",
-            "optional sing-to-masterpiece vocal clip upload (drag & drop, 25MB budget, clip duration read) with a 0.30-1.20 vocal/band mix",
-            "honest generation states - connecting, composing with a real elapsed timer, queue notices, and Space error text surfaced verbatim; no fabricated progress percentages",
-            "session-only track library with rename, remove, clear, and copy-prompt; tracks never leave the tab and expire with the Space's temp files",
-            "Spotify-style near-black player bar with play/pause, seek slider, seek-ahead/behind, volume, mute toggle, and keyboard shortcuts",
-            "MediaSession metadata (title, artist, album artwork) for OS media controls",
-            "expansive NowPlaying card with track stats, Suna telemetry, and the Space's word-aligned sung-lyric sheet",
-            "full-screen mobile player sheet (dialog, focus trap, Escape to close) and mobile session drawer",
-            "downloads prefer the Space's 48 kHz 16-bit WAV master, falling back to the 320kbps MP3",
-            "deep-current cinematic design system: Instrument Serif display + Inter + IBM Plex Mono, #05070D canvas, #0D1322 glass cards, #76CDE0 ice-cyan accent, #030509 near-black player, centered serif display hero with an accent-word emphasis, slim icon rail, poster-strip session gallery, and a living ocean backdrop (god-rays, a swappable seamless moonlit wave-crest texture asset, rising bioluminescent dust, caustic light, depth vignette)",
-            "semantics - landmark structure, aria-pressed chips, labeled sliders, role=status generation card, focus-visible rings, prefers-reduced-motion handling"
-          ],
-          "styles": [
-            "deep-current-cinematic"
-          ],
-          "files": [
-            ".gitignore",
-            "AGENTS.md",
-            "README.md",
-            "index.html",
-            "metadata.json",
-            "package-lock.json",
-            "package.json",
-            "postcss.config.js",
-            "preview.html",
-            "tailwind.config.ts",
-            "tsconfig.json",
-            "vite.config.ts",
-            "src/App.tsx",
-            "src/assets/ocean-crests.png",
-            "src/components/Composer.tsx",
-            "src/components/GenerationPanel.tsx",
-            "src/components/Icon.tsx",
-            "src/components/MobileDrawer.tsx",
-            "src/components/NowPlaying.tsx",
-            "src/components/PlayerBar.tsx",
-            "src/components/PlayerSheet.tsx",
-            "src/components/Sidebar.tsx",
-            "src/components/Slider.tsx",
-            "src/components/SunaMark.tsx",
-            "src/components/TopBar.tsx",
-            "src/components/TrackArtwork.tsx",
-            "src/components/TrackCard.tsx",
-            "src/index.css",
-            "src/lib/clipboard.ts",
-            "src/lib/focus.ts",
-            "src/lib/format.ts",
-            "src/lib/palettes.ts",
-            "src/lib/suna.ts",
-            "src/lib/types.ts",
-            "src/main.tsx",
-            "src/studio/StudioProvider.tsx"
-          ]
-        }
-      ],
-      "subcategory": "AI Music",
-      "tags": [
-        "ai-music",
-        "audio",
-        "cinematic",
-        "dark",
-        "glassmorphism",
-        "gradio",
-        "music-generation",
-        "player",
-        "react",
-        "single-page",
-        "tailwind",
-        "template",
-        "typescript",
-        "vite",
-        "workspace"
-      ]
     }
   ],
   "technologies": [
@@ -13249,12 +11341,7 @@
         "Testimonials (Tailwind)",
         "AI SaaS Platform (Template)",
         "Atlas Analytics Platform",
-        "Baseline Conference (Template)",
-        "DevSnips Curated Design Store",
-        "Krat Adventure Wilderness",
         "Meridian Incident Command Platform (Template)",
-        "Northline Atelier Architecture Studio",
-        "Quiet Place",
         "Stratum Fintech Ops Platform (Template)",
         "Vesper Attack-Surface Management Platform (Template)"
       ]
@@ -13266,11 +11353,11 @@
       "families": [
         "Accordions",
         "Alerts",
-        "Notification Badge",
+        "Badges",
         "Buttons",
         "Cards",
         "Forms",
-        "Circular Progress Bar",
+        "Loaders",
         "Modals",
         "Navigation",
         "Other",
@@ -13283,20 +11370,16 @@
         "FAQ",
         "Features",
         "Footer",
-        "Gallery",
         "Hero",
         "Logos",
         "Navigation (Sections)",
         "Pricing",
-        "Process",
         "Products",
         "Statistics",
-        "Team",
         "Testimonials",
         "Agency",
         "Developer Portfolio",
         "Documentation Site",
-        "Event Conference",
         "Html5 Boilerplate",
         "Job Board",
         "Mailient Action Plan Report",
@@ -13339,15 +11422,10 @@
         "Features",
         "Hero",
         "Integrations",
-        "Logo Cloud",
-        "Newsletter",
         "Pricing",
         "Stats",
-        "Team",
-        "Testimonials",
         "Northwind Studio",
-        "SPRAY — Art School",
-        "Suna Studio"
+        "SPRAY — Art School"
       ]
     }
   ],
