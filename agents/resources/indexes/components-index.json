@@ -3928,7 +3928,7 @@
           "name": "Verification code",
           "type": "component",
           "path": "Tailwind/Components/Input/otp-6-digit/",
-          "description": "A six-digit field that supports paste, mobile autofill, and leading zeros.",
+          "description": "Dark-surface six-digit OTP/2FA input backed by a single native text field for SMS autofill and password managers, with a traveling focus ring, diagonal entry ripples, and completion sweep.",
           "files": [
             "README.md",
             "code.html",
@@ -3940,10 +3940,13 @@
             "otp",
             "verification",
             "code",
-            "auth"
+            "auth",
+            "2fa",
+            "dark-first"
           ],
           "styles": [
-            "Default"
+            "Dark-first",
+            "Traveling focus ring"
           ],
           "install": "npx devsnips add Tailwind/Components/Input/otp-6-digit"
         },
@@ -3976,7 +3979,7 @@
           "name": "Password Toggle Input",
           "type": "component",
           "path": "Tailwind/Components/Input/password-toggle/",
-          "description": "A labeled password field with a keyboard-accessible visibility toggle.",
+          "description": "Dark-surface password field with an 8x8 ordered Bayer dither canvas, animated eye/slash visibility toggle, caret preservation, Caps Lock status indicator, and embedded DM Mono font.",
           "files": [
             "README.md",
             "code.html",
@@ -3988,10 +3991,13 @@
             "password",
             "toggle",
             "visibility",
-            "strength"
+            "caps-lock",
+            "dither",
+            "dark-first"
           ],
           "styles": [
-            "Visibility toggle"
+            "Dark-first",
+            "Graphite dither"
           ],
           "install": "npx devsnips add Tailwind/Components/Input/password-toggle"
         },
@@ -4000,7 +4006,7 @@
           "name": "Search with suggestions",
           "type": "component",
           "path": "Tailwind/Components/Input/search-with-autocomplete/",
-          "description": "A native search field with suggestions that update when you choose a category.",
+          "description": "Dark-surface ARIA combobox with category filtering, grouped results, highlighted match text, traveling selection plane, full keyboard navigation, and empty state.",
           "files": [
             "README.md",
             "code.html",
@@ -4011,11 +4017,14 @@
             "input",
             "search",
             "autocomplete",
+            "combobox",
             "dropdown",
-            "suggestions"
+            "suggestions",
+            "dark-first"
           ],
           "styles": [
-            "Default"
+            "Dark-first",
+            "Traveling highlight"
           ],
           "install": "npx devsnips add Tailwind/Components/Input/search-with-autocomplete"
         },
@@ -6846,22 +6855,30 @@
           "name": "Timeline",
           "type": "component",
           "path": "Vanilla/Components/Other/timeline/",
-          "description": "Timeline.",
+          "description": "Interactive neumorphic circular arc timeline with pointer drag, keyboard navigation, recessed canvas arc groove, and sprite-sheet illustrations.",
           "files": [
             "README.md",
             "code.html",
             "metadata.json"
           ],
           "tags": [
-            "date",
-            "layout",
-            "color",
-            "border",
-            "media-query",
-            "pseudo-class"
+            "timeline",
+            "arc",
+            "neumorphic",
+            "carousel",
+            "canvas",
+            "interactive",
+            "drag",
+            "keyboard"
           ],
           "features": [
-            "focus-visible"
+            "canvas-arc-groove",
+            "pointer-drag",
+            "keyboard-navigation",
+            "sprite-sheet-webp",
+            "visibilitychange-pause",
+            "prefers-reduced-motion",
+            "responsive"
           ],
           "install": "npx devsnips add Vanilla/Components/Other/timeline"
         }

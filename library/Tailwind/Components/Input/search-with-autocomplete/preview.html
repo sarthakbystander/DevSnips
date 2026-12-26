@@ -1,30 +1,339 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search with suggestions | DevSnips</title><script src="https://cdn.tailwindcss.com"></script></head>
-<body class="grid min-h-screen place-items-center bg-white p-6 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
-<div data-filtered-search class="w-full max-w-md space-y-2">
-  <label for="resource-search" class="block text-sm font-semibold">Find a resource</label>
-  <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-    <input id="resource-search" name="query" type="search" list="resource-suggestions" placeholder="Try “Accordion”" class="w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-950 shadow-inner shadow-black/5 outline-none placeholder:text-neutral-500 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/50 focus:transition-colors motion-reduce:transition-none">
-    <datalist id="resource-suggestions">
-      <option value="Accordion"></option><option value="Button"></option><option value="Pricing"></option><option value="Newsletter"></option>
-    </datalist>
-    <select aria-label="Resource category" class="min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-950 shadow-inner shadow-black/5 outline-none placeholder:text-neutral-500 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/50 focus:transition-colors motion-reduce:transition-none">
-      <option value="all">All</option><option value="components">Components</option><option value="sections">Sections</option>
-    </select>
-  </div>
-</div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevSnips — Autocomplete Search</title>
+<style>
+:root {
+ color-scheme:dark;
+ --page:#181818;
+ --surface:#222222;
+ --surface-raised:#292929;
+ --ink:#e8e8e8;
+ --muted:#969696;
+ --subtle:#666666;
+ --line:#373737;
+ --soft-edge:#ffffff09;
+ --focus:#bdbdbd;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--page);color:var(--ink);padding:28px 20px;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap;margin:-1px;padding:0;border:0}
+.ds-search{width:min(100%,530px);position:relative;margin-top:clamp(-150px,-16vh,-65px);isolation:isolate}
+.ds-search-field{
+ height:58px;display:flex;align-items:center;gap:11px;padding:0 10px 0 17px;
+ border:1px solid #383838;border-radius:13px;
+ background:linear-gradient(155deg,#2a2a2a,#222222 72%);
+ box-shadow:0 3px 7px #00000038,inset 0 1px 0 #ffffff09;
+ transition:border-color .22s,box-shadow .22s,background .22s;
+}
+.ds-search:focus-within .ds-search-field{
+ border-color:#656565;
+ box-shadow:0 0 0 3px #ffffff09,0 4px 13px #00000038,inset 0 1px 0 #ffffff0b;
+}
+.ds-magnifier{width:14px;height:14px;flex:none;position:relative;border:1.8px solid #999;border-radius:50%;margin-right:4px}
+.ds-magnifier::after{content:"";position:absolute;height:1.8px;width:6px;background:#999;right:-5px;bottom:-2px;transform:rotate(45deg);border-radius:1px;transform-origin:center}
+.ds-search-input{min-width:0;flex:1;height:100%;border:0;background:none;outline:none;font-size:14px;font-weight:450;letter-spacing:-.017em;padding:0 3px;caret-color:#d8d8d8}
+.ds-search-input::placeholder{color:#858585}
+.ds-search-input::-webkit-search-cancel-button,.ds-search-input::-webkit-search-decoration{-webkit-appearance:none}
+.ds-clear{display:none;position:relative;width:28px;height:28px;border-radius:7px;border:0;background:transparent;flex:none;transition:background .17s}
+.ds-search.has-query .ds-clear{display:block;}
+.ds-clear:hover{background:#ffffff0c}
+.ds-clear::before,.ds-clear::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:1.5px;background:#a0a0a0;transform:translate(-50%,-50%) rotate(45deg);border-radius:1px}
+.ds-clear::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.ds-category{position:relative;flex:none;border-left:1px solid #3d3d3d;padding-left:9px}
+.ds-category select{
+ height:34px;max-width:122px;width:122px;appearance:none;background:transparent;border:0;border-radius:7px;padding:0 24px 0 9px;
+ font-size:12px;font-weight:500;color:#bcbcbc;outline:none;
+ transition:background .18s,color .18s
+}
+.ds-category select:hover,.ds-category select:focus-visible{background:#ffffff0a;color:var(--ink)}
+.ds-category::after{content:"";width:6px;height:6px;border:solid #949494;border-width:0 1.5px 1.5px 0;position:absolute;right:11px;top:50%;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.ds-category option{background:#282828;color:#e7e7e7}
+
+.ds-search-panel{
+ position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:4;
+ border:1px solid #383838;border-radius:13px;background:#222222;
+ box-shadow:0 14px 35px -12px #000000b0,0 3px 8px #00000038,inset 0 1px 0 #ffffff06;
+ overflow:hidden;transform-origin:top center;
+ transition:opacity .2s,transform .22s cubic-bezier(.2,.7,.3,1),visibility .2s;
+ opacity:0;visibility:hidden;transform:translateY(-5px) scale(.992);pointer-events:none;
+}
+.ds-search.open .ds-search-panel{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
+.ds-search-panel-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px 8px;font-size:11px;color:#929292;line-height:1.3}
+.ds-result-count{font:10px var(--mono);color:#888;font-variant-numeric:tabular-nums}
+.ds-results{position:relative;list-style:none;margin:0;padding:0 6px 7px;max-height:260px;overflow:auto;scrollbar-width:thin;scrollbar-color:#434343 transparent}
+.ds-result{
+ position:relative;z-index:1;display:grid;grid-template-columns:34px minmax(0,1fr) 24px;
+ align-items:center;gap:11px;min-height:53px;padding:7px 9px;margin:1px 0;border-radius:8px;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;outline:0;
+}
+.ds-result .ds-result-icon{
+ width:32px;height:32px;border-radius:8px;border:1px solid #3a3a3a;
+ background:linear-gradient(145deg,#343434,#2c2c2c);
+ box-shadow:inset 0 1px 0 #ffffff09,0 2px 3px #00000020;display:grid;place-items:center;
+ color:#b2b2b2;position:relative;
+ transition:border-color .2s,background .2s,color .2s;
+}
+.ds-result[aria-selected=true] .ds-result-icon{border-color:#565656;color:#e0e0e0;background:linear-gradient(145deg,#3c3c3c,#333333)}
+.ds-result-main{min-width:0;display:grid;gap:3px}
+.ds-result-name{font-size:13px;font-weight:550;letter-spacing:-.015em;line-height:1.15;color:#d8d8d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-result-description{font-size:11px;color:#929292;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-result[aria-selected=true] .ds-result-name{color:#f2f2f2}
+.ds-result-name mark{background:transparent;color:#fafafa;font-weight:680;box-shadow:0 1px 0 #a9a9a9}
+.ds-result-arrow{opacity:0;position:relative;justify-self:center;width:13px;height:13px;transition:opacity .18s,transform .2s;transform:translateX(-3px);color:#b5b5b5}
+.ds-result-arrow::before{content:"";position:absolute;left:1px;right:1px;top:6px;height:1px;background:currentColor}
+.ds-result-arrow::after{content:"";position:absolute;right:1px;top:3px;width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.ds-result[aria-selected=true] .ds-result-arrow{opacity:1;transform:translateX(0)}
+/* Signature: a single traveling highlight behind keyboard and hover selection. */
+.ds-result-highlight{
+ position:absolute;left:6px;right:6px;top:0;height:53px;z-index:0;pointer-events:none;
+ border:1px solid #3e3e3e;border-radius:8px;
+ background:linear-gradient(145deg,#343434,#2b2b2b);
+ box-shadow:inset 0 1px 0 #ffffff09;
+ transform:translateY(0);opacity:0;
+}
+.ds-result-highlight.ready{transition:transform .27s cubic-bezier(.22,.82,.28,1.03),height .22s,opacity .13s}
+.ds-result-highlight.visible{opacity:1}
+.ds-result.enter{animation:ds-result-in .26s cubic-bezier(.22,.8,.24,1) both;animation-delay:calc(var(--result-index)*24ms)}
+@keyframes ds-result-in{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+/* Simple, geometric resource-type glyphs. */
+.ds-glyph{display:block;position:relative;width:15px;height:15px}
+.ds-glyph.accordion{border:1px solid currentColor;border-radius:3px;}
+.ds-glyph.accordion::before,.ds-glyph.accordion::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;top:4px}
+.ds-glyph.accordion::after{top:9px}
+.ds-glyph.button{height:10px;border:1px solid currentColor;border-radius:3px}
+.ds-glyph.button::after{content:"";position:absolute;top:3px;left:4px;right:4px;height:2px;background:currentColor;border-radius:2px}
+.ds-glyph.pricing{border:1px solid currentColor;border-radius:3px}
+.ds-glyph.pricing::before{content:"";position:absolute;height:1px;width:7px;left:3px;top:4px;background:currentColor;box-shadow:0 4px 0 currentColor}
+.ds-glyph.newsletter{height:11px;border:1px solid currentColor;border-radius:2px}
+.ds-glyph.newsletter::after{content:"";position:absolute;width:8px;height:8px;border:solid currentColor;border-width:0 1px 1px 0;top:-4px;left:2.5px;transform:rotate(45deg)}
+.ds-empty{padding:24px 14px 26px;text-align:center;font-size:13px;color:#aaa;display:none}
+.ds-empty.visible{display:block}
+.ds-search-footer{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+ border-top:1px solid #353535;padding:9px 13px;font-size:10px;color:#8b8b8b;
+}
+.ds-keyset{display:flex;align-items:center;gap:6px}
+.ds-keyset span{display:flex;align-items:center;gap:3px}
+.ds-keyset kbd{font:11px var(--mono);min-width:17px;padding:2px 4px;border:1px solid #414141;background:#292929;border-radius:4px;text-align:center;color:#b1b1b1}
+.ds-search-footer .ds-esc{display:flex;align-items:center;gap:5px}
+.ds-search-footer .ds-esc kbd{font:10px var(--mono);border:1px solid #414141;border-radius:4px;padding:2px 4px;color:#aaa;background:#292929}
+@media(max-width:460px){
+ body{padding:18px 14px}
+ .ds-search{margin-top:-120px;}
+ .ds-search-field{padding-left:13px;padding-right:6px;height:55px;gap:8px}
+ .ds-search-input{font-size:16px;padding-left:0;}
+ .ds-category select{width:93px;max-width:93px;padding-left:4px;font-size:11px}
+ .ds-category{padding-left:3px}
+ .ds-result{grid-template-columns:32px minmax(0,1fr) 18px;}
+ .ds-search-footer{font-size:10px;padding:9px 11px}
+}
+@media(max-height:480px){body{align-items:start;padding-top:20px}.ds-search{margin-top:0}.ds-results{max-height:185px}}
+@media(prefers-reduced-motion:reduce){.ds-search *,.ds-search *::before,.ds-search *::after{animation:none!important;transition:none!important}}
+
+/* Refined dropdown: compact grouping, open glyphs, and a single restrained
+   moving selection plane. No oversized cards, repeated descriptions or footer. */
+.ds-search-panel{
+ top:calc(100% + 7px);border-radius:12px;
+ background:linear-gradient(145deg,#242424 0%,#202020 65%,#1e1e1e 100%);
+ border:1px solid #383838;border-top-color:#414141;border-bottom-color:#303030;
+ box-shadow:0 14px 32px -13px #0000009c,0 2px 5px #00000039,inset 0 1px 0 #ffffff05;
+}
+.ds-results{
+ padding:7px 7px 9px;
+ max-height:248px;
+}
+.ds-group-label{
+ padding:11px 11px 6px;
+ color:#868686;
+ font-size:10px;line-height:1.15;letter-spacing:.025em;
+ font-weight:500;user-select:none;
+}
+.ds-group-label:first-of-type{padding-top:8px;}
+.ds-result{
+ grid-template-columns:23px minmax(0,1fr) 20px;
+ gap:9px;min-height:38px;padding:8px 11px 8px 12px;
+ margin:0;border-radius:6px;
+}
+.ds-result .ds-result-icon{
+ width:20px;height:20px;background:transparent;border:0;border-radius:0;box-shadow:none;
+ color:#939393;
+}
+.ds-result[aria-selected=true] .ds-result-icon{background:transparent;border:0;color:#d0d0d0;}
+.ds-result-main{display:flex;align-items:center;}
+.ds-result-name{font-size:13px;font-weight:470;color:#c8c8c8;letter-spacing:-.01em;line-height:1.35;}
+.ds-result[aria-selected=true] .ds-result-name{font-weight:520;color:#f3f3f3;}
+.ds-result-name mark{background:#ffffff0d;box-shadow:none;border-radius:2px;color:inherit;font-weight:600;}
+.ds-result-highlight{
+ left:7px;right:7px;height:38px;border:1px solid #3a3a3a;border-radius:6px;
+ background:linear-gradient(100deg,#333333 0%,#2c2c2c 44%,#282828 100%);
+ box-shadow:inset 0 1px 0 #ffffff04;
+}
+.ds-result-highlight::before{
+ content:"";position:absolute;left:0;top:50%;width:2px;height:15px;transform:translateY(-50%);
+ background:#bababa;border-radius:0 3px 3px 0;
+}
+.ds-result-arrow{width:14px;height:14px;color:#a6a6a6;transform:translateX(-2px);}
+.ds-result[aria-selected=true] .ds-result-arrow{transform:translateX(0);}
+.ds-result-arrow::before{
+ width:10px;height:8px;left:auto;right:1px;top:1px;
+ background:transparent;border:solid currentColor;border-width:0 1px 1px 0;border-radius:0 0 2px 0;
+}
+.ds-result-arrow::after{
+ width:5px;height:5px;left:2px;right:auto;top:7px;
+ border-width:0 0 1px 1px;transform:rotate(45deg);
+}
+.ds-glyph{width:14px;height:14px}
+.ds-result.enter{animation-duration:.21s;}
+.ds-empty{padding:23px 15px;font-size:12px;color:#929292;}
+@media(max-width:460px){
+ .ds-result{grid-template-columns:23px minmax(0,1fr) 17px;min-height:40px;padding:8px 10px 8px 11px;}
+ .ds-results{padding:6px 6px 8px;}
+ .ds-result-highlight{left:6px;right:6px;}
+}
+</style>
+</head>
+<body>
+<main class="ds-search" aria-label="Resource autocomplete">
+ <label for="resource-search" class="sr-only">Find a resource</label>
+ <div class="ds-search-field">
+  <span class="ds-magnifier" aria-hidden="true"></span>
+  <input id="resource-search" class="ds-search-input" name="query" type="search" placeholder="Search resources..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resource-results" aria-describedby="ds-keyboard-help" autocomplete="off" spellcheck="false">
+  <button type="button" class="ds-clear" aria-label="Clear search"></button>
+  <div class="ds-category"><select aria-label="Filter by resource category">
+    <option value="all">All</option><option value="components">Components</option><option value="sections">Sections</option>
+  </select></div>
+ </div>
+ <div class="ds-search-panel" aria-hidden="true">
+  <ul id="resource-results" class="ds-results" role="listbox" aria-label="Matching resources"><li class="ds-result-highlight" role="presentation" aria-hidden="true"></li></ul>
+  <div class="ds-empty" role="status">No matching resources.</div>
+
+ </div>
+ <span id="ds-keyboard-help" class="sr-only">Use the up and down arrow keys to navigate suggestions, Enter to select, and Escape to close.</span>
+ <p class="sr-only ds-status" role="status" aria-live="polite"></p>
+</main>
 <script>
-  (() => {
-    const field = document.currentScript.previousElementSibling;
-    const categories = { components: ['Accordion', 'Button'], sections: ['Pricing', 'Newsletter'] };
-    const filter = field.querySelector('select');
-    const suggestions = field.querySelector('datalist');
-    filter.addEventListener('change', () => {
-      const names = categories[filter.value] || Object.values(categories).flat();
-      suggestions.replaceChildren(...names.map((name) => new Option(name, name)));
-    });
-  })();
+(() => {
+ const scriptEl=document.currentScript;
+ const root=(scriptEl&&scriptEl.previousElementSibling&&scriptEl.previousElementSibling.matches('.ds-search'))?scriptEl.previousElementSibling:document.querySelector('.ds-search');
+ if(!root)return;
+ const input=root.querySelector('input');
+ const select=root.querySelector('select');
+ const panel=root.querySelector('.ds-search-panel');
+ const list=root.querySelector('.ds-results');
+ const highlight=root.querySelector('.ds-result-highlight');
+ const empty=root.querySelector('.ds-empty');
+ const status=root.querySelector('.ds-status');
+ const clear=root.querySelector('.ds-clear');
+ // Original DevSnips resource suggestions and category grouping.
+ const resources=[
+  {id:'accordion',name:'Accordion',category:'components',description:'Collapsible content',glyph:'accordion'},
+  {id:'button',name:'Button',category:'components',description:'Action and interaction',glyph:'button'},
+  {id:'pricing',name:'Pricing',category:'sections',description:'Plans and feature comparison',glyph:'pricing'},
+  {id:'newsletter',name:'Newsletter',category:'sections',description:'Email subscription section',glyph:'newsletter'},
+ ];
+ let matches=[],rows=[],active=-1,opened=false,highlightReady=false;
+ function setOpen(value){
+  opened=value;root.classList.toggle('open',value);panel.setAttribute('aria-hidden',String(!value));input.setAttribute('aria-expanded',String(value));
+  if(!value){input.removeAttribute('aria-activedescendant');highlight.classList.remove('visible');}
+  else updateHighlight(false);
+ }
+ function markName(element,name,query){
+  const i=query?name.toLowerCase().indexOf(query.toLowerCase()):-1;
+  if(i<0){element.textContent=name;return;}
+  if(i>0)element.append(document.createTextNode(name.slice(0,i)));
+  const mark=document.createElement('mark');mark.textContent=name.slice(i,i+query.length);element.append(mark);
+  if(i+query.length<name.length)element.append(document.createTextNode(name.slice(i+query.length)));
+ }
+ function updateHighlight(scroll=false){
+  rows.forEach((row,i)=>row.setAttribute('aria-selected',String(i===active)));
+  if(active<0||!rows[active]||!opened){
+   highlight.classList.remove('visible');input.removeAttribute('aria-activedescendant');return;
+  }
+  const row=rows[active];
+  if(scroll){
+   const top=row.offsetTop,bottom=top+row.offsetHeight;
+   if(top<list.scrollTop)list.scrollTop=top;
+   else if(bottom>list.scrollTop+list.clientHeight)list.scrollTop=bottom-list.clientHeight;
+  }
+  highlight.style.height=row.offsetHeight+'px';
+  highlight.style.transform='translateY('+row.offsetTop+'px)';
+  highlight.classList.add('visible');
+  if(!highlightReady){highlightReady=true;requestAnimationFrame(()=>highlight.classList.add('ready'));}
+  input.setAttribute('aria-activedescendant',row.id);
+ }
+ function makeRow(item,index,query){
+  const row=document.createElement('li');row.className='ds-result enter';row.id='result-'+item.id;row.setAttribute('role','option');row.setAttribute('aria-selected','false');row.style.setProperty('--result-index',index);
+  const icon=document.createElement('span');icon.className='ds-result-icon';icon.setAttribute('aria-hidden','true');
+  const glyph=document.createElement('span');glyph.className='ds-glyph '+item.glyph;icon.append(glyph);
+  const main=document.createElement('span');main.className='ds-result-main';
+  const name=document.createElement('span');name.className='ds-result-name';markName(name,item.name,query);
+  row.setAttribute('aria-label',item.name+', '+(item.category==='components'?'Component':'Section')+', '+item.description);
+  main.append(name);
+  const arrow=document.createElement('span');arrow.className='ds-result-arrow';arrow.setAttribute('aria-hidden','true');
+  row.append(icon,main,arrow);
+  row.addEventListener('pointermove',event=>{if(event.pointerType==='mouse'&&active!==index){active=index;updateHighlight();}});
+  row.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse')event.preventDefault();});
+  row.addEventListener('click',()=>choose(index));
+  return row;
+ }
+ function render({open=true}={}){
+  const q=input.value.trim().toLowerCase();
+  root.classList.toggle('has-query',Boolean(input.value));
+  matches=resources.filter(item=>(select.value==='all'||item.category===select.value)&&[item.name,item.description,item.category].some(text=>text.toLowerCase().includes(q)));
+  list.replaceChildren(highlight);
+  rows=matches.map((item,i)=>makeRow(item,i,q));
+  let lastGroup=null;
+  matches.forEach((item,i)=>{
+   if(item.category!==lastGroup){
+    const label=document.createElement('li');label.className='ds-group-label';label.textContent=item.category==='components'?'Components':'Sections';
+    label.setAttribute('role','presentation');label.setAttribute('aria-hidden','true');list.append(label);lastGroup=item.category;
+   }
+   list.append(rows[i]);
+  });
+  list.scrollTop=0;
+  active=matches.length?0:-1;
+  empty.classList.toggle('visible',matches.length===0);
+  list.hidden=matches.length===0;
+  status.textContent=matches.length===0?'No matching resources.':matches.length+' matching resources.';
+  if(open)setOpen(true);else updateHighlight();
+ }
+ function choose(index){
+  const item=matches[index];if(!item)return;
+  input.value=item.name;root.classList.add('has-query');setOpen(false);
+  status.textContent=item.name+' selected.';
+  // Local integration hook; no external navigation is invented for sample resources.
+  root.dispatchEvent(new CustomEvent('resource-select',{bubbles:true,detail:{...item}}));
+ }
+ input.addEventListener('input',()=>{render();});
+ input.addEventListener('focus',()=>render());
+ input.addEventListener('click',()=>{if(!opened)render();});
+ select.addEventListener('change',()=>{render();});
+ clear.addEventListener('click',()=>{input.value='';input.focus();render();});
+ input.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();
+   if(!opened){render();if(e.key==='ArrowUp')active=matches.length-1;}
+   else if(matches.length){active=(active+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;}
+   updateHighlight(true);
+  }else if(e.key==='Enter'&&opened&&active>=0){e.preventDefault();choose(active);}
+  else if(e.key==='Escape'&&opened){e.preventDefault();setOpen(false);}
+  else if(e.key==='Tab')setOpen(false);
+ });
+ root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))setOpen(false);});
+ document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))setOpen(false);});
+ window.addEventListener('resize',()=>updateHighlight());
+ render({open:false});
+ // Start the desktop demo with suggestions visible; don't summon a mobile keyboard.
+ if(window.self===window.top&&matchMedia('(hover: hover) and (pointer: fine)').matches)input.focus({preventScroll:true});
+})();
 </script>
 </body>
 </html>

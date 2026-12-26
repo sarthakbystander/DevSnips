@@ -2,7 +2,7 @@
   "name": "Verification code",
   "component": "Input",
   "variant": "OTP 6-Digit",
-  "description": "A six-digit field that supports paste, mobile autofill, and leading zeros.",
+  "description": "Dark-surface six-digit OTP/2FA input backed by a single native text field for SMS autofill and password managers, with a traveling focus ring, diagonal entry ripples, and completion sweep.",
   "category": "Components",
   "subcategory": "Input",
   "tech": [
@@ -15,25 +15,29 @@
     "otp",
     "verification",
     "code",
-    "auth"
+    "auth",
+    "2fa",
+    "dark-first"
   ],
   "searchTerms": [
     "otp input",
     "verification code",
     "2fa",
-    "one time password"
+    "one time password",
+    "sms autofill"
   ],
   "related": [
     "outlined",
     "textarea"
   ],
   "styles": [
-    "Default"
+    "Dark-first",
+    "Traveling focus ring"
   ],
   "accessibility": {
-    "focus": "Visible focus indicator",
-    "keyboard": "Native form controls and labeled actions",
-    "labels": "Accessible names for input controls"
+    "focus": "Traveling focus ring tracking the active digit cell",
+    "keyboard": "Single native input with numeric inputmode, one-time-code autocomplete, paste handling, and prefers-reduced-motion support",
+    "labels": "Screen-reader label and aria-live completion hint"
   },
   "files": {
     "preview": "preview.html",

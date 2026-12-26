@@ -1,12 +1,12 @@
 {
   "version": "2.0",
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "description": "DevSnips component library index - organized as design system families with production-ready variants",
   "stats": {
     "totalFamilies": 102,
     "totalVariants": 255,
     "totalSubVariants": 0,
-    "totalStyles": 331,
+    "totalStyles": 334,
     "technologies": [
       "Tailwind CSS",
       "Vanilla HTML/CSS/JS",
@@ -1196,16 +1196,19 @@
           "name": "Verification code",
           "path": "Tailwind/Components/Input/otp-6-digit/",
           "type": "component",
-          "description": "A six-digit field that supports paste, mobile autofill, and leading zeros.",
+          "description": "Dark-surface six-digit OTP/2FA input backed by a single native text field for SMS autofill and password managers, with a traveling focus ring, diagonal entry ripples, and completion sweep.",
           "tags": [
             "input",
             "otp",
             "verification",
             "code",
-            "auth"
+            "auth",
+            "2fa",
+            "dark-first"
           ],
           "styles": [
-            "Default"
+            "Dark-first",
+            "Traveling focus ring"
           ],
           "files": [
             "README.md",
@@ -1240,16 +1243,19 @@
           "name": "Password Toggle Input",
           "path": "Tailwind/Components/Input/password-toggle/",
           "type": "component",
-          "description": "A labeled password field with a keyboard-accessible visibility toggle.",
+          "description": "Dark-surface password field with an 8x8 ordered Bayer dither canvas, animated eye/slash visibility toggle, caret preservation, Caps Lock status indicator, and embedded DM Mono font.",
           "tags": [
             "input",
             "password",
             "toggle",
             "visibility",
-            "strength"
+            "caps-lock",
+            "dither",
+            "dark-first"
           ],
           "styles": [
-            "Visibility toggle"
+            "Dark-first",
+            "Graphite dither"
           ],
           "files": [
             "README.md",
@@ -1262,16 +1268,19 @@
           "name": "Search with suggestions",
           "path": "Tailwind/Components/Input/search-with-autocomplete/",
           "type": "component",
-          "description": "A native search field with suggestions that update when you choose a category.",
+          "description": "Dark-surface ARIA combobox with category filtering, grouped results, highlighted match text, traveling selection plane, full keyboard navigation, and empty state.",
           "tags": [
             "input",
             "search",
             "autocomplete",
+            "combobox",
             "dropdown",
-            "suggestions"
+            "suggestions",
+            "dark-first"
           ],
           "styles": [
-            "Default"
+            "Dark-first",
+            "Traveling highlight"
           ],
           "files": [
             "README.md",
@@ -6090,17 +6099,25 @@
           "name": "Timeline",
           "path": "Vanilla/Components/Other/timeline/",
           "type": "component",
-          "description": "Timeline.",
+          "description": "Interactive neumorphic circular arc timeline with pointer drag, keyboard navigation, recessed canvas arc groove, and sprite-sheet illustrations.",
           "tags": [
-            "date",
-            "layout",
-            "color",
-            "border",
-            "media-query",
-            "pseudo-class"
+            "timeline",
+            "arc",
+            "neumorphic",
+            "carousel",
+            "canvas",
+            "interactive",
+            "drag",
+            "keyboard"
           ],
           "features": [
-            "focus-visible"
+            "canvas-arc-groove",
+            "pointer-drag",
+            "keyboard-navigation",
+            "sprite-sheet-webp",
+            "visibilitychange-pause",
+            "prefers-reduced-motion",
+            "responsive"
           ],
           "files": [
             "README.md",

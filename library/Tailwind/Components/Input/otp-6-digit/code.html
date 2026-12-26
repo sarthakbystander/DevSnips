@@ -1,14 +1,265 @@
-<div class="w-full max-w-xs space-y-1.5">
-  <label for="verify-code" class="block text-sm font-semibold">Verification code</label>
-  <input id="verify-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required aria-describedby="verify-hint" placeholder="000000" class="w-full min-w-0 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-950 shadow-inner shadow-black/5 outline-none placeholder:text-neutral-500 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus:border-indigo-400 dark:focus:ring-indigo-400/50 focus:transition-colors motion-reduce:transition-none text-center font-mono tracking-[0.35em]">
-  <p id="verify-hint" class="text-xs leading-5 text-neutral-600 dark:text-neutral-400">Enter or paste the six digits from your message.</p>
+<style>
+.ds-otp{
+ color:var(--digit);
+ color-scheme:dark;
+ --background:#181818;
+ --cell:#252525;
+ --cell-active:#2e2e2e;
+ --placeholder:#5a5a5a;
+ --digit:#e8e8e8;
+ --outline:#bdbdbd;
+ font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.ds-otp,.ds-otp *,.ds-otp *::before,.ds-otp *::after{box-sizing:border-box}
+.ds-otp{width:min(100%,504px);margin-inline:auto;}
+.ds-otp .sr-only{
+ position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+ overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.ds-otp-field{position:relative;isolation:isolate;}
+.ds-otp-cells{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:clamp(6px,1.6vw,12px);align-items:center;pointer-events:none;
+}
+.ds-otp-slot{
+ aspect-ratio:1;position:relative;display:grid;place-items:center;min-width:0;
+ background:var(--cell);border:1px solid #262626;border-radius:clamp(10px,2.3vw,18px);
+ color:var(--placeholder);font:600 clamp(20px,4vw,29px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+ font-variant-numeric:tabular-nums;
+ transition:background .22s,border-color .22s,box-shadow .22s,color .22s;
+}
+.ds-otp-slot .digit{display:block;position:relative;}
+.ds-otp-slot.empty .digit::before{content:"0";}
+.ds-otp-slot.filled{color:var(--digit);}
+.ds-otp-slot.active{
+ background:var(--cell-active);
+ box-shadow:0 0 0 3.5px var(--outline);
+ border-color:var(--cell-active);
+}
+.ds-otp-slot.selected{background:#505050;color:#fff;}
+.ds-otp-slot.filled .digit.enter{animation:digit-enter .22s cubic-bezier(.22,.8,.25,1.15) both;}
+@keyframes digit-enter{from{opacity:.25;transform:translateY(3px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ds-otp-input{
+ position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+ border:0;outline:0;opacity:0;z-index:2;font-size:16px;cursor:text;border-radius:18px;
+}
+.ds-otp[data-disabled=true]{opacity:.5;}
+.ds-otp[data-disabled=true] .ds-otp-input{cursor:not-allowed;}
+@media(max-width:380px){.ds-otp-slot.active{box-shadow:0 0 0 2.5px var(--outline);}}
+@media(prefers-reduced-motion:reduce){.ds-otp-slot,.ds-otp-slot .digit{animation:none!important;transition:none!important;}}
+
+/* Signature motion: one physical focus ring, not six independent outlines. */
+.ds-otp-slot{
+ background:linear-gradient(155deg,#292929 0%,#242424 82%);
+ border-color:#2c2c2c #262626 #202020 #2a2a2a;
+ box-shadow:inset 0 1px 0 #ffffff05,0 2px 3px #00000026;
+}
+.ds-otp-slot.filled{
+ background:linear-gradient(155deg,#2c2c2c 0%,#272727 82%);
+ color:#ededed;
+}
+.ds-otp-slot.active{
+ background:linear-gradient(155deg,#343434 0%,#2c2c2c 88%);
+ border-color:#414141 #303030 #292929;
+ box-shadow:inset 0 1px 1px #ffffff08,0 3px 7px #00000033;
+}
+.ds-otp-slot.selected{background:#505050;color:#fff;}
+.ds-otp-slot .digit{text-shadow:0 1px 1px #00000030;}
+.ds-otp-focus-ring{
+ position:absolute;top:0;left:0;width:0;height:0;z-index:3;
+ border:3px solid #bdbdbd;
+ border-top-color:#dedede;border-left-color:#cdcdcd;border-right-color:#b6b6b6;border-bottom-color:#a9a9a9;
+ border-radius:calc(clamp(10px,2.3vw,18px) + 4px);
+ opacity:0;pointer-events:none;
+ box-shadow:0 1px 4px #00000050,inset 0 0 0 1px #ffffff0c;
+ will-change:transform;
+}
+.ds-otp-focus-ring.ready{
+ transition:transform .28s cubic-bezier(.22,.85,.26,1.04),width .22s,height .22s,opacity .16s ease;
+}
+.ds-otp-focus-ring.visible{opacity:1;}
+.ds-otp-slot::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ box-shadow:inset 0 0 0 1px #d4d4d4,inset 0 0 18px #ffffff15;
+ opacity:0;
+}
+.ds-otp.is-completing .ds-otp-slot::after{
+ animation:completion-sweep .48s cubic-bezier(.2,.7,.25,1) both;
+ animation-delay:calc(var(--cell-index,0) * 43ms);
+}
+@keyframes completion-sweep{
+ 0%{opacity:0}35%{opacity:.57}100%{opacity:0}
+}
+@media(max-width:380px){
+ .ds-otp-slot.active{box-shadow:inset 0 1px 1px #ffffff08,0 2px 6px #00000033;}
+ .ds-otp-focus-ring{border-width:2.5px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .ds-otp-focus-ring,.ds-otp-slot::after{transition:none!important;animation:none!important;}
+}
+
+/* A localized diagonal wave on every digit entry. The ripple originates
+   precisely at the lower-left corner and expands across the cell. */
+.ds-otp-slot{overflow:hidden;}
+.ds-otp-slot .digit{z-index:1;}
+.ds-otp-slot::before{
+ content:"";position:absolute;left:0;bottom:0;width:400%;aspect-ratio:1;
+ margin-left:-200%;margin-bottom:-200%;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,
+   #ffffff08 0%,#ffffff09 32%,#ffffff12 53%,
+   #ffffff04 61%,#ffffff22 66%,#ffffff35 70%,
+   #ffffff13 74%,transparent 80%);
+ transform:scale(.04);transform-origin:center;opacity:0;
+}
+.ds-otp-slot.ripple::before{
+ animation:otp-diagonal-ripple .64s cubic-bezier(.18,.58,.33,1) both;
+ animation-delay:var(--ripple-delay,0ms);
+}
+@keyframes otp-diagonal-ripple{
+ 0%{transform:scale(.035);opacity:0}
+ 12%{opacity:1}
+ 76%{opacity:.8}
+ 100%{transform:scale(1.1);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .ds-otp-slot.ripple::before{animation:none!important;opacity:0;}
+}
+</style>
+<div class="ds-otp" data-complete="false" data-disabled="false">
+  <div class="ds-otp-label sr-only">
+    <label for="verify-code">Verification code</label>
+    <span class="ds-otp-count" aria-hidden="true"><b>0</b> / 6</span>
+  </div>
+  <div class="ds-otp-field">
+    <div class="ds-otp-cells" aria-hidden="true">
+      <span class="ds-otp-slot empty"><span class="digit"></span></span>
+      <span class="ds-otp-slot empty"><span class="digit"></span></span>
+      <span class="ds-otp-slot empty"><span class="digit"></span></span>
+      <span class="ds-otp-slot empty"><span class="digit"></span></span>
+      <span class="ds-otp-slot empty"><span class="digit"></span></span>
+      <span class="ds-otp-slot empty"><span class="digit"></span></span>
+    </div>
+    <span class="ds-otp-focus-ring" aria-hidden="true"></span>
+    <!-- One genuine input gives password managers and SMS autofill the proper semantics. -->
+    <input class="ds-otp-input" id="verify-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required aria-describedby="verify-hint" spellcheck="false" autocapitalize="off" enterkeyhint="done">
+  </div>
+  <p class="ds-otp-help sr-only" id="verify-hint" aria-live="polite">Enter or paste the six digits from your message.</p>
 </div>
 <script>
-  (() => {
-    const input = document.currentScript.previousElementSibling.querySelector('input');
-    input.addEventListener('input', () => {
-      const digits = input.value.replace(/[^0-9]/g, '').slice(0, 6);
-      if (digits !== input.value) input.value = digits;
+(() => {
+  const scriptEl=document.currentScript;
+  const root=(scriptEl&&scriptEl.previousElementSibling&&scriptEl.previousElementSibling.matches('.ds-otp'))?scriptEl.previousElementSibling:document.querySelector('.ds-otp');
+  if(!root)return;
+  const input=root.querySelector('.ds-otp-input');
+  const field=root.querySelector('.ds-otp-field');
+  const ring=root.querySelector('.ds-otp-focus-ring');
+  const slots=[...root.querySelectorAll('.ds-otp-slot')];
+  const count=root.querySelector('.ds-otp-count b');
+  const hint=root.querySelector('.ds-otp-help');
+  const limit=slots.length;
+  let previous='',lastComplete=false,ringReady=false;
+  slots.forEach((slot,i)=>slot.style.setProperty('--cell-index',String(i)));
+  const digitsOnly=value=>value.replace(/[^0-9]/g,'');
+  function moveRing(caret,visible){
+    if(visible){
+      const rect=slots[caret].getBoundingClientRect(),base=field.getBoundingClientRect();
+      const pad=3;
+      ring.style.width=(rect.width+pad*2)+'px';
+      ring.style.height=(rect.height+pad*2)+'px';
+      ring.style.transform='translate3d('+(rect.left-base.left-pad)+'px,'+(rect.top-base.top-pad)+'px,0)';
+      ring.classList.add('visible');
+      if(!ringReady){ringReady=true;requestAnimationFrame(()=>ring.classList.add('ready'));}
+    }else ring.classList.remove('visible');
+  }
+  function render(){
+    const value=input.value;
+    const focused=document.activeElement===input;
+    const start=input.selectionStart??value.length;
+    const end=input.selectionEnd??start;
+    const caret=Math.min(start,limit-1);
+    let rippleIndex=0;
+    slots.forEach((slot,i)=>{
+      const digit=slot.querySelector('.digit'),filled=i<value.length;
+      slot.classList.toggle('filled',filled);
+      slot.classList.toggle('empty',!filled);
+      slot.classList.toggle('active',focused&&start===end&&i===caret);
+      slot.classList.toggle('selected',focused&&i>=start&&i<end);
+      slot.classList.toggle('insert-after',focused&&start===end&&start===limit&&i===limit-1);
+      if(digit.textContent!== (value[i]||'')){
+        digit.textContent=value[i]||'';
+        digit.classList.remove('enter');
+        slot.classList.remove('ripple');
+        void slot.offsetWidth;
+        if(filled){
+          slot.style.setProperty('--ripple-delay',(rippleIndex++*24)+'ms');
+          slot.classList.add('ripple');
+          digit.classList.add('enter');
+        }
+      }
     });
-  })();
+    moveRing(caret,focused&&start===end&&!input.disabled);
+    count.textContent=String(value.length);
+    const complete=value.length===limit;
+    root.dataset.complete=String(complete);
+    root.dataset.disabled=String(input.disabled);
+    hint.classList.toggle('complete',complete);
+    const message=complete?'All six digits entered.':'Enter or paste the six digits from your message.';
+    if(hint.textContent!==message)hint.textContent=message;
+    // Local event for an integrating application; does not verify or transmit the code.
+    const newlyComplete=complete&&(!lastComplete||previous!==value);
+    previous=value;lastComplete=complete;
+    if(!complete)root.classList.remove('is-completing');
+    if(newlyComplete){
+      root.classList.remove('is-completing');void root.offsetWidth;root.classList.add('is-completing');
+      root.dispatchEvent(new CustomEvent('otpcomplete',{bubbles:true,detail:{code:value}}));
+    }
+  }
+  input.addEventListener('input',()=>{
+    const raw=input.value,start=input.selectionStart??raw.length;
+    const clean=digitsOnly(raw).slice(0,limit);
+    if(clean!==raw){
+      const caret=Math.min(digitsOnly(raw.slice(0,start)).length,clean.length);
+      input.value=clean;input.setSelectionRange(caret,caret);
+    }
+    render();
+  });
+  input.addEventListener('paste',event=>{
+    const text=event.clipboardData?.getData('text');
+    if(text==null)return;
+    event.preventDefault();
+    const pasted=digitsOnly(text);
+    if(!pasted)return;
+    const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
+    if(pasted.length>=limit){
+      input.value=pasted.slice(0,limit);
+      input.setSelectionRange(limit,limit);
+    }else{
+      const newValue=(input.value.slice(0,start)+pasted+input.value.slice(end)).slice(0,limit);
+      input.value=newValue;const caret=Math.min(start+pasted.length,newValue.length);
+      input.setSelectionRange(caret,caret);
+    }
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  // Map clicks to visual cells while preserving the single native field.
+  input.addEventListener('click',event=>{
+    const nearest=slots.reduce((best,slot,i)=>{
+      const box=slot.getBoundingClientRect();
+      const distance=Math.abs(event.clientX-(box.left+box.width/2));
+      return distance<best.distance?{index:i,distance,box}:best;
+    },{index:0,distance:Infinity,box:null});
+    if(nearest.box){
+      const index=Math.min(nearest.index+(event.clientX>nearest.box.left+nearest.box.width/2?1:0),input.value.length);
+      input.setSelectionRange(index,index);
+    }
+    render();
+  });
+  for(const event of ['focus','blur','select','keyup']) input.addEventListener(event,render);
+  document.addEventListener('selectionchange',()=>{if(document.activeElement===input)render();});
+  if('MutationObserver'in window)new MutationObserver(render).observe(input,{attributes:true,attributeFilter:['disabled']});
+  if('ResizeObserver'in window)new ResizeObserver(render).observe(field);
+  else window.addEventListener('resize',render);
+  if(window.self===window.top&&matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus({preventScroll:true});
+  render();
+  // The real field remains in the DOM and is the value submitted by any parent form.
+})();
 </script>

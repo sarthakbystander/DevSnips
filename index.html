@@ -892,10 +892,11 @@
       }
 
       function wrapTailwind(html, itemPath) {
-        const darkOnly = /\/(dark-accordion|pixel-prompt-button|usage-meter)/.test(itemPath);
+        const isObsidian = /\/(password-toggle|otp-6-digit|search-with-autocomplete)(?:\/|$)/.test(itemPath);
+        const darkOnly = isObsidian || /\/(dark-accordion|pixel-prompt-button|usage-meter)/.test(itemPath);
         const supportsDark = html.includes('dark:');
         const useDark = darkOnly || (isDark && supportsDark);
-        const bg = useDark ? '#09090b' : '#f6f6f7';
+        const bg = isObsidian ? '#181818' : (useDark ? '#09090b' : '#f6f6f7');
         const fg = useDark ? '#f4f4f6' : '#111318';
         const helpers = '<script>window.openModal=function(id){var e=document.getElementById(id);if(e)e.classList.remove("hidden");};window.closeModal=function(id){var e=document.getElementById(id);if(e)e.classList.add("hidden");};<\/script>';
         return '<!DOCTYPE html><html lang="en" class="' + (useDark ? 'dark' : '') + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com"><\/script><script>tailwind.config={darkMode:"class"};<\/script>' + helpers + '<style>body{margin:0;padding:18px;background:' + bg + ';color:' + fg + ';font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);}body>div{width:100%;max-width:100%;min-width:0;}</style></head><body><div>' + html + '</div></body></html>';

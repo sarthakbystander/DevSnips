@@ -424,6 +424,9 @@ def _check_craft_quality():
     DARK_FIRST_ALLOWLIST = {
         "Tailwind/Components/Accordions/dark-accordion",
         "Tailwind/Components/Buttons/pixel-prompt-button",
+        "Tailwind/Components/Input/otp-6-digit",
+        "Tailwind/Components/Input/password-toggle",
+        "Tailwind/Components/Input/search-with-autocomplete",
         "Tailwind/Components/Navigation/dock-navigation",
         "Tailwind/Components/Progress/usage-meter",
     }
