@@ -252,6 +252,12 @@ SECTION_FAMILY_DESCRIPTIONS = {
     "SaaS": "SaaS sections — heroes, pricing, testimonials, metrics, CTAs, and footers for SaaS sites.",
 }
 
+FAMILY_DESCRIPTION_OVERRIDES = {
+    "Vanilla/Components/Buttons/": "Pure HTML, CSS, and JS button controls covering back-to-top, split action menus, and an animated carbon fluid loading button.",
+    "Vanilla/Sections/Hero/": "Hero sections covering bento-grid, minimal, product showcase, and SaaS layouts.",
+    "React/Components/Buttons/": "Action and toolbar buttons covering solid, outline, ghost, destructive, loading, icon, copy, command, export, filter, refresh, and split controls.",
+}
+
 
 # ---------------------------------------------------------------------------
 # Build the new index, preserving curated data from the old index
@@ -426,7 +432,9 @@ def build_index():
             if re.fullmatch(r"[A-Za-z][A-Za-z0-9 ]*", folder_name or " "):
                 name = folder_name
         description = old_fam.get("description", "")
-        if category == "Components" and tech == TAILWIND:
+        if fam_path in FAMILY_DESCRIPTION_OVERRIDES:
+            description = FAMILY_DESCRIPTION_OVERRIDES[fam_path]
+        elif category == "Components" and tech == TAILWIND:
             description = TAILWIND_COMPONENT_FAMILY_DESCRIPTIONS.get(
                 family_dir.name, description)
         elif not description and category == "Sections" and tech == TAILWIND:
