@@ -892,7 +892,7 @@
       }
 
       function wrapTailwind(html, itemPath) {
-        const isObsidian = /\/(password-toggle|otp-6-digit|search-with-autocomplete)(?:\/|$)/.test(itemPath);
+        const isObsidian = /\/(password-toggle|otp-6-digit|search-with-autocomplete|basic-button\/primary|destructive-button\/primary)(?:\/|$)/.test(itemPath);
         const darkOnly = /\/(dark-accordion|pixel-prompt-button|usage-meter)/.test(itemPath);
         const supportsDark = html.includes('dark:') || html.includes('data-theme="dark"');
         const useDark = darkOnly || (isDark && supportsDark);
