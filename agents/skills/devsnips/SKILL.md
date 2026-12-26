@@ -27,7 +27,7 @@ metadata:
 
 DevSnips is a source-first UI library for developer tools and modern web apps: command palettes, documentation shells, sidebars, filterable/sortable tables, settings panels, signature motion interactions, sections, and full templates. Use it to find the smallest suitable DevSnips resource, integrate it into the user's existing project, and preserve the project's architecture and behavior.
 
-> **Craft bar:** When adapting, creating, or reviewing any resource, apply [references/craft_checklist.md](references/craft_checklist.md) and reuse the canonical zinc + cobalt tokens in `tokens.css` / `tokens.tailwind.css`.
+> **Craft bar:** When adapting, creating, or reviewing any resource, apply the **Monochrome ASCII Material** principles and canonical tokens (`Space Grotesk` + `DM Mono`, `49px` button height, `9px` radius, `1px` border, procedural ASCII & fine dithering, subtle bevels, `#f5f5f5` / `#181818` canvases, `#222222` / `#e5e5e5` primary, `#a52736` destructive) in [references/craft_checklist.md](references/craft_checklist.md) and `tokens.css` / `tokens.tailwind.css`.
 
 ## Source of Truth & Freshness
 
