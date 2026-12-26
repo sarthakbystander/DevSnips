@@ -1,20 +1,167 @@
-﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>dropdown | DevSnips</title><script src="https://cdn.tailwindcss.com"></script><style>body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}</style></head><body class="grid min-h-screen place-items-center bg-white px-6 text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50"><div class="flex w-full max-w-xl flex-wrap items-center justify-center gap-3"><!-- Split Button Dropdown - Primary -->
-<div class="inline-flex rounded-md shadow-sm" role="group" aria-label="Action menu">
-  <button type="button" class="inline-flex h-9 items-center justify-center rounded-l-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:bg-neutral-50 dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
-    Action
-  </button>
-  <button type="button" aria-label="More action options" aria-haspopup="menu" class="inline-flex h-9 items-center justify-center rounded-r-md border-l border-white/20 bg-neutral-900 px-2 text-white transition-colors hover:bg-neutral-800 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:border-neutral-900 dark:bg-neutral-50 dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
-    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg>
-  </button>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Button Dropdown — DevSnips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>(()=>{try{const s=localStorage.getItem('devsnips-theme');const d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;const t=d?'dark':'light';document.documentElement.classList.add(t);document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch{}})();</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'};</script>
+<style>
+:root{color-scheme:light;--page-bg:#f5f5f5;--page-fg:#303030;--tt-bg:#fff;--tt-hover:#eceef2;--tt-fg:#18181b;--tt-line:#d4d6dc;--tt-shadow:rgba(17,19,24,.08);}
+@media(prefers-color-scheme:dark){:root:not(.light):not([data-theme="light"]){color-scheme:dark;--page-bg:#181818;--page-fg:#d8d8d8;--tt-bg:#242424;--tt-hover:#303030;--tt-fg:#ededed;--tt-line:#3b3b3b;--tt-shadow:rgba(0,0,0,.35);}}
+:root:is(.dark,[data-theme="dark"]){color-scheme:dark;--page-bg:#181818;--page-fg:#d8d8d8;--tt-bg:#242424;--tt-hover:#303030;--tt-fg:#ededed;--tt-line:#3b3b3b;--tt-shadow:rgba(0,0,0,.35);}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--page-bg);color:var(--page-fg);font-family:'Space Grotesk',system-ui,sans-serif;transition:background .2s,color .2s;}
+.ds-theme-toggle{position:fixed;top:16px;right:16px;z-index:50;width:36px;height:36px;border-radius:9px;border:1px solid var(--tt-line);background:var(--tt-bg);color:var(--tt-fg);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 6px var(--tt-shadow);transition:background .18s,transform .14s;}
+.ds-theme-toggle:hover{background:var(--tt-hover);}.ds-theme-toggle:active{transform:scale(.95);}
+.ds-theme-toggle svg{width:16px;height:16px;}.ds-theme-toggle .ds-icon-sun{display:none;}
+:is(.dark,[data-theme="dark"]) .ds-theme-toggle .ds-icon-moon{display:none;}
+:is(.dark,[data-theme="dark"]) .ds-theme-toggle .ds-icon-sun{display:block;}
+</style>
+</head>
+<body>
+<button type="button" class="ds-theme-toggle" id="ds-theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme">
+ <svg class="ds-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+ <svg class="ds-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
+</button>
+<style>
+.ds-split-group{
+ --ds-btn-radius:9px;--ds-btn-font:'Space Grotesk',system-ui,-apple-system,sans-serif;
+ --ds-btn-top:#363636;--ds-btn-bottom:#111111;--ds-btn-fg:#f4f4f4;--ds-btn-rim:#202020;--ds-btn-highlight:#585858;--ds-btn-shadow:rgba(0,0,0,.21);--ds-btn-inset:rgba(255,255,255,.10);--ds-btn-label-shadow:0 1px 2px rgba(0,0,0,.27);
+ --ds-btn-danger-top:#b32b3a;--ds-btn-danger-bottom:#861925;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a32a37;--ds-btn-danger-highlight:#c94e5b;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#1c8c4a;--ds-btn-success-bottom:#136233;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#166f3a;--ds-btn-success-highlight:#47b06f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#ffffff;--ds-btn-secondary-bottom:#eceef2;--ds-btn-secondary-fg:#18181b;--ds-btn-secondary-rim:#cfd2da;--ds-btn-secondary-highlight:#ffffff;--ds-btn-secondary-inset:rgba(255,255,255,.90);
+ --ds-btn-disabled-top:#e7e7e7;--ds-btn-disabled-bottom:#dedede;--ds-btn-disabled-fg:#888888;--ds-btn-disabled-rim:#d6d6d6;
+ --ds-btn-focus:#242424;--ds-btn-divider:rgba(255,255,255,.18);
+ --ds-btn-tex:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) .55px,transparent .7px);
+ --ds-btn-tex-sec:radial-gradient(circle at 1px 1px,rgba(17,19,24,.04) .55px,transparent .7px);
+ color-scheme:light;font-family:var(--ds-btn-font);
+}
+@media(prefers-color-scheme:dark){
+ :where(:root:not(.light):not([data-theme="light"])) .ds-split-group:not(.light):not([data-theme="light"]){
+  --ds-btn-top:#fcfcfc;--ds-btn-bottom:#c5c5c5;--ds-btn-fg:#191919;--ds-btn-rim:#d1d1d1;--ds-btn-highlight:#ffffff;--ds-btn-shadow:rgba(0,0,0,.42);--ds-btn-inset:rgba(255,255,255,.82);--ds-btn-label-shadow:0 1px 0 rgba(255,255,255,.36);
+ --ds-btn-danger-top:#b83543;--ds-btn-danger-bottom:#881c2b;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a83340;--ds-btn-danger-highlight:#d45c68;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#26a057;--ds-btn-success-bottom:#166a38;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#1f8046;--ds-btn-success-highlight:#53c37f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#2c2c2c;--ds-btn-secondary-bottom:#222222;--ds-btn-secondary-fg:#efefef;--ds-btn-secondary-rim:#3a3a3a;--ds-btn-secondary-highlight:#4f4f4f;--ds-btn-secondary-inset:rgba(255,255,255,.08);
+ --ds-btn-disabled-top:#2d2d2d;--ds-btn-disabled-bottom:#252525;--ds-btn-disabled-fg:#777777;--ds-btn-disabled-rim:#3d3d3d;
+ --ds-btn-focus:#d4d4d4;--ds-btn-divider:rgba(0,0,0,.16);
+ --ds-btn-tex:radial-gradient(circle at 1px 1px,rgba(0,0,0,.07) .55px,transparent .7px);
+ --ds-btn-tex-sec:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) .55px,transparent .7px);
+  color-scheme:dark;
+ }
+}
+:is(.dark,[data-theme="dark"]) .ds-split-group:not(.light):not([data-theme="light"]),
+.ds-split-group:is(.dark,[data-theme="dark"]){
+ --ds-btn-top:#fcfcfc;--ds-btn-bottom:#c5c5c5;--ds-btn-fg:#191919;--ds-btn-rim:#d1d1d1;--ds-btn-highlight:#ffffff;--ds-btn-shadow:rgba(0,0,0,.42);--ds-btn-inset:rgba(255,255,255,.82);--ds-btn-label-shadow:0 1px 0 rgba(255,255,255,.36);
+ --ds-btn-danger-top:#b83543;--ds-btn-danger-bottom:#881c2b;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a83340;--ds-btn-danger-highlight:#d45c68;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#26a057;--ds-btn-success-bottom:#166a38;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#1f8046;--ds-btn-success-highlight:#53c37f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#2c2c2c;--ds-btn-secondary-bottom:#222222;--ds-btn-secondary-fg:#efefef;--ds-btn-secondary-rim:#3a3a3a;--ds-btn-secondary-highlight:#4f4f4f;--ds-btn-secondary-inset:rgba(255,255,255,.08);
+ --ds-btn-disabled-top:#2d2d2d;--ds-btn-disabled-bottom:#252525;--ds-btn-disabled-fg:#777777;--ds-btn-disabled-rim:#3d3d3d;
+ --ds-btn-focus:#d4d4d4;--ds-btn-divider:rgba(0,0,0,.16);
+ --ds-btn-tex:radial-gradient(circle at 1px 1px,rgba(0,0,0,.07) .55px,transparent .7px);
+ --ds-btn-tex-sec:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) .55px,transparent .7px);
+ color-scheme:dark;
+}
+.ds-split-group .ds-btn-tactile{
+ position:relative;isolation:isolate;font-family:var(--ds-btn-font);font-weight:700;letter-spacing:-0.03em;line-height:1;
+ border-radius:var(--ds-btn-radius);border:1px solid var(--ds-btn-rim);border-top-color:var(--ds-btn-highlight);
+ color:var(--ds-btn-fg);text-shadow:var(--ds-btn-label-shadow);
+ background-image:var(--ds-btn-tex),linear-gradient(160deg,var(--ds-btn-top),var(--ds-btn-bottom));
+ background-size:4px 4px,100% 100%;
+ box-shadow:0 1px 0 var(--ds-btn-rim),0 4px 9px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-inset);
+ transition:transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .2s,border-color .2s,color .2s,background-color .2s;
+ -webkit-tap-highlight-color:transparent;
+}
+.ds-split-group .ds-btn-tactile:focus-visible{outline:2px solid var(--ds-btn-focus);outline-offset:3px;}
+.ds-split-group .ds-btn-tactile:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 1px 0 var(--ds-btn-rim),0 6px 14px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-inset);}
+.ds-split-group .ds-btn-tactile:not(:disabled):active{transform:translateY(1px) scale(.985);box-shadow:0 1px 1px var(--ds-btn-shadow),inset 0 2px 3px rgba(0,0,0,.18);}
+.ds-split-group .ds-btn-tactile--success{
+ border-color:var(--ds-btn-success-rim);border-top-color:var(--ds-btn-success-highlight);color:var(--ds-btn-success-fg);
+ background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) .55px,transparent .7px),linear-gradient(160deg,var(--ds-btn-success-top),var(--ds-btn-success-bottom));
+ box-shadow:0 1px 0 var(--ds-btn-success-rim),0 4px 9px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-success-inset);
+ text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.ds-split-group .ds-btn-tactile--danger{
+ border-color:var(--ds-btn-danger-rim);border-top-color:var(--ds-btn-danger-highlight);color:var(--ds-btn-danger-fg);
+ background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) .55px,transparent .7px),linear-gradient(160deg,var(--ds-btn-danger-top),var(--ds-btn-danger-bottom));
+ box-shadow:0 1px 0 var(--ds-btn-danger-rim),0 4px 9px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-danger-inset);
+ text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.ds-split-group .ds-btn-tactile--secondary{
+ border-color:var(--ds-btn-secondary-rim);border-top-color:var(--ds-btn-secondary-highlight);color:var(--ds-btn-secondary-fg);
+ background-image:var(--ds-btn-tex-sec),linear-gradient(160deg,var(--ds-btn-secondary-top),var(--ds-btn-secondary-bottom));
+ box-shadow:0 1px 0 var(--ds-btn-secondary-rim),0 3px 8px rgba(0,0,0,.08),inset 0 1px 0 var(--ds-btn-secondary-inset);
+ text-shadow:none;
+}
+.ds-split-group .ds-btn-tactile--ghost{
+ border-color:transparent;background-image:none;background-color:transparent;color:var(--ds-btn-secondary-fg);
+ box-shadow:none;text-shadow:none;
+}
+.ds-split-group .ds-btn-tactile--ghost:not(:disabled):hover{
+ border-color:var(--ds-btn-secondary-rim);border-top-color:var(--ds-btn-secondary-highlight);
+ background-image:var(--ds-btn-tex-sec),linear-gradient(160deg,var(--ds-btn-secondary-top),var(--ds-btn-secondary-bottom));
+ background-size:4px 4px,100% 100%;
+ box-shadow:0 1px 0 var(--ds-btn-secondary-rim),0 3px 8px rgba(0,0,0,.07),inset 0 1px 0 var(--ds-btn-secondary-inset);
+}
+.ds-split-group .ds-btn-tactile--ghost:disabled{opacity:.45;box-shadow:none;background:transparent;border-color:transparent;}
+.ds-split-group .ds-btn-tactile:not(.ds-btn-tactile--ghost):disabled{
+ border-color:var(--ds-btn-disabled-rim);color:var(--ds-btn-disabled-fg);
+ background-image:none;background-color:var(--ds-btn-disabled-top);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06);text-shadow:none;cursor:not-allowed;
+}
+.ds-split-group .ds-btn-tactile.is-busy:disabled{
+ opacity:.92;cursor:wait;
+ background-image:var(--ds-btn-tex),linear-gradient(160deg,var(--ds-btn-top),var(--ds-btn-bottom));
+ border-color:var(--ds-btn-rim);border-top-color:var(--ds-btn-highlight);color:var(--ds-btn-fg);
+ box-shadow:0 1px 0 var(--ds-btn-rim),0 4px 9px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-inset);
+ text-shadow:var(--ds-btn-label-shadow);
+}
+.ds-split-group .ds-btn-tactile--success.is-busy:disabled{
+ background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) .55px,transparent .7px),linear-gradient(160deg,var(--ds-btn-success-top),var(--ds-btn-success-bottom));
+ border-color:var(--ds-btn-success-rim);border-top-color:var(--ds-btn-success-highlight);color:var(--ds-btn-success-fg);
+ text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.ds-split-group .ds-btn-tactile--secondary.is-busy:disabled{
+ background-image:var(--ds-btn-tex-sec),linear-gradient(160deg,var(--ds-btn-secondary-top),var(--ds-btn-secondary-bottom));
+ border-color:var(--ds-btn-secondary-rim);border-top-color:var(--ds-btn-secondary-highlight);color:var(--ds-btn-secondary-fg);
+ text-shadow:none;
+}
+@media(prefers-reduced-motion:reduce){
+ .ds-split-group .ds-btn-tactile,.ds-split-group .ds-btn-tactile *{transition:none!important;animation:none!important;}
+ .ds-split-group .ds-btn-tactile:not(:disabled):hover,.ds-split-group .ds-btn-tactile:not(:disabled):active{transform:none;}
+}
+.ds-split-group .ds-split-pair{display:inline-flex;border-radius:var(--ds-btn-radius);}
+.ds-split-group .ds-split-pair .ds-btn-tactile:first-child{border-top-right-radius:0;border-bottom-right-radius:0;border-right-width:0;}
+.ds-split-group .ds-split-pair .ds-btn-tactile:last-child{border-top-left-radius:0;border-bottom-left-radius:0;position:relative;}
+.ds-split-group .ds-split-pair .ds-btn-tactile:last-child::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:var(--ds-btn-divider);pointer-events:none;}
+.ds-split-group .ds-split-pair .ds-btn-tactile--secondary:last-child::before{background:var(--ds-btn-secondary-rim);opacity:.7;}
+</style>
+
+<div class="ds-split-group flex flex-wrap items-center justify-center gap-4" role="group" aria-label="Split button examples">
+  <!-- Split Button Dropdown - Primary -->
+  <div class="ds-split-pair" role="group" aria-label="Action menu">
+    <button type="button" class="ds-btn-tactile inline-flex h-[44px] items-center justify-center px-5 text-[14px] motion-reduce:transition-none">
+      Action
+    </button>
+    <button type="button" aria-label="More action options" aria-haspopup="menu" class="ds-btn-tactile inline-flex h-[44px] items-center justify-center px-3 motion-reduce:transition-none">
+      <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Split Button Dropdown - Secondary / Outline -->
+  <div class="ds-split-pair" role="group" aria-label="Share menu">
+    <button type="button" class="ds-btn-tactile ds-btn-tactile--secondary inline-flex h-[44px] items-center justify-center px-5 text-[14px] motion-reduce:transition-none">
+      Share
+    </button>
+    <button type="button" aria-label="More share options" aria-haspopup="menu" class="ds-btn-tactile ds-btn-tactile--secondary inline-flex h-[44px] items-center justify-center px-3 motion-reduce:transition-none">
+      <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.7 13.3a3 3 0 1 0 0-2.6m0 2.6 6.6 3.3m-6.6-6 6.6-3.3m0 0a3 3 0 1 0 5.4-2.7 3 3 0 0 0-5.4 2.7Zm0 9.3a3 3 0 1 0 5.4 2.7 3 3 0 0 0-5.4-2.7Z"/></svg>
+    </button>
+  </div>
 </div>
 
-<!-- Split Button Dropdown - Outline -->
-<div class="inline-flex rounded-md shadow-sm" role="group" aria-label="Share menu">
-  <button type="button" class="inline-flex h-9 items-center justify-center rounded-l-md border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-50 dark:hover:bg-neutral-900 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
-    Share
-  </button>
-  <button type="button" aria-label="More share options" aria-haspopup="menu" class="inline-flex h-9 items-center justify-center rounded-r-md border border-l-0 border-neutral-200 bg-white px-2 text-neutral-600 transition-colors hover:bg-neutral-100 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:focus-visible:ring-neutral-50 motion-reduce:transition-none">
-    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.7 13.3a3 3 0 1 0 0-2.6m0 2.6 6.6 3.3m-6.6-6 6.6-3.3m0 0a3 3 0 1 0 5.4-2.7 3 3 0 0 0-5.4 2.7Zm0 9.3a3 3 0 1 0 5.4 2.7 3 3 0 0 0-5.4-2.7Z"/></svg>
-  </button>
-</div>
-</div></body></html>
+<script>(()=>{const b=document.getElementById('ds-theme-toggle'),h=document.documentElement;if(!b)return;const s=()=>{const d=h.classList.contains('dark')||h.dataset.theme==='dark';b.setAttribute('aria-pressed',String(d));};b.addEventListener('click',()=>{const n=!(h.classList.contains('dark')||h.dataset.theme==='dark'),t=n?'dark':'light';h.classList.toggle('dark',n);h.classList.toggle('light',!n);h.setAttribute('data-theme',t);h.style.colorScheme=t;try{localStorage.setItem('devsnips-theme',t);}catch{}s();});s();})();</script>
+</body>
+</html>

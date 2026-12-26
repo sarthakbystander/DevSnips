@@ -1,124 +1,176 @@
-<!-- Snippet Name: Split Button | Use Case: Buttons | Description: A button with a dropdown menu. -->
+<!-- Snippet Name: Split Button | Use Case: Buttons | Description: Tactile beveled split button with dropdown menu using canonical --ds-btn-* tokens and light/dark theme switching. -->
 <style>
-.btn-group {
+.ds-v-split {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #f0f1f3;
+  --ds-foreground: #111318;
+  --ds-border: rgba(17, 19, 24, 0.12);
+  --ds-shadow-lg: 0 12px 28px -8px rgba(17, 19, 24, 0.18), 0 0 0 1px rgba(17, 19, 24, 0.08);
+  --ds-btn-radius:9px;--ds-btn-font:'Space Grotesk',system-ui,-apple-system,sans-serif;
+ --ds-btn-top:#363636;--ds-btn-bottom:#111111;--ds-btn-fg:#f4f4f4;--ds-btn-rim:#202020;--ds-btn-highlight:#585858;--ds-btn-shadow:rgba(0,0,0,.21);--ds-btn-inset:rgba(255,255,255,.10);--ds-btn-label-shadow:0 1px 2px rgba(0,0,0,.27);
+ --ds-btn-danger-top:#b32b3a;--ds-btn-danger-bottom:#861925;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a32a37;--ds-btn-danger-highlight:#c94e5b;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#1c8c4a;--ds-btn-success-bottom:#136233;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#166f3a;--ds-btn-success-highlight:#47b06f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#ffffff;--ds-btn-secondary-bottom:#eceef2;--ds-btn-secondary-fg:#18181b;--ds-btn-secondary-rim:#cfd2da;--ds-btn-secondary-highlight:#ffffff;--ds-btn-secondary-inset:rgba(255,255,255,.90);
+ --ds-btn-disabled-top:#e7e7e7;--ds-btn-disabled-bottom:#dedede;--ds-btn-disabled-fg:#888888;--ds-btn-disabled-rim:#d6d6d6;
+ --ds-btn-focus:#242424;--ds-btn-divider:rgba(255,255,255,.18);
+ --ds-btn-tex:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) .55px,transparent .7px);
+ --ds-btn-tex-sec:radial-gradient(circle at 1px 1px,rgba(17,19,24,.04) .55px,transparent .7px);
+  font-family: var(--ds-btn-font);
 }
-
-.btn {
-  background-color: var(--ds-success, #16a34a);
-  color: var(--ds-accent-fg, #ffffff);
-  padding: var(--ds-space-2, 0.5rem) var(--ds-space-4, 1rem);
-  font-family: var(--ds-font-sans, system-ui, sans-serif);
-  font-size: var(--ds-text-sm, 0.875rem);
-  font-weight: var(--ds-weight-medium, 500);
-  border-radius: var(--ds-radius-md, 0.5rem);
-  border: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 150ms ease;
-}
-
-@media (hover: hover) {
-  .btn:hover {
-    filter: brightness(0.92);
+@media (prefers-color-scheme: dark) {
+  :where(:root:not(.light):not([data-theme="light"])) .ds-v-split:not(.light):not([data-theme="light"]) {
+    --ds-surface: #18181b;
+    --ds-surface-2: #242428;
+    --ds-foreground: #f4f4f6;
+    --ds-border: rgba(255, 255, 255, 0.11);
+    --ds-shadow-lg: 0 16px 34px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.10);
+    --ds-btn-top:#fcfcfc;--ds-btn-bottom:#c5c5c5;--ds-btn-fg:#191919;--ds-btn-rim:#d1d1d1;--ds-btn-highlight:#ffffff;--ds-btn-shadow:rgba(0,0,0,.42);--ds-btn-inset:rgba(255,255,255,.82);--ds-btn-label-shadow:0 1px 0 rgba(255,255,255,.36);
+ --ds-btn-danger-top:#b83543;--ds-btn-danger-bottom:#881c2b;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a83340;--ds-btn-danger-highlight:#d45c68;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#26a057;--ds-btn-success-bottom:#166a38;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#1f8046;--ds-btn-success-highlight:#53c37f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#2c2c2c;--ds-btn-secondary-bottom:#222222;--ds-btn-secondary-fg:#efefef;--ds-btn-secondary-rim:#3a3a3a;--ds-btn-secondary-highlight:#4f4f4f;--ds-btn-secondary-inset:rgba(255,255,255,.08);
+ --ds-btn-disabled-top:#2d2d2d;--ds-btn-disabled-bottom:#252525;--ds-btn-disabled-fg:#777777;--ds-btn-disabled-rim:#3d3d3d;
+ --ds-btn-focus:#d4d4d4;--ds-btn-divider:rgba(0,0,0,.16);
+ --ds-btn-tex:radial-gradient(circle at 1px 1px,rgba(0,0,0,.07) .55px,transparent .7px);
+ --ds-btn-tex-sec:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) .55px,transparent .7px);
   }
 }
-
-.btn:active {
-  transform: scale(0.96);
+:is(.dark, [data-theme="dark"]) .ds-v-split:not(.light):not([data-theme="light"]),
+.ds-v-split:is(.dark, [data-theme="dark"]) {
+  --ds-surface: #18181b;
+  --ds-surface-2: #242428;
+  --ds-foreground: #f4f4f6;
+  --ds-border: rgba(255, 255, 255, 0.11);
+  --ds-shadow-lg: 0 16px 34px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.10);
+  --ds-btn-top:#fcfcfc;--ds-btn-bottom:#c5c5c5;--ds-btn-fg:#191919;--ds-btn-rim:#d1d1d1;--ds-btn-highlight:#ffffff;--ds-btn-shadow:rgba(0,0,0,.42);--ds-btn-inset:rgba(255,255,255,.82);--ds-btn-label-shadow:0 1px 0 rgba(255,255,255,.36);
+ --ds-btn-danger-top:#b83543;--ds-btn-danger-bottom:#881c2b;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a83340;--ds-btn-danger-highlight:#d45c68;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#26a057;--ds-btn-success-bottom:#166a38;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#1f8046;--ds-btn-success-highlight:#53c37f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#2c2c2c;--ds-btn-secondary-bottom:#222222;--ds-btn-secondary-fg:#efefef;--ds-btn-secondary-rim:#3a3a3a;--ds-btn-secondary-highlight:#4f4f4f;--ds-btn-secondary-inset:rgba(255,255,255,.08);
+ --ds-btn-disabled-top:#2d2d2d;--ds-btn-disabled-bottom:#252525;--ds-btn-disabled-fg:#777777;--ds-btn-disabled-rim:#3d3d3d;
+ --ds-btn-focus:#d4d4d4;--ds-btn-divider:rgba(0,0,0,.16);
+ --ds-btn-tex:radial-gradient(circle at 1px 1px,rgba(0,0,0,.07) .55px,transparent .7px);
+ --ds-btn-tex-sec:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) .55px,transparent .7px);
 }
-
-.dropdown-content {
+.ds-v-split, .ds-v-split * { box-sizing: border-box; }
+.ds-v-split-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  font-family: var(--ds-btn-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ds-btn-fg);
+  text-shadow: var(--ds-btn-label-shadow);
+  background-image: var(--ds-btn-tex), linear-gradient(160deg, var(--ds-btn-top), var(--ds-btn-bottom));
+  background-size: 4px 4px, 100% 100%;
+  border: 1px solid var(--ds-btn-rim);
+  border-top-color: var(--ds-btn-highlight);
+  border-radius: var(--ds-btn-radius);
+  box-shadow: 0 1px 0 var(--ds-btn-rim), 0 4px 9px var(--ds-btn-shadow), inset 0 1px 0 var(--ds-btn-inset);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1), box-shadow 180ms;
+}
+.ds-v-split-btn:focus-visible {
+  outline: 2px solid var(--ds-btn-focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .ds-v-split-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 1px 0 var(--ds-btn-rim), 0 6px 14px var(--ds-btn-shadow), inset 0 1px 0 var(--ds-btn-inset);
+  }
+}
+.ds-v-split-btn:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: 0 1px 1px var(--ds-btn-shadow), inset 0 2px 3px rgba(0, 0, 0, 0.18);
+}
+.ds-v-split-menu {
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + 6px);
   left: 0;
-  background-color: var(--ds-surface, #ffffff);
-  border: 1px solid var(--ds-border, #e5e5e5);
-  border-radius: var(--ds-radius-md, 0.5rem);
-  min-width: 168px;
-  padding: var(--ds-space-1, 0.25rem);
-  box-shadow: var(--ds-shadow-lg, 0 10px 15px -3px rgba(0,0,0,0.1));
+  min-width: 176px;
+  padding: 5px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  box-shadow: var(--ds-shadow-lg);
   z-index: 10;
   opacity: 0;
   transform: scale(0.97) translateY(-4px);
   transform-origin: top left;
   pointer-events: none;
   visibility: hidden;
-  transition:
-    opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 150ms;
+  transition: opacity 150ms cubic-bezier(.22,1,.36,1), transform 150ms cubic-bezier(.22,1,.36,1), visibility 150ms;
 }
-
-.dropdown-content a {
-  color: var(--ds-foreground, #0a0a0a);
-  padding: var(--ds-space-2, 0.5rem) var(--ds-space-3, 0.75rem);
-  border-radius: var(--ds-radius-sm, 0.25rem);
-  font-family: var(--ds-font-sans, system-ui, sans-serif);
-  font-size: var(--ds-text-sm, 0.875rem);
-  text-decoration: none;
+.ds-v-split-menu a {
   display: block;
+  padding: 8px 11px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ds-foreground);
+  text-decoration: none;
   transition: background-color 120ms ease;
 }
-
+.ds-v-split-menu a:focus-visible {
+  outline: 2px solid var(--ds-btn-focus);
+  outline-offset: -2px;
+}
 @media (hover: hover) {
-  .dropdown-content a:hover {
-    background-color: var(--ds-surface-2, #f7f7f7);
+  .ds-v-split-menu a:hover {
+    background: var(--ds-surface-2);
   }
 }
-
-.btn-group:hover .dropdown-content,
-.btn-group:focus-within .dropdown-content {
+.ds-v-split.is-open .ds-v-split-menu,
+.ds-v-split:focus-within .ds-v-split-menu {
   opacity: 1;
   transform: scale(1) translateY(0);
   pointer-events: auto;
   visibility: visible;
-  transition:
-    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0ms;
 }
-
-/* devsnips-qa:quality-bar */
-@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}}
-:focus-visible{outline:2px solid var(--ds-accent, #2563eb);outline-offset:2px;}
-
-
-/* DevSnips design tokens (Swiss) — edit tokens.css to re-theme */
-:root{
---ds-bg:#fafafa;--ds-surface:#ffffff;--ds-surface-2:#f4f4f5;--ds-surface-3:#e4e4e7;--ds-foreground:#09090b;--ds-muted:#52525b;--ds-subtle:#a1a1aa;--ds-border:rgba(9,9,11,.09);--ds-border-strong:rgba(9,9,11,.16);--ds-accent:#2563eb;--ds-accent-hover:#1d4ed8;--ds-accent-fg:#fff;--ds-accent-soft:#eff6ff;--ds-success:#16a34a;--ds-success-soft:#f0fdf4;--ds-warning:#d97706;--ds-warning-soft:#fffbeb;--ds-danger:#dc2626;--ds-danger-soft:#fef2f2;--ds-info:#2563eb;--ds-info-soft:#eff6ff;--ds-font-sans:system-ui,-apple-system,'Segoe UI',Roboto,Inter,'Helvetica Neue',Arial,sans-serif;--ds-font-mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;--ds-text-xs:.75rem;--ds-text-sm:.875rem;--ds-text-base:1rem;--ds-text-lg:1.125rem;--ds-text-xl:1.25rem;--ds-text-2xl:1.5rem;--ds-text-3xl:1.875rem;--ds-text-4xl:2.25rem;--ds-leading-tight:1.25;--ds-leading-normal:1.5;--ds-leading-relaxed:1.625;--ds-weight-normal:400;--ds-weight-medium:500;--ds-weight-semibold:600;--ds-weight-bold:700;--ds-space-0:0;--ds-space-px:1px;--ds-space-1:.25rem;--ds-space-2:.5rem;--ds-space-3:.75rem;--ds-space-4:1rem;--ds-space-5:1.25rem;--ds-space-6:1.5rem;--ds-space-8:2rem;--ds-space-10:2.5rem;--ds-space-12:3rem;--ds-space-16:4rem;--ds-radius-sm:.25rem;--ds-radius-md:.5rem;--ds-radius-lg:.75rem;--ds-radius-xl:1rem;--ds-radius-2xl:1.5rem;--ds-radius-full:9999px;--ds-bevel-top:inset 0 1px 0 rgba(255,255,255,.85);--ds-well-shadow:inset 0 1px 2px rgba(9,9,11,.06);--ds-shadow-sm:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px 0 rgba(0,0,0,.04);--ds-shadow-md:inset 0 1px 0 rgba(255,255,255,.85),0 4px 10px -2px rgba(0,0,0,.06);--ds-shadow-lg:inset 0 1px 0 rgba(255,255,255,.85),0 12px 24px -4px rgba(0,0,0,.09);--ds-duration-fast:80ms;--ds-duration-normal:160ms;--ds-duration-slow:240ms;--ds-ease-out:cubic-bezier(.23,1,.32,1);--ds-ease-in-out:cubic-bezier(.77,0,.175,1);--ds-ring:0 0 0 2px #09090b;--ds-container:1200px;--ds-gutter:1rem;
+@media (prefers-reduced-motion: reduce) {
+  .ds-v-split, .ds-v-split * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
-@media (prefers-color-scheme: dark){:root{--ds-bg:#0a0a0b;--ds-surface:#111113;--ds-surface-2:#18181b;--ds-surface-3:#222226;--ds-foreground:#fafafa;--ds-muted:#a1a1aa;--ds-subtle:#71717a;--ds-border:rgba(255,255,255,.09);--ds-border-strong:rgba(255,255,255,.16);--ds-accent:#3b82f6;--ds-accent-hover:#60a5fa;--ds-accent-fg:#fff;--ds-accent-soft:#172554;--ds-success:#15803d;--ds-success-soft:#052e16;--ds-warning:#f59e0b;--ds-warning-soft:#422006;--ds-danger:#ef4444;--ds-danger-soft:#450a0a;--ds-info:#3b82f6;--ds-info-soft:#172554;--ds-bevel-top:inset 0 1px 0 rgba(255,255,255,.07);--ds-well-shadow:inset 0 1px 2px rgba(0,0,0,.45);--ds-shadow-sm:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px 0 rgba(0,0,0,.3);--ds-shadow-md:inset 0 1px 0 rgba(255,255,255,.07),0 4px 10px -2px rgba(0,0,0,.4);--ds-shadow-lg:inset 0 1px 0 rgba(255,255,255,.07),0 12px 24px -4px rgba(0,0,0,.55);--ds-ring:0 0 0 2px #fafafa;}}
 </style>
 
-<div class="btn-group">
-  <button type="button" class="btn" id="split-btn-action" aria-haspopup="true" aria-expanded="false" aria-controls="split-btn-menu">Action</button>
-  <div class="dropdown-content" id="split-btn-menu" role="menu" aria-labelledby="split-btn-action">
-    <a href="#" role="menuitem">Link 1</a>
-    <a href="#" role="menuitem">Link 2</a>
-    <a href="#" role="menuitem">Link 3</a>
+<div class="ds-v-split">
+  <button type="button" class="ds-v-split-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="ds-v-split-menu">
+    <span>Action</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="ds-v-split-menu" id="ds-v-split-menu" role="menu">
+    <a href="#" role="menuitem">Duplicate</a>
+    <a href="#" role="menuitem">Export JSON</a>
+    <a href="#" role="menuitem">Archive</a>
   </div>
 </div>
 <script>
-  var group = document.querySelector('.btn-group');
-  var trigger = group.querySelector('.btn[aria-haspopup="true"]');
-
-  function setExpanded(open) {
-    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  trigger.addEventListener('click', function () {
-    setExpanded(trigger.getAttribute('aria-expanded') !== 'true');
+(() => {
+  const s = document.currentScript;
+  const group = (s && s.previousElementSibling && s.previousElementSibling.matches('.ds-v-split')) ? s.previousElementSibling : document.querySelector('.ds-v-split');
+  if (!group) return;
+  const trigger = group.querySelector('.ds-v-split-btn');
+  const setOpen = open => {
+    group.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+  };
+  trigger.addEventListener('click', () => setOpen(!group.classList.contains('is-open')));
+  group.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { setOpen(false); trigger.focus(); }
   });
-
-  trigger.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setExpanded(false);
+  group.addEventListener('focusout', e => {
+    if (!group.contains(e.relatedTarget)) setOpen(false);
   });
-
-  group.addEventListener('focusout', function (e) {
-    if (!group.contains(e.relatedTarget)) setExpanded(false);
+  document.addEventListener('pointerdown', e => {
+    if (!group.contains(e.target)) setOpen(false);
   });
+})();
 </script>

@@ -20,8 +20,8 @@ const SIZES = {
   xl: "h-11 gap-2 px-5 text-sm [&_svg]:size-5"
 };
 const VARIANTS = {
-  solid: "border-transparent bg-[var(--ds-color-destructive)] text-[var(--ds-color-destructive-foreground)] hover:bg-[color-mix(in_srgb,var(--ds-color-destructive)_88%,#000)] active:bg-[color-mix(in_srgb,var(--ds-color-destructive)_80%,#000)]",
-  outline: "border-[var(--ds-color-border-strong)] bg-transparent text-[var(--ds-color-destructive)] hover:bg-[var(--ds-color-destructive-soft)] active:bg-[var(--ds-color-destructive-soft)]"
+  solid: "border-[var(--ds-btn-danger-rim,#a32a37)] border-t-[var(--ds-btn-danger-highlight,#c94e5b)] text-[var(--ds-btn-danger-fg,#fff6f6)] bg-[linear-gradient(160deg,var(--ds-btn-danger-top,#b32b3a),var(--ds-btn-danger-bottom,#861925))] shadow-[0_1px_0_var(--ds-btn-danger-rim,#a32a37),0_4px_9px_var(--ds-btn-shadow,rgba(0,0,0,0.21)),inset_0_1px_0_var(--ds-btn-danger-inset,rgba(255,255,255,0.14))] hover:shadow-[0_1px_0_var(--ds-btn-danger-rim,#a32a37),0_6px_14px_var(--ds-btn-shadow,rgba(0,0,0,0.21)),inset_0_1px_0_var(--ds-btn-danger-inset,rgba(255,255,255,0.14))] active:shadow-[0_1px_1px_var(--ds-btn-shadow,rgba(0,0,0,0.21)),inset_0_2px_3px_rgba(0,0,0,0.2)] [text-shadow:0_1px_2px_rgba(0,0,0,0.24)]",
+  outline: "border-[var(--ds-btn-danger-rim,#a32a37)]/40 bg-transparent text-[var(--ds-btn-danger-top,#b32b3a)] hover:border-[var(--ds-btn-danger-rim,#a32a37)]/70 hover:bg-[var(--ds-color-destructive-soft)] hover:shadow-[0_2px_8px_rgba(179,43,58,0.14)] active:shadow-[inset_0_1px_2px_rgba(179,43,58,0.16)]"
 };
 export function DestructiveButton({
   children,
@@ -39,7 +39,7 @@ export function DestructiveButton({
   return <button
     type={type}
     className={cx(
-      "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[var(--ds-radius-sm)] border font-medium leading-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] disabled:pointer-events-none disabled:opacity-50",
+      "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[var(--ds-btn-radius,9px)] border font-['Space_Grotesk',var(--ds-font-sans,system-ui,sans-serif)] font-bold tracking-[-0.03em] leading-none transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-200 ease-[cubic-bezier(0.2,0.75,0.25,1)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-btn-focus,#242424)] disabled:pointer-events-none disabled:transform-none disabled:opacity-55 aria-[busy=true]:opacity-95 motion-reduce:transition-none motion-reduce:hover:transform-none motion-reduce:active:transform-none",
       VARIANTS[variant],
       SIZES[size],
       block && "w-full",

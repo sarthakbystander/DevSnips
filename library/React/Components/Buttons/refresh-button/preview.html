@@ -6,7 +6,7 @@
 <title>Refresh Button — DevSnips React</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -90,6 +90,33 @@
     --ds-shadow-lg: 0 12px 32px rgba(10, 10, 10, 0.14), 0 4px 8px rgba(10, 10, 10, 0.08);
     --ds-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --ds-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --ds-btn-radius: 9px;
+    --ds-btn-top: #363636;
+    --ds-btn-bottom: #111111;
+    --ds-btn-fg: #f4f4f4;
+    --ds-btn-rim: #202020;
+    --ds-btn-highlight: #585858;
+    --ds-btn-shadow: rgba(0, 0, 0, 0.21);
+    --ds-btn-inset: rgba(255, 255, 255, 0.10);
+    --ds-btn-label-shadow: 0 1px 2px rgba(0, 0, 0, 0.27);
+    --ds-btn-danger-top: #b32b3a;
+    --ds-btn-danger-bottom: #861925;
+    --ds-btn-danger-fg: #fff6f6;
+    --ds-btn-danger-rim: #a32a37;
+    --ds-btn-danger-highlight: #c94e5b;
+    --ds-btn-danger-inset: rgba(255, 255, 255, 0.14);
+    --ds-btn-success-top: #1c8c4a;
+    --ds-btn-success-bottom: #136233;
+    --ds-btn-success-fg: #f3fff7;
+    --ds-btn-success-rim: #166f3a;
+    --ds-btn-success-highlight: #47b06f;
+    --ds-btn-secondary-top: #ffffff;
+    --ds-btn-secondary-bottom: #eceef2;
+    --ds-btn-secondary-fg: #18181b;
+    --ds-btn-secondary-rim: #cfd2da;
+    --ds-btn-secondary-highlight: #ffffff;
+    --ds-btn-secondary-inset: rgba(255, 255, 255, 0.90);
+    --ds-btn-focus: #242424;
   }
   [data-theme="dark"] {
     color-scheme: dark;
@@ -117,6 +144,32 @@
     --ds-color-destructive: #F1635A;
     --ds-color-destructive-foreground: #0A0A0A;
     --ds-color-destructive-soft: rgba(241, 99, 90, 0.16);
+    --ds-btn-top: #fcfcfc;
+    --ds-btn-bottom: #c5c5c5;
+    --ds-btn-fg: #191919;
+    --ds-btn-rim: #d1d1d1;
+    --ds-btn-highlight: #ffffff;
+    --ds-btn-shadow: rgba(0, 0, 0, 0.42);
+    --ds-btn-inset: rgba(255, 255, 255, 0.82);
+    --ds-btn-label-shadow: 0 1px 0 rgba(255, 255, 255, 0.36);
+    --ds-btn-danger-top: #b83543;
+    --ds-btn-danger-bottom: #881c2b;
+    --ds-btn-danger-fg: #fff6f6;
+    --ds-btn-danger-rim: #a83340;
+    --ds-btn-danger-highlight: #d45c68;
+    --ds-btn-danger-inset: rgba(255, 255, 255, 0.14);
+    --ds-btn-success-top: #26a057;
+    --ds-btn-success-bottom: #166a38;
+    --ds-btn-success-fg: #f3fff7;
+    --ds-btn-success-rim: #1f8046;
+    --ds-btn-success-highlight: #53c37f;
+    --ds-btn-secondary-top: #2c2c2c;
+    --ds-btn-secondary-bottom: #222222;
+    --ds-btn-secondary-fg: #efefef;
+    --ds-btn-secondary-rim: #3a3a3a;
+    --ds-btn-secondary-highlight: #4f4f4f;
+    --ds-btn-secondary-inset: rgba(255, 255, 255, 0.08);
+    --ds-btn-focus: #d4d4d4;
     --ds-color-success: #4ADE80;
     --ds-color-success-foreground: #052E16;
     --ds-color-success-soft: rgba(74, 222, 128, 0.18);
@@ -175,6 +228,32 @@
       --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.40);
       --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.45);
       --ds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.65), 0 4px 8px rgba(0, 0, 0, 0.50);
+      --ds-btn-top: #fcfcfc;
+      --ds-btn-bottom: #c5c5c5;
+      --ds-btn-fg: #191919;
+      --ds-btn-rim: #d1d1d1;
+      --ds-btn-highlight: #ffffff;
+      --ds-btn-shadow: rgba(0, 0, 0, 0.42);
+      --ds-btn-inset: rgba(255, 255, 255, 0.82);
+      --ds-btn-label-shadow: 0 1px 0 rgba(255, 255, 255, 0.36);
+      --ds-btn-danger-top: #b83543;
+      --ds-btn-danger-bottom: #881c2b;
+      --ds-btn-danger-fg: #fff6f6;
+      --ds-btn-danger-rim: #a83340;
+      --ds-btn-danger-highlight: #d45c68;
+      --ds-btn-danger-inset: rgba(255, 255, 255, 0.14);
+      --ds-btn-success-top: #26a057;
+      --ds-btn-success-bottom: #166a38;
+      --ds-btn-success-fg: #f3fff7;
+      --ds-btn-success-rim: #1f8046;
+      --ds-btn-success-highlight: #53c37f;
+      --ds-btn-secondary-top: #2c2c2c;
+      --ds-btn-secondary-bottom: #222222;
+      --ds-btn-secondary-fg: #efefef;
+      --ds-btn-secondary-rim: #3a3a3a;
+      --ds-btn-secondary-highlight: #4f4f4f;
+      --ds-btn-secondary-inset: rgba(255, 255, 255, 0.08);
+      --ds-btn-focus: #d4d4d4;
     }
   }
   *{box-sizing:border-box;}
@@ -222,7 +301,7 @@
   var saved = null; try{ saved = localStorage.getItem("ds-react-theme"); }catch(e){}
   if(!saved){ saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"; }
   apply(saved);
-  document.getElementById("ds-theme-toggle").addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
+  var _dsTt = document.getElementById("ds-theme-toggle"); if (_dsTt) _dsTt.addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
 })();
 </script>
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
@@ -313,9 +392,9 @@ function useCopy(resetMs) {
     xl: "h-11 gap-2 px-5 text-sm [&_svg]:size-5"
   };
   const VARIANTS = {
-    ghost: "border-transparent bg-transparent text-[var(--ds-color-foreground)] hover:bg-[var(--ds-color-surface-hover)] active:bg-[var(--ds-color-surface-active)]",
-    outline: "border-[var(--ds-color-border-strong)] bg-transparent text-[var(--ds-color-foreground)] hover:bg-[var(--ds-color-surface-hover)] active:bg-[var(--ds-color-surface-active)]",
-    secondary: "border-[var(--ds-color-border)] bg-[var(--ds-color-secondary)] text-[var(--ds-color-secondary-foreground)] hover:bg-[var(--ds-color-surface-active)] active:bg-[var(--ds-color-surface-active)]"
+    ghost: "border-transparent bg-transparent text-[var(--ds-btn-secondary-fg,#18181b)] hover:border-[var(--ds-btn-secondary-rim,#cfd2da)] hover:border-t-[var(--ds-btn-secondary-highlight,#ffffff)] hover:bg-[linear-gradient(160deg,var(--ds-btn-secondary-top,#ffffff),var(--ds-btn-secondary-bottom,#eceef2))] hover:shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_3px_8px_rgba(0,0,0,0.07),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] active:shadow-[inset_0_2px_3px_rgba(0,0,0,0.10)]",
+    outline: "border-[var(--ds-btn-secondary-rim,#cfd2da)] border-t-[var(--ds-btn-secondary-highlight,#ffffff)] text-[var(--ds-btn-secondary-fg,#18181b)] bg-[linear-gradient(160deg,var(--ds-btn-secondary-top,#ffffff),var(--ds-btn-secondary-bottom,#eceef2))] shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] hover:shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_5px_12px_rgba(0,0,0,0.10),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] active:shadow-[inset_0_2px_3px_rgba(0,0,0,0.10)]",
+    secondary: "border-[var(--ds-btn-secondary-rim,#cfd2da)] border-t-[var(--ds-btn-secondary-highlight,#ffffff)] text-[var(--ds-btn-secondary-fg,#18181b)] bg-[linear-gradient(160deg,var(--ds-btn-secondary-top,#ffffff),var(--ds-btn-secondary-bottom,#eceef2))] shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_3px_8px_rgba(0,0,0,0.08),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] hover:shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_5px_12px_rgba(0,0,0,0.11),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] active:shadow-[inset_0_2px_3px_rgba(0,0,0,0.10)]"
   };
   const ICON_ONLY = {
     xs: "h-7 w-7 px-0 [&_svg]:size-[14px]",
@@ -348,7 +427,7 @@ function useCopy(resetMs) {
       type={type}
       aria-label={showLabel ? undefined : label}
       className={cx(
-        "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[var(--ds-radius-sm)] border font-medium leading-none transition-colors duration-150 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[var(--ds-btn-radius,9px)] border font-['Space_Grotesk',var(--ds-font-sans,system-ui,sans-serif)] font-bold tracking-[-0.03em] leading-none transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-200 ease-[cubic-bezier(0.2,0.75,0.25,1)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-btn-focus,#242424)] disabled:pointer-events-none disabled:transform-none disabled:opacity-55 aria-[busy=true]:opacity-95 motion-reduce:transition-none motion-reduce:hover:transform-none motion-reduce:active:transform-none",
         VARIANTS[variant],
         showLabel ? SIZES[size] : ICON_ONLY[size],
         className
