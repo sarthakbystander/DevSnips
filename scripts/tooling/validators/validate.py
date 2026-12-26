@@ -424,9 +424,6 @@ def _check_craft_quality():
     DARK_FIRST_ALLOWLIST = {
         "Tailwind/Components/Accordions/dark-accordion",
         "Tailwind/Components/Buttons/pixel-prompt-button",
-        "Tailwind/Components/Input/otp-6-digit",
-        "Tailwind/Components/Input/password-toggle",
-        "Tailwind/Components/Input/search-with-autocomplete",
         "Tailwind/Components/Navigation/dock-navigation",
         "Tailwind/Components/Progress/usage-meter",
     }
@@ -462,7 +459,7 @@ def _check_craft_quality():
                 if cf.exists():
                     tw_total += 1
                     txt = cf.read_text(encoding="utf-8")
-                    if "dark:" in txt:
+                    if "dark:" in txt or 'data-theme="dark"' in txt:
                         tw_dark += 1
                     elif vp not in DARK_FIRST_ALLOWLIST:
                         print("  craft warning: missing `dark:` variant in %s" % vp)

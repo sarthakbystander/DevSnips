@@ -893,13 +893,14 @@
 
       function wrapTailwind(html, itemPath) {
         const isObsidian = /\/(password-toggle|otp-6-digit|search-with-autocomplete)(?:\/|$)/.test(itemPath);
-        const darkOnly = isObsidian || /\/(dark-accordion|pixel-prompt-button|usage-meter)/.test(itemPath);
-        const supportsDark = html.includes('dark:');
+        const darkOnly = /\/(dark-accordion|pixel-prompt-button|usage-meter)/.test(itemPath);
+        const supportsDark = html.includes('dark:') || html.includes('data-theme="dark"');
         const useDark = darkOnly || (isDark && supportsDark);
-        const bg = isObsidian ? '#181818' : (useDark ? '#09090b' : '#f6f6f7');
+        const bg = useDark ? (isObsidian ? '#181818' : '#09090b') : '#f6f6f7';
         const fg = useDark ? '#f4f4f6' : '#111318';
+        const theme = useDark ? 'dark' : 'light';
         const helpers = '<script>window.openModal=function(id){var e=document.getElementById(id);if(e)e.classList.remove("hidden");};window.closeModal=function(id){var e=document.getElementById(id);if(e)e.classList.add("hidden");};<\/script>';
-        return '<!DOCTYPE html><html lang="en" class="' + (useDark ? 'dark' : '') + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com"><\/script><script>tailwind.config={darkMode:"class"};<\/script>' + helpers + '<style>body{margin:0;padding:18px;background:' + bg + ';color:' + fg + ';font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);}body>div{width:100%;max-width:100%;min-width:0;}</style></head><body><div>' + html + '</div></body></html>';
+        return '<!DOCTYPE html><html lang="en" class="' + theme + '" data-theme="' + theme + '" style="color-scheme:' + theme + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com"><\/script><script>tailwind.config={darkMode:"class"};<\/script>' + helpers + '<style>body{margin:0;padding:18px;background:' + bg + ';color:' + fg + ';font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);}body>div{width:100%;max-width:100%;min-width:0;}</style></head><body><div>' + html + '</div></body></html>';
       }
 
       function wrapVanilla(html) {
@@ -909,7 +910,7 @@
         const tokens = isDark
           ? ':root{--ds-bg:#09090b;--ds-surface:#111114;--ds-surface-2:#18181c;--ds-surface-3:#222227;--ds-foreground:#f4f4f6;--ds-muted:#a1a1aa;--ds-subtle:#8b8b96;--ds-border:rgba(255,255,255,.09);--ds-border-strong:rgba(255,255,255,.18);--ds-accent:#60a5fa;--ds-accent-hover:#93c5fd;--ds-accent-fg:#09090b;}'
           : ':root{--ds-bg:#f6f6f7;--ds-surface:#ffffff;--ds-surface-2:#f0f1f3;--ds-surface-3:#e8eaed;--ds-foreground:#111318;--ds-muted:#4d5461;--ds-subtle:#626977;--ds-border:rgba(17,19,24,.09);--ds-border-strong:rgba(17,19,24,.16);--ds-accent:#1d4ed8;--ds-accent-hover:#1e40af;--ds-accent-fg:#ffffff;}';
-        return '<!DOCTYPE html><html style="color-scheme:' + scheme + '"><head><meta charset="UTF-8"><style>body{margin:16px;background:' + bg + ';color:' + fg + ';font-family:Inter,system-ui,-apple-system,sans-serif;}</style></head><body>' + html + '<style>' + tokens + '</style></body></html>';
+        return '<!DOCTYPE html><html class="' + scheme + '" data-theme="' + scheme + '" style="color-scheme:' + scheme + '"><head><meta charset="UTF-8"><style>body{margin:16px;background:' + bg + ';color:' + fg + ';font-family:Inter,system-ui,-apple-system,sans-serif;}</style></head><body>' + html + '<style>' + tokens + '</style></body></html>';
       }
 
       function cleanReactFrame(frame) {
