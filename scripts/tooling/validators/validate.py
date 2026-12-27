@@ -421,9 +421,7 @@ def _run_deep_check():
 
 def _check_craft_quality():
     """Enforce related-slug hygiene and surface dark-mode / motion-reduce coverage."""
-    DARK_FIRST_ALLOWLIST = {
-        "Tailwind/Components/Buttons/pixel-prompt-button",
-    }
+    DARK_FIRST_ALLOWLIST = set()
     if not INDEX.exists():
         return
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
