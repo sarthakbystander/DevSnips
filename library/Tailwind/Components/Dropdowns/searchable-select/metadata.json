@@ -1,18 +1,21 @@
 {
-  "name": "Searchable Select",
+  "name": "Searchable Select Dropdown",
   "slug": "searchable-select",
   "component": "dropdown",
   "family": "dropdowns",
   "variant": "searchable-select",
-  "description": "A searchable single-choice dropdown with a selected state and a helpful empty result.",
+  "description": "Dual-theme Monochrome ASCII Material searchable region select with live DM Mono latency readouts, keyboard navigation, active checkmark, and accessible listbox semantics.",
   "framework": "Tailwind CSS",
   "language": "HTML, JavaScript",
   "tags": [
+    "ascii",
+    "combobox",
+    "dark-mode",
     "dropdown",
-    "select",
-    "search",
-    "filter",
-    "autocomplete"
+    "light-dark",
+    "monochrome",
+    "searchable-select",
+    "select"
   ],
   "related": [
     "select-dropdown",
@@ -25,8 +28,20 @@
   },
   "type": "component",
   "category": "Components",
-  "accessibility": {
-    "keyboard": "Native disclosure with labeled controls and Escape dismissal",
-    "focus": "Visible keyboard focus"
-  }
+  "accessibility": [
+    "role=listbox",
+    "role=option",
+    "aria-selected",
+    "aria-expanded",
+    "focus-visible"
+  ],
+  "features": [
+    "Live region search",
+    "DM Mono latency readouts",
+    "Keyboard ArrowUp/ArrowDown/Enter",
+    "Selected state indicator",
+    "prefers-reduced-motion support"
+  ],
+  "darkMode": true,
+  "responsive": true
 }

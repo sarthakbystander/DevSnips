@@ -1,18 +1,21 @@
 {
-  "name": "Context Menu",
+  "name": "Context Menu Dropdown",
   "slug": "context-menu",
   "component": "dropdown",
   "family": "dropdowns",
   "variant": "context-menu",
-  "description": "An edge-aware file menu that opens at the right-click position or from a keyboard-accessible trigger.",
+  "description": "Dual-theme Monochrome ASCII Material file context menu supporting right-click and kebab trigger, DM Mono shortcut caps, keyboard navigation, and destructive Delete action.",
   "framework": "Tailwind CSS",
   "language": "HTML, JavaScript",
   "tags": [
+    "ascii",
+    "context-menu",
+    "dark-mode",
     "dropdown",
-    "menu",
-    "context",
-    "right-click",
-    "file-manager"
+    "file",
+    "light-dark",
+    "monochrome",
+    "right-click"
   ],
   "related": [
     "action-menu"
@@ -23,8 +26,20 @@
   },
   "type": "component",
   "category": "Components",
-  "accessibility": {
-    "keyboard": "Native disclosure with labeled controls and Escape dismissal",
-    "focus": "Visible keyboard focus"
-  }
+  "accessibility": [
+    "role=menu",
+    "role=menuitem",
+    "aria-expanded",
+    "focus-visible",
+    "aria-live status"
+  ],
+  "features": [
+    "Right-click + button trigger",
+    "DM Mono shortcut caps",
+    "Keyboard navigation",
+    "Destructive semantic action",
+    "prefers-reduced-motion support"
+  ],
+  "darkMode": true,
+  "responsive": true
 }
