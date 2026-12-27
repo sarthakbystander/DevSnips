@@ -6,13 +6,13 @@
   "masterIndex": "snippets-index.json",
   "pathConvention": "Paths are tech-first WITHOUT the `library/` prefix (matching snippets-index.json). The on-disk location of every entry is `library/<path>`. Install an entry with `npx devsnips add <id>` when it carries an `install` field.",
   "stats": {
-    "families": 59,
-    "resources": 235,
-    "installable": 235,
+    "families": 60,
+    "resources": 241,
+    "installable": 241,
     "byTechnology": {
-      "React": 88,
+      "React": 91,
       "Tailwind CSS": 66,
-      "Vanilla HTML/CSS/JS": 81
+      "Vanilla HTML/CSS/JS": 84
     }
   },
   "families": [
@@ -3814,8 +3814,43 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 1,
+      "variantsCount": 4,
       "variants": [
+        {
+          "id": "React/Components/Toasts/action-toast",
+          "name": "Action Toast",
+          "type": "component",
+          "path": "React/Components/Toasts/action-toast/",
+          "description": "Dual-theme Monochrome ASCII Material action toast with Undo recovery, beveled Release Notes trigger card, live hairline progress, dismiss control, and accessible status region.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "action",
+            "ascii",
+            "dark-mode",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "notification",
+            "react",
+            "toast",
+            "tsx",
+            "undo"
+          ],
+          "features": [
+            "Monochrome ASCII Material",
+            "Working Undo recovery button",
+            "Inline live preview toast",
+            "Hairline countdown indicator",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Toasts/action-toast"
+        },
         {
           "id": "React/Components/Toasts/event-toast",
           "name": "Event Toast",
@@ -3851,6 +3886,79 @@
             "4 corner positions"
           ],
           "install": "npx devsnips add React/Components/Toasts/event-toast"
+        },
+        {
+          "id": "React/Components/Toasts/promise-toast",
+          "name": "Promise Toast",
+          "type": "component",
+          "path": "React/Components/Toasts/promise-toast/",
+          "description": "Dual-theme Monochrome ASCII Material async promise toast transitioning smoothly across Deploying, Deployed, and Failed states with spinner, DM Mono duration readout, and Retry action.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "async",
+            "dark-mode",
+            "jsx",
+            "light-dark",
+            "loading",
+            "monochrome",
+            "notification",
+            "promise",
+            "react",
+            "toast",
+            "tsx"
+          ],
+          "features": [
+            "Loading → Success/Error transition",
+            "DM Mono elapsed duration",
+            "Semantic failure Retry action",
+            "Inline live preview toast",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Toasts/promise-toast"
+        },
+        {
+          "id": "React/Components/Toasts/status-toasts",
+          "name": "Status Toasts",
+          "type": "component",
+          "path": "React/Components/Toasts/status-toasts/",
+          "description": "Dual-theme Monochrome ASCII Material 4-state notification stack (Success, Info, Warning, Error) using semantic accents only for status indicators, DM Mono timestamps, and live ARIA regions.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "error",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "notification",
+            "react",
+            "status",
+            "success",
+            "toast",
+            "tsx",
+            "warning"
+          ],
+          "features": [
+            "4 semantic status states",
+            "Monochrome machined surfaces",
+            "DM Mono relative timestamps",
+            "Interactive spawn & dismiss",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Toasts/status-toasts"
         }
       ],
       "subcategory": "Notifications",
@@ -7170,7 +7278,7 @@
           "name": "Action Toast",
           "type": "component",
           "path": "Tailwind/Components/Toasts/action-toast/",
-          "description": "Archive a draft with a time-limited Undo action that restores it immediately.",
+          "description": "Dual-theme Monochrome ASCII Material action toast with Undo recovery, beveled Release Notes trigger card, live hairline progress, dismiss control, and accessible status region.",
           "files": [
             "README.md",
             "code.html",
@@ -7178,19 +7286,21 @@
             "preview.html"
           ],
           "tags": [
-            "toast",
-            "notification",
-            "undo",
             "action",
-            "destructive",
-            "feedback",
-            "reversible"
+            "ascii",
+            "dark-mode",
+            "light-dark",
+            "monochrome",
+            "notification",
+            "toast",
+            "undo"
           ],
           "features": [
-            "Inline Undo",
-            "Pause on hover and focus",
-            "Escape dismissal",
-            "Light and dark surfaces"
+            "Monochrome ASCII Material",
+            "Working Undo recovery button",
+            "Inline live preview toast",
+            "Hairline countdown indicator",
+            "prefers-reduced-motion support"
           ],
           "install": "npx devsnips add Tailwind/Components/Toasts/action-toast"
         },
@@ -7199,7 +7309,7 @@
           "name": "Promise Toast",
           "type": "component",
           "path": "Tailwind/Components/Toasts/promise-toast/",
-          "description": "Follow an async operation in one toast that changes from loading to success or error.",
+          "description": "Dual-theme Monochrome ASCII Material async promise toast transitioning smoothly across Deploying, Deployed, and Failed states with spinner, DM Mono duration readout, and Retry action.",
           "files": [
             "README.md",
             "code.html",
@@ -7207,18 +7317,22 @@
             "preview.html"
           ],
           "tags": [
-            "toast",
+            "ascii",
+            "async",
+            "dark-mode",
+            "light-dark",
+            "loading",
+            "monochrome",
             "notification",
             "promise",
-            "async",
-            "loading",
-            "neo-brutal"
+            "toast"
           ],
           "features": [
-            "In-place promise states",
-            "Pausable countdown",
-            "Assertive error announcement",
-            "Reduced-motion support"
+            "Loading → Success/Error transition",
+            "DM Mono elapsed duration",
+            "Semantic failure Retry action",
+            "Inline live preview toast",
+            "prefers-reduced-motion support"
           ],
           "install": "npx devsnips add Tailwind/Components/Toasts/promise-toast"
         },
@@ -7227,7 +7341,7 @@
           "name": "Status Toasts",
           "type": "component",
           "path": "Tailwind/Components/Toasts/status-toasts/",
-          "description": "Four outcomes with distinct icons, semantic colors, and screen-reader announcement priorities.",
+          "description": "Dual-theme Monochrome ASCII Material 4-state notification stack (Success, Info, Warning, Error) using semantic accents only for status indicators, DM Mono timestamps, and live ARIA regions.",
           "files": [
             "README.md",
             "code.html",
@@ -7235,20 +7349,23 @@
             "preview.html"
           ],
           "tags": [
-            "toast",
-            "notification",
-            "success",
+            "ascii",
+            "dark-mode",
             "error",
-            "warning",
-            "info",
-            "feedback",
-            "alert"
+            "light-dark",
+            "monochrome",
+            "notification",
+            "status",
+            "success",
+            "toast",
+            "warning"
           ],
           "features": [
-            "Success, information, warning and error",
-            "Assertive warnings and errors",
-            "Pausable timeout",
-            "Visible focus"
+            "4 semantic status states",
+            "Monochrome machined surfaces",
+            "DM Mono relative timestamps",
+            "Interactive spawn & dismiss",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "Success",
@@ -10202,6 +10319,131 @@
       ],
       "searchTerms": [
         "tabs"
+      ]
+    },
+    {
+      "name": "Action Toast",
+      "path": "Vanilla/Components/Toasts/",
+      "tech": "Vanilla HTML/CSS/JS",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 3,
+      "variants": [
+        {
+          "id": "Vanilla/Components/Toasts/action-toast",
+          "name": "Action Toast",
+          "type": "component",
+          "path": "Vanilla/Components/Toasts/action-toast/",
+          "description": "Dual-theme Monochrome ASCII Material action toast with Undo recovery, beveled Release Notes trigger card, live hairline progress, dismiss control, and accessible status region.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "action",
+            "ascii",
+            "dark-mode",
+            "light-dark",
+            "monochrome",
+            "notification",
+            "toast",
+            "undo",
+            "vanilla"
+          ],
+          "features": [
+            "Monochrome ASCII Material",
+            "Working Undo recovery button",
+            "Inline live preview toast",
+            "Hairline countdown indicator",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Toasts/action-toast"
+        },
+        {
+          "id": "Vanilla/Components/Toasts/promise-toast",
+          "name": "Promise Toast",
+          "type": "component",
+          "path": "Vanilla/Components/Toasts/promise-toast/",
+          "description": "Dual-theme Monochrome ASCII Material async promise toast transitioning smoothly across Deploying, Deployed, and Failed states with spinner, DM Mono duration readout, and Retry action.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "async",
+            "dark-mode",
+            "light-dark",
+            "loading",
+            "monochrome",
+            "notification",
+            "promise",
+            "toast",
+            "vanilla"
+          ],
+          "features": [
+            "Loading → Success/Error transition",
+            "DM Mono elapsed duration",
+            "Semantic failure Retry action",
+            "Inline live preview toast",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Toasts/promise-toast"
+        },
+        {
+          "id": "Vanilla/Components/Toasts/status-toasts",
+          "name": "Status Toasts",
+          "type": "component",
+          "path": "Vanilla/Components/Toasts/status-toasts/",
+          "description": "Dual-theme Monochrome ASCII Material 4-state notification stack (Success, Info, Warning, Error) using semantic accents only for status indicators, DM Mono timestamps, and live ARIA regions.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "error",
+            "light-dark",
+            "monochrome",
+            "notification",
+            "status",
+            "success",
+            "toast",
+            "vanilla",
+            "warning"
+          ],
+          "features": [
+            "4 semantic status states",
+            "Monochrome machined surfaces",
+            "DM Mono relative timestamps",
+            "Interactive spawn & dismiss",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Toasts/status-toasts"
+        }
+      ],
+      "subcategory": "Toasts",
+      "tags": [
+        "action",
+        "ascii",
+        "async",
+        "dark-mode",
+        "error",
+        "light-dark",
+        "loading",
+        "monochrome",
+        "notification",
+        "promise",
+        "status",
+        "success",
+        "toast",
+        "undo",
+        "vanilla",
+        "warning"
       ]
     },
     {
