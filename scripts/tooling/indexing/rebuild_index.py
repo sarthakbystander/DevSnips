@@ -214,6 +214,12 @@ VANILLA_SECTION_FAMILY_NAMES = {
 VANILLA_COMPONENT_FAMILY_NAMES = {
     "Loaders": "Loaders",
     "Badges": "Badges",
+    "Input": "Input",
+    "Progress": "Progress",
+}
+
+TAILWIND_COMPONENT_FAMILY_NAMES = {
+    "Navbar": "Navbar",
 }
 
 TAILWIND_COMPONENT_FAMILY_DESCRIPTIONS = {
@@ -399,6 +405,8 @@ def build_index():
             name = names_map.get(family_dir.name)
         elif category == "Components" and tech == VANILLA:
             name = VANILLA_COMPONENT_FAMILY_NAMES.get(family_dir.name)
+        elif category == "Components" and tech == TAILWIND:
+            name = TAILWIND_COMPONENT_FAMILY_NAMES.get(family_dir.name)
         if not name:
             name = old_fam.get("name")
         if not name:

@@ -6,13 +6,13 @@
   "masterIndex": "snippets-index.json",
   "pathConvention": "Paths are tech-first WITHOUT the `library/` prefix (matching snippets-index.json). The on-disk location of every entry is `library/<path>`. Install an entry with `npx devsnips add <id>` when it carries an `install` field.",
   "stats": {
-    "families": 56,
-    "resources": 175,
-    "installable": 175,
+    "families": 58,
+    "resources": 213,
+    "installable": 213,
     "byTechnology": {
-      "React": 59,
+      "React": 77,
       "Tailwind CSS": 66,
-      "Vanilla HTML/CSS/JS": 50
+      "Vanilla HTML/CSS/JS": 70
     }
   },
   "families": [
@@ -357,8 +357,40 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 12,
+      "variantsCount": 13,
       "variants": [
+        {
+          "id": "React/Components/Buttons/basic-button",
+          "name": "Primary Button",
+          "type": "component",
+          "path": "React/Components/Buttons/basic-button/",
+          "description": "Dual-theme monochrome primary button with an interactive ASCII-dither canvas, pointer-reactive bloom, diagonal click ripple, arrow hover nudge, disabled state, and embedded Space Grotesk Bold font.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "basic",
+            "button",
+            "canvas",
+            "dark-mode",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "primary",
+            "react",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Buttons/basic-button"
+        },
         {
           "id": "React/Components/Buttons/command-button",
           "name": "Command Button",
@@ -426,10 +458,10 @@
         },
         {
           "id": "React/Components/Buttons/destructive-button",
-          "name": "Destructive Button",
+          "name": "Destructive Button Primary",
           "type": "component",
           "path": "React/Components/Buttons/destructive-button/",
-          "description": "A destructive action for irreversible operations. Filled by default; an outline variant is available for lower-emphasis destructive controls in dense rows.",
+          "description": "Dual-theme semantic crimson destructive button with an interactive ASCII-dither canvas, pointer-reactive glow, diagonal click ripple, disabled state, and embedded Space Grotesk Bold font.",
           "files": [
             "README.md",
             "code.jsx",
@@ -438,22 +470,28 @@
             "preview.html"
           ],
           "tags": [
+            "ascii",
             "button",
-            "react",
-            "tailwind",
-            "destructive",
+            "canvas",
             "danger",
+            "dark-mode",
             "delete",
-            "action",
-            "interactive"
+            "destructive",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "react",
+            "tsx"
           ],
           "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "focus-visible",
-            "semantic HTML",
-            "keyboard accessible"
+            "danger emphasis",
+            "light-dark theme switching",
+            "interactive ASCII canvas",
+            "click ripple event",
+            "disabled state",
+            "visible focus ring",
+            "visibilitychange pause",
+            "prefers-reduced-motion"
           ],
           "install": "npx devsnips add React/Components/Buttons/destructive-button"
         },
@@ -589,10 +627,10 @@
         },
         {
           "id": "React/Components/Buttons/loading-button",
-          "name": "Loading Button",
+          "name": "Loading Button Spinner",
           "type": "component",
           "path": "React/Components/Buttons/loading-button/",
-          "description": "An action button with a first-class loading state. `loading` swaps the leading slot for a spinner, sets `aria-busy`, and disables the button so the action can't be double-fired.",
+          "description": "Loading buttons with spinner animations",
           "files": [
             "README.md",
             "code.jsx",
@@ -601,22 +639,21 @@
             "preview.html"
           ],
           "tags": [
+            "ascii",
             "button",
-            "react",
-            "tailwind",
+            "dark-mode",
+            "jsx",
+            "light-dark",
             "loading",
+            "monochrome",
+            "react",
             "spinner",
-            "async",
-            "feedback",
-            "interactive"
+            "tsx",
+            "wait"
           ],
           "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "focus-visible",
-            "semantic HTML",
-            "keyboard accessible"
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
           ],
           "install": "npx devsnips add React/Components/Buttons/loading-button"
         },
@@ -719,10 +756,10 @@
         },
         {
           "id": "React/Components/Buttons/split-button",
-          "name": "Split Button",
+          "name": "Split Button Dropdown",
           "type": "component",
           "path": "React/Components/Buttons/split-button/",
-          "description": "A primary action paired with an attached, keyboard-navigable menu of alternatives. The leading button fires the default action; the chevron opens a menu. A shared border and negative margin keep it one composite control.",
+          "description": "Split buttons with dropdown menu trigger",
           "files": [
             "README.md",
             "code.jsx",
@@ -731,22 +768,21 @@
             "preview.html"
           ],
           "tags": [
+            "ascii",
             "button",
-            "react",
-            "tailwind",
-            "split",
+            "dark-mode",
+            "dropdown",
+            "jsx",
+            "light-dark",
             "menu",
-            "composite",
-            "interactive",
-            "action"
+            "monochrome",
+            "react",
+            "split",
+            "tsx"
           ],
           "features": [
-            "responsive",
-            "light/dark",
-            "reduced-motion",
-            "focus-visible",
-            "semantic HTML",
-            "keyboard accessible"
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
           ],
           "install": "npx devsnips add React/Components/Buttons/split-button"
         }
@@ -1530,7 +1566,7 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 3,
+      "variantsCount": 6,
       "variants": [
         {
           "id": "React/Components/Input/checkbox-styled",
@@ -1565,6 +1601,39 @@
           "install": "npx devsnips add React/Components/Input/checkbox-styled"
         },
         {
+          "id": "React/Components/Input/file-upload",
+          "name": "File Upload Input",
+          "type": "component",
+          "path": "React/Components/Input/file-upload/",
+          "description": "Dual-theme Monochrome ASCII Material drag-and-drop file upload zone with recessed drop well, file list preview, remove controls, validation messages, and accessible keyboard trigger.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "attachment",
+            "dark-mode",
+            "drag-drop",
+            "file",
+            "input",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "react",
+            "tsx",
+            "upload"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Input/file-upload"
+        },
+        {
           "id": "React/Components/Input/markdown-editor",
           "name": "Markdown Editor",
           "type": "component",
@@ -1596,6 +1665,71 @@
             "prefers-reduced-motion support"
           ],
           "install": "npx devsnips add React/Components/Input/markdown-editor"
+        },
+        {
+          "id": "React/Components/Input/outlined",
+          "name": "Outlined Input",
+          "type": "component",
+          "path": "React/Components/Input/outlined/",
+          "description": "Dual-theme Monochrome ASCII Material outlined email input with recessed well, live validation, aria-invalid/aria-describedby states, semantic error message, and beveled submit button.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "bordered",
+            "dark-mode",
+            "form",
+            "input",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "outlined",
+            "react",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Input/outlined"
+        },
+        {
+          "id": "React/Components/Input/tag-input",
+          "name": "Tag input",
+          "type": "component",
+          "path": "React/Components/Input/tag-input/",
+          "description": "Dual-theme Monochrome ASCII Material tag input with beveled removable chips, duplicate/limit validation, DM Mono counter, and keyboard-friendly add/remove announcements.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "categories",
+            "chips",
+            "dark-mode",
+            "input",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "react",
+            "skills",
+            "tag",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Input/tag-input"
         },
         {
           "id": "React/Components/Input/toggle-switch",
@@ -1920,8 +2054,82 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 1,
+      "variantsCount": 4,
       "variants": [
+        {
+          "id": "React/Components/Navbar/apple-inspired",
+          "name": "Documentation Navbar — Apple Inspired",
+          "type": "component",
+          "path": "React/Components/Navbar/apple-inspired/",
+          "description": "Dual-theme Monochrome ASCII Material sticky documentation navbar with subtle ASCII texture header, search trigger, section links, and responsive menu.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "apple-inspired",
+            "ascii",
+            "dark-mode",
+            "header",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "navbar",
+            "navigation",
+            "react",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "docs navbar",
+            "inline search",
+            "cmd-k hint",
+            "version badge",
+            "responsive search",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Navbar/apple-inspired"
+        },
+        {
+          "id": "React/Components/Navbar/bento-grid",
+          "name": "Dashboard Navbar — Bento Grid",
+          "type": "component",
+          "path": "React/Components/Navbar/bento-grid/",
+          "description": "Dual-theme Monochrome ASCII Material navbar with recessed search trigger, structured dropdown menu, mobile drawer, keyboard focus rings, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "bento-grid",
+            "dark-mode",
+            "header",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "navbar",
+            "navigation",
+            "react",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "dashboard navbar",
+            "workspace switcher",
+            "search + notifications",
+            "avatar",
+            "sidebar toggle",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Navbar/bento-grid"
+        },
         {
           "id": "React/Components/Navbar/navbar",
           "name": "Navbar",
@@ -1958,6 +2166,43 @@
             "keyboard navigation"
           ],
           "install": "npx devsnips add React/Components/Navbar/navbar"
+        },
+        {
+          "id": "React/Components/Navbar/vercel",
+          "name": "Sticky Navbar — Vercel / Linear",
+          "type": "component",
+          "path": "React/Components/Navbar/vercel/",
+          "description": "Dual-theme Monochrome ASCII Material product navbar with crisp hairline rim, responsive mobile menu, aria-expanded controls, and beveled primary action.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "header",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "navbar",
+            "navigation",
+            "react",
+            "tsx",
+            "vercel"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "sticky positioning",
+            "surface-backed bar",
+            "z-30 stacking",
+            "CTA actions",
+            "mobile menu",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Navbar/vercel"
         }
       ],
       "subcategory": "Core",
@@ -1997,6 +2242,224 @@
         "tailwind",
         "transparent",
         "user"
+      ]
+    },
+    {
+      "name": "Navigation",
+      "path": "React/Components/Navigation/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 5,
+      "variants": [
+        {
+          "id": "React/Components/Navigation/breadcrumb",
+          "name": "Breadcrumb",
+          "type": "component",
+          "path": "React/Components/Navigation/breadcrumb/",
+          "description": "Dual-theme Monochrome ASCII Material breadcrumb navigation with semantic nav/ol structure, aria-current page marker, DM Mono separators, and responsive overflow handling.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "breadcrumb",
+            "dark-mode",
+            "hierarchy",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "path",
+            "react",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Standard separator style",
+            "Icon-enhanced variant",
+            "Collapsed variant",
+            "aria-current page indicator",
+            "SEO-friendly structure",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Navigation/breadcrumb"
+        },
+        {
+          "id": "React/Components/Navigation/collapsible-sidebar",
+          "name": "Collapsible Sidebar",
+          "type": "component",
+          "path": "React/Components/Navigation/collapsible-sidebar/",
+          "description": "Dual-theme Monochrome ASCII Material collapsible sidebar with smooth 240ms width transition, aria-expanded toggle, icon tooltips when collapsed, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "collapsible",
+            "dark-mode",
+            "expandable",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "react",
+            "sidebar",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Toggle collapse functionality",
+            "Collapsible menu sections",
+            "Smooth CSS transitions",
+            "Compact mode with hidden text",
+            "Active state highlighting",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Navigation/collapsible-sidebar"
+        },
+        {
+          "id": "React/Components/Navigation/dashboard-sidebar",
+          "name": "Dashboard Sidebar",
+          "type": "component",
+          "path": "React/Components/Navigation/dashboard-sidebar/",
+          "description": "Dual-theme Monochrome ASCII Material dashboard sidebar with workspace switcher, grouped dev-tools navigation, DM Mono count badges, active state, and mobile drawer toggle.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "admin",
+            "ascii",
+            "dark-mode",
+            "dashboard",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "react",
+            "sidebar",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Fixed sidebar layout",
+            "Icon-based navigation",
+            "Grouped menu sections",
+            "Active state highlighting",
+            "User profile with logout",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Navigation/dashboard-sidebar"
+        },
+        {
+          "id": "React/Components/Navigation/dock-navigation",
+          "name": "Dock Navigation",
+          "type": "component",
+          "path": "React/Components/Navigation/dock-navigation/",
+          "description": "Dual-theme Monochrome ASCII Material dock navigation bar with tactile beveled items, active indicator, tooltips, keyboard focus rings, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "dock",
+            "icons",
+            "jsx",
+            "light-dark",
+            "macOS",
+            "monochrome",
+            "navigation",
+            "react",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Distance-based dock magnification",
+            "WebGPU image refraction with CSS fallback",
+            "Inline Heroicons with per-glyph motion",
+            "Persistent touch labels and keyboard focus",
+            "Reduced-motion support",
+            "Switchable original pixel-art skin"
+          ],
+          "install": "npx devsnips add React/Components/Navigation/dock-navigation"
+        },
+        {
+          "id": "React/Components/Navigation/pagination",
+          "name": "Pagination",
+          "type": "component",
+          "path": "React/Components/Navigation/pagination/",
+          "description": "Dual-theme Monochrome ASCII Material pagination control with aria-current page states, tactile beveled buttons, DM Mono numerals, disabled ends, and live page switching.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "pages",
+            "pagination",
+            "react",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Standard numbered pagination",
+            "Previous/Next arrows",
+            "Ellipsis for large page counts",
+            "Compact variant with results count",
+            "First/Last page buttons",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Navigation/pagination"
+        }
+      ],
+      "subcategory": "Core",
+      "tags": [
+        "admin",
+        "ascii",
+        "breadcrumb",
+        "collapsible",
+        "dark-mode",
+        "dashboard",
+        "dock",
+        "expandable",
+        "hierarchy",
+        "icons",
+        "jsx",
+        "light-dark",
+        "macOS",
+        "monochrome",
+        "navigation",
+        "pages",
+        "pagination",
+        "path",
+        "react",
+        "sidebar",
+        "tsx"
       ]
     },
     {
@@ -2519,8 +2982,125 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 2,
+      "variantsCount": 6,
       "variants": [
+        {
+          "id": "React/Components/Tables/expandable-table",
+          "name": "Expandable Table",
+          "type": "component",
+          "path": "React/Components/Tables/expandable-table/",
+          "description": "Dual-theme Monochrome ASCII Material expandable row table with animated detail drawers, aria-expanded triggers, DM Mono tabular metrics, and semantic status indicators.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "accordion",
+            "ascii",
+            "dark-mode",
+            "expandable",
+            "interactive",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "nested",
+            "projects",
+            "react",
+            "table",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "expandable rows",
+            "team avatars",
+            "progress bars",
+            "animated expansion",
+            "detail panels",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Tables/expandable-table"
+        },
+        {
+          "id": "React/Components/Tables/file-manager-table",
+          "name": "File Manager Table",
+          "type": "component",
+          "path": "React/Components/Tables/file-manager-table/",
+          "description": "Dual-theme Monochrome ASCII Material file manager table with procedural ASCII file-type icon canvases, sortable metadata, contextual action menu, and DM Mono tabular sizing.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "documents",
+            "explorer",
+            "files",
+            "jsx",
+            "light-dark",
+            "manager",
+            "media",
+            "monochrome",
+            "react",
+            "table",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "file icons",
+            "file sizes",
+            "modification dates",
+            "type labels",
+            "hover states",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Tables/file-manager-table"
+        },
+        {
+          "id": "React/Components/Tables/filterable-table",
+          "name": "Filterable Table",
+          "type": "component",
+          "path": "React/Components/Tables/filterable-table/",
+          "description": "Dual-theme Monochrome ASCII Material responsive filterable table with multi-facet filter controls, live count status, DM Mono numeric columns, and empty state.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "filter",
+            "filterable",
+            "jsx",
+            "light-dark",
+            "management",
+            "monochrome",
+            "project",
+            "react",
+            "table",
+            "tasks",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "multi-filter",
+            "dropdown filters",
+            "reset button",
+            "task icons",
+            "priority badges",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Tables/filterable-table"
+        },
         {
           "id": "React/Components/Tables/searchable-table",
           "name": "Searchable Table",
@@ -2557,6 +3137,45 @@
             "prefers-reduced-motion guard"
           ],
           "install": "npx devsnips add React/Components/Tables/searchable-table"
+        },
+        {
+          "id": "React/Components/Tables/selectable-table",
+          "name": "Selectable Table",
+          "type": "component",
+          "path": "React/Components/Tables/selectable-table/",
+          "description": "Dual-theme Monochrome ASCII Material selectable data table with live indeterminate select-all, bulk action bar, tactile checkboxes, DM Mono tabular numbers, and semantic status indicators.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "actions",
+            "ascii",
+            "bulk",
+            "checkbox",
+            "dark-mode",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "react",
+            "selectable",
+            "selection",
+            "table",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "checkbox selection",
+            "select all",
+            "bulk actions",
+            "animated button",
+            "row highlighting",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Tables/selectable-table"
         },
         {
           "id": "React/Components/Tables/table",
@@ -2867,8 +3486,83 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 1,
+      "variantsCount": 3,
       "variants": [
+        {
+          "id": "React/Components/Tooltips/icon-tooltip",
+          "name": "Icon Tooltip",
+          "type": "component",
+          "path": "React/Components/Tooltips/icon-tooltip/",
+          "description": "Dual-theme Monochrome ASCII Material icon button tooltip set with hover and focus-visible triggers, role=tooltip, aria-describedby wiring, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "accessibility",
+            "ascii",
+            "dark-mode",
+            "icon",
+            "icon-button",
+            "jsx",
+            "label",
+            "light-dark",
+            "monochrome",
+            "react",
+            "toolbar",
+            "tooltip",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Accessible icon names",
+            "Visible labels on hover and focus",
+            "Pressed state",
+            "Working alignment controls",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Tooltips/icon-tooltip"
+        },
+        {
+          "id": "React/Components/Tooltips/selection-toolbar",
+          "name": "Selection Toolbar",
+          "type": "component",
+          "path": "React/Components/Tooltips/selection-toolbar/",
+          "description": "Dual-theme Monochrome ASCII Material floating text-selection toolbar with beveled action buttons, copy/format feedback, aria-label controls, and keyboard-safe dismiss.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "annotation",
+            "ascii",
+            "dark-mode",
+            "highlight",
+            "jsx",
+            "light-dark",
+            "monochrome",
+            "react",
+            "selection",
+            "toolbar",
+            "tooltip",
+            "tsx"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Pointer and keyboard selection",
+            "Preserves inline formatting when highlighting",
+            "Copy and quote sharing",
+            "Manual copy fallback",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add React/Components/Tooltips/selection-toolbar"
+        },
         {
           "id": "React/Components/Tooltips/tooltip",
           "name": "Tooltip",
@@ -4992,7 +5686,7 @@
       ]
     },
     {
-      "name": "Navbar (Tailwind)",
+      "name": "Navbar",
       "path": "Tailwind/Components/Navbar/",
       "tech": "Tailwind CSS",
       "type": "component",
@@ -6485,7 +7179,7 @@
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 3,
+      "variantsCount": 6,
       "variants": [
         {
           "id": "Vanilla/Components/Buttons/back-to-top-button",
@@ -6522,6 +7216,34 @@
           "install": "npx devsnips add Vanilla/Components/Buttons/back-to-top-button"
         },
         {
+          "id": "Vanilla/Components/Buttons/basic-button",
+          "name": "Primary Button",
+          "type": "component",
+          "path": "Vanilla/Components/Buttons/basic-button/",
+          "description": "Dual-theme monochrome primary button with an interactive ASCII-dither canvas, pointer-reactive bloom, diagonal click ripple, arrow hover nudge, disabled state, and embedded Space Grotesk Bold font.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "basic",
+            "button",
+            "canvas",
+            "dark-mode",
+            "light-dark",
+            "monochrome",
+            "primary",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Buttons/basic-button"
+        },
+        {
           "id": "Vanilla/Components/Buttons/carbon-fluid-button",
           "name": "Carbon Fluid Button",
           "type": "component",
@@ -6551,27 +7273,93 @@
           "install": "npx devsnips add Vanilla/Components/Buttons/carbon-fluid-button"
         },
         {
-          "id": "Vanilla/Components/Buttons/split-button",
-          "name": "Split Button",
+          "id": "Vanilla/Components/Buttons/destructive-button",
+          "name": "Destructive Button Primary",
           "type": "component",
-          "path": "Vanilla/Components/Buttons/split-button/",
-          "description": "Split Button and hover interactions.",
+          "path": "Vanilla/Components/Buttons/destructive-button/",
+          "description": "Dual-theme semantic crimson destructive button with an interactive ASCII-dither canvas, pointer-reactive glow, diagonal click ripple, disabled state, and embedded Space Grotesk Bold font.",
           "files": [
             "README.md",
             "code.html",
             "metadata.json"
           ],
           "tags": [
+            "ascii",
             "button",
-            "string",
-            "hover-effect",
-            "shadow",
-            "dropdown",
-            "navbar",
-            "typography"
+            "canvas",
+            "danger",
+            "dark-mode",
+            "delete",
+            "destructive",
+            "light-dark",
+            "monochrome",
+            "vanilla"
           ],
           "features": [
-            "focus-visible"
+            "danger emphasis",
+            "light-dark theme switching",
+            "interactive ASCII canvas",
+            "click ripple event",
+            "disabled state",
+            "visible focus ring",
+            "visibilitychange pause",
+            "prefers-reduced-motion"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Buttons/destructive-button"
+        },
+        {
+          "id": "Vanilla/Components/Buttons/loading-button",
+          "name": "Loading Button Spinner",
+          "type": "component",
+          "path": "Vanilla/Components/Buttons/loading-button/",
+          "description": "Loading buttons with spinner animations",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "button",
+            "dark-mode",
+            "light-dark",
+            "loading",
+            "monochrome",
+            "spinner",
+            "vanilla",
+            "wait"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Buttons/loading-button"
+        },
+        {
+          "id": "Vanilla/Components/Buttons/split-button",
+          "name": "Split Button Dropdown",
+          "type": "component",
+          "path": "Vanilla/Components/Buttons/split-button/",
+          "description": "Split buttons with dropdown menu trigger",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "button",
+            "dark-mode",
+            "dropdown",
+            "light-dark",
+            "menu",
+            "monochrome",
+            "split",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "button",
@@ -6989,12 +7777,12 @@
       ]
     },
     {
-      "name": "Checkbox",
+      "name": "Input",
       "path": "Vanilla/Components/Input/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 3,
+      "variantsCount": 6,
       "variants": [
         {
           "id": "Vanilla/Components/Input/checkbox-styled",
@@ -7025,6 +7813,35 @@
           "install": "npx devsnips add Vanilla/Components/Input/checkbox-styled"
         },
         {
+          "id": "Vanilla/Components/Input/file-upload",
+          "name": "File Upload Input",
+          "type": "component",
+          "path": "Vanilla/Components/Input/file-upload/",
+          "description": "Dual-theme Monochrome ASCII Material drag-and-drop file upload zone with recessed drop well, file list preview, remove controls, validation messages, and accessible keyboard trigger.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "attachment",
+            "dark-mode",
+            "drag-drop",
+            "file",
+            "input",
+            "light-dark",
+            "monochrome",
+            "upload",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Input/file-upload"
+        },
+        {
           "id": "Vanilla/Components/Input/markdown-editor",
           "name": "Markdown Editor",
           "type": "component",
@@ -7052,6 +7869,63 @@
             "prefers-reduced-motion support"
           ],
           "install": "npx devsnips add Vanilla/Components/Input/markdown-editor"
+        },
+        {
+          "id": "Vanilla/Components/Input/outlined",
+          "name": "Outlined Input",
+          "type": "component",
+          "path": "Vanilla/Components/Input/outlined/",
+          "description": "Dual-theme Monochrome ASCII Material outlined email input with recessed well, live validation, aria-invalid/aria-describedby states, semantic error message, and beveled submit button.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "bordered",
+            "dark-mode",
+            "form",
+            "input",
+            "light-dark",
+            "monochrome",
+            "outlined",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Input/outlined"
+        },
+        {
+          "id": "Vanilla/Components/Input/tag-input",
+          "name": "Tag input",
+          "type": "component",
+          "path": "Vanilla/Components/Input/tag-input/",
+          "description": "Dual-theme Monochrome ASCII Material tag input with beveled removable chips, duplicate/limit validation, DM Mono counter, and keyboard-friendly add/remove announcements.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "categories",
+            "chips",
+            "dark-mode",
+            "input",
+            "light-dark",
+            "monochrome",
+            "skills",
+            "tag",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Input/tag-input"
         },
         {
           "id": "Vanilla/Components/Input/toggle-switch",
@@ -7364,12 +8238,135 @@
       ]
     },
     {
+      "name": "Navbar",
+      "path": "Vanilla/Components/Navbar/",
+      "tech": "Vanilla HTML/CSS/JS",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 3,
+      "variants": [
+        {
+          "id": "Vanilla/Components/Navbar/apple-inspired",
+          "name": "Documentation Navbar — Apple Inspired",
+          "type": "component",
+          "path": "Vanilla/Components/Navbar/apple-inspired/",
+          "description": "Dual-theme Monochrome ASCII Material sticky documentation navbar with subtle ASCII texture header, search trigger, section links, and responsive menu.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "apple-inspired",
+            "ascii",
+            "dark-mode",
+            "header",
+            "light-dark",
+            "monochrome",
+            "navbar",
+            "navigation",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "docs navbar",
+            "inline search",
+            "cmd-k hint",
+            "version badge",
+            "responsive search",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navbar/apple-inspired"
+        },
+        {
+          "id": "Vanilla/Components/Navbar/bento-grid",
+          "name": "Dashboard Navbar — Bento Grid",
+          "type": "component",
+          "path": "Vanilla/Components/Navbar/bento-grid/",
+          "description": "Dual-theme Monochrome ASCII Material navbar with recessed search trigger, structured dropdown menu, mobile drawer, keyboard focus rings, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "bento-grid",
+            "dark-mode",
+            "header",
+            "light-dark",
+            "monochrome",
+            "navbar",
+            "navigation",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "dashboard navbar",
+            "workspace switcher",
+            "search + notifications",
+            "avatar",
+            "sidebar toggle",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navbar/bento-grid"
+        },
+        {
+          "id": "Vanilla/Components/Navbar/vercel",
+          "name": "Sticky Navbar — Vercel / Linear",
+          "type": "component",
+          "path": "Vanilla/Components/Navbar/vercel/",
+          "description": "Dual-theme Monochrome ASCII Material product navbar with crisp hairline rim, responsive mobile menu, aria-expanded controls, and beveled primary action.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "header",
+            "light-dark",
+            "monochrome",
+            "navbar",
+            "navigation",
+            "vanilla",
+            "vercel"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "sticky positioning",
+            "surface-backed bar",
+            "z-30 stacking",
+            "CTA actions",
+            "mobile menu",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navbar/vercel"
+        }
+      ],
+      "subcategory": "Navbar",
+      "tags": [
+        "apple-inspired",
+        "ascii",
+        "bento-grid",
+        "dark-mode",
+        "header",
+        "light-dark",
+        "monochrome",
+        "navbar",
+        "navigation",
+        "vanilla",
+        "vercel"
+      ]
+    },
+    {
       "name": "Navigation",
       "path": "Vanilla/Components/Navigation/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 8,
+      "variantsCount": 13,
       "variants": [
         {
           "id": "Vanilla/Components/Navigation/breadcrumb-nav",
@@ -7400,6 +8397,138 @@
             "semantic HTML"
           ],
           "install": "npx devsnips add Vanilla/Components/Navigation/breadcrumb-nav"
+        },
+        {
+          "id": "Vanilla/Components/Navigation/breadcrumb",
+          "name": "Breadcrumb",
+          "type": "component",
+          "path": "Vanilla/Components/Navigation/breadcrumb/",
+          "description": "Dual-theme Monochrome ASCII Material breadcrumb navigation with semantic nav/ol structure, aria-current page marker, DM Mono separators, and responsive overflow handling.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "breadcrumb",
+            "dark-mode",
+            "hierarchy",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "path",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Standard separator style",
+            "Icon-enhanced variant",
+            "Collapsed variant",
+            "aria-current page indicator",
+            "SEO-friendly structure",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navigation/breadcrumb"
+        },
+        {
+          "id": "Vanilla/Components/Navigation/collapsible-sidebar",
+          "name": "Collapsible Sidebar",
+          "type": "component",
+          "path": "Vanilla/Components/Navigation/collapsible-sidebar/",
+          "description": "Dual-theme Monochrome ASCII Material collapsible sidebar with smooth 240ms width transition, aria-expanded toggle, icon tooltips when collapsed, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "collapsible",
+            "dark-mode",
+            "expandable",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "sidebar",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Toggle collapse functionality",
+            "Collapsible menu sections",
+            "Smooth CSS transitions",
+            "Compact mode with hidden text",
+            "Active state highlighting",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navigation/collapsible-sidebar"
+        },
+        {
+          "id": "Vanilla/Components/Navigation/dashboard-sidebar",
+          "name": "Dashboard Sidebar",
+          "type": "component",
+          "path": "Vanilla/Components/Navigation/dashboard-sidebar/",
+          "description": "Dual-theme Monochrome ASCII Material dashboard sidebar with workspace switcher, grouped dev-tools navigation, DM Mono count badges, active state, and mobile drawer toggle.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "admin",
+            "ascii",
+            "dark-mode",
+            "dashboard",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "sidebar",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Fixed sidebar layout",
+            "Icon-based navigation",
+            "Grouped menu sections",
+            "Active state highlighting",
+            "User profile with logout",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navigation/dashboard-sidebar"
+        },
+        {
+          "id": "Vanilla/Components/Navigation/dock-navigation",
+          "name": "Dock Navigation",
+          "type": "component",
+          "path": "Vanilla/Components/Navigation/dock-navigation/",
+          "description": "Dual-theme Monochrome ASCII Material dock navigation bar with tactile beveled items, active indicator, tooltips, keyboard focus rings, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "dock",
+            "icons",
+            "light-dark",
+            "macOS",
+            "monochrome",
+            "navigation",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Distance-based dock magnification",
+            "WebGPU image refraction with CSS fallback",
+            "Inline Heroicons with per-glyph motion",
+            "Persistent touch labels and keyboard focus",
+            "Reduced-motion support",
+            "Switchable original pixel-art skin"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navigation/dock-navigation"
         },
         {
           "id": "Vanilla/Components/Navigation/fixed-sidebar",
@@ -7509,6 +8638,38 @@
             "semantic HTML"
           ],
           "install": "npx devsnips add Vanilla/Components/Navigation/pagination-component"
+        },
+        {
+          "id": "Vanilla/Components/Navigation/pagination",
+          "name": "Pagination",
+          "type": "component",
+          "path": "Vanilla/Components/Navigation/pagination/",
+          "description": "Dual-theme Monochrome ASCII Material pagination control with aria-current page states, tactile beveled buttons, DM Mono numerals, disabled ends, and live page switching.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "light-dark",
+            "monochrome",
+            "navigation",
+            "pages",
+            "pagination",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Standard numbered pagination",
+            "Previous/Next arrows",
+            "Ellipsis for large page counts",
+            "Compact variant with results count",
+            "First/Last page buttons",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Navigation/pagination"
         },
         {
           "id": "Vanilla/Components/Navigation/responsive-navbar",
@@ -7817,7 +8978,7 @@
       ]
     },
     {
-      "name": "Usage Meter",
+      "name": "Progress",
       "path": "Vanilla/Components/Progress/",
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
@@ -7880,8 +9041,113 @@
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 3,
+      "variantsCount": 7,
       "variants": [
+        {
+          "id": "Vanilla/Components/Tables/expandable-table",
+          "name": "Expandable Table",
+          "type": "component",
+          "path": "Vanilla/Components/Tables/expandable-table/",
+          "description": "Dual-theme Monochrome ASCII Material expandable row table with animated detail drawers, aria-expanded triggers, DM Mono tabular metrics, and semantic status indicators.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "accordion",
+            "ascii",
+            "dark-mode",
+            "expandable",
+            "interactive",
+            "light-dark",
+            "monochrome",
+            "nested",
+            "projects",
+            "table",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "expandable rows",
+            "team avatars",
+            "progress bars",
+            "animated expansion",
+            "detail panels",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Tables/expandable-table"
+        },
+        {
+          "id": "Vanilla/Components/Tables/file-manager-table",
+          "name": "File Manager Table",
+          "type": "component",
+          "path": "Vanilla/Components/Tables/file-manager-table/",
+          "description": "Dual-theme Monochrome ASCII Material file manager table with procedural ASCII file-type icon canvases, sortable metadata, contextual action menu, and DM Mono tabular sizing.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "documents",
+            "explorer",
+            "files",
+            "light-dark",
+            "manager",
+            "media",
+            "monochrome",
+            "table",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "file icons",
+            "file sizes",
+            "modification dates",
+            "type labels",
+            "hover states",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Tables/file-manager-table"
+        },
+        {
+          "id": "Vanilla/Components/Tables/filterable-table",
+          "name": "Filterable Table",
+          "type": "component",
+          "path": "Vanilla/Components/Tables/filterable-table/",
+          "description": "Dual-theme Monochrome ASCII Material responsive filterable table with multi-facet filter controls, live count status, DM Mono numeric columns, and empty state.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "ascii",
+            "dark-mode",
+            "filter",
+            "filterable",
+            "light-dark",
+            "management",
+            "monochrome",
+            "project",
+            "table",
+            "tasks",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "multi-filter",
+            "dropdown filters",
+            "reset button",
+            "task icons",
+            "priority badges",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Tables/filterable-table"
+        },
         {
           "id": "Vanilla/Components/Tables/searchable-table",
           "name": "Searchable Table",
@@ -7914,6 +9180,41 @@
             "prefers-reduced-motion guard"
           ],
           "install": "npx devsnips add Vanilla/Components/Tables/searchable-table"
+        },
+        {
+          "id": "Vanilla/Components/Tables/selectable-table",
+          "name": "Selectable Table",
+          "type": "component",
+          "path": "Vanilla/Components/Tables/selectable-table/",
+          "description": "Dual-theme Monochrome ASCII Material selectable data table with live indeterminate select-all, bulk action bar, tactile checkboxes, DM Mono tabular numbers, and semantic status indicators.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "actions",
+            "ascii",
+            "bulk",
+            "checkbox",
+            "dark-mode",
+            "light-dark",
+            "monochrome",
+            "selectable",
+            "selection",
+            "table",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "checkbox selection",
+            "select all",
+            "bulk actions",
+            "animated button",
+            "row highlighting",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Tables/selectable-table"
         },
         {
           "id": "Vanilla/Components/Tables/simple-table",
@@ -8055,8 +9356,75 @@
       "tech": "Vanilla HTML/CSS/JS",
       "type": "component",
       "category": "Components",
-      "variantsCount": 1,
+      "variantsCount": 3,
       "variants": [
+        {
+          "id": "Vanilla/Components/Tooltips/icon-tooltip",
+          "name": "Icon Tooltip",
+          "type": "component",
+          "path": "Vanilla/Components/Tooltips/icon-tooltip/",
+          "description": "Dual-theme Monochrome ASCII Material icon button tooltip set with hover and focus-visible triggers, role=tooltip, aria-describedby wiring, and reduced-motion support.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "accessibility",
+            "ascii",
+            "dark-mode",
+            "icon",
+            "icon-button",
+            "label",
+            "light-dark",
+            "monochrome",
+            "toolbar",
+            "tooltip",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Accessible icon names",
+            "Visible labels on hover and focus",
+            "Pressed state",
+            "Working alignment controls",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Tooltips/icon-tooltip"
+        },
+        {
+          "id": "Vanilla/Components/Tooltips/selection-toolbar",
+          "name": "Selection Toolbar",
+          "type": "component",
+          "path": "Vanilla/Components/Tooltips/selection-toolbar/",
+          "description": "Dual-theme Monochrome ASCII Material floating text-selection toolbar with beveled action buttons, copy/format feedback, aria-label controls, and keyboard-safe dismiss.",
+          "files": [
+            "README.md",
+            "code.html",
+            "metadata.json"
+          ],
+          "tags": [
+            "annotation",
+            "ascii",
+            "dark-mode",
+            "highlight",
+            "light-dark",
+            "monochrome",
+            "selection",
+            "toolbar",
+            "tooltip",
+            "vanilla"
+          ],
+          "features": [
+            "dual light/dark theme switching (host-controlled)",
+            "Pointer and keyboard selection",
+            "Preserves inline formatting when highlighting",
+            "Copy and quote sharing",
+            "Manual copy fallback",
+            "prefers-reduced-motion support"
+          ],
+          "install": "npx devsnips add Vanilla/Components/Tooltips/selection-toolbar"
+        },
         {
           "id": "Vanilla/Components/Tooltips/tooltip",
           "name": "Tooltip",

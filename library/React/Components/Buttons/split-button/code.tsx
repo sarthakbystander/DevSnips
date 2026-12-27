@@ -1,188 +1,246 @@
-import { useEffect, useRef, useState } from "react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
-
-/* DevSnips React — SplitButton
- * Primary action + attached action menu. The leading button fires the
- * default (last-chosen) action; the chevron opens a keyboard-navigable
- * menu (aria-haspopup="menu", aria-expanded).
+/**
+ * SplitButton — DevSnips Monochrome ASCII Material
+ * Split buttons with dropdown menu trigger
  */
+import { useEffect, useRef } from 'react';
 
-export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
-export type SplitVariant = "solid" | "outline";
-
-export interface SplitAction {
-  id: string;
-  label: ReactNode;
-  icon?: string;
-  destructive?: boolean;
+export interface SplitButtonProps {
+  className?: string;
 }
 
-export interface SplitButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> {
-  label?: ReactNode;
-  actions?: SplitAction[];
-  onAction?: (id: string, action: SplitAction) => void;
-  variant?: SplitVariant;
-  size?: ButtonSize;
+const COMPONENT_CSS = `.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.w-full{width:100%}
+.ds-split-group{
+ --ds-btn-height:49px;--ds-btn-font-size:15px;--ds-btn-weight:700;--ds-btn-radius:9px;--ds-btn-border-width:1px;
+ --ds-btn-font:'Space Grotesk',system-ui,-apple-system,sans-serif;
+ --ds-btn-duration:240ms;--ds-btn-ease:cubic-bezier(.22,.8,.28,1.06);
+ --ds-btn-surface:#222222;--ds-btn-top:#363636;--ds-btn-bottom:#111111;--ds-btn-fg:#f4f4f4;--ds-btn-rim:#202020;--ds-btn-highlight:#585858;--ds-btn-shadow:rgba(0,0,0,.21);--ds-btn-inset:rgba(255,255,255,.10);--ds-btn-label-shadow:0 1px 2px rgba(0,0,0,.27);
+ --ds-btn-danger-surface:#a52736;--ds-btn-danger-top:#b83543;--ds-btn-danger-mid:#a52736;--ds-btn-danger-bottom:#861925;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a32a37;--ds-btn-danger-highlight:#c94e5b;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#1c8c4a;--ds-btn-success-mid:#17783f;--ds-btn-success-bottom:#136233;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#166f3a;--ds-btn-success-highlight:#47b06f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#ffffff;--ds-btn-secondary-bottom:#eceef2;--ds-btn-secondary-fg:#18181b;--ds-btn-secondary-rim:#cfd2da;--ds-btn-secondary-highlight:#ffffff;--ds-btn-secondary-inset:rgba(255,255,255,.90);
+ --ds-btn-disabled-top:#e7e7e7;--ds-btn-disabled-bottom:#dedede;--ds-btn-disabled-fg:#888888;--ds-btn-disabled-rim:#d6d6d6;
+ --ds-btn-focus:#242424;--ds-btn-divider:rgba(255,255,255,.18);
+ 
+ color-scheme:light;font-family:var(--ds-btn-font);
 }
-
-function cx(...parts: Array<string | false | null | undefined>): string {
-  return parts.filter(Boolean).join(" ");
+@media(prefers-color-scheme:dark){
+ :where(:root:not(.light):not([data-theme="light"])) .ds-split-group:not(.light):not([data-theme="light"]){
+  --ds-btn-surface:#e5e5e5;--ds-btn-top:#fcfcfc;--ds-btn-bottom:#c5c5c5;--ds-btn-fg:#191919;--ds-btn-rim:#d1d1d1;--ds-btn-highlight:#ffffff;--ds-btn-shadow:rgba(0,0,0,.42);--ds-btn-inset:rgba(255,255,255,.82);--ds-btn-label-shadow:0 1px 0 rgba(255,255,255,.36);
+ --ds-btn-danger-surface:#a52736;--ds-btn-danger-top:#b83543;--ds-btn-danger-mid:#a52736;--ds-btn-danger-bottom:#881c2b;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a83340;--ds-btn-danger-highlight:#d45c68;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#26a057;--ds-btn-success-mid:#1d8547;--ds-btn-success-bottom:#166a38;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#1f8046;--ds-btn-success-highlight:#53c37f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#2c2c2c;--ds-btn-secondary-bottom:#222222;--ds-btn-secondary-fg:#efefef;--ds-btn-secondary-rim:#3a3a3a;--ds-btn-secondary-highlight:#4f4f4f;--ds-btn-secondary-inset:rgba(255,255,255,.08);
+ --ds-btn-disabled-top:#2d2d2d;--ds-btn-disabled-bottom:#252525;--ds-btn-disabled-fg:#777777;--ds-btn-disabled-rim:#3d3d3d;
+ --ds-btn-focus:#d4d4d4;--ds-btn-divider:rgba(0,0,0,.16);
+  
+  color-scheme:dark;
+ }
 }
-
-const SIZES: Record<ButtonSize, string> = {
-  xs: "h-7 gap-1 px-2 text-xs [&_svg]:size-[14px]",
-  sm: "h-10 gap-2 px-4 text-[13px] [&_svg]:size-[14px]",
-  md: "h-[49px] gap-2.5 px-5 text-[15px] [&_svg]:size-4",
-  lg: "h-[54px] gap-2.5 px-6 text-[16px] [&_svg]:size-[18px]",
-  xl: "h-[60px] gap-3 px-7 text-[17px] [&_svg]:size-5",
-};
-
-const VARIANTS: Record<SplitVariant, string> = {
-  solid: "border-[var(--ds-btn-rim,#202020)] border-t-[var(--ds-btn-highlight,#585858)] text-[var(--ds-btn-fg,#f4f4f4)] bg-[image:var(--ds-btn-tex,none),linear-gradient(160deg,var(--ds-btn-top,#363636),var(--ds-btn-bottom,#111111))] bg-[length:cover,100%_100%] shadow-[0_1px_0_var(--ds-btn-rim,#202020),0_4px_9px_var(--ds-btn-shadow,rgba(0,0,0,0.21)),inset_0_1px_0_var(--ds-btn-inset,rgba(255,255,255,0.1))] hover:shadow-[0_1px_0_var(--ds-btn-rim,#202020),0_6px_14px_var(--ds-btn-shadow,rgba(0,0,0,0.21)),inset_0_1px_0_var(--ds-btn-inset,rgba(255,255,255,0.1))] active:shadow-[0_1px_1px_var(--ds-btn-shadow,rgba(0,0,0,0.21)),inset_0_2px_3px_rgba(0,0,0,0.18)] [text-shadow:var(--ds-btn-label-shadow,0_1px_2px_rgba(0,0,0,0.27))]",
-  outline: "border-[var(--ds-btn-secondary-rim,#cfd2da)] border-t-[var(--ds-btn-secondary-highlight,#ffffff)] text-[var(--ds-btn-secondary-fg,#18181b)] bg-[image:var(--ds-btn-tex-sec,none),linear-gradient(160deg,var(--ds-btn-secondary-top,#ffffff),var(--ds-btn-secondary-bottom,#eceef2))] bg-[length:cover,100%_100%] shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] hover:shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_5px_12px_rgba(0,0,0,0.10),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] active:shadow-[inset_0_2px_3px_rgba(0,0,0,0.10)]",
-};
-
-// Minimal stroke icon set; swap for your icon library in a real project.
-function Icon({ name, className }: { name?: string; className?: string }) {
-  if (!name) return null;
-  const common = { width: "1em", height: "1em", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round", className, "aria-hidden": "true", focusable: "false" } as const;
-  const paths: Record<string, ReactNode> = {
-    "upload": <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />,
-    "duplicate": <><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></>,
-    "trash": <><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /></>,
-    "edit": <><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></>,
-    "share": <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></>,
-  };
-  return <svg {...common}>{paths[name]}</svg>;
+:is(.dark,[data-theme="dark"]) .ds-split-group:not(.light):not([data-theme="light"]),
+.ds-split-group:is(.dark,[data-theme="dark"]){
+ --ds-btn-surface:#e5e5e5;--ds-btn-top:#fcfcfc;--ds-btn-bottom:#c5c5c5;--ds-btn-fg:#191919;--ds-btn-rim:#d1d1d1;--ds-btn-highlight:#ffffff;--ds-btn-shadow:rgba(0,0,0,.42);--ds-btn-inset:rgba(255,255,255,.82);--ds-btn-label-shadow:0 1px 0 rgba(255,255,255,.36);
+ --ds-btn-danger-surface:#a52736;--ds-btn-danger-top:#b83543;--ds-btn-danger-mid:#a52736;--ds-btn-danger-bottom:#881c2b;--ds-btn-danger-fg:#fff6f6;--ds-btn-danger-rim:#a83340;--ds-btn-danger-highlight:#d45c68;--ds-btn-danger-inset:rgba(255,255,255,.14);
+ --ds-btn-success-top:#26a057;--ds-btn-success-mid:#1d8547;--ds-btn-success-bottom:#166a38;--ds-btn-success-fg:#f3fff7;--ds-btn-success-rim:#1f8046;--ds-btn-success-highlight:#53c37f;--ds-btn-success-inset:rgba(255,255,255,.14);
+ --ds-btn-secondary-top:#2c2c2c;--ds-btn-secondary-bottom:#222222;--ds-btn-secondary-fg:#efefef;--ds-btn-secondary-rim:#3a3a3a;--ds-btn-secondary-highlight:#4f4f4f;--ds-btn-secondary-inset:rgba(255,255,255,.08);
+ --ds-btn-disabled-top:#2d2d2d;--ds-btn-disabled-bottom:#252525;--ds-btn-disabled-fg:#777777;--ds-btn-disabled-rim:#3d3d3d;
+ --ds-btn-focus:#d4d4d4;--ds-btn-divider:rgba(0,0,0,.16);
+ 
+ color-scheme:dark;
 }
-
-const MENU =
-  "absolute right-0 top-[calc(100%+4px)] z-40 min-w-[180px] rounded-[var(--ds-radius-md)] " +
-  "border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-elevated)] p-1 " +
-  "shadow-[var(--ds-shadow-md)]";
-const ITEM =
-  "flex w-full items-center gap-2 rounded-[var(--ds-radius-sm)] border-0 px-2 py-1.5 " +
-  "text-left font-normal text-[13px] leading-none text-[var(--ds-color-foreground)] " +
-  "bg-transparent transition-colors duration-150 ease-out motion-reduce:transition-none " +
-  "hover:bg-[var(--ds-color-surface-hover)] focus:bg-[var(--ds-color-surface-hover)] " +
-  "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ds-color-focus-ring)]";
-
-function ChevronIcon({ open }: { open: boolean }) {
-  return (
-    <svg className={cx("h-[1em] w-[1em] shrink-0 transition-transform duration-150 ease-out motion-reduce:transition-none", open ? "rotate-180" : "rotate-0")} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+.ds-split-group .ds-btn-mat{
+ position:relative;isolation:isolate;overflow:hidden;
+ font-family:var(--ds-btn-font);font-size:var(--ds-btn-font-size);font-weight:var(--ds-btn-weight);letter-spacing:-0.03em;line-height:1;
+ border-radius:var(--ds-btn-radius);border:var(--ds-btn-border-width) solid var(--ds-btn-rim);border-top-color:var(--ds-btn-highlight);
+ color:var(--ds-btn-fg);text-shadow:var(--ds-btn-label-shadow);
+ background-image:linear-gradient(160deg,var(--ds-btn-top),var(--ds-btn-bottom));
+ box-shadow:0 1px 0 var(--ds-btn-rim),0 4px 9px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-inset);
+ transition:transform var(--ds-btn-duration) var(--ds-btn-ease),box-shadow var(--ds-btn-duration) var(--ds-btn-ease),border-color var(--ds-btn-duration);
+ -webkit-tap-highlight-color:transparent;
 }
+.ds-split-group .ds-ascii-layer{position:absolute;inset:1px;z-index:-1;border-radius:7px;overflow:hidden;pointer-events:none;}
+.ds-split-group .ds-ascii-layer::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 var(--ds-btn-inset),inset 0 -1px 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(255,255,255,.03);}
+.ds-split-group .ds-ascii-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+.ds-split-group .ds-btn-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;}
+.ds-split-group .ds-btn-mat:focus-visible{outline:2px solid var(--ds-btn-focus);outline-offset:4px;}
+@media(hover:hover) and (pointer:fine){
+ .ds-split-group .ds-btn-mat:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 1px 0 var(--ds-btn-rim),0 6px 14px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-inset);}
+}
+.ds-split-group .ds-btn-mat:not(:disabled):active{transform:translateY(1px) scale(.985);box-shadow:0 1px 1px var(--ds-btn-shadow),inset 0 2px 3px rgba(0,0,0,.18);}
+.ds-split-group .ds-btn-mat--success{border-color:var(--ds-btn-success-rim);border-top-color:var(--ds-btn-success-highlight);color:var(--ds-btn-success-fg);background-image:linear-gradient(160deg,var(--ds-btn-success-top),var(--ds-btn-success-bottom));text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 1px 0 var(--ds-btn-success-rim),0 4px 9px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-success-inset);}
+.ds-split-group .ds-btn-mat--danger{border-color:var(--ds-btn-danger-rim);border-top-color:var(--ds-btn-danger-highlight);color:var(--ds-btn-danger-fg);background-image:linear-gradient(160deg,var(--ds-btn-danger-top),var(--ds-btn-danger-bottom));text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 1px 0 var(--ds-btn-danger-rim),0 4px 9px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-danger-inset);}
+.ds-split-group .ds-btn-mat--secondary{border-color:var(--ds-btn-secondary-rim);border-top-color:var(--ds-btn-secondary-highlight);color:var(--ds-btn-secondary-fg);background-image:linear-gradient(160deg,var(--ds-btn-secondary-top),var(--ds-btn-secondary-bottom));text-shadow:none;box-shadow:0 1px 0 var(--ds-btn-secondary-rim),0 3px 8px rgba(0,0,0,.08),inset 0 1px 0 var(--ds-btn-secondary-inset);}
+.ds-split-group .ds-btn-mat--ghost{border-color:transparent;background-image:none;background-color:transparent;color:var(--ds-btn-secondary-fg);box-shadow:none;text-shadow:none;}
+@media(hover:hover) and (pointer:fine){
+ .ds-split-group .ds-btn-mat--ghost:not(:disabled):hover{border-color:var(--ds-btn-secondary-rim);border-top-color:var(--ds-btn-secondary-highlight);background-image:linear-gradient(160deg,var(--ds-btn-secondary-top),var(--ds-btn-secondary-bottom));box-shadow:0 1px 0 var(--ds-btn-secondary-rim),0 3px 8px rgba(0,0,0,.07),inset 0 1px 0 var(--ds-btn-secondary-inset);}
+}
+.ds-split-group .ds-btn-mat--ghost:disabled{opacity:.45;}
+.ds-split-group .ds-btn-mat.is-busy:disabled{cursor:wait;opacity:.96;}
+@media(prefers-reduced-motion:reduce){
+ .ds-split-group .ds-btn-mat,.ds-split-group .ds-btn-mat *{transition:none!important;animation:none!important;}
+ .ds-split-group .ds-btn-mat:not(:disabled):hover,.ds-split-group .ds-btn-mat:not(:disabled):active{transform:none;}
+}
+.ds-split-group .ds-split-pair{display:inline-flex;border-radius:var(--ds-btn-radius);}
+.ds-split-group .ds-split-pair .ds-btn-mat:first-child{border-top-right-radius:0;border-bottom-right-radius:0;border-right-width:0;}
+.ds-split-group .ds-split-pair .ds-btn-mat:first-child .ds-ascii-layer{border-top-right-radius:0;border-bottom-right-radius:0;right:0;}
+.ds-split-group .ds-split-pair .ds-btn-mat:last-child{border-top-left-radius:0;border-bottom-left-radius:0;}
+.ds-split-group .ds-split-pair .ds-btn-mat:last-child .ds-ascii-layer{border-top-left-radius:0;border-bottom-left-radius:0;left:0;}
+.ds-split-group .ds-split-pair .ds-btn-mat:last-child::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--ds-btn-divider);pointer-events:none;z-index:2;}
+.ds-split-group .ds-split-pair .ds-btn-mat--secondary:last-child::before{background:var(--ds-btn-secondary-rim);opacity:.75;}`;
 
-export function SplitButton({
-  label,
-  actions = [],
-  onAction,
-  variant = "solid",
-  size = "md",
-  disabled,
-  className,
-  ...rest
-}: SplitButtonProps) {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
+export function SplitButton({ className = '' }: SplitButtonProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!open) return;
-    function onDown(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) setOpen(false);
-    }
-    function onKey(e: KeyboardEvent) { if (e.key === "Escape") { setOpen(false); triggerRef.current?.focus(); } }
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
-  }, [open]);
-
-  function openMenu() {
-    setOpen(true);
-    setTimeout(() => itemRefs.current[0]?.focus(), 0);
-  }
-  function choose(i: number) {
-    setOpen(false);
-    setActive(i);
-    onAction?.(actions[i].id, actions[i]);
-    triggerRef.current?.focus();
-  }
-  function onTriggerKey(e: React.KeyboardEvent) {
-    if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); openMenu(); }
-  }
-  function onItemKey(e: React.KeyboardEvent, i: number) {
-    const n = actions.length;
-    if (e.key === "ArrowDown") { e.preventDefault(); itemRefs.current[(i + 1) % n]?.focus(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); itemRefs.current[(i - 1 + n) % n]?.focus(); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(i); }
-  }
-
-  const current = actions[active];
+    const rootEl = rootRef.current;
+    if (!rootEl) return;
+    // Guard against React 18 StrictMode double-mount binding duplicate listeners.
+    if (rootEl.dataset.dsMounted === '1') return;
+    rootEl.dataset.dsMounted = '1';
+    (() => {
+    (() => {
+     const s=document.currentScript;
+     let scope=s?s.previousElementSibling:null;
+     while(scope&&!scope.matches('.ds-split-group'))scope=scope.previousElementSibling;
+     scope=scope||rootEl.querySelector('.ds-split-group');
+     if(!scope)return;
+     const html=document.documentElement;
+     const motion=matchMedia('(prefers-reduced-motion: reduce)');
+     const sysDark=matchMedia('(prefers-color-scheme: dark)');
+     const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+     const rgba=(r,g,b,a)=>'rgba('+r+','+g+','+b+','+a+')';
+     const mix=(a,b,t)=>Math.round(a+(b-a)*t);
+     const glyphs='08X8S0+010X:';
+     const noiseAt=(x,y)=>{let v=Math.imul(x+17,374761393)+Math.imul(y+29,668265263);v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295;};
+     const renderers=[];
+     function isDark(){
+      if(scope.classList.contains('dark')||scope.dataset.theme==='dark')return true;
+      if(scope.classList.contains('light')||scope.dataset.theme==='light')return false;
+      if(html.classList.contains('dark')||html.dataset.theme==='dark')return true;
+      if(html.classList.contains('light')||html.dataset.theme==='light')return false;
+      const h=scope.closest('.dark,[data-theme="dark"],.light,[data-theme="light"]');
+      return h?(h.classList.contains('dark')||h.dataset.theme==='dark'):sysDark.matches;
+     }
+     const redraw=()=>renderers.forEach(fn=>fn());
+     sysDark.addEventListener?.('change',redraw);
+     if('MutationObserver'in window){
+      const o=new MutationObserver(redraw);
+      o.observe(html,{attributes:true,attributeFilter:['data-theme','class']});
+      o.observe(scope,{attributes:true,attributeFilter:['data-theme','class']});
+     }
+     for(const btn of scope.querySelectorAll('.ds-btn-mat')){
+      const canvas=btn.querySelector('.ds-ascii-canvas');if(!canvas)continue;
+      const ctx=canvas.getContext('2d');if(!ctx)continue;
+      const tone=btn.dataset.asciiTone||'primary';
+      let w=0,h=0,dpr=1,frame=0,last=0,ripStart=null,ripX=.07,ripY=.93;
+      let hover=0,targetHover=0,px=.14,py=.23,tx=.14,ty=.23;
+      let cells=[],stip=[],stops=[];
+      function cacheStops(){
+       const cs=getComputedStyle(btn);
+       const pre=tone==='danger'?'--ds-btn-danger-':tone==='success'?'--ds-btn-success-':tone==='secondary'?'--ds-btn-secondary-':'--ds-btn-';
+       stops=[cs.getPropertyValue(pre+'top').trim()||'#363636',cs.getPropertyValue(pre+'mid').trim(),cs.getPropertyValue(pre+'bottom').trim()||'#111111'];
+      }
+      function rebuild(){
+       const pitch=7.8,cols=Math.ceil(w/pitch),rows=Math.ceil(h/pitch);
+       cells=[];
+       for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+        const u=(x+.5)*pitch/w,v=(y+.5)*pitch/h,n=noiseAt(x,y);
+        const curve=Math.exp(-Math.pow((v-(.14+.56*u+.07*Math.sin(u*13)))/.23,2));
+        const edge=Math.exp(-Math.pow((u-.13)/.21,2)-Math.pow((v-.27)/.54,2));
+        const center=1-.62*Math.exp(-Math.pow((u-.52)/.28,2)-Math.pow((v-.5)/.44,2));
+        cells.push({x:x*pitch,y:y*pitch,u,v,n,base:.03+.13*curve+.30*edge,center,ch:glyphs[Math.floor(n*glyphs.length)%glyphs.length]});
+       }
+       stip=[];
+       for(let y=1;y<h;y+=3)for(let x=1;x<w;x+=3)if(noiseAt(x,y)>.81)stip.push(x,y);
+      }
+      function draw(prog=null){
+       if(!w||!h)return;
+       const dark=isDark();
+       const bright=(tone==='primary'&&dark)||(tone==='secondary'&&!dark);
+       const isColor=tone==='danger'||tone==='success';
+       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+       const g=ctx.createLinearGradient(0,0,w*.65,h);
+       g.addColorStop(0,stops[0]);if(stops[1])g.addColorStop(.55,stops[1]);g.addColorStop(1,stops[2]);
+       ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+       const gl=ctx.createRadialGradient(px*w,py*h,0,px*w,py*h,Math.max(w*.48,h*1.6));
+       gl.addColorStop(0,isColor?rgba(tone==='danger'?255:215,tone==='danger'?217:255,tone==='danger'?221:230,.05+hover*.095):rgba(255,255,255,bright?.10+hover*.14:.105+hover*.15));
+       gl.addColorStop(1,'transparent');ctx.fillStyle=gl;ctx.fillRect(0,0,w,h);
+       const pitch=7.8,orig=ripX+.34*(1-ripY),amp=prog!==null?Math.sin(Math.PI*prog):0;
+       ctx.font='6.9px "SFMono-Regular",Consolas,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+       for(let i=0;i<cells.length;i++){
+        const c=cells[i];
+        const ptr=Math.exp(-((c.u-px)*(c.u-px)*13+(c.v-py)*(c.v-py)*2.7));
+        let light=c.base+hover*.38*ptr;
+        if(prog!==null){
+         const ax=c.u+.34*(1-c.v),wv=Math.exp(-Math.pow((ax-orig-prog*1.53)/.115,2)),tl=Math.exp(-Math.pow((ax-orig-prog*1.53+.14)/.27,2));
+         light+=amp*(.64*wv+.12*tl);
+        }
+        light=clamp(light*c.center,0,.90);
+        const ca=clamp(light*(.18+.43*c.n),0,.38);
+        if(ca>.024){
+         if(tone==='danger')ctx.fillStyle=rgba(mix(174,246,c.n),mix(82,177,c.n),mix(94,186,c.n),ca*.68);
+         else if(tone==='success')ctx.fillStyle=rgba(mix(102,190,c.n),mix(188,246,c.n),mix(132,210,c.n),ca*.65);
+         else{const t=bright?mix(100,175,c.n):mix(95,213,c.n);ctx.fillStyle=rgba(t,t,t,ca*(bright?.68:1));}
+         ctx.fillRect(c.x,c.y,pitch-.45,pitch-.45);
+        }
+        const ga=clamp((light-.02)*(.28+.50*c.n),.016,.60);
+        if(tone==='danger')ctx.fillStyle=rgba(mix(209,255,c.n),mix(143,233,c.n),mix(150,235,c.n),ga*.75);
+        else if(tone==='success')ctx.fillStyle=rgba(mix(180,245,c.n),mix(225,255,c.n),mix(195,245,c.n),ga*.75);
+        else{const gt=bright?mix(64,123,c.n):mix(142,231,c.n);ctx.fillStyle=rgba(gt,gt,gt,ga*(bright?.72:1));}
+        ctx.fillText(c.ch,c.x+pitch*.5,c.y+pitch*.51);
+       }
+       ctx.fillStyle=bright?rgba(45,45,45,.032):rgba(240,240,240,.036);
+       for(let i=0;i<stip.length;i+=2)ctx.fillRect(stip[i],stip[i+1],.65,.65);
+      }
+      function resize(){w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);cacheStops();rebuild();draw();}
+      function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
+      function tick(t){
+       const dt=last?Math.min(t-last,40):16;last=t;const r=1-Math.exp(-dt/76);
+       hover+=(targetHover-hover)*r;px+=(tx-px)*r;py+=(ty-py)*r;
+       let p=null;if(ripStart!==null){if(ripStart===0)ripStart=t;p=clamp((t-ripStart)/570);if(p>=1){p=null;ripStart=null;}}
+       draw(p);
+       if(ripStart!==null||Math.abs(hover-targetHover)>.004||Math.abs(px-tx)>.004||Math.abs(py-ty)>.004)frame=requestAnimationFrame(tick);
+       else{hover=targetHover;px=tx;py=ty;stop();draw();}
+      }
+      function sched(){if(motion.matches||document.hidden){hover=targetHover;px=tx;py=ty;ripStart=null;draw();return;}if(!frame)frame=requestAnimationFrame(tick);}
+      const xy=e=>{const r=btn.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)];};
+      btn.addEventListener('pointerenter',e=>{[tx,ty]=xy(e);targetHover=1;sched();});
+      btn.addEventListener('pointermove',e=>{[tx,ty]=xy(e);sched();});
+      btn.addEventListener('pointerleave',()=>{targetHover=0;tx=.14;ty=.23;sched();});
+      btn.addEventListener('click',e=>{if(e.detail>0)[ripX,ripY]=xy(e);else{ripX=.07;ripY=.93;}ripStart=0;sched();});
+      motion.addEventListener?.('change',()=>{if(motion.matches){stop();ripStart=null;hover=targetHover;px=tx;py=ty;draw();}});
+      document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){stop();ripStart=null;hover=targetHover;px=tx;py=ty;draw();}});
+      renderers.push(()=>{cacheStops();draw();});
+      if('ResizeObserver'in window)new ResizeObserver(resize).observe(btn);else window.addEventListener('resize',resize);
+      resize();
+     }
+    })();
+    })();
+  }, []);
 
   return (
-    <div ref={containerRef} className="relative inline-flex">
-      <button
-        type="button"
-        ref={triggerRef}
-        className={cx(
-          "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[var(--ds-btn-radius,9px)] border font-['Space_Grotesk',var(--ds-font-sans,system-ui,sans-serif)] font-bold tracking-[-0.03em] leading-none transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-[240ms] ease-[cubic-bezier(.22,.8,.28,1.06)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-btn-focus,#242424)] disabled:pointer-events-none disabled:transform-none disabled:opacity-55 aria-[busy=true]:opacity-95 motion-reduce:transition-none motion-reduce:hover:transform-none motion-reduce:active:transform-none",
-          VARIANTS[variant],
-          SIZES[size],
-          "rounded-r-none border-r-0",
-          className,
-        )}
-        disabled={disabled}
-        onClick={() => onAction?.(current?.id ?? "", current ?? ({} as SplitAction))}
-        onKeyDown={onTriggerKey}
-        {...rest}
-      >
-        {current?.icon ? <Icon name={current.icon} /> : null}
-        <span>{current?.label ?? label}</span>
-      </button>
-      <button
-        type="button"
-        className={cx(
-          "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[var(--ds-btn-radius,9px)] border font-['Space_Grotesk',var(--ds-font-sans,system-ui,sans-serif)] font-bold tracking-[-0.03em] leading-none transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-[240ms] ease-[cubic-bezier(.22,.8,.28,1.06)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-btn-focus,#242424)] disabled:pointer-events-none disabled:transform-none disabled:opacity-55 aria-[busy=true]:opacity-95 motion-reduce:transition-none motion-reduce:hover:transform-none motion-reduce:active:transform-none",
-          VARIANTS[variant],
-          SIZES[size],
-          "rounded-l-none",
-          "px-0 [&_svg]:size-[1em]",
-        )}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-label="More actions"
-        disabled={disabled}
-        onClick={() => (open ? setOpen(false) : openMenu())}
-      >
-        <ChevronIcon open={open} />
-      </button>
-      {open && (
-        <div role="menu" className={MENU}>
-          {actions.map((a, i) => (
-            <button
-              key={a.id}
-              ref={(el) => { itemRefs.current[i] = el; }}
-              role="menuitem"
-              tabIndex={-1}
-              className={cx(ITEM, a.destructive && "text-[var(--ds-color-destructive)]")}
-              onClick={() => choose(i)}
-              onKeyDown={(e) => onItemKey(e, i)}
-            >
-              {a.icon ? <Icon name={a.icon} /> : <span className="w-[1em]" />}
-              <span className="flex-1">{a.label}</span>
-              {i === active && (
-                <svg className="h-[1em] w-[1em] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              )}
-            </button>
-          ))}
-        </div>
-      )}
+    <div ref={rootRef} className={`ds-react-host ${className}`.trim()}>
+      <style>{COMPONENT_CSS}</style>
+      <div className="ds-split-group flex flex-wrap items-center justify-center gap-4" role="group" aria-label="Split button examples">
+  <div className="ds-split-pair" role="group" aria-label="Action menu">
+    <button type="button" data-ascii-tone="primary" className="ds-btn-mat inline-flex h-[49px] min-w-[116px] items-center justify-center px-5 cursor-pointer motion-reduce:transition-none">
+      <span className="ds-ascii-layer" aria-hidden="true"><canvas className="ds-ascii-canvas"></canvas></span>
+      <span className="ds-btn-label">Action</span>
+    </button>
+    <button type="button" data-ascii-tone="primary" aria-label="More action options" aria-haspopup="menu" className="ds-btn-mat inline-flex h-[49px] w-[42px] items-center justify-center cursor-pointer motion-reduce:transition-none">
+      <span className="ds-ascii-layer" aria-hidden="true"><canvas className="ds-ascii-canvas"></canvas></span>
+      <span className="ds-btn-label"><svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2.1" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" /></svg></span>
+    </button>
+  </div>
+
+  <div className="ds-split-pair" role="group" aria-label="Share menu">
+    <button type="button" data-ascii-tone="secondary" className="ds-btn-mat ds-btn-mat--secondary inline-flex h-[49px] min-w-[110px] items-center justify-center px-5 cursor-pointer motion-reduce:transition-none">
+      <span className="ds-ascii-layer" aria-hidden="true"><canvas className="ds-ascii-canvas"></canvas></span>
+      <span className="ds-btn-label">Share</span>
+    </button>
+    <button type="button" data-ascii-tone="secondary" aria-label="More share options" aria-haspopup="menu" className="ds-btn-mat ds-btn-mat--secondary inline-flex h-[49px] w-[42px] items-center justify-center cursor-pointer motion-reduce:transition-none">
+      <span className="ds-ascii-layer" aria-hidden="true"><canvas className="ds-ascii-canvas"></canvas></span>
+      <span className="ds-btn-label"><svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M8.7 13.3a3 3 0 1 0 0-2.6m0 2.6 6.6 3.3m-6.6-6 6.6-3.3m0 0a3 3 0 1 0 5.4-2.7 3 3 0 0 0-5.4 2.7Zm0 9.3a3 3 0 1 0 5.4 2.7 3 3 0 0 0-5.4-2.7Z" /></svg></span>
+    </button>
+  </div>
+</div>
     </div>
   );
 }

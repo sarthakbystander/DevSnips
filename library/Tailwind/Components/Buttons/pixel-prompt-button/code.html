@@ -6,10 +6,10 @@ Usage Example: Use for AI prompts, generated snippets, or any action where copyi
 -->
 <div data-pixel-prompt-button class="inline-flex flex-col items-center gap-3">
   <style>
-    [data-pixel-prompt-button] { --pixel-accent: 99 102 241; --pixel-highlight: 196 181 253; }
+    [data-pixel-prompt-button] { --pixel-accent: 113 113 122; --pixel-highlight: 228 228 231; }
     [data-pixel-prompt-button] [data-pixel-action] { isolation: isolate; touch-action: manipulation; }
     [data-pixel-prompt-button] [data-pixel-action]::before { content: ""; position: absolute; inset: -1px; z-index: -2; border-radius: 9999px; background: linear-gradient(135deg, rgb(var(--pixel-highlight) / .65), transparent 38%, rgb(var(--pixel-accent) / .6)); opacity: .45; transition: opacity 220ms ease; }
-    [data-pixel-prompt-button] [data-pixel-action]::after { content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(145deg, rgb(30 27 75), rgb(15 23 42)); }
+    [data-pixel-prompt-button] [data-pixel-action]::after { content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(145deg, rgb(39 39 42), rgb(24 24 27)); }
     [data-pixel-prompt-button] [data-pixel-action]:hover::before, [data-pixel-prompt-button] [data-pixel-action]:focus-visible::before, [data-pixel-prompt-button] [data-pixel-action][data-success="true"]::before { opacity: 1; }
     [data-pixel-prompt-button] [data-pixels] { position: absolute; inset: -7px; z-index: -3; overflow: hidden; border-radius: 9999px; pointer-events: none; }
     [data-pixel-prompt-button] [data-pixel] { position: absolute; width: 4px; height: 4px; border-radius: 1px; background: rgb(var(--pixel-highlight) / .95); box-shadow: 0 0 12px rgb(var(--pixel-highlight) / .75); opacity: 0; transform: scale(.5); transition: opacity 140ms ease, transform 240ms cubic-bezier(.22, 1, .36, 1); }
@@ -23,11 +23,11 @@ Usage Example: Use for AI prompts, generated snippets, or any action where copyi
     @keyframes pixel-prompt-ripple { 0% { opacity: .95; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.2); } }
     @media (prefers-reduced-motion: reduce) { [data-pixel-prompt-button] [data-pixel], [data-pixel-prompt-button] [data-label], [data-pixel-prompt-button] [data-check], [data-pixel-prompt-button] [data-pixel-action]::before { animation: none; transition-duration: .01ms; } }
   </style>
-  <button type="button" data-pixel-action data-success="false" class="group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-visible rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_40px_-18px_rgb(79_70_229_/_0.85)] outline-none transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-16px_rgb(129_140_248_/_0.9)] focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950 enabled:active:translate-y-0 motion-reduce:transition-none" data-prompt="Create a polished SaaS landing page hero with a concise headline, one primary CTA, and a subtle technical visual.">
+  <button type="button" data-pixel-action data-success="false" class="group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-visible rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-14px_rgb(0_0_0_/_0.55)] outline-none transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-14px_rgb(0_0_0_/_0.7)] focus-visible:ring-2 focus-visible:ring-zinc-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950 enabled:active:translate-y-0 motion-reduce:transition-none" data-prompt="Create a polished SaaS landing page hero with a concise headline, one primary CTA, and a subtle technical visual.">
     <span data-pixels aria-hidden="true"></span>
-    <svg data-check class="h-4 w-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
+    <svg data-check class="h-4 w-4 shrink-0 text-zinc-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>
     <span data-label>Generate &amp; copy prompt</span>
-    <svg class="h-4 w-4 shrink-0 text-indigo-200 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-8 4h5M5 3h9l5 5v13H5V3Z"/></svg>
+    <svg class="h-4 w-4 shrink-0 text-zinc-300 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-8 4h5M5 3h9l5 5v13H5V3Z"/></svg>
   </button>
   <p data-status aria-live="polite" class="min-h-5 text-xs font-medium text-slate-500"></p>
   <script>

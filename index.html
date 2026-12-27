@@ -564,6 +564,44 @@
       line-height: 1.4;
     }
 
+    .stack-switch {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      gap: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .stack-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 3px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .stack-tab[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+
+    .stack-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
     .card-actions {
       display: flex;
       align-items: center;
@@ -927,23 +965,82 @@
         } catch (e) {}
       }
 
+      function syncFrameTheme(frame) {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.documentElement) return;
+          const theme = isDark ? 'dark' : 'light';
+          doc.documentElement.classList.toggle('dark', isDark);
+          doc.documentElement.classList.toggle('light', !isDark);
+          doc.documentElement.setAttribute('data-theme', theme);
+          doc.documentElement.style.colorScheme = theme;
+          const toggle = doc.getElementById('ds-theme-toggle');
+          if (toggle) toggle.hidden = true;
+        } catch (e) {}
+      }
+
       async function loadFrame(item, frame) {
         try {
           if (item.type === 'component' && item.tech === 'Tailwind' && item.files.includes('code.html')) {
             const res = await fetch('library/' + normalizePath(item.path) + '/code.html');
             const html = await res.text();
-            frame.srcdoc = wrapTailwind(html, item.path);
+            if (/<!doctype\s+html|<html\b/i.test(html) && item.files.includes('preview.html')) {
+              frame.removeAttribute('srcdoc');
+              frame.src = 'library/' + normalizePath(item.path) + '/preview.html';
+              frame.addEventListener('load', function () { syncFrameTheme(frame); }, { once: true });
+            } else {
+              frame.removeAttribute('src');
+              frame.srcdoc = wrapTailwind(html, item.path);
+            }
           } else if (item.type === 'component' && item.tech === 'Vanilla' && item.files.includes('code.html')) {
             const res = await fetch('library/' + normalizePath(item.path) + '/code.html');
             const html = await res.text();
-            frame.srcdoc = wrapVanilla(html);
+            if (/<!doctype\s+html|<html\b/i.test(html)) {
+              frame.removeAttribute('srcdoc');
+              frame.src = 'library/' + normalizePath(item.path) + '/code.html';
+              frame.addEventListener('load', function () { syncFrameTheme(frame); }, { once: true });
+            } else {
+              frame.removeAttribute('src');
+              frame.srcdoc = wrapVanilla(html);
+            }
           } else {
+            frame.removeAttribute('srcdoc');
             frame.src = getPreviewUrl(item);
             if (item.tech === 'React') {
-              frame.addEventListener('load', function () { cleanReactFrame(frame); }, { once: true });
+              frame.addEventListener('load', function () { syncFrameTheme(frame); cleanReactFrame(frame); }, { once: true });
+            } else {
+              frame.addEventListener('load', function () { syncFrameTheme(frame); }, { once: true });
             }
           }
         } catch (e) {}
+      }
+
+      const STACK_ORDER = ['Tailwind', 'Vanilla', 'React'];
+
+      function componentGroupKey(item) {
+        if (item.type !== 'component') return item.id;
+        const parts = item.id.split('/');
+        let slug = parts.slice(3).join('/');
+        if (item.tech === 'Tailwind' && item.family === 'Buttons' && slug.includes('/')) {
+          slug = slug.split('/')[0];
+        }
+        return item.type + '|' + item.family + '|' + slug;
+      }
+
+      function buildCardGroups(items) {
+        const map = new Map();
+        items.forEach(function (it) {
+          const key = componentGroupKey(it);
+          if (!map.has(key)) {
+            map.set(key, { key: key, name: it.name, family: it.family, byTech: {}, items: [] });
+          }
+          const g = map.get(key);
+          if (!g.byTech[it.tech]) {
+            g.byTech[it.tech] = it;
+            g.items.push(it);
+          }
+        });
+        return Array.from(map.values());
       }
 
       function syncSegmentedControls() {
@@ -1011,6 +1108,10 @@
 
         renderFamilies(baseItems);
 
+        const allTypeItems = allItems.filter(function (it) { return it.type === state.type; });
+        const allGroupsByKey = new Map();
+        buildCardGroups(allTypeItems).forEach(function (g) { allGroupsByKey.set(g.key, g); });
+
         const q = state.q.trim().toLowerCase();
         const filtered = baseItems.filter(function (it) {
           if (state.family !== 'All' && it.family !== state.family) return false;
@@ -1018,14 +1119,23 @@
           return it.searchText.includes(q);
         });
 
+        const groups = buildCardGroups(filtered).map(function (g) {
+          // Include sibling stacks from allTypeItems so the card switcher always reveals all available stacks.
+          const full = allGroupsByKey.get(g.key) || g;
+          const activeTech = (state.tech !== 'All' && full.byTech[state.tech])
+            ? state.tech
+            : (STACK_ORDER.find(function (t) { return !!full.byTech[t]; }) || g.items[0].tech);
+          return { key: full.key, name: full.byTech[activeTech].name, byTech: full.byTech, activeTech: activeTech };
+        });
+
         titleEl.textContent = state.family === 'All' ? TYPE_TITLE[state.type] : state.family;
-        statusEl.textContent = filtered.length + ' of ' + baseItems.length + ' shown';
+        statusEl.textContent = groups.length + (groups.length === 1 ? ' card' : ' cards') + ' · ' + filtered.length + ' of ' + baseItems.length + ' variants';
         syncUrl();
 
         if (observer) observer.disconnect();
         grid.innerHTML = '';
 
-        if (!filtered.length) {
+        if (!groups.length) {
           const empty = document.createElement('div');
           empty.className = 'empty';
           empty.innerHTML =
@@ -1043,23 +1153,53 @@
           return;
         }
 
+        function updateCardForItem(card, item) {
+          const previewUrl = getPreviewUrl(item);
+          const installCmd = 'npx devsnips add ' + item.id;
+          const titleNode = card.querySelector('.card-title');
+          const pathNode = card.querySelector('.card-path');
+          const cliNode = card.querySelector('[data-copy-cli]');
+          const codeNode = card.querySelector('[data-copy-code]');
+          const openNode = card.querySelector('.btn-open');
+          const frame = card.querySelector('iframe');
+          if (titleNode) titleNode.textContent = item.name;
+          if (pathNode) { pathNode.textContent = '$ ' + item.id; pathNode.title = item.id; }
+          if (cliNode) cliNode.setAttribute('data-copy-cli', installCmd);
+          if (codeNode) codeNode.setAttribute('data-copy-code', getCodeUrl(item));
+          if (openNode) openNode.href = previewUrl;
+          card.querySelectorAll('.stack-tab').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.dataset.stack === item.tech ? 'true' : 'false');
+          });
+          if (frame) loadFrame(item, frame);
+        }
+
         observer = new IntersectionObserver(function (entries, obs) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               const frame = entry.target;
               const idx = Number(frame.dataset.idx);
-              loadFrame(filtered[idx], frame);
+              const g = groups[idx];
+              if (g) loadFrame(g.byTech[g.activeTech], frame);
               obs.unobserve(frame);
             }
           });
         }, { rootMargin: '260px' });
 
-        filtered.forEach(function (item, idx) {
+        groups.forEach(function (group, idx) {
+          const item = group.byTech[group.activeTech];
           const card = document.createElement('article');
           card.className = 'card';
           const previewUrl = getPreviewUrl(item);
           const installCmd = 'npx devsnips add ' + item.id;
           const vpClass = state.vp === 'desktop' ? '' : ' vp-' + state.vp;
+          const availableStacks = STACK_ORDER.filter(function (t) { return !!group.byTech[t]; });
+          const badgeOrSwitch = availableStacks.length > 1
+            ? '<div class="stack-switch" role="group" aria-label="Switch framework">' +
+                availableStacks.map(function (t) {
+                  return '<button type="button" class="stack-tab" data-stack="' + t + '" aria-pressed="' + (t === item.tech ? 'true' : 'false') + '">' + t + '</button>';
+                }).join('') +
+              '</div>'
+            : '<span class="tech-badge">' + escapeHtml(item.tech) + '</span>';
 
           card.innerHTML =
             '<div class="card-inner">' +
@@ -1072,7 +1212,7 @@
                     '<h2 class="card-title">' + escapeHtml(item.name) + '</h2>' +
                     '<div class="card-path" title="' + escapeHtml(item.id) + '">$ ' + escapeHtml(item.id) + '</div>' +
                   '</div>' +
-                  '<span class="tech-badge">' + escapeHtml(item.tech) + '</span>' +
+                  badgeOrSwitch +
                 '</div>' +
                 '<div class="card-actions">' +
                   '<div class="action-group">' +
@@ -1088,6 +1228,16 @@
                 '</div>' +
               '</div>' +
             '</div>';
+
+          card.querySelectorAll('.stack-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const nextTech = btn.dataset.stack;
+              const nextItem = group.byTech[nextTech];
+              if (!nextItem || group.activeTech === nextTech) return;
+              group.activeTech = nextTech;
+              updateCardForItem(card, nextItem);
+            });
+          });
 
           grid.appendChild(card);
           observer.observe(card.querySelector('iframe'));

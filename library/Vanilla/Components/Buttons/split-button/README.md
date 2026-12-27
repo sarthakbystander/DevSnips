@@ -1,13 +1,8 @@
-# Split Button
+# Split Button Dropdown (Vanilla HTML/CSS/JS)
 
-Split Button and hover interactions.
+Split buttons with dropdown menu trigger
 
-**Technology:** vanilla
-**Category:** components
-**Subcategory:** buttons
+## Files
 
-**Tags:** button, string, hover-effect, shadow, dropdown, navbar, table, typography
-
-
-
-**Responsive:** Yes
+- `code.html` — self-contained HTML, CSS, and JS
+- `metadata.json` — component metadata
