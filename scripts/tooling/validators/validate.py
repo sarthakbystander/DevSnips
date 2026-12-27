@@ -422,10 +422,7 @@ def _run_deep_check():
 def _check_craft_quality():
     """Enforce related-slug hygiene and surface dark-mode / motion-reduce coverage."""
     DARK_FIRST_ALLOWLIST = {
-        "Tailwind/Components/Accordions/dark-accordion",
         "Tailwind/Components/Buttons/pixel-prompt-button",
-        "Tailwind/Components/Navigation/dock-navigation",
-        "Tailwind/Components/Progress/usage-meter",
     }
     if not INDEX.exists():
         return
@@ -459,7 +456,11 @@ def _check_craft_quality():
                 if cf.exists():
                     tw_total += 1
                     txt = cf.read_text(encoding="utf-8")
-                    if "dark:" in txt or 'data-theme="dark"' in txt:
+                    if (
+                        "dark:" in txt
+                        or 'data-theme="dark"' in txt
+                        or ("data-theme=dark" in txt and "data-theme=light" in txt)
+                    ):
                         tw_dark += 1
                     elif vp not in DARK_FIRST_ALLOWLIST:
                         print("  craft warning: missing `dark:` variant in %s" % vp)

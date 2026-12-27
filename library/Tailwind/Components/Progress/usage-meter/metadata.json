@@ -4,7 +4,7 @@
   "component": "progress",
   "family": "progress",
   "variant": "usage",
-  "description": "Dark, minimal plan-usage panel with four accessible quota meters (bandwidth, invocations, image optimization, build minutes). Meters hydrate from data-used/data-limit attributes, animate to their values, and flag near-limit state in text — ideal for billing and account settings pages.",
+  "description": "Dual-theme Monochrome ASCII Material plan-usage panel with four segmented quota meters, DM Mono compact/exact readouts, near-limit warning states, MutationObserver hydration, Details toggle, and usage-refresh / usage-upgrade custom events.",
   "framework": "Tailwind CSS",
   "language": "HTML",
   "tags": [
@@ -13,22 +13,22 @@
     "meter",
     "quota",
     "billing",
-    "dashboard",
-    "minimal-vercel",
-    "dark"
+    "monochrome",
+    "dark-mode",
+    "light-dark"
   ],
   "related": [
     "upload-progress"
   ],
   "features": [
-    "Minimal Vercel design language",
-    "data-attribute hydration (data-used / data-limit / data-unit)",
+    "dual light/dark theme switching",
+    "segmented monochrome meter tracks with subtle stipple fill",
+    "DM Mono compact and expandable exact usage readouts",
+    "data-attribute hydration with MutationObserver reactivity",
     "role=progressbar with aria-valuenow / aria-valuemax / aria-valuetext",
-    "near-limit state communicated in text, not color alone",
-    "animated fills with prefers-reduced-motion guard",
-    "refresh action with aria-busy and spin feedback",
-    "single teal accent on near-black with hairline borders",
-    "tabular-nums values formatted with Intl.NumberFormat"
+    "semantic near-limit / limit-reached state communicated in text",
+    "usage-refresh and usage-upgrade custom events",
+    "prefers-reduced-motion guard"
   ],
   "type": "component",
   "category": "Components"

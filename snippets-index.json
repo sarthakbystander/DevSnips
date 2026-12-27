@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-27",
   "description": "DevSnips component library index - organized as design system families with production-ready variants",
   "stats": {
     "totalFamilies": 102,
@@ -42,22 +42,25 @@
           "name": "Dark Accordion",
           "path": "Tailwind/Components/Accordions/dark-accordion/",
           "type": "component",
-          "description": "Modern dark-mode dashboard accordion with single-open behavior, glowing status dots, metric delta badges, and an indigo active accent. Built for analytics and admin panels.",
+          "description": "Dual-theme Monochrome ASCII Material analytics accordion with single-open mode, edge ASCII canvas wave sweep, DM Mono tabular metrics, arrow-key navigation, inert closed panels, and reduced-motion support.",
           "tags": [
             "accordion",
-            "dark",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark",
             "dashboard",
             "analytics",
             "single-open",
             "metrics"
           ],
           "features": [
-            "dark theme",
-            "glowing status dots",
-            "metric deltas",
-            "metadata grid",
-            "single-open mode",
-            "indigo accent"
+            "dual light/dark theme switching",
+            "procedural ASCII edge canvas with open-wave sweep",
+            "DM Mono tabular metric deltas and inline stat bars",
+            "single-open mode with inert closed panels",
+            "ArrowUp/ArrowDown/Home/End keyboard navigation",
+            "prefers-reduced-motion and visibilitychange guards"
           ],
           "files": [
             "README.md",
@@ -599,21 +602,25 @@
           "name": "Dashboard Stat Card",
           "path": "Tailwind/Components/Cards/dashboard-stat-card/",
           "type": "component",
-          "description": "Dashboard stat card showing key metrics with icon, value, trend indicator, and comparison.",
+          "description": "Dual-theme Monochrome ASCII Material KPI stat card with procedural ASCII + particle canvas ribbon, beveled pistachio trend badge with micro-ASCII texture, tabular display metric, DM Mono comparison row, and reduced-motion/visibilitychange guards.",
           "tags": [
             "card",
             "dashboard",
             "stats",
             "metrics",
             "analytics",
-            "kpi"
+            "kpi",
+            "ascii",
+            "canvas",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "icon",
-            "trend badge",
-            "value display",
-            "comparison",
-            "clean layout"
+            "dual light/dark theme switching",
+            "procedural ASCII + particle ribbon canvas with entrance/hover sweep",
+            "beveled pistachio trend badge with micro-ASCII canvas texture",
+            "Space Grotesk tabular KPI figure and DM Mono comparison row",
+            "IntersectionObserver entrance, visibilitychange pause, and prefers-reduced-motion guard"
           ],
           "styles": [
             "dashboard",
@@ -632,21 +639,27 @@
           "name": "File Card",
           "path": "Tailwind/Components/Cards/file-card/",
           "type": "component",
-          "description": "File browser card with file type icon, metadata, sharing info, and action buttons on hover.",
+          "description": "Dual-theme Monochrome ASCII Material file card with ASCII preview plate, DM Mono size/date metadata, action controls, and subtle directional bevels.",
           "tags": [
             "card",
             "file",
             "document",
             "cloud",
             "storage",
-            "sharing"
+            "sharing",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "file type icon",
             "file metadata",
             "sharing info",
             "avatar group",
-            "hover actions"
+            "hover actions",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "file",
@@ -1113,13 +1126,16 @@
           "name": "Checkbox",
           "path": "Tailwind/Components/Input/checkbox-styled/",
           "type": "component",
-          "description": "A native checkbox group for independent notification choices.",
+          "description": "Tactile monochrome checkbox group built with the DevSnips button material tokens — beveled checked/indeterminate faces, recessed wells, procedural ASCII dither texture, dual light/dark themes, live parent/child sync, and accessible error state.",
           "tags": [
             "input",
             "checkbox",
-            "toggle",
-            "select",
-            "form"
+            "indeterminate",
+            "form",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "styles": [
             "Default"
@@ -1135,13 +1151,17 @@
           "name": "File Upload Input",
           "path": "Tailwind/Components/Input/file-upload/",
           "type": "component",
-          "description": "File upload components with drag-drop, preview, and progress states",
+          "description": "Dual-theme Monochrome ASCII Material drag-and-drop file upload zone with recessed drop well, file list preview, remove controls, validation messages, and accessible keyboard trigger.",
           "tags": [
             "input",
             "file",
             "upload",
             "drag-drop",
-            "attachment"
+            "attachment",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "styles": [
             "Drag Drop Zone",
@@ -1183,13 +1203,17 @@
           "name": "Markdown Editor",
           "path": "Tailwind/Components/Input/markdown-editor/",
           "type": "component",
-          "description": "Markdown editor with toolbar and dark mode support",
+          "description": "Dual-theme Monochrome ASCII Material markdown editor with formatting toolbar, Write/Preview toggle, DM Mono editor surface, keyboard shortcuts, and accessible labels.",
           "tags": [
             "input",
             "markdown",
             "editor",
             "textarea",
-            "content"
+            "content",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "styles": [
             "Simple",
@@ -1233,12 +1257,16 @@
           "name": "Outlined Input",
           "path": "Tailwind/Components/Input/outlined/",
           "type": "component",
-          "description": "An email field with a tactile inset border, persistent help, and recoverable validation.",
+          "description": "Dual-theme Monochrome ASCII Material outlined email input with recessed well, live validation, aria-invalid/aria-describedby states, semantic error message, and beveled submit button.",
           "tags": [
             "input",
             "outlined",
             "bordered",
-            "form"
+            "form",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "styles": [
             "Email",
@@ -1307,13 +1335,17 @@
           "name": "Tag input",
           "path": "Tailwind/Components/Input/tag-input/",
           "type": "component",
-          "description": "A tag editor that adds unique tags and supports named remove buttons.",
+          "description": "Dual-theme Monochrome ASCII Material tag input with beveled removable chips, duplicate/limit validation, DM Mono counter, and keyboard-friendly add/remove announcements.",
           "tags": [
             "input",
             "tag",
             "chips",
             "skills",
-            "categories"
+            "categories",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "styles": [
             "Default"
@@ -1329,13 +1361,17 @@
           "name": "Toggle switch",
           "path": "Tailwind/Components/Input/toggle-switch/",
           "type": "component",
-          "description": "A native checkbox with a switch appearance and visible keyboard focus.",
+          "description": "Dual-theme Monochrome ASCII Material toggle switch with recessed track, beveled thumb, procedural ASCII canvas texture, smooth 240ms easing, keyboard support, and reduced-motion guard.",
           "tags": [
             "input",
             "toggle",
             "switch",
             "boolean",
-            "settings"
+            "settings",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "styles": [
             "Default"
@@ -1513,13 +1549,17 @@
           "name": "Command Palette",
           "path": "Tailwind/Components/Modals/command-palette/",
           "type": "component",
-          "description": "Spotlight-style command palette with search input, categorized commands, keyboard shortcuts, and navigation hints.",
+          "description": "Dual-theme Monochrome ASCII Material command palette modal with live filtering, keyboard ArrowUp/ArrowDown/Enter/Escape navigation, DM Mono shortcut caps, and focus restoration.",
           "tags": [
             "modal",
             "command",
             "palette",
             "spotlight",
-            "search"
+            "search",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "files": [
             "README.md",
@@ -1589,13 +1629,17 @@
           "name": "Slide Over",
           "path": "Tailwind/Components/Modals/slide-over/",
           "type": "component",
-          "description": "Slide-over panel from the left with task details, subtasks, assignees, priority selection, and activity feed.",
+          "description": "Dual-theme Monochrome ASCII Material slide-over drawer with smooth 240ms transform, backdrop dismiss, Escape key handler, focus management, and reduced-motion support.",
           "tags": [
             "modal",
             "slide-over",
             "task",
             "details",
-            "sidebar"
+            "sidebar",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "files": [
             "README.md",
@@ -1741,19 +1785,25 @@
           "name": "Documentation Navbar — Apple Inspired",
           "path": "Tailwind/Components/Navbar/apple-inspired/",
           "type": "component",
-          "description": "Apple Inspired navbar: Docs navbar.",
+          "description": "Dual-theme Monochrome ASCII Material sticky documentation navbar with subtle ASCII texture header, search trigger, section links, and responsive menu.",
           "tags": [
             "navbar",
             "navigation",
             "header",
-            "apple-inspired"
+            "apple-inspired",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "docs navbar",
             "inline search",
             "cmd-k hint",
             "version badge",
-            "responsive search"
+            "responsive search",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "apple-inspired"
@@ -1769,19 +1819,25 @@
           "name": "Dashboard Navbar — Bento Grid",
           "path": "Tailwind/Components/Navbar/bento-grid/",
           "type": "component",
-          "description": "Bento Grid navbar: Dashboard navbar.",
+          "description": "Dual-theme Monochrome ASCII Material navbar with recessed search trigger, structured dropdown menu, mobile drawer, keyboard focus rings, and reduced-motion support.",
           "tags": [
             "navbar",
             "navigation",
             "header",
-            "bento-grid"
+            "bento-grid",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "dashboard navbar",
             "workspace switcher",
             "search + notifications",
             "avatar",
-            "sidebar toggle"
+            "sidebar toggle",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "bento-grid"
@@ -1797,19 +1853,25 @@
           "name": "Sticky Navbar — Vercel / Linear",
           "path": "Tailwind/Components/Navbar/vercel/",
           "type": "component",
-          "description": "Vercel / Linear navbar: Sticky positioning.",
+          "description": "Dual-theme Monochrome ASCII Material product navbar with crisp hairline rim, responsive mobile menu, aria-expanded controls, and beveled primary action.",
           "tags": [
             "navbar",
             "navigation",
             "header",
-            "vercel"
+            "vercel",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "sticky positioning",
             "surface-backed bar",
             "z-30 stacking",
             "CTA actions",
-            "mobile menu"
+            "mobile menu",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "vercel"
@@ -1862,19 +1924,25 @@
           "name": "Breadcrumb",
           "path": "Tailwind/Components/Navigation/breadcrumb/",
           "type": "component",
-          "description": "Hierarchical path navigation showing user's location. Multiple styles with separators, icons, and collapsed variants.",
+          "description": "Dual-theme Monochrome ASCII Material breadcrumb navigation with semantic nav/ol structure, aria-current page marker, DM Mono separators, and responsive overflow handling.",
           "tags": [
             "navigation",
             "breadcrumb",
             "path",
-            "hierarchy"
+            "hierarchy",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "Standard separator style",
             "Icon-enhanced variant",
             "Collapsed variant",
             "aria-current page indicator",
-            "SEO-friendly structure"
+            "SEO-friendly structure",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "breadcrumb",
@@ -1892,19 +1960,25 @@
           "name": "Collapsible Sidebar",
           "path": "Tailwind/Components/Navigation/collapsible-sidebar/",
           "type": "component",
-          "description": "Expandable sidebar with toggle functionality and collapsible menu sections. Features smooth animations and compact mode.",
+          "description": "Dual-theme Monochrome ASCII Material collapsible sidebar with smooth 240ms width transition, aria-expanded toggle, icon tooltips when collapsed, and reduced-motion support.",
           "tags": [
             "navigation",
             "sidebar",
             "collapsible",
-            "expandable"
+            "expandable",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "Toggle collapse functionality",
             "Collapsible menu sections",
             "Smooth CSS transitions",
             "Compact mode with hidden text",
-            "Active state highlighting"
+            "Active state highlighting",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -1917,19 +1991,25 @@
           "name": "Dashboard Sidebar",
           "path": "Tailwind/Components/Navigation/dashboard-sidebar/",
           "type": "component",
-          "description": "Professional dashboard sidebar with icon-based navigation, grouped sections, and user profile. Perfect for analytics and business dashboards.",
+          "description": "Dual-theme Monochrome ASCII Material dashboard sidebar with workspace switcher, grouped dev-tools navigation, DM Mono count badges, active state, and mobile drawer toggle.",
           "tags": [
             "navigation",
             "sidebar",
             "dashboard",
-            "admin"
+            "admin",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "Fixed sidebar layout",
             "Icon-based navigation",
             "Grouped menu sections",
             "Active state highlighting",
-            "User profile with logout"
+            "User profile with logout",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -1942,14 +2022,19 @@
           "name": "Dock Navigation",
           "path": "Tailwind/Components/Navigation/dock-navigation/",
           "type": "component",
-          "description": "A compact glass dock with spring magnification, animated Heroicons and optional WebGPU image refraction.",
+          "description": "Dual-theme Monochrome ASCII Material dock navigation bar with tactile beveled items, active indicator, tooltips, keyboard focus rings, and reduced-motion support.",
           "tags": [
             "navigation",
             "dock",
             "macOS",
-            "icons"
+            "icons",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "Distance-based dock magnification",
             "WebGPU image refraction with CSS fallback",
             "Inline Heroicons with per-glyph motion",
@@ -1999,19 +2084,25 @@
           "name": "Pagination",
           "path": "Tailwind/Components/Navigation/pagination/",
           "type": "component",
-          "description": "Page navigation component with multiple styles. Includes standard, compact, and first/last variants.",
+          "description": "Dual-theme Monochrome ASCII Material pagination control with aria-current page states, tactile beveled buttons, DM Mono numerals, disabled ends, and live page switching.",
           "tags": [
             "navigation",
             "pagination",
             "pages",
-            "navigation"
+            "navigation",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "Standard numbered pagination",
             "Previous/Next arrows",
             "Ellipsis for large page counts",
             "Compact variant with results count",
-            "First/Last page buttons"
+            "First/Last page buttons",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -2187,26 +2278,26 @@
           "name": "Usage Meter",
           "path": "Tailwind/Components/Progress/usage-meter/",
           "type": "component",
-          "description": "Dark, minimal plan-usage panel with four accessible quota meters (bandwidth, invocations, image optimization, build minutes). Meters hydrate from data-used/data-limit attributes, animate to their values, and flag near-limit state in text — ideal for billing and account settings pages.",
+          "description": "Dual-theme Monochrome ASCII Material plan-usage panel with four segmented quota meters, DM Mono compact/exact readouts, near-limit warning states, MutationObserver hydration, Details toggle, and usage-refresh / usage-upgrade custom events.",
           "tags": [
             "progress",
             "usage",
             "meter",
             "quota",
             "billing",
-            "dashboard",
-            "minimal-vercel",
-            "dark"
+            "monochrome",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "Minimal Vercel design language",
-            "data-attribute hydration (data-used / data-limit / data-unit)",
+            "dual light/dark theme switching",
+            "segmented monochrome meter tracks with subtle stipple fill",
+            "DM Mono compact and expandable exact usage readouts",
+            "data-attribute hydration with MutationObserver reactivity",
             "role=progressbar with aria-valuenow / aria-valuemax / aria-valuetext",
-            "near-limit state communicated in text, not color alone",
-            "animated fills with prefers-reduced-motion guard",
-            "refresh action with aria-busy and spin feedback",
-            "single teal accent on near-black with hairline borders",
-            "tabular-nums values formatted with Intl.NumberFormat"
+            "semantic near-limit / limit-reached state communicated in text",
+            "usage-refresh and usage-upgrade custom events",
+            "prefers-reduced-motion guard"
           ],
           "files": [
             "README.md",
@@ -2266,21 +2357,27 @@
           "name": "Expandable Table",
           "path": "Tailwind/Components/Tables/expandable-table/",
           "type": "component",
-          "description": "Project management table with expandable rows. Click rows to reveal team members, dates, and budget details with animated expansion and color-coded borders.",
+          "description": "Dual-theme Monochrome ASCII Material expandable row table with animated detail drawers, aria-expanded triggers, DM Mono tabular metrics, and semantic status indicators.",
           "tags": [
             "table",
             "expandable",
             "accordion",
             "projects",
             "nested",
-            "interactive"
+            "interactive",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "expandable rows",
             "team avatars",
             "progress bars",
             "animated expansion",
-            "detail panels"
+            "detail panels",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -2293,21 +2390,27 @@
           "name": "File Manager Table",
           "path": "Tailwind/Components/Tables/file-manager-table/",
           "type": "component",
-          "description": "File explorer table with file type icons, modification dates, file sizes, and type labels. Features color-coded file type indicators and hover states.",
+          "description": "Dual-theme Monochrome ASCII Material file manager table with procedural ASCII file-type icon canvases, sortable metadata, contextual action menu, and DM Mono tabular sizing.",
           "tags": [
             "table",
             "files",
             "documents",
             "explorer",
             "manager",
-            "media"
+            "media",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "file icons",
             "file sizes",
             "modification dates",
             "type labels",
-            "hover states"
+            "hover states",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -2320,21 +2423,27 @@
           "name": "Filterable Table",
           "path": "Tailwind/Components/Tables/filterable-table/",
           "type": "component",
-          "description": "Task management table with multi-filter dropdowns. Filter by status, priority, and category with reset functionality. Ideal for project management dashboards.",
+          "description": "Dual-theme Monochrome ASCII Material responsive filterable table with multi-facet filter controls, live count status, DM Mono numeric columns, and empty state.",
           "tags": [
             "table",
             "filter",
             "filterable",
             "tasks",
             "project",
-            "management"
+            "management",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "multi-filter",
             "dropdown filters",
             "reset button",
             "task icons",
-            "priority badges"
+            "priority badges",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -2347,21 +2456,25 @@
           "name": "Searchable Table",
           "path": "Tailwind/Components/Tables/searchable-table/",
           "type": "component",
-          "description": "Article library table with real-time search functionality. Filters by title, excerpt, author, and category with smooth animations and a no-results empty state.",
+          "description": "Dual-theme Monochrome ASCII Material article table with real-time search, inline match highlighting, sortable columns with aria-sort, character-art ASCII thumbnail plates, DM Mono tabular numbers with striped view bars, Escape/clear control, and empty state.",
           "tags": [
             "table",
             "search",
             "searchable",
-            "articles",
-            "blog",
-            "filter"
+            "sortable",
+            "ascii",
+            "monochrome",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "real-time search",
-            "multi-column filter",
-            "empty state",
-            "article thumbnails",
-            "category badges"
+            "dual light/dark theme switching",
+            "real-time multi-column search with inline <mark> highlighting",
+            "sortable columns with Intl.Collator and aria-sort",
+            "ASCII character-art thumbnail plates and header banner",
+            "DM Mono tabular numbers with striped relative view bars",
+            "Escape shortcut, clear button, live result count, and empty state",
+            "prefers-reduced-motion guard"
           ],
           "files": [
             "README.md",
@@ -2374,21 +2487,27 @@
           "name": "Selectable Table",
           "path": "Tailwind/Components/Tables/selectable-table/",
           "type": "component",
-          "description": "Employee selection table with bulk actions. Features select all checkbox, individual row selection, animated bulk action button, and row highlighting on selection.",
+          "description": "Dual-theme Monochrome ASCII Material selectable data table with live indeterminate select-all, bulk action bar, tactile checkboxes, DM Mono tabular numbers, and semantic status indicators.",
           "tags": [
             "table",
             "selectable",
             "checkbox",
             "bulk",
             "selection",
-            "actions"
+            "actions",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "checkbox selection",
             "select all",
             "bulk actions",
             "animated button",
-            "row highlighting"
+            "row highlighting",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -2762,20 +2881,26 @@
           "name": "Icon Tooltip",
           "path": "Tailwind/Components/Tooltips/icon-tooltip/",
           "type": "component",
-          "description": "Visible labels for icon-only controls, with a working paragraph alignment example.",
+          "description": "Dual-theme Monochrome ASCII Material icon button tooltip set with hover and focus-visible triggers, role=tooltip, aria-describedby wiring, and reduced-motion support.",
           "tags": [
             "tooltip",
             "icon",
             "icon-button",
             "label",
             "accessibility",
-            "toolbar"
+            "toolbar",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "Accessible icon names",
             "Visible labels on hover and focus",
             "Pressed state",
-            "Working alignment controls"
+            "Working alignment controls",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -2788,19 +2913,25 @@
           "name": "Selection Toolbar",
           "path": "Tailwind/Components/Tooltips/selection-toolbar/",
           "type": "component",
-          "description": "Select a passage to highlight, copy, or share a quote in a viewport-aware floating toolbar.",
+          "description": "Dual-theme Monochrome ASCII Material floating text-selection toolbar with beveled action buttons, copy/format feedback, aria-label controls, and keyboard-safe dismiss.",
           "tags": [
             "tooltip",
             "selection",
             "toolbar",
             "highlight",
-            "annotation"
+            "annotation",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
+            "dual light/dark theme switching (host-controlled)",
             "Pointer and keyboard selection",
             "Preserves inline formatting when highlighting",
             "Copy and quote sharing",
-            "Manual copy fallback"
+            "Manual copy fallback",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -5115,17 +5246,23 @@
           "name": "Notification Badge",
           "path": "Vanilla/Components/Badges/notification-badge/",
           "type": "component",
-          "description": "Notification Badge and hover interactions.",
+          "description": "Self-contained dual-theme Monochrome ASCII Material notification badge and button set with tabular DM Mono counters, aria-live announcements, semantic unread dot, and dismiss controls.",
           "tags": [
             "badge",
             "hover-effect",
             "typography",
             "color",
             "border",
-            "pseudo-class"
+            "pseudo-class",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "focus-visible"
+            "dual light/dark theme switching (host-controlled)",
+            "focus-visible",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -5356,14 +5493,20 @@
           "name": "Datalist Autocomplete",
           "path": "Vanilla/Components/Forms/datalist-autocomplete/",
           "type": "component",
-          "description": "Datalist Autocomplete.",
+          "description": "Self-contained dual-theme Monochrome ASCII Material autocomplete combobox replacing native datalist with full keyboard navigation, match highlighting, ARIA roles, and clear control.",
           "tags": [
             "form-element",
             "form",
-            "dropdown"
+            "dropdown",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "focus-visible"
+            "dual light/dark theme switching (host-controlled)",
+            "focus-visible",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -5789,17 +5932,23 @@
           "name": "Fixed Sidebar",
           "path": "Vanilla/Components/Navigation/fixed-sidebar/",
           "type": "component",
-          "description": "Fixed Sidebar.",
+          "description": "Self-contained dual-theme Monochrome ASCII Material fixed application sidebar with accessible nav landmarks, aria-current active state, grouped sections, and responsive collapse.",
           "tags": [
             "sidebar",
             "navbar",
             "typography",
             "color",
             "scroll",
-            "semantic"
+            "semantic",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "focus-visible"
+            "dual light/dark theme switching (host-controlled)",
+            "focus-visible",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -6092,16 +6241,22 @@
           "name": "Skip Link",
           "path": "Vanilla/Components/Other/skip-link/",
           "type": "component",
-          "description": "Skip Link.",
+          "description": "Self-contained dual-theme Monochrome ASCII Material skip-to-content link demo with high-contrast focus-visible reveal, proper landmark targets, and reduced-motion support.",
           "tags": [
             "typing-effect",
             "color",
             "keyboard",
             "semantic",
-            "pseudo-class"
+            "pseudo-class",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "focus-visible"
+            "dual light/dark theme switching (host-controlled)",
+            "focus-visible",
+            "prefers-reduced-motion support"
           ],
           "files": [
             "README.md",
@@ -6176,17 +6331,23 @@
           "name": "Simple Table",
           "path": "Vanilla/Components/Tables/simple-table/",
           "type": "component",
-          "description": "Simple Table.",
+          "description": "Self-contained dual-theme Monochrome ASCII Material data table with caption, proper th scope headers, DM Mono tabular values, row hover highlights, and responsive scroll container.",
           "tags": [
             "tabs",
             "table",
             "navbar",
             "typography",
             "border",
-            "semantic"
+            "semantic",
+            "monochrome",
+            "ascii",
+            "dark-mode",
+            "light-dark"
           ],
           "features": [
-            "focus-visible"
+            "dual light/dark theme switching (host-controlled)",
+            "focus-visible",
+            "prefers-reduced-motion support"
           ],
           "styles": [
             "tabs",
