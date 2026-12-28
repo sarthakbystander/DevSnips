@@ -6,11 +6,11 @@
   "masterIndex": "snippets-index.json",
   "pathConvention": "Paths are tech-first WITHOUT the `library/` prefix (matching snippets-index.json). The on-disk location of every entry is `library/<path>`. Install an entry with `npx devsnips add <id>` when it carries an `install` field.",
   "stats": {
-    "families": 52,
-    "resources": 678,
-    "installable": 678,
+    "families": 59,
+    "resources": 694,
+    "installable": 694,
     "byTechnology": {
-      "React": 293,
+      "React": 309,
       "Tailwind CSS": 259,
       "Vanilla HTML/CSS/JS": 126
     }
@@ -1438,7 +1438,7 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 30,
+      "variantsCount": 31,
       "variants": [
         {
           "id": "React/Components/Buttons/add-button",
@@ -1894,6 +1894,38 @@
             "keyboard accessible"
           ],
           "install": "npx devsnips add React/Components/Buttons/ghost-button"
+        },
+        {
+          "id": "React/Components/Buttons/hold-to-confirm-button",
+          "name": "Hold Confirm",
+          "type": "component",
+          "path": "React/Components/Buttons/hold-to-confirm-button/",
+          "description": "Liquid hold-to-confirm button with spring checkmark snap.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "button",
+            "hold",
+            "confirm",
+            "destructive",
+            "liquid",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "hold-to-confirm progress fill",
+            "early release spring cancel",
+            "checkmark completion state",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Buttons/hold-to-confirm-button"
         },
         {
           "id": "React/Components/Buttons/icon-button",
@@ -5776,12 +5808,101 @@
       ]
     },
     {
+      "name": "Games",
+      "path": "React/Components/Games/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 2,
+      "variants": [
+        {
+          "id": "React/Components/Games/mini-mines-card",
+          "name": "Mini Mines",
+          "type": "component",
+          "path": "React/Components/Games/mini-mines-card/",
+          "description": "Compact 5×5 monochrome Minesweeper card with flag toggle and flood-fill tile reveal.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "game",
+            "minesweeper",
+            "grid",
+            "interactive",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "5x5 board with 4 mines",
+            "flag toggle mode",
+            "flood-fill empty cell reveal",
+            "win/loss state readout",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Games/mini-mines-card"
+        },
+        {
+          "id": "React/Components/Games/reaction-lights-card",
+          "name": "F1 Lights",
+          "type": "component",
+          "path": "React/Components/Games/reaction-lights-card/",
+          "description": "Five-red-light launch reflex timer with random delay, false-start shake, and best ms readout.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "game",
+            "reaction",
+            "timer",
+            "f1",
+            "interactive",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "five-light start sequence",
+            "random launch delay",
+            "false-start shake feedback",
+            "best ms tracking",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Games/reaction-lights-card"
+        }
+      ],
+      "subcategory": "Interactive",
+      "tags": [
+        "f1",
+        "game",
+        "grid",
+        "interactive",
+        "jsx",
+        "minesweeper",
+        "react",
+        "reaction",
+        "tailwind",
+        "timer",
+        "tsx"
+      ]
+    },
+    {
       "name": "Inputs",
       "path": "React/Components/Inputs/",
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 30,
+      "variantsCount": 33,
       "variants": [
         {
           "id": "React/Components/Inputs/command-input",
@@ -6454,6 +6575,38 @@
           "install": "npx devsnips add React/Components/Inputs/loading-input"
         },
         {
+          "id": "React/Components/Inputs/morphing-search-pill",
+          "name": "Morph Search",
+          "type": "component",
+          "path": "React/Components/Inputs/morphing-search-pill/",
+          "description": "Expanding search icon pill with staggered quick results.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "input",
+            "search",
+            "pill",
+            "morph",
+            "autocomplete",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "expanding pill morph animation",
+            "live query filtering",
+            "staggered quick results list",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Inputs/morphing-search-pill"
+        },
+        {
           "id": "React/Components/Inputs/number-input",
           "name": "Number Input",
           "type": "component",
@@ -6516,6 +6669,72 @@
             "keyboard accessible"
           ],
           "install": "npx devsnips add React/Components/Inputs/password-input"
+        },
+        {
+          "id": "React/Components/Inputs/password-strength-morph",
+          "name": "Password Morph",
+          "type": "component",
+          "path": "React/Components/Inputs/password-strength-morph/",
+          "description": "Password input with strength segments and sliding lock.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "input",
+            "password",
+            "strength",
+            "segments",
+            "morph",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "4-segment strength bar",
+            "sliding animated lock icon",
+            "visibility toggle",
+            "prefers-reduced-motion support",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Inputs/password-strength-morph"
+        },
+        {
+          "id": "React/Components/Inputs/password-strength-refined",
+          "name": "Password Refined",
+          "type": "component",
+          "path": "React/Components/Inputs/password-strength-refined/",
+          "description": "Frosted glass password input with sliding lock, animated visibility toggle, gold sparkle pop, soft Mac-style audio, and rule hints.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "input",
+            "password",
+            "strength",
+            "validation",
+            "audio",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "4-rule live strength meter",
+            "sliding animated lock icon",
+            "optional keystroke audio presets",
+            "prefers-reduced-motion support",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Inputs/password-strength-refined"
         },
         {
           "id": "React/Components/Inputs/phone-input",
@@ -6766,6 +6985,76 @@
         "time",
         "url",
         "validation"
+      ]
+    },
+    {
+      "name": "Music Player",
+      "path": "React/Components/Music-Player/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 1,
+      "variants": [
+        {
+          "id": "React/Components/Music-Player/music-player-waveform",
+          "name": "Music Player (Waveform)",
+          "type": "component",
+          "path": "React/Components/Music-Player/music-player-waveform/",
+          "description": "Upgraded turntable and waveform audio player with a kinetic mini-player pill, SVG progress ring, spinning vinyl record with pivoting tonearm and bass-reactive halo, live audio-reactive 56-bar waveform scrubber, custom hue colour wheel with Follow track toggle, WakeSlider physics volume bar, sliding playlist drawer, and Web Audio API engine with smooth fades and iOS GainNode fallback.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "audio",
+            "music",
+            "player",
+            "waveform",
+            "turntable",
+            "vinyl",
+            "equalizer",
+            "popover",
+            "bottom-sheet",
+            "music-player",
+            "react",
+            "tailwind"
+          ],
+          "features": [
+            "responsive",
+            "light/dark",
+            "reduced-motion",
+            "focus-visible",
+            "kinetic mini-player pill with SVG progress ring",
+            "desktop popover and mobile portaled bottom sheet",
+            "spinning vinyl turntable with pivoting tonearm and bass glow",
+            "live audio-reactive 56-bar waveform scrubber",
+            "hover time tooltip and keyboard seeking",
+            "custom hue colour wheel with Follow track switch",
+            "physics-driven WakeSlider volume control",
+            "sliding playlist drawer with Play random",
+            "Web Audio API AnalyserNode FFT with smooth fades",
+            "iOS Safari GainNode fallback and MediaSession API"
+          ],
+          "install": "npx devsnips add React/Components/Music-Player/music-player-waveform"
+        }
+      ],
+      "subcategory": "Audio",
+      "tags": [
+        "audio",
+        "bottom-sheet",
+        "equalizer",
+        "music",
+        "music-player",
+        "player",
+        "popover",
+        "react",
+        "tailwind",
+        "turntable",
+        "vinyl",
+        "waveform"
       ]
     },
     {
@@ -7247,6 +7536,60 @@
       ]
     },
     {
+      "name": "Navigation",
+      "path": "React/Components/Navigation/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 1,
+      "variants": [
+        {
+          "id": "React/Components/Navigation/magnetic-dock",
+          "name": "Magnetic Dock",
+          "type": "component",
+          "path": "React/Components/Navigation/magnetic-dock/",
+          "description": "macOS icon dock with proximity zoom.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "dock",
+            "navigation",
+            "macos",
+            "magnetic",
+            "hover",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "cursor proximity magnification",
+            "spring icon scaling",
+            "active indicator dots",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Navigation/magnetic-dock"
+        }
+      ],
+      "subcategory": "App UI",
+      "tags": [
+        "dock",
+        "hover",
+        "jsx",
+        "macos",
+        "magnetic",
+        "navigation",
+        "react",
+        "tailwind",
+        "tsx"
+      ]
+    },
+    {
       "name": "Pagination",
       "path": "React/Components/Pagination/",
       "tech": "React",
@@ -7580,6 +7923,61 @@
         "tailwind",
         "touch",
         "windowed"
+      ]
+    },
+    {
+      "name": "Progress",
+      "path": "React/Components/Progress/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 1,
+      "variants": [
+        {
+          "id": "React/Components/Progress/pixel-fluid-progress-bar",
+          "name": "Pixel Fluid Progress",
+          "type": "component",
+          "path": "React/Components/Progress/pixel-fluid-progress-bar/",
+          "description": "Glossy pixel-mosaic progress bar with sloshing liquid wavefront, splash droplets, drag-to-scrub, and sheen burst.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "progress",
+            "progress-bar",
+            "fluid",
+            "pixel",
+            "scrub",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "auto, burst, and scrub modes",
+            "6 color palettes and 3 sizes",
+            "drag-to-scrub interaction",
+            "prefers-reduced-motion support",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Progress/pixel-fluid-progress-bar"
+        }
+      ],
+      "subcategory": "Feedback",
+      "tags": [
+        "fluid",
+        "jsx",
+        "pixel",
+        "progress",
+        "progress-bar",
+        "react",
+        "scrub",
+        "tailwind",
+        "tsx"
       ]
     },
     {
@@ -9559,13 +9957,99 @@
       ]
     },
     {
+      "name": "Sliders",
+      "path": "React/Components/Sliders/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 1,
+      "variants": [
+        {
+          "id": "React/Components/Sliders/mac-volume-slider",
+          "name": "Mac Volume",
+          "type": "component",
+          "path": "React/Components/Sliders/mac-volume-slider/",
+          "description": "Minimal macOS-style volume capsule with morphing digits and spring physics.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "slider",
+            "volume",
+            "macos",
+            "spring",
+            "audio",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "drag-to-adjust capsule slider",
+            "mute/unmute toggle",
+            "morphing numeric digits",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Sliders/mac-volume-slider"
+        }
+      ],
+      "subcategory": "Controls",
+      "tags": [
+        "audio",
+        "jsx",
+        "macos",
+        "react",
+        "slider",
+        "spring",
+        "tailwind",
+        "tsx",
+        "volume"
+      ]
+    },
+    {
       "name": "Switches",
       "path": "React/Components/Switches/",
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 12,
+      "variantsCount": 13,
       "variants": [
+        {
+          "id": "React/Components/Switches/elastic-toggle-switch",
+          "name": "Elastic Switch",
+          "type": "component",
+          "path": "React/Components/Switches/elastic-toggle-switch/",
+          "description": "Squishy toggle with drag stretch and morphing inner icons.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "switch",
+            "toggle",
+            "elastic",
+            "drag",
+            "control",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "tap or drag toggle interaction",
+            "elastic thumb stretch physics",
+            "morphing inner icons",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Switches/elastic-toggle-switch"
+        },
         {
           "id": "React/Components/Switches/switch-card-group",
           "name": "Switch Card Group",
@@ -10832,8 +11316,40 @@
       "tech": "React",
       "type": "component",
       "category": "Components",
-      "variantsCount": 11,
+      "variantsCount": 12,
       "variants": [
+        {
+          "id": "React/Components/Tabs/segmented-tab-switcher",
+          "name": "Liquid Tabs",
+          "type": "component",
+          "path": "React/Components/Tabs/segmented-tab-switcher/",
+          "description": "Sliding pill tab switcher with blur crossfade content.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "tabs",
+            "segmented",
+            "navigation",
+            "pill",
+            "spring",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "layoutId sliding active pill",
+            "blur crossfade tab content",
+            "live settings panel",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Tabs/segmented-tab-switcher"
+        },
         {
           "id": "React/Components/Tabs/tabs-contained",
           "name": "Tabs (Contained)",
@@ -12016,6 +12532,190 @@
         "toolbar",
         "tooltip",
         "wrapping"
+      ]
+    },
+    {
+      "name": "Transitions",
+      "path": "React/Components/Transitions/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 1,
+      "variants": [
+        {
+          "id": "React/Components/Transitions/watercolor-paintbrush-theme-transition",
+          "name": "Watercolor",
+          "type": "component",
+          "path": "React/Components/Transitions/watercolor-paintbrush-theme-transition/",
+          "description": "Soft pigment blooms sweeping between light and dark themes with SVG mask reveal and animated brush.",
+          "files": [
+            "PaintbrushStickers.tsx",
+            "PaintbrushSwitchThemeTransition.tsx",
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "transition",
+            "theme",
+            "watercolor",
+            "dark-mode",
+            "svg-mask",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "dual-layer light/dark SVG mask reveal",
+            "organic watercolor bloom stops",
+            "optional cartoon sticker trail",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Transitions/watercolor-paintbrush-theme-transition"
+        }
+      ],
+      "subcategory": "Theme",
+      "tags": [
+        "dark-mode",
+        "jsx",
+        "react",
+        "svg-mask",
+        "tailwind",
+        "theme",
+        "transition",
+        "tsx",
+        "watercolor"
+      ]
+    },
+    {
+      "name": "Widgets",
+      "path": "React/Components/Widgets/",
+      "tech": "React",
+      "type": "component",
+      "category": "Components",
+      "variantsCount": 3,
+      "variants": [
+        {
+          "id": "React/Components/Widgets/dynamic-island-timer",
+          "name": "Island Timer",
+          "type": "component",
+          "path": "React/Components/Widgets/dynamic-island-timer/",
+          "description": "Morphing pill timer with rolling digits and completion pulse.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "widget",
+            "timer",
+            "dynamic-island",
+            "countdown",
+            "pill",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "preset duration pills",
+            "morphing island container",
+            "rolling countdown digits",
+            "completion pulse state",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Widgets/dynamic-island-timer"
+        },
+        {
+          "id": "React/Components/Widgets/minimal-roulette-wheel",
+          "name": "Apple Roulette",
+          "type": "component",
+          "path": "React/Components/Widgets/minimal-roulette-wheel/",
+          "description": "Deep-3D European roulette wheel with champagne-brass rings, radial brushed-steel cone, 4-arm turret spinner, cubic pixelated readout, and physical impact audio.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "widget",
+            "roulette",
+            "wheel",
+            "3d",
+            "audio",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "European 37-pocket wheel",
+            "betting controls with bankroll tracking",
+            "synthesized Web Audio click/impact",
+            "prefers-reduced-motion support",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Widgets/minimal-roulette-wheel"
+        },
+        {
+          "id": "React/Components/Widgets/water-ring-toss",
+          "name": "Water Rings",
+          "type": "component",
+          "path": "React/Components/Widgets/water-ring-toss/",
+          "description": "Minimal handheld water ring toss with dual pressurized jets, cross-swirl currents, peg-rim bounces, split back/front ring stacking, and knock-off physics.",
+          "files": [
+            "README.md",
+            "code.jsx",
+            "code.tsx",
+            "metadata.json",
+            "preview.html"
+          ],
+          "tags": [
+            "widget",
+            "game",
+            "physics",
+            "water-rings",
+            "audio",
+            "react",
+            "tsx",
+            "jsx",
+            "tailwind"
+          ],
+          "features": [
+            "dual jet fluid physics",
+            "3 difficulty modes (calm/classic/menace)",
+            "3 color palettes",
+            "synthesized Web Audio bubbles",
+            "keyboard focus-visible rings"
+          ],
+          "install": "npx devsnips add React/Components/Widgets/water-ring-toss"
+        }
+      ],
+      "subcategory": "Productivity",
+      "tags": [
+        "3d",
+        "audio",
+        "countdown",
+        "dynamic-island",
+        "game",
+        "jsx",
+        "physics",
+        "pill",
+        "react",
+        "roulette",
+        "tailwind",
+        "timer",
+        "tsx",
+        "water-rings",
+        "wheel",
+        "widget"
       ]
     },
     {
