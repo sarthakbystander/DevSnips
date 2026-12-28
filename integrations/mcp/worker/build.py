@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -34,6 +35,8 @@ def main():
     registry = parse_registry(json.loads((ROOT / "snippets-index.json").read_text(encoding="utf-8")))
     if registry.warnings or len(registry.by_id) != registry.stats["totalVariants"]:
         raise ValueError(f"Cannot publish an inconsistent registry: {registry.warnings}")
+    if ASSETS.exists():
+        shutil.rmtree(ASSETS)
     ASSETS.mkdir(parents=True, exist_ok=True)
     families, items, postings = [], [], {}
     for family in registry.families:

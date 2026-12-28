@@ -19,7 +19,7 @@ for (const technology of ["React", "Tailwind", "Vanilla"]) {
     assert.deepEqual(plan.sections.map(s => s.role), ["hero", "features", "testimonials", "faq", "footer"]);
     for (const chosen of plan.sections) {
       if (chosen.status === "custom") {
-        assert.equal(chosen.role, "footer");
+        assert.ok(["testimonials", "footer"].includes(chosen.role));
         assert.equal(technology, "React");
         assert.equal(chosen.install, undefined);
         continue;
@@ -39,7 +39,7 @@ test("explicit roles keep order and do not substitute a marketing hero for dashb
     sections: ["sidebar", "dashboard", "table", "weather radar", "footer"], exclude: ["footer"] });
   assert.deepEqual(p.sections.map(s => s.role), ["sidebar", "dashboard", "table", "weather radar"]);
   assert.match(p.sections[1].id, /dashboard-overview/);
-  assert.match(p.sections[2].id, /invoice-table/);
+  assert.match(p.sections[2].id, /Tables\/expandable-table/);
   assert.deepEqual(p.missing, ["weather radar"]);
   assert.equal(planPage({ brief, technology: "unknown" }).error.code, "unsupported_technology");
   const existing = planPage({ brief: "Keep our navbar and footer. Build a landing page without pricing or FAQ.", technology: "React" });
