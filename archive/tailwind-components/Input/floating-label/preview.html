@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floating Label Input | DevSnips</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#fafafa] text-[#09090b] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Floating Label - Standard -->
+    <div class="relative">
+      <input type="email" id="email-float" placeholder=" " class="peer w-full px-4 py-4 pt-6 pb-2 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" />
+      <label for="email-float" class="absolute left-4 top-4 text-gray-400 transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-200 pointer-events-none peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-blue-500 peer-focus:font-medium motion-reduce:transition-none">Email Address</label>
+    </div>
+
+    <!-- Floating Label - With Value -->
+    <div class="relative mt-4">
+      <input type="email" id="email-filled" placeholder=" " value="user@company.com" class="peer w-full px-4 py-4 pt-6 pb-2 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" />
+      <label for="email-filled" class="absolute left-4 top-2 text-xs text-blue-500 font-medium transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-200 pointer-events-none peer-placeholder-shown:top-4 peer-placeholder-shown:text-base motion-reduce:transition-none">Email Address</label>
+    </div>
+
+    <!-- Floating Label - Password -->
+    <div class="relative mt-4">
+      <input type="password" id="password-float" placeholder=" " class="peer w-full px-4 py-4 pt-6 pb-2 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" />
+      <label for="password-float" class="absolute left-4 top-4 text-gray-400 transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-200 pointer-events-none peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-purple-500 peer-focus:font-medium motion-reduce:transition-none">Password</label>
+    </div>
+  </div>
+</body>
+</html>

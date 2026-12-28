@@ -2,7 +2,7 @@
   "name": "Password Toggle Input",
   "component": "Input",
   "variant": "Password Toggle",
-  "description": "Password inputs with visibility toggle and optional strength indicator",
+  "description": "Dual-theme (light/dark) password field with an 8x8 ordered Bayer dither canvas, animated eye/slash visibility toggle, caret preservation, Caps Lock status indicator, and embedded DM Mono font.",
   "category": "Components",
   "subcategory": "Input",
   "tech": [
@@ -15,27 +15,30 @@
     "password",
     "toggle",
     "visibility",
-    "strength"
+    "caps-lock",
+    "dither",
+    "dark-mode",
+    "light-dark"
   ],
   "searchTerms": [
     "password input",
     "show/hide password",
-    "password strength",
-    "eye toggle"
+    "caps lock warning",
+    "eye toggle",
+    "dither canvas"
   ],
   "related": [
-    "validation-states",
-    "with-suffix"
+    "outlined",
+    "textarea"
   ],
   "styles": [
-    "Default",
-    "With Strength Meter",
-    "Matched"
+    "Light/Dark",
+    "Graphite dither"
   ],
   "accessibility": {
-    "focus": "Toggle button focusable independently",
-    "aria": "Use aria-label on toggle button",
-    "touch": "44px minimum touch target for toggle"
+    "labels": "Visible associated label with aria-describedby hint",
+    "focus": "Visible focus ring and keyboard-accessible toggle",
+    "keyboard": "Native password input with aria-pressed toggle, Caps Lock live status, and prefers-reduced-motion support"
   },
   "files": {
     "preview": "preview.html",

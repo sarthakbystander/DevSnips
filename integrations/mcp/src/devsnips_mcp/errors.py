@@ -22,6 +22,10 @@ FILE_TOO_LARGE = "file_too_large"
 REGISTRY_UNAVAILABLE = "registry_unavailable"
 REGISTRY_INVALID = "registry_invalid"
 SCHEMA_UNSUPPORTED = "schema_unsupported"
+DECISION_UNAVAILABLE = "decision_unavailable"
+DECISION_FAILED = "decision_failed"
+PLUGIN_NOT_FOUND = "plugin_not_found"
+PLUGIN_INVALID = "plugin_invalid"
 INTERNAL_ERROR = "internal_error"
 
 

@@ -1,6 +1,6 @@
 # Atlas Analytics Platform — Template
 
-A flagship **11-page** Tailwind CSS product-analytics application template for **Atlas Analytics**, a fictional enterprise analytics platform. Built in a **Minimal Editorial Analytics** design language — the opposite of a glassy, neon, AI-aesthetic dashboard. Tailwind CSS (via CDN) + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
+A flagship **11-page** Tailwind CSS product-analytics application template for **Atlas Analytics**, a fictional enterprise analytics platform. Built in a **Minimal Editorial Analytics** design language — the opposite of a glassy, neon, AI-aesthetic dashboard. Tailwind CSS + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
 
 The product brand is **Atlas Analytics**, and the logo mark is a hairline **[A]** (`assets/icons/logo.svg`).
 
@@ -128,7 +128,7 @@ Semantic landmarks (`header`, `nav`, `main`, `footer`), skip link, a single `h1`
 
 ## Technology & dependencies
 
-- Tailwind CSS via CDN (`https://cdn.tailwindcss.com`) with a small inline `tailwind.config` theme extension (semantic colors + font families)
+- Precompiled Tailwind CSS with a local theme configuration
 - Google Fonts: Inter, JetBrains Mono
 - Vanilla JavaScript (scoped IIFEs; `IntersectionObserver` not required)
 - No build step, no npm, no frameworks
@@ -138,3 +138,20 @@ Semantic landmarks (`header`, `nav`, `main`, `footer`), skip link, a single `h1`
 Open `preview.html` for the template showcase, or open any page in `pages/` directly in a browser. All links use relative paths so the template works from the file system — download it, open `pages/index.html`, and navigate the entire product without a server.
 
 > Atlas Analytics is a fictional brand created for this DevSnips template. All metrics, accounts, events and copy are invented.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Open `pages/index.html` for the overview. Check the analytics, funnel, cohort, retention, and revenue views first when wiring a data source.
+- Adapt the workspace shell across all eleven pages. Replace sample metrics, cohorts, currencies, time ranges, and exports. Give charts an empty, loading, and error state before connecting live data.

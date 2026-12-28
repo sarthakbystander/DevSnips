@@ -60,8 +60,9 @@ class SpecializedIndexParityTests(unittest.TestCase):
                             f"install drift: {entry['id']}: "
                             f"{actual_install!r} != {expected_install!r}")
         self.assertEqual(mismatched, [])
-        self.assertGreater(total, 900)  # live collection is 1000+; guard the scale
         self.assertEqual(total, len(self.registry.by_id))
+        self.assertEqual(total, self.master["stats"]["totalVariants"])
+        self.assertGreater(total, 0)
 
     def test_type_partition_across_indexes(self):
         seen = {}

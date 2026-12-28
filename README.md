@@ -1,150 +1,143 @@
 # DevSnips
 
-**The UI library built for AI coding agents — and the humans who use them.**
+<p align="center">
+  <strong>Source-first Developer Tools UI.</strong><br>
+  Command palettes · Docs &amp; sidebars · Data tables · Settings · Signature motion · App templates
+</p>
 
-Production-ready **components**, **sections**, and full **multi-page templates** for Vanilla HTML/CSS/JS, Tailwind CSS, and React. Free, open source, and designed so both developers and AI agents can discover, install, and adapt UI without starting from a blank file.
-
-**Kits:** Curated, installable multi-resource bundles for shipping a complete site or unified visual style in one command — see [docs/kits/](docs/kits/overview.md).
+<p align="center">
+  Vanilla HTML/CSS/JS · Tailwind CSS · React<br>
+  Free and open source (MIT). One canonical token system. The CLI installs real source files you own.
+</p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/sarthakbystander/DevSnips/actions/workflows/ci.yml/badge.svg)](https://github.com/sarthakbystander/DevSnips/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/sarthakbystander/DevSnips?style=social)](https://github.com/sarthakbystander/DevSnips/stargazers)
-[![Variants](https://img.shields.io/badge/variants-1000%2B-brightgreen)](https://github.com/sarthakbystander/DevSnips)
+[![GitHub stars](https://img.shields.io/github/stars/sarthakbystander/DevSnips?style=social)](https://github.com/sarthakbystander/DevSnips)
 [![npm](https://img.shields.io/npm/v/devsnips)](https://www.npmjs.com/package/devsnips)
 
 <p align="center">
-  <img src="https://devsnips.site/og-home.jpg" alt="DevSnips — UI resources for developers and AI agents" width="100%">
+  <img src="https://devsnips.site/og-home.jpg" alt="DevSnips — source-first developer tools UI in Tailwind, Vanilla, and React" width="100%">
+</p>
+
+<p align="center">
+  <code>tokens.css</code> → <code>Components</code> → <code>Sections</code> → <code>Templates</code> → <code>Kits</code>
 </p>
 
 ---
 
-## Why DevSnips?
+## Install &amp; browse
 
-Most UI libraries give you components. DevSnips gives you a **structured, machine-readable UI resource system** that works equally well for humans and AI coding agents.
+```mermaid
+flowchart LR
+  A[Product or dev-tools brief] --> B[Search snippets-index.json or catalog]
+  B --> C[Install source via CLI]
+  C --> D[Wire tokens.css / tokens.tailwind.css]
+  D --> E[Ship dual-theme accessible UI]
+```
+
+```bash
+npx devsnips add kit tailwind-starter
+```
+
+Or install one resource:
+
+```bash
+npx devsnips add Tailwind/Components/Input/fluid-search
+npx devsnips add Vanilla/Components/Buttons/carbon-fluid-button
+npx devsnips add React/Components/Transitions/corner-peel-compare
+```
+
+Files land in `./devsnips/` as plain source. Requires Node.js 18+. [Unified Catalog](index.html) · [Design Tokens](tokens.css) · [Tailwind v4 `@theme`](tokens.tailwind.css) · [CLI docs](cli/README.md) · [Kits](docs/kits/overview.md)
+
+---
+
+## What's inside
 
 | | |
 |---|---|
-| **1000+ production-ready variants** | Components, sections, and full templates across three stacks |
-| **Agent-first design** | Machine-readable registry, MCP server, and official agent skill |
-| **Source you own** | CLI installs real source files into your project — no black-box packages |
-| **Consistent engineering** | Design tokens, accessibility-conscious markup, responsive by default |
-| **MIT licensed** | Free for personal and commercial use |
+| **Components** | Dev-tools primitives (command palettes, sidebars, docs navbars, filterable/sortable tables, settings, forms, toasts) plus signature motion pieces (`fluid-search`, `carbon-fluid-button`, `pixel-prompt-button`, `dock-navigation`, `corner-peel-compare`, `border-spotlight-grid`, `glyph-matrix-reveal`, `perspective-glare-card`, `gooey-metaball-menu`) |
+| **Sections** | AI-product, app-UI, developer, comparison, features, pricing, FAQ, and layout sections |
+| **Templates** | Full application &amp; site starting points (`atlas-analytics`, `meridian`, `ai-saas-platform`, `baseline-conference`, `documentation-site`, `saas-dashboard`, `northwind-studio`, and more) |
+| **Kits** | Curated multi-resource bundles installed in one command |
+| **Tokens** | Shared zinc + cobalt design system in [tokens.css](tokens.css) and [tokens.tailwind.css](tokens.tailwind.css) with WCAG AA verified light/dark pairs |
 
-From a single button to a complete AI SaaS platform, dashboard, agency site, or conference website — copy, adapt, and ship.
+Live inventory counts live in [snippets-index.json](snippets-index.json) (never hardcoded in docs).
 
----
+<p align="center">
+  <a href="library/Tailwind/index.html">Tailwind</a> ·
+  <a href="library/React/index.html">React</a> ·
+  <a href="library/Vanilla/Sections/sections-index.html">Vanilla</a>
+</p>
 
-## Quick Start
-
-### Install any resource with the CLI
-
-```bash
-npx devsnips add <path>
-```
-
-**Examples**
-
-```bash
-npx devsnips add Tailwind/Sections/AI-Product/agent-workflow/vercel
-npx devsnips add React/Components/Buttons/solid-button
-npx devsnips add Vanilla/Components/Buttons/split-button
-```
-
-Resources land in `./devsnips/<tech>/<category>/<family>/<variant>/` as plain source files you control.
-
-Requires Node.js 18+. Full CLI docs → [`cli/README.md`](cli/README.md)
-
----
-
-## What's Inside
-
-### Components
-Reusable UI elements and interaction patterns (buttons, inputs, forms, cards, navigation, modals, dropdowns, tables, tooltips, and more).
-
-### Sections
-Complete page regions ready to drop in: heroes, features, pricing, testimonials, contact, footers, AI product sections, dashboard blocks, and more.
-
-### Templates
-Full multi-page starting points. Featured examples:
+Featured templates:
 
 - [AI SaaS Platform](library/Tailwind/Templates/ai-saas-platform/preview.html)
-- [Northstar Vanilla Dashboard](library/Vanilla/Templates/saas-dashboard/preview.html)
-- [Stratum](library/Tailwind/Templates/stratum/preview.html)
-- [Northline Atelier](library/Tailwind/Templates/northline-atelier/preview.html)
-- [Baseline Conference](library/Tailwind/Templates/baseline-conference/pages/index.html)
-
-### Supported stacks
-
-| Stack | What you get |
-|-------|--------------|
-| **Tailwind CSS** | Components · Sections · Templates |
-| **React** | Components · Sections · Templates |
-| **Vanilla** | HTML · CSS · JavaScript |
-
-Browse:
-- [Tailwind library](library/Tailwind/index.html)
-- [React library](library/React/index.html)
-- [Vanilla library](library/Vanilla/Sections/sections-index.html)
+- [Atlas Analytics](library/Tailwind/Templates/atlas-analytics/preview.html)
+- [Meridian](library/Tailwind/Templates/meridian/preview.html)
+- [Documentation Site](library/Vanilla/Templates/documentation-site/preview.html)
+- [SaaS Dashboard](library/Vanilla/Templates/saas-dashboard/preview.html)
+- [Northwind Studio](library/React/Templates/northwind-studio/preview.html)
 
 ---
 
-## Built for AI Coding Agents
+## How skills work
 
-DevSnips is deliberately structured so agents can discover, evaluate, install, adapt, and verify UI resources reliably:
+A skill is a short operating guide. The agent loads it, follows the steps, and checks the result.
 
-- **Live registry** — [`snippets-index.json`](https://raw.githubusercontent.com/sarthakbystander/DevSnips/main/snippets-index.json) is the authoritative, machine-readable inventory
-- **Official agent skill** — drop-in instructions for agents that use DevSnips
-- **MCP integration** — expose the library to MCP-compatible clients
-- **AGENTS.md** — clear entry point for agents working on this repository or in consumer projects
+```mermaid
+flowchart TD
+  A[You ask for a marketing page or a UI fix] --> B[Agent loads a DevSnips skill]
+  B --> C{Which skill?}
+  C -->|devsnips| D[Find, install, adapt, and verify a resource]
+  C -->|design skill| E[Apply the checklist to the page]
+  D --> F[Verified UI in your project]
+  E --> F
+```
 
-See the [agent documentation](docs/agents/overview.md) and [MCP overview](docs/mcp/overview.md).
+```bash
+npx skills add ./agents/skills/devsnips
+```
 
----
+| Skill | Use it when |
+| --- | --- |
+| [devsnips](agents/skills/devsnips/SKILL.md) | Find, install, and adapt a DevSnips resource |
+| [match-reference](agents/skills/match-reference/SKILL.md) | Match a screenshot or reference page |
+| [fix-overflow](agents/skills/fix-overflow/SKILL.md) | Fix clipped nav, overflow, or broken layout |
+| [type-hierarchy](agents/skills/type-hierarchy/SKILL.md) | Fix heading order and type scale |
+| [theme-pairs](agents/skills/theme-pairs/SKILL.md) | Fix light and dark theme pairing |
+| [async-ui](agents/skills/async-ui/SKILL.md) | Keep async UI states correct |
 
-## Documentation
-
-Start with the [documentation index](docs/index.md) — it routes by role:
-
-| You are… | Start here |
-|----------|------------|
-| An AI coding agent integrating DevSnips | [Introduction](docs/introduction/what-is-devsnips.md) → [Agent overview](docs/agents/overview.md) → [CLI](docs/cli/overview.md) |
-| A developer evaluating the library | [What is DevSnips](docs/introduction/what-is-devsnips.md) → [Architecture](docs/introduction/architecture.md) → [Resources](docs/resources/overview.md) |
-| A contributor adding a resource | [Resource model](docs/resources/overview.md) → [Creating resources](docs/contributing/creating-resources.md) → [Validation](docs/contributing/validation.md) |
-| Connecting via MCP | [DevSnips MCP](docs/mcp/overview.md) |
-
-Key references: [CLI reference](docs/reference/cli-reference.md) · [Registry schema](docs/machine-readable/registry.md) · [Contributing guide](docs/CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md)
-
----
-
-## Design Philosophy
-
-- Reusable design tokens
-- Consistent spacing & typography
-- Responsive layouts by default
-- Neutral-first foundations with controlled visual variation
-- Accessibility-conscious interfaces
-- Source that is easy for humans and agents to read and adapt
-
-**Different designs. Consistent engineering.**
+Skills work without installing the library, CLI, or MCP server.
 
 ---
 
-## Use Cases
+## How MCP works
 
-AI SaaS products · Dashboards & admin panels · Business & agency sites · Developer tools · Landing pages · Portfolios · Conference & event sites · Product marketing sites · Personal projects
+MCP lets a coding agent search DevSnips, plan a page, read source, and load skills from inside the editor. The server is read-only. The agent still writes the files into your project.
+
+```mermaid
+flowchart LR
+  A[Coding agent] --> B[DevSnips MCP]
+  B --> C[Search the library]
+  B --> D[Plan the page]
+  B --> E[Read source]
+  B --> F[Load a skill]
+  C --> A
+  D --> A
+  E --> A
+  F --> A
+  A --> G[Your marketing site]
+```
+
+Cloud endpoint: `https://mcp.devsnips.site/mcp`
+
+[MCP setup](docs/mcp/overview.md) · [Agent docs](docs/agents/overview.md)
 
 ---
 
-## Contributing
+## Docs
 
-Contributions are welcome — new variants, fixes, documentation, and tooling improvements.
-
-1. Fork the repository
-2. Create a feature branch
-3. Follow the [resource model](docs/resources/overview.md) and [validation](docs/contributing/validation.md) rules
-4. Open a pull request
-
-See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the full guide.
+[Documentation](docs/index.md) · [What is DevSnips](docs/introduction/what-is-devsnips.md) · [Contributing](docs/CONTRIBUTING.md) · [AGENTS.md](AGENTS.md)
 
 ---
 
@@ -152,12 +145,6 @@ See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the full guide.
 
 MIT © [Sarthak Bystander](https://github.com/sarthakbystander)
 
-Free for personal and commercial use.
-
----
-
-## Star the repo
-
-If DevSnips saves you time (or helps your AI agent ship better UI), a star helps others discover it.
+If DevSnips helps you ship a marketing site, a star helps others find it.
 
 [![Star this repo](https://img.shields.io/github/stars/sarthakbystander/DevSnips?style=for-the-badge&logo=github)](https://github.com/sarthakbystander/DevSnips)

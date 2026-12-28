@@ -38,7 +38,7 @@ Example: `library/React/Components/Buttons/split-button/`
 | Section | `code.html`, `preview.html`, `metadata.json` | `README.md` optional but non-empty when present |
 | Template | `preview.html`, `metadata.json`, `AGENTS.md` | `README.md`, `pages/**`, `assets/**` |
 
-Examples: `library/Tailwind/Components/Accordions/basic-accordion/` (2-level), `library/Tailwind/Components/Buttons/basic-button/primary/` (3-level), `library/Tailwind/Sections/Blog/minimal/` (2-level), `library/Tailwind/Sections/AI-Product/model-comparison/vercel/` (3-level), `library/Tailwind/Templates/meridian/`.
+Examples: `library/Tailwind/Components/Accordions/minimal-accordion/` (2-level), `library/Tailwind/Components/Buttons/basic-button/primary/` (3-level), `library/Tailwind/Sections/Blog/minimal/` (2-level), `library/Tailwind/Sections/AI-Product/model-comparison/vercel/` (3-level), `library/Tailwind/Templates/meridian/`.
 
 ### Vanilla — `library/Vanilla/{Components,Sections,Templates}/`
 

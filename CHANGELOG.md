@@ -1,5 +1,88 @@
 # Changelog
 
+## 2026-12-22
+
+### Changed
+- Added client logos to MCP setup and grouped the tool reference by task, with color cues and explicit Cloud and Local availability.
+- Redesigned the DevSnips MCP page with client-specific cloud setup, a copyable endpoint, local Python configuration, and examples for page planning, CSS token extraction, and UI review.
+
+## 2026-12-21
+
+### Changed
+- Documented hosted and local MCP setup, tool usage, offline behavior and troubleshooting. The Python 0.2.0 release is available on PyPI.
+
+### Added
+- Added `plan_page`, `extract_design_system`, `review_ui` and `get_skill` to the local Python MCP (0.2.0). The package includes the skill guides and a fallback planning index for offline use. CSS and HTML analysis runs on the user's machine.
+- Added three free tools to the remote MCP. `plan_page` selects components for one stack, `extract_design_system` finds reusable CSS tokens and `review_ui` checks markup, color contrast and measured overflow.
+- Added a free, read-only remote MCP at `https://mcp.devsnips.site/mcp`. Agents can search the library, browse families, read source files and load complete skill guides without installing DevSnips locally.
+- Added an upstream snapshot build and tests for the Cloudflare Worker. The local Python MCP remains available for offline use and decision plugins.
+
+## 2026-12-20
+
+### Added
+- Added five standalone UI skills for matching references, fixing overflow, improving typography, pairing theme colors and handling asynchronous states. All five are available through `list_skills` and `skill-router`.
+
+### Fixed
+- Updated MCP registry tests to check the actual variant count against registry metadata after library curation. Removed the outdated inventory claim from the README.
+
+## 2026-12-19
+
+### Changed — section audit and preview contrast
+- Added `docs/SECTION_CURATION_AUDIT.md`, documenting the section-family audit across Vanilla, Tailwind CSS, and React. The audit identifies Tailwind style-only repetitions while retaining React and Vanilla variants that represent different compositions or behaviors.
+- Fixed the Tailwind `Stats/editorial` source and preview to remain readable when the preview shell switches to dark mode by adding matching dark text and border tokens to both files.
+
+### Removed — duplicate Tailwind section skins
+- Removed 164 Tailwind section leaves that repeated the same section concept only to apply a different visual skin: 140 from the ten 15-skin families, 22 from the reviewed three-skin multi-concept families, and two extra `SaaS/pricing-table` skins.
+- Retained one canonical `minimal` reference for the ten broad families and one canonical `vercel` reference for the reviewed multi-concept families. Specialized SaaS concepts with only one implementation remain available.
+- React’s 56 section leaves and Vanilla’s 65 section leaves were retained because their variants represent meaningful layout, behavior, interaction, or section-pattern differences.
+
+### Removed — duplicate React variants
+- Removed 127 React component variant folders whose JSX/TSX production sources were identical after comment normalization, keeping one canonical base implementation in each affected family: Accordion, Alerts, Breadcrumbs, Calendar, Cards, DatePicker, Dialogs, Dropdowns, FormFields, Navbar, Pagination, Sidebar, Tables, Tabs, and Tooltips.
+- This removes labels that implied distinct behavior (`with-error`, `with-actions`, `mobile`, `sticky`, `sortable`, and similar) when the shipped source did not implement any difference. Variants with actual source differences remain available.
+
+### Removed — low-value Vanilla component demos
+- Removed 12 entries from `Vanilla/Components/Other` that were static page-layout examples, isolated native-element lessons, or decorative one-off mock widgets: `blockquote-citation`, `centered-website`, `diagonal-background`, `fieldset-legend`, `glowing-icon`, `meter-element`, `mixed-column-layout`, `output-element`, `semantic-layout`, `sticky-notes`, `text-with-background-image`, and `weather-widget`.
+- Kept reusable interaction and content patterns in the family, including galleries, navigation helpers, media patterns, timelines, accessibility controls, and password visibility.
+- Removed six additional low-value entries: `code-block`, `corner-ribbon`, `device-mockups`, `parallax-scrolling-effect`, `range-slider`, and `skill-bar`.
+- Removed three legacy `Other` entries that relied on old Font Awesome/Bootstrap-era conventions: `media-object`, `social-media-icons`, and `sticky-social-bar`.
+- Added `docs/COMPONENT_CURATION_AUDIT.md` with the current evidence, removal policy, and verification record.
+
+## 2026-12-16
+
+### Changed — UI/UX Overhaul, Live Showcases & Responsive QA across Vanilla, Tailwind, and React
+- **Vanilla Components (`126`) & Sections (`65`)**:
+  - Upgraded components with concentric double-bordered framing (`R_outer = R_inner + padding`), 1px top-edge specular bevels (`inset 0 1px 0`), recessed inner wells, and high-contrast monochrome actions.
+  - Fixed section spacing, padding, alignment, and contrast across `library/Vanilla/Sections/`, plus Light/Dark theme toggling in `components-showcase.html` and `sections-showcase.html`.
+- **Tailwind Components (`259`) & Sections (`200`)**:
+  - Regenerated all `259` Component and `200` Section `preview.html` wrappers as clean, standalone, component/section-only Tailwind CDN pages (no outer navbar/description shell) with style-matched Light (`#fafafa`) and Dark (`#0a0a0b`) canvas pairing across all 16 styles (9 dark-canvas styles, 7 light-canvas styles).
+  - Redesigned all `135` templated Tailwind Sections (`404`, `Stats`, `FAQ`, `Testimonials`, `Blog`, `Newsletter`, `Contact`, `Team`, `Logos` × 15 styles) with concentric bezels, editorial/glass/neo-brutalist/soft-ui architectures, `tabular-nums`, accessible `<details>`/`aria-live` controls, and style-matched micro-animations (`cyber` scan-beam + 2×2 matrix pulse, `futuristic` UI-generation scan + shimmer, `prefers-reduced-motion` guards).
+  - Fixed `library/Tailwind/Sections/index.html` (`fetch('../../../snippets-index.json')`, `Open Live Showcase →`, `?category=` deep links) and built `library/Tailwind/Components/components-showcase.html` and `library/Tailwind/Sections/sections-showcase.html` with `Desktop / Tablet / Mobile` viewport switcher, Light/Dark toggle, category filters, search, `COPY`, and `OPEN`.
+  - Fixed visual overlap, centering, and padding issues across `AI-Product/ai-chat-interface/*`, `Developer/command-palette/*`, `Marketing/hero-landing/sharp-glassmorphism`, and `SaaS/bento-showcase/sharp-glassmorphism`.
+- **React Components (`313`) & Sections (`56`)**:
+  - Fixed broken `../../snippets-index.json` fetches in `library/React/Components/index.html` and `library/React/Sections/index.html`, added `Open Live Showcase →` links, and wired family cards to filtered showcases.
+  - Built `library/React/Components/components-showcase.html` and `library/React/Sections/sections-showcase.html` with `data-theme` Light/Dark sync, `Desktop / Tablet / Mobile` viewport switcher, `COPY` (`code.tsx`), and `OPEN` (`preview.html`).
+  - Fixed mobile horizontal overflow in `Comparison/minimal`, `Comparison/neo-brutalist`, `Selects/select-with-error`, and `Selects/select-with-success`.
+- **Docs**: Updated `CHANGELOG.md`, `docs/theming.md`, and `library/Tailwind/Components/STYLE_TOKENS.md`.
+
+## 2026-12-13
+
+### Added — Kits: curated installable bundles (`kits/`, `kits-index.json`, `npx devsnips add kit`)
+- **A new `kits/` layer** that packages existing `library/` resources around a single outcome by canonical ID. **Zero source duplication:** each `kits/<slug>/kit.json` only references IDs that already exist in `snippets-index.json`; no resource source lives under `kits/`.
+- **Manifest contract** `kits/_schema.json` (JSON Schema 2020-12, `additionalProperties: false`): `id` (`kit-<slug>`), `slug`, SemVer `version`, `technology` ∈ `react`/`tailwind`/`vanilla`, `outcome`, `description`, ISO `updated`, `groups[].resources` constrained to `^(React|Tailwind|Vanilla)/(Components|Sections|Templates)/`, kebab-case `tags`, optional `extras` and `partnership`. `tier` and `license` are `const` (`free` / `MIT`), so a paid kit cannot validate in this MIT repository.
+- **Four kits shipped**, each with its own `README.md` and `AGENTS.md`: `vanilla-starter` (11 Vanilla sections → zero-dependency landing page), `tailwind-starter` (11 Tailwind sections → Vercel-inspired SaaS page), `monochrome-style` (10 Tailwind sections sharing one high-contrast monochrome language), `mailient-reports` (6 Vanilla email/print-ready report templates).
+- **Tooling** in `scripts/kits/`: `validate_kits.py` (schema validation against `kits/_schema.json`, `snippets-index.json` ID resolution, `kits-index.json` consistency, `.zip` tracking rules) and `build_kits.py` (deterministic archives — sorted entries, `FIXED_ZIP_TIME` timestamps, per-file SHA-256 `manifest.json`, `all-kits.zip` + `SHA256SUMS.txt` with `--with-sha256`; regenerates `kits-index.json` with `--write-index`).
+- **CLI**: `npx devsnips add kit <slug>` resolves the kit through `kits-index.json` and installs every referenced resource through the existing per-resource installer, printing the group/resource install plan and honoring `--dry-run` and `--force`; covered by `cli/test/kit.test.js`.
+- **Publishing**: `.github/workflows/kits-release.yml` runs `validate.py` + `validate_kits.py`, builds the archives, and uploads them (plus `kits-index.json` and `SHA256SUMS.txt`) to a stable `kits` GitHub Release on `kits/**` or `library/**` pushes to `main`; archives are never committed.
+- **Docs**: `docs/kits/overview.md` (concepts, consumption paths, kit table), `docs/kits/authoring.md`, `kits/README.md`, plus root `AGENTS.md` and `docs/index.md` routing so agents and humans can find the feature.
+- **Verified**: `python scripts/kits/validate_kits.py` → `KITS VALIDATION PASSED - kits/, schema, and kits-index.json all consistent.`; `python scripts/tooling/validators/validate.py` → `VALIDATION PASSED`; `node --test` in `cli/` → 107 tests passing; `rebuild_index.py --check` up to date; `validate_indexes.py` → 1025 resources consistent.
+
+### Released — `devsnips` CLI v1.3.0 on npm (`add kit`)
+- **`npx devsnips@1.3.0 add kit <slug>` is live on the npm registry** (`latest` now 1.3.0, up from 1.2.0). The published tarball contains the kit resolver/installer path (`cli/src/commands/add.js`, `cli/src/registry/resolver.js`, `cli/src/utils/args.js`) that ships with this release.
+- **Version bumped in both manifests**: `cli/package.json` 1.2.0 → 1.3.0, and `cli/package-lock.json` 1.1.0 → 1.3.0 (the lockfile had drifted at 1.1.0 through the previous release). `--version` reads the manifest at runtime, so no separate version constant to update.
+- **`cli/README.md` (the npm package page) now documents kits**: `add kit` in the usage block and examples, a "Install a kit" section with the four slugs and what each ships, plus corrected `--force` / `--dry-run` notes (the page previously claimed files are never overwritten).
+- **Verified against the live registry after publish**: `npx --yes devsnips@1.3.0 --version` → `1.3.0`; `add kit vanilla-starter --dry-run` resolved the kit from `kits-index.json` and printed the full 11-resource plan while writing nothing; a real `add kit mailient-reports` install wrote 6 resource directories under `./devsnips/vanilla/templates/mailient/` and recorded 6 entries in `devsnips/config.json`.
+- **Note:** npm propagation lagged ~1 minute before `npm view devsnips version` reported 1.3.0; the publish itself succeeded immediately (tarball `devsnips-1.3.0.tgz`, 16 files, 16.5 kB).
+
 ## 2026-11-18
 
 ### Changed — CLI v1.2.0 release & test suite expansion

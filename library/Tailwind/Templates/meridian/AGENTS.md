@@ -4,7 +4,7 @@ Guidance for an AI agent adapting this template. Read this before editing.
 
 ## What this template is
 
-A premium single-page website template built with **Tailwind CSS only**(via CDN, vanilla HTML,and scoped vanilla JS. No frameworks, no build step. Brand: **Meridian** — a fictional incident command platform for on-call engineering teams(it correlates alerts, routes them to the right owner, coordinates response,and turns every incident into a structured postmortem.
+A premium single-page website template built with **Tailwind CSS only** vanilla HTML,and scoped vanilla JS. No frameworks, no build step. Brand: **Meridian** — a fictional incident command platform for on-call engineering teams(it correlates alerts, routes them to the right owner, coordinates response,and turns every incident into a structured postmortem.
 
 .
 
@@ -67,4 +67,4 @@ Only two small scoped scripts — no libraries: (1) mobile menu toggle(aria-expa
 
 Semantic landmarks, skip link, single `h1`, descriptive `h2`/`h3` hierarchy, accordion ARIA(`aria-expanded`/`aria-controls`/`role="region"`/`aria-labelledby`, keyboard-operable, single-open, mobile menu `aria-expanded`, visible focus states, SVG diagrams `role="img"` + `aria-label`, decorative SVGs `aria-hidden`, `prefers-reduced-motion` disables marquee/sparkline/edge flow/transitions. Validate with `python3 scripts/tooling/validators/validate.py` after changes.
 
-
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.

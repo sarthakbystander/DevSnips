@@ -59,6 +59,8 @@ class AppContext:
         self.loader = RegistryLoader(self.settings, self.provider, self.store)
         self._engine: SearchEngine | None = None
         self._engine_registry_id: str | None = None
+        self._decision_registry: object | None = None
+        self._decision_client: object | None = None
 
     # ----------------------------------------------------------- registry ---
     def registry_with_provenance(self) -> tuple[Registry, dict[str, Any]]:
@@ -70,6 +72,21 @@ class AppContext:
             self._engine = SearchEngine(registry)
             self._engine_registry_id = marker
         return self._engine
+
+    # ------------------------------------------------------------ decision ---
+    def decision_registry(self):
+        """Lazily build the decision plugin registry (builtin + entry points + dir)."""
+        if self._decision_registry is None:
+            from ..decision.plugins import PluginRegistry
+            self._decision_registry = PluginRegistry(self.settings)
+        return self._decision_registry
+
+    def decision_client(self):
+        """Lazily build the System One compatible decision client."""
+        if self._decision_client is None:
+            from ..decision.client import SystemOneClient
+            self._decision_client = SystemOneClient(self.settings)
+        return self._decision_client
 
     # -------------------------------------------------------------- files ---
     def read_resource_bytes(self, rel_repo_path: str,

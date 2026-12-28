@@ -49,7 +49,7 @@ TREE_ROOTS = {
     rb.VANILLA: "Vanilla",
     rb.REACT: "React",
 }
-SOURCE_EXTS = {".html", ".jsx", ".tsx", ".js", ".ts", ".css"}
+SOURCE_EXTS = {".html", ".jsx", ".tsx", ".js", ".ts", ".css", ".svg"}
 NEVER_INSTALL = {"metadata.json", "preview.html"}
 DOCS_INSTALL = {"README.md", "AGENTS.md"}
 
@@ -181,7 +181,13 @@ def fam_variant_map(payload, expected_type):
                 for fname in v.get("files", []):
                     if "/" in fname:
                         top = fname.split("/", 1)[0]
-                        if top not in pages:
+                        is_tailwind_svg = (
+                            expected_type == "template"
+                            and vpath.startswith("Tailwind/Templates/")
+                            and top == "assets"
+                            and fname.endswith(".svg")
+                        )
+                        if top not in pages and not is_tailwind_svg:
                             fail("File %r listed with unsupported sub-dir "
                                  "in %s" % (fname, vpath))
                             continue

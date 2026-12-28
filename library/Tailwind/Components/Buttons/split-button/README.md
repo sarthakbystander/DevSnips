@@ -6,7 +6,6 @@ Button components with dropdown or icon triggers for additional actions.
 
 | Variant | Description |
 |---------|-------------|
-| [Icon](./icon/) | Split buttons with icon |
 | [Dropdown](./dropdown/) | Split buttons with dropdown trigger |
 
 ## Quick Start

@@ -1,6 +1,6 @@
 # Stratum — Fintech Ops Platform Template
 
-A premium single-page website template built with **Tailwind CSS only** (via CDN), vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
+A premium single-page website template built with **Tailwind CSS only**, vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
 
 Brand used in the template: **Stratum** — a fictional vertical fintech operations platform unifying treasury, bill pay, and spend control for scale-stage finance teams.
 
@@ -115,10 +115,27 @@ python3 -m http.server 8080
 # visit http://localhost:8080/pages/index.html
 ```
 
-`preview.html` is the template gallery shell — open it for an overview and a clickable index of every section. Tailwind is loaded from the CDN, so there is no build step and no `node_modules`.
+`preview.html` is the template gallery shell — open it for an overview and a clickable index of every section. The pages load the included stylesheet.
 
 ## Customization
 
 - **Rebrand:** swap the `Stratum` wordmark, the SVG logo (`assets/icons/logo.svg`), and the accent tokens in the `tailwind.config` `colors` block at the top of `pages/index.html`.
 - **Re-theme:** the entire palette is defined once in the Tailwind config + `:root`; changing `lime`/`ember`/`sky` re-colors every component consistently.
 - **Add a page:** duplicate `pages/index.html`, keep the shared `<head>` + navbar + footer, and swap the `<main>` content.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Customize the ledger, approval flow, and pricing together. Keep account, currency, and transaction examples synthetic until you have approved demo data.
+- Replace the sample product claims and links with approved content and connect onboarding through your own product before offering a trial.

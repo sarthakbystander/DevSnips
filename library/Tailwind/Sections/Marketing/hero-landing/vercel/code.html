@@ -4,7 +4,7 @@ Description: Dark monochrome marketing hero with hairline borders, a teal glowin
 Author: DevSnips Contributors
 Usage Example: Drop into any landing-page shell above the fold. Staggered fade-up entrance respects prefers-reduced-motion.
 -->
-<section class="relative w-full overflow-hidden bg-[#050505] text-white" data-hero="vc">
+<section class="relative w-full overflow-hidden bg-[#050505] text-white py-16 sm:py-24" data-hero="vc">
   <div class="vc-grid-bg absolute inset-0" aria-hidden="true"></div>
   <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] [background:radial-gradient(60%_60%_at_50%_0%,rgba(255,255,255,0.10),transparent_70%)]" aria-hidden="true"></div>
 
@@ -28,11 +28,11 @@ Usage Example: Drop into any landing-page shell above the fold. Staggered fade-u
       </p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="#" class="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 font-g text-sm font-medium text-black transition-colors duration-150 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]">
+        <a href="#" class="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 font-g text-sm font-medium text-black transition-colors duration-150 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] motion-reduce:transition-none">
           Start building
-          <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <a href="#" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-transparent px-5 py-2.5 font-g text-sm font-medium text-white transition-colors duration-150 hover:border-white/30 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]">
+        <a href="#" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-transparent px-5 py-2.5 font-g text-sm font-medium text-white transition-colors duration-150 hover:border-white/30 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] motion-reduce:transition-none">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           Watch demo
         </a>
@@ -130,7 +130,7 @@ Usage Example: Drop into any landing-page shell above the fold. Staggered fade-u
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-hero]');
+      var root = (document.currentScript.closest('[data-hero]') || document.body);
       if (!root) return;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) { root.classList.add('hero-ready'); return; }

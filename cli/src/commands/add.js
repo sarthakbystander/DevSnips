@@ -71,7 +71,7 @@ async function installResource(inputPath, registry, options = {}) {
 
   console.log('✓');
 
-  const sourceFiles = getSourceFiles(resolved.files, resolved.technology);
+  const sourceFiles = getSourceFiles(resolved.files, resolved.technology, resolved.type);
   if (sourceFiles.length === 0) {
     exitWithError(
       'No source files found',

@@ -189,7 +189,7 @@
   .ds-theme-toggle{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;font:500 12px/1.35 var(--ds-font-sans);color:var(--ds-color-foreground);background:var(--ds-color-surface);border:1px solid var(--ds-color-border);border-radius:var(--ds-radius-sm);cursor:pointer;}
   .ds-theme-toggle:hover{background:var(--ds-color-surface-hover);}
   .ds-theme-toggle:focus-visible{outline:2px solid var(--ds-color-focus-ring);outline-offset:2px;}
-  .ds-main{max-width:980px;margin:0 auto;padding:32px 24px 64px;}
+  .ds-main{max-width:none;margin:0 auto;min-height:100vh;padding:32px 24px;display:grid;place-items:center;}
   .ds-eyebrow{font:600 11px/1.3 var(--ds-font-sans);letter-spacing:0.06em;text-transform:uppercase;color:var(--ds-color-muted-foreground);margin:0 0 8px;}
   .ds-title{font:600 18px/1.35 var(--ds-font-sans);letter-spacing:-0.01em;margin:0 0 8px;}
   .ds-lede{color:var(--ds-color-muted-foreground);font:400 14px/1.5 var(--ds-font-sans);margin:0 0 32px;max-width:60ch;}
@@ -211,19 +211,9 @@
 </head>
 <body>
 <div class="ds-page">
-  <header class="ds-topbar">
-    <div class="ds-brand"><span class="ds-mark" aria-hidden="true">D</span><span>DevSnips</span><span class="ds-crumb" aria-hidden="true">/ <b>React</b> / Tabs / tabs-vertical</span></div>
-    <button class="ds-theme-toggle" id="ds-theme-toggle" type="button" aria-pressed="false">
-      <span id="ds-theme-label">Dark</span>
-    </button>
-  </header>
   <main class="ds-main">
-    <p class="ds-eyebrow">React Component · Layout</p>
-    <h1 class="ds-title">Tabs (Vertical)</h1>
-    <p class="ds-lede">Vertical tablist for settings and multi-pane navigation; arrow keys follow the vertical axis.</p>
     <div id="ds-root" class="ds-pos-wrap"></div>
   </main>
-  <footer class="ds-footer">DevSnips React · Tabs · <code>tabs-vertical</code> · preview demonstration of code.tsx</footer>
 </div>
 <script>
 (function(){

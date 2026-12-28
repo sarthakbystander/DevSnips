@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Sections Showcase | DevSnips</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --fg: #09090b;
+      --muted: #52525b;
+      --border: rgba(9, 9, 11, 0.09);
+      --border-strong: rgba(9, 9, 11, 0.16);
+      --accent: #09090b;
+      --accent-fg: #ffffff;
+      --radius: 10px;
+      --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    :root.dark {
+      --bg: #0a0a0b;
+      --surface: #111113;
+      --surface-2: #18181b;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #fafafa;
+      --accent-fg: #09090b;
+      --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 10px -2px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title { font-weight: 700; font-size: 1rem; margin: 0; letter-spacing: -0.015em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--fg);
+      font-size: 0.875rem;
+      min-width: 220px;
+    }
+    .btn {
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--fg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .vp-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+    .vp-btn {
+      padding: 7px 10px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .vp-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    .filters {
+      max-width: 1280px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .status {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stack {
+      max-width: 1280px;
+      margin: 16px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .card-inner {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+    }
+    .card-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.015em; margin: 0; }
+    .card-meta { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+    .card-meta::before { content: "$ "; opacity: 0.65; }
+    .card-actions { display: flex; align-items: center; gap: 6px; }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .raw-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    iframe {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      min-height: 360px;
+      border: 0;
+      display: block;
+      background: var(--surface);
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1 class="title">DevSnips · React Sections Showcase</h1>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Filter sections..." aria-label="Filter sections">
+        <div class="vp-group" role="group" aria-label="Preview viewport width">
+          <button type="button" class="vp-btn" data-vp="100%" aria-pressed="true">Desktop</button>
+          <button type="button" class="vp-btn" data-vp="768px" aria-pressed="false">Tablet</button>
+          <button type="button" class="vp-btn" data-vp="375px" aria-pressed="false">Mobile</button>
+        </div>
+        <button id="theme-btn" type="button" class="btn">Theme</button>
+        <a class="btn" href="index.html">← Gallery Index</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="filters" class="filters" role="group" aria-label="Section categories"></div>
+  <div id="status" class="status">Loading React sections...</div>
+  <main id="stack" class="stack"></main>
+
+  <script>
+    const stack = document.getElementById('stack');
+    const filtersEl = document.getElementById('filters');
+    const statusEl = document.getElementById('status');
+    const searchEl = document.getElementById('search');
+    const themeBtn = document.getElementById('theme-btn');
+
+    let allItems = [];
+    let activeFamily = 'All';
+    let activeVp = '100%';
+    let isDark = (localStorage.getItem('ds-react-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    if (isDark) document.documentElement.classList.add('dark');
+    localStorage.setItem('ds-react-theme', isDark ? 'dark' : 'light');
+
+    function syncThemeBtn() {
+      themeBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
+      themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+    syncThemeBtn();
+
+    function toPreviewUrl(itemPath) {
+      return `../../../library/${itemPath.replace(/^library\//, '').replace(/\/?$/, '/preview.html')}`;
+    }
+    function toCodeUrl(itemPath) {
+      return `../../../library/${itemPath.replace(/^library\//, '').replace(/\/?$/, '/code.tsx')}`;
+    }
+
+    function applyFrameClean(frame) {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        doc.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (!doc.getElementById('ds-showcase-strip')) {
+          const st = doc.createElement('style');
+          st.id = 'ds-showcase-strip';
+          st.textContent = '.ds-topbar,.ds-eyebrow,.ds-title,.ds-lede,.ds-intro,.ds-footer{display:none!important;}';
+          doc.head.appendChild(st);
+        }
+        setTimeout(() => {
+          try {
+            const h = doc.body.scrollHeight;
+            if (h > 120) frame.style.height = (h + 12) + 'px';
+          } catch (e) {}
+        }, 450);
+      } catch (e) {}
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = allItems.filter(item => {
+        const famMatch = activeFamily === 'All' || item.family === activeFamily;
+        const qMatch = !q || item.name.toLowerCase().includes(q) || item.family.toLowerCase().includes(q) || item.slug.toLowerCase().includes(q);
+        return famMatch && qMatch;
+      });
+
+      statusEl.textContent = `Showing ${filtered.length} of ${allItems.length} React sections`;
+      stack.innerHTML = '';
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const frame = entry.target;
+            frame.src = frame.dataset.src;
+            frame.addEventListener('load', () => applyFrameClean(frame), { once: true });
+            obs.unobserve(frame);
+          }
+        });
+      }, { rootMargin: '300px' });
+
+      filtered.forEach(item => {
+        const previewUrl = toPreviewUrl(item.path);
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-inner">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">${item.name}</h2>
+                <div class="card-meta">${item.family}/${item.slug}</div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="copy-btn" data-copy-path="${item.path}">COPY</button>
+                <a class="raw-btn" href="${previewUrl}" target="_blank" rel="noopener">OPEN</a>
+              </div>
+            </div>
+            <iframe loading="lazy" title="${item.name}" data-src="${previewUrl}" style="width:${activeVp}"></iframe>
+          </div>
+        `;
+        stack.appendChild(card);
+        observer.observe(card.querySelector('iframe'));
+      });
+    }
+
+    async function init() {
+      const res = await fetch('../../../snippets-index.json', { cache: 'no-store' });
+      const data = await res.json();
+      const familiesList = (data.families || []).filter(
+        f => f.tech === 'React' && f.type === 'section'
+      );
+
+      familiesList.forEach(fam => {
+        (fam.variants || []).forEach(v => {
+          allItems.push({
+            ...v,
+            family: fam.name,
+            slug: v.slug || v.id || (v.path ? v.path.split('/').filter(Boolean).pop() : v.name)
+          });
+        });
+      });
+
+      const families = ['All', ...new Set(allItems.map(i => i.family))];
+      const initialCat = new URLSearchParams(window.location.search).get('category');
+      if (initialCat && families.includes(initialCat)) {
+        activeFamily = initialCat;
+      }
+      families.forEach(fam => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill';
+        btn.textContent = fam;
+        btn.setAttribute('aria-pressed', fam === activeFamily ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          activeFamily = fam;
+          filtersEl.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', p.textContent === fam ? 'true' : 'false'));
+          render();
+        });
+        filtersEl.appendChild(btn);
+      });
+
+      render();
+    }
+
+    searchEl.addEventListener('input', render);
+    themeBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem('ds-react-theme', isDark ? 'dark' : 'light');
+      syncThemeBtn();
+      stack.querySelectorAll('iframe').forEach(f => {
+        try {
+          if (f.contentDocument) f.contentDocument.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    });
+
+    document.querySelectorAll('.vp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeVp = btn.getAttribute('data-vp') || '100%';
+        document.querySelectorAll('.vp-btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        stack.querySelectorAll('iframe').forEach(f => { f.style.width = activeVp; });
+      });
+    });
+
+    stack.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const p = btn.getAttribute('data-copy-path');
+      if (!p) return;
+      try {
+        const res = await fetch(toCodeUrl(p), { cache: 'no-store' });
+        const txt = await res.text();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'COPIED';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch (err) {}
+    });
+
+    init().catch(err => {
+      statusEl.textContent = 'Failed to load snippets-index.json.';
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

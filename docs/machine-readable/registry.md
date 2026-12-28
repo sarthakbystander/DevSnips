@@ -104,7 +104,7 @@ All values are recomputed on every regeneration. Agents must fetch the registry 
 ```json
 {
   "name": "Basic Accordion",
-  "path": "Tailwind/Components/Accordions/basic-accordion/",
+  "path": "Tailwind/Components/Accordions/minimal-accordion/",
   "type": "component",
   "description": "…",
   "tags": ["accordion", "basic", "documentation"],

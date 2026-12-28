@@ -1,6 +1,6 @@
 # Meridian — Incident Command Platform Template
 
-A premium single-page website template built with **Tailwind CSS only** (via CDN), vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
+A premium single-page website template built with **Tailwind CSS only**, vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
 
 Brand used in the template: **Meridian** — a fictional incident command platform for on-call engineering teams. It correlates alerts, routes them to the right owner, coordinates response, and turns every incident into a structured postmortem.
 
@@ -120,10 +120,27 @@ python3 -m http.server 8080
 # visit http://localhost:8080/pages/index.html
 ```
 
-`preview.html` is the template gallery shell — open it for an overview and a clickable index of every section. Tailwind is loaded from the CDN, so there is no build step and no `node_modules`.
+`preview.html` is the template gallery shell — open it for an overview and a clickable index of every section. The pages load the included stylesheet.
 
 ## Customization
 
 - **Rebrand:** swap the `Meridian` wordmark, the SVG logo (`assets/icons/logo.svg`), and the accent tokens in the `tailwind.config` `colors` block at the top of `pages/index.html`.
 - **Re-theme:** the entire palette is defined once in the Tailwind config + `<style>`; changing `amber` re-colors every accent consistently, while `ok`/`alert` only touch status indicators.
 - **Add a page:** duplicate `pages/index.html`, keep the shared `<head>` + navbar + footer, and swap the `<main>` content.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Edit the homepage briefing, routing diagram, incident stages, and pricing as one product story. Use a representative incident timeline and make its fixture status clear.
+- Point plan, support, and status links at your own systems. Replace sample metrics and testimonials with approved evidence before publication.

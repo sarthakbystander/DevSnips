@@ -26,5 +26,4 @@ Transparent buttons that reveal background color on hover.
 ## Related
 
 - [Basic Button](../basic-button/) - Solid background buttons
-- [Outline Button](../outline-button/) - Bordered buttons
-- [Filled Button](../filled-button/) - Soft background variants
+- [Destructive Button](../destructive-button/) - Destructive action variants

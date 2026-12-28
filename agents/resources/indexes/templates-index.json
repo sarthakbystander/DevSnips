@@ -6,142 +6,35 @@
   "masterIndex": "snippets-index.json",
   "pathConvention": "Paths are tech-first WITHOUT the `library/` prefix (matching snippets-index.json). The on-disk location of every entry is `library/<path>`. Install an entry with `npx devsnips add <id>` when it carries an `install` field.",
   "stats": {
-    "families": 21,
-    "resources": 26,
-    "installable": 26,
+    "families": 14,
+    "resources": 19,
+    "installable": 19,
     "byTechnology": {
-      "React": 2,
-      "Tailwind CSS": 10,
-      "Vanilla HTML/CSS/JS": 14
+      "React": 1,
+      "Tailwind CSS": 6,
+      "Vanilla HTML/CSS/JS": 12
     }
   },
   "families": [
     {
-      "name": "SPRAY — Art School",
-      "path": "React/Templates/spray-art-school/",
+      "name": "Northwind Studio",
+      "path": "React/Templates/northwind-studio/",
       "tech": "React",
       "type": "template",
       "category": "Templates",
       "variantsCount": 1,
       "variants": [
         {
-          "id": "React/Templates/spray-art-school",
-          "name": "SPRAY — Art School",
+          "id": "React/Templates/northwind-studio",
+          "name": "Northwind Studio",
           "type": "template",
-          "path": "React/Templates/spray-art-school/",
-          "description": "A premium four-page React + TypeScript template for SPRAY, a fictional street-art school where beginners learn graffiti, sketching, muralism, and stencil work from working artists. A raw DIY-zine visual language — Anton + Space Grotesk type, ink-black surfaces with neon-green and hot-pink accents, torn-paper dividers, spray-splatter decorations, a film-grain noise overlay, and Framer Motion reveal animations. Four route pages (home, work, about, contact) compose reusable typed sections and data (hero, selected work, courses, about, process roadmap, testimonials, CTA, footer) over react-router, Vite build, no external image assets.",
+          "path": "React/Templates/northwind-studio/",
+          "description": "A frosted React file workspace for creative teams with charcoal and white themes, nested folders, a collapsible sidebar, an adaptive file list, and local demo data.",
           "files": [
             ".gitignore",
             "AGENTS.md",
             "README.md",
-            "index.html",
-            "metadata.json",
-            "package-lock.json",
-            "package.json",
-            "postcss.config.js",
-            "preview.html",
-            "tailwind.config.ts",
-            "tsconfig.json",
-            "src/App.tsx",
-            "src/components/Badge.tsx",
-            "src/components/Button.tsx",
-            "src/components/Logo.tsx",
-            "src/components/Navbar.tsx",
-            "src/components/ProjectCard.tsx",
-            "src/components/SectionHeading.tsx",
-            "src/components/ServiceCard.tsx",
-            "src/components/SplatterDecoration.tsx",
-            "src/components/TornDivider.tsx",
-            "src/data/projects.ts",
-            "src/data/services.ts",
-            "src/data/testimonials.ts",
-            "src/main.tsx",
-            "src/pages/About.tsx",
-            "src/pages/Contact.tsx",
-            "src/pages/Home.tsx",
-            "src/pages/Work.tsx",
-            "src/sections/About.tsx",
-            "src/sections/CTA.tsx",
-            "src/sections/Footer.tsx",
-            "src/sections/Hero.tsx",
-            "src/sections/Process.tsx",
-            "src/sections/SelectedWork.tsx",
-            "src/sections/Services.tsx",
-            "src/sections/Testimonials.tsx",
-            "src/styles/globals.css"
-          ],
-          "tags": [
-            "art-school",
-            "graffiti",
-            "street-art",
-            "agency",
-            "creative",
-            "portfolio",
-            "multipage",
-            "react",
-            "typescript",
-            "vite",
-            "framer-motion",
-            "tailwind",
-            "template"
-          ],
-          "features": [
-            "four-page responsive React app (home, work, about, contact) over react-router-dom",
-            "do-it-yourself zine visual system: Anton display + Space Grotesk body, ink-black/navy + bone surfaces, single neon-green accent + hot-pink secondary",
-            "ragged torn-paper divider and clip-path spray-button silhouette, hang splatter SVG decorations, subtle film-grain noise overlay",
-            "Framer Motion scroll reveals on headlines, cards, and roadmap steps (reduced-motion friendly via transition definitions)",
-            "typed data-driven content arrays (projects, services, testimonials) — no hardcoded copy in the cards",
-            "sticky navbar with blur-on-scroll, mobile menu (aria-expanded), and a Sign-up CTA",
-            "hero with oversized clamp()-scaled display headline + spray CTA",
-            "selected-work gallery of student pieces with rotated cards and category badges (gradient placeholders — zero image assets)",
-            "five named courses with schedule metadata (basics, sketching, muralism, stencils, freedom)",
-            "five-step numbered roadmap (enroll → sketch → wall time → critique → show)",
-            "student testimonials grid with rotated quote cards",
-            "contact page with labelled form,intrinsic validation,anded success state (role=status)",
-            "theme-color metadata, semantic landmarks, heading hierarchy, visible focus-visible outline",
-            "React + TypeScript + Tailwind CSS via Vite with zero runtime dependencies beyond React, React Router, and Framer Motion"
-          ],
-          "styles": [
-            "diy-zine-street-art"
-          ],
-          "install": "npx devsnips add React/Templates/spray-art-school"
-        }
-      ],
-      "subcategory": "Agency",
-      "tags": [
-        "agency",
-        "art-school",
-        "creative",
-        "framer-motion",
-        "graffiti",
-        "multipage",
-        "portfolio",
-        "react",
-        "street-art",
-        "tailwind",
-        "template",
-        "typescript",
-        "vite"
-      ]
-    },
-    {
-      "name": "Suna Studio",
-      "path": "React/Templates/suna-ai-studio/",
-      "tech": "React",
-      "type": "template",
-      "category": "Templates",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "id": "React/Templates/suna-ai-studio",
-          "name": "Suna Studio",
-          "type": "template",
-          "path": "React/Templates/suna-ai-studio/",
-          "description": "A production-ready single-page React + TypeScript AI music studio that generates real songs through Suna AI's public Hugging Face Space via @gradio/client. A prompt-first composer (Simple/Custom modes, six artist presets, editable lyrics, a Turbo/High-Fidelity synthesis engine switch, 24-68s length, optional sing-to-masterpiece vocal upload with a vocal/band mix) feeds the Space's live generate_suna_track endpoint; results land in a session-only library with a Spotify-style near-black player bar (play/pause, seek, volume, MediaSession metadata), interactive mobile player sheet, telemetry and sung-lyric sheets, and WAV-master downloads. Deep-current cinematic dark palette - near-black blue canvas with a hand-built living ocean backdrop (swaying god-rays, drifting bioluminescent dust, breathing caustic light), floating glass composer under a large serif display hero with an accent-word emphasis, slim icon rail, poster-strip session gallery, and a restrained ice-cyan accent - with honest live states and no fake progress bars.",
-          "files": [
-            ".gitignore",
-            "AGENTS.md",
-            "README.md",
+            "export-preview.js",
             "index.html",
             "metadata.json",
             "package-lock.json",
@@ -152,86 +45,40 @@
             "tsconfig.json",
             "vite.config.ts",
             "src/App.tsx",
-            "src/assets/ocean-crests.png",
-            "src/components/Composer.tsx",
-            "src/components/GenerationPanel.tsx",
-            "src/components/Icon.tsx",
-            "src/components/MobileDrawer.tsx",
-            "src/components/NowPlaying.tsx",
-            "src/components/PlayerBar.tsx",
-            "src/components/PlayerSheet.tsx",
-            "src/components/Sidebar.tsx",
-            "src/components/Slider.tsx",
-            "src/components/SunaMark.tsx",
-            "src/components/TopBar.tsx",
-            "src/components/TrackArtwork.tsx",
-            "src/components/TrackCard.tsx",
-            "src/index.css",
-            "src/lib/clipboard.ts",
-            "src/lib/focus.ts",
-            "src/lib/format.ts",
-            "src/lib/palettes.ts",
-            "src/lib/suna.ts",
-            "src/lib/types.ts",
+            "src/Controls.tsx",
+            "src/library.ts",
             "src/main.tsx",
-            "src/studio/StudioProvider.tsx"
+            "src/styles.css"
           ],
           "tags": [
-            "ai-music",
-            "music-generation",
-            "audio",
-            "player",
-            "gradio",
+            "file-manager",
+            "dashboard",
             "workspace",
-            "single-page",
             "dark",
-            "cinematic",
-            "glassmorphism",
             "react",
-            "typescript",
-            "vite",
-            "tailwind",
-            "template"
+            "typescript"
           ],
           "features": [
-            "real AI music generation through Suna AI's public Space via @gradio/client v2 (/gradio_api/info availability probe, /generate_suna_track endpoint)",
-            "prompt-first composer with Simple and Custom modes, ⌘/Ctrl+Enter submit, and 500-character prompt budget",
-            "six artist presets (Indila Chanson, Matushka Folk-Pop, Power Ballad, Arena Rock, Afro-Latin Pop, Slap House) with the Space's exact API enum values",
-            "editable lyrics editor with songbook autofill that matches the Space's preset-change behavior",
-            "Turbo (8-step) / High-Fidelity (16-step) synthesis engine switch and 24-68s length slider mirroring the Space's controls",
-            "optional sing-to-masterpiece vocal clip upload (drag & drop, 25MB budget, clip duration read) with a 0.30-1.20 vocal/band mix",
-            "honest generation states - connecting, composing with a real elapsed timer, queue notices, and Space error text surfaced verbatim; no fabricated progress percentages",
-            "session-only track library with rename, remove, clear, and copy-prompt; tracks never leave the tab and expire with the Space's temp files",
-            "Spotify-style near-black player bar with play/pause, seek slider, seek-ahead/behind, volume, mute toggle, and keyboard shortcuts",
-            "MediaSession metadata (title, artist, album artwork) for OS media controls",
-            "expansive NowPlaying card with track stats, Suna telemetry, and the Space's word-aligned sung-lyric sheet",
-            "full-screen mobile player sheet (dialog, focus trap, Escape to close) and mobile session drawer",
-            "downloads prefer the Space's 48 kHz 16-bit WAV master, falling back to the 320kbps MP3",
-            "deep-current cinematic design system: Instrument Serif display + Inter + IBM Plex Mono, #05070D canvas, #0D1322 glass cards, #76CDE0 ice-cyan accent, #030509 near-black player, centered serif display hero with an accent-word emphasis, slim icon rail, poster-strip session gallery, and a living ocean backdrop (god-rays, a swappable seamless moonlit wave-crest texture asset, rising bioluminescent dust, caustic light, depth vignette)",
-            "semantics - landmark structure, aria-pressed chips, labeled sliders, role=status generation card, focus-visible rings, prefers-reduced-motion handling"
+            "Cascading folder menus and breadcrumb navigation",
+            "File search, sorting, selection, and list or grid views",
+            "Drag files to folder cards or move them through keyboard-accessible menus",
+            "Local metadata import, shared markers, and reversible trash actions",
+            "Persistent charcoal and white modes, a collapsible desktop sidebar, mobile navigation, and reduced-motion support",
+            "Self-contained interactive preview"
           ],
           "styles": [
-            "deep-current-cinematic"
+            "charcoal-frosted-workspace"
           ],
-          "install": "npx devsnips add React/Templates/suna-ai-studio"
+          "install": "npx devsnips add React/Templates/northwind-studio"
         }
       ],
-      "subcategory": "AI Music",
+      "subcategory": "File Management",
       "tags": [
-        "ai-music",
-        "audio",
-        "cinematic",
         "dark",
-        "glassmorphism",
-        "gradio",
-        "music-generation",
-        "player",
+        "dashboard",
+        "file-manager",
         "react",
-        "single-page",
-        "tailwind",
-        "template",
         "typescript",
-        "vite",
         "workspace"
       ]
     },
@@ -254,6 +101,8 @@
             "README.md",
             "metadata.json",
             "preview.html",
+            "tailwind.config.js",
+            "tailwind.css",
             "pages/blog-post.html",
             "pages/blog.html",
             "pages/customers.html",
@@ -265,6 +114,21 @@
             "pages/login.html",
             "pages/pricing.html",
             "pages/signup.html",
+            "assets/icons/ai.svg",
+            "assets/icons/bolt.svg",
+            "assets/icons/chart.svg",
+            "assets/icons/check.svg",
+            "assets/icons/clock.svg",
+            "assets/icons/grid.svg",
+            "assets/icons/integrations.svg",
+            "assets/icons/logo.svg",
+            "assets/icons/shield.svg",
+            "assets/icons/users.svg",
+            "assets/illustrations/orb.svg",
+            "assets/images/dashboard-mockup.svg",
+            "assets/images/og-image.svg",
+            "assets/images/workflow-mockup.svg",
+            "assets/placeholders/avatar.svg",
             "components/buttons.html",
             "components/footer.html",
             "components/navbar.html",
@@ -319,12 +183,14 @@
           "name": "Atlas Analytics Platform",
           "type": "template",
           "path": "Tailwind/Templates/atlas-analytics/",
-          "description": "A flagship 11-page Tailwind CSS product-analytics application template for Atlas Analytics, a fictional enterprise analytics platform. A minimal, light, editorial, data-dense design language — white canvas, near-black text, 1px hairline borders, small radii, restrained shadows and a single controlled blue accent. Eleven independently-usable pages (overview, analytics explorer, funnels, cohorts, retention, revenue, reports, dashboards, segments, events, settings) share one Atlas shell (sticky topbar + fixed sidebar + calm dark-mode toggle). All charts are hand-built inline SVG; Tailwind CDN + scoped vanilla JS, fully responsive from 320px up, no build step.",
+          "description": "A flagship 11-page Tailwind CSS product-analytics application template for Atlas Analytics, a fictional enterprise analytics platform. A minimal, light, editorial, data-dense design language — white canvas, near-black text, 1px hairline borders, small radii, restrained shadows and a single controlled blue accent. Eleven independently-usable pages (overview, analytics explorer, funnels, cohorts, retention, revenue, reports, dashboards, segments, events, settings) share one Atlas shell (sticky topbar + fixed sidebar + calm dark-mode toggle). All charts are hand-built inline SVG; Precompiled Tailwind CSS + scoped vanilla JS, fully responsive from 320px up, no build step.",
           "files": [
             "AGENTS.md",
             "README.md",
             "metadata.json",
             "preview.html",
+            "tailwind.config.js",
+            "tailwind.css",
             "pages/analytics.html",
             "pages/cohorts.html",
             "pages/dashboards.html",
@@ -335,7 +201,9 @@
             "pages/retention.html",
             "pages/revenue.html",
             "pages/segments.html",
-            "pages/settings.html"
+            "pages/settings.html",
+            "assets/icons/logo.svg",
+            "assets/images/og-image.svg"
           ],
           "tags": [
             "analytics",
@@ -372,7 +240,7 @@
             "hand-built inline SVG charts (sparklines, area, bar, funnel, heatmap, curves) in a restrained neutral palette",
             "semantic HTML, skip link, single h1 per page, ARIA on tabs/drawer/toggle, visible focus rings and prefers-reduced-motion support",
             "calm dark mode (inverted same system — never neon purple or glassmorphism) via CSS custom properties",
-            "Tailwind CSS via CDN with a small inline theme extension and no build step"
+            "precompiled Tailwind CSS with customizable theme tokens"
           ],
           "styles": [
             "minimal-editorial-analytics"
@@ -411,7 +279,7 @@
       ]
     },
     {
-      "name": "Baseline Conference (Template)",
+      "name": "Baseline Design & Engineering Conference",
       "path": "Tailwind/Templates/baseline-conference/",
       "tech": "Tailwind CSS",
       "type": "template",
@@ -423,12 +291,14 @@
           "name": "Baseline Design & Engineering Conference",
           "type": "template",
           "path": "Tailwind/Templates/baseline-conference/",
-          "description": "A premium multi-page website template for a design & engineering conference, built in a bold Neo-Brutalist design system. Six connected pages (home, speakers, schedule, venue, register, code of conduct) sharing one cream + black + bright-accent language with hard borders and offset shadows. Tailwind CDN + vanilla JS, fully responsive from 320px up.",
+          "description": "A premium multi-page website template for a design & engineering conference, built in a bold Neo-Brutalist design system. Six connected pages (home, speakers, schedule, venue, register, code of conduct) sharing one cream + black + bright-accent language with hard borders and offset shadows. Precompiled Tailwind CSS + vanilla JS, fully responsive from 320px up.",
           "files": [
             "AGENTS.md",
             "README.md",
             "metadata.json",
             "preview.html",
+            "tailwind.config.js",
+            "tailwind.css",
             "pages/conduct.html",
             "pages/index.html",
             "pages/register.html",
@@ -469,157 +339,13 @@
       "tags": [
         "conference",
         "event",
-        "neo-brutalism",
         "landing-page",
-        "schedule",
-        "tickets",
-        "template",
-        "tailwind",
-        "multipage"
-      ],
-      "searchTerms": [
-        "conference website template",
-        "event landing page",
-        "neo-brutalism template",
-        "design conference template",
-        "speaker schedule template",
-        "ticket registration page",
-        "tailwind event template",
-        "multi-page conference template"
-      ]
-    },
-    {
-      "name": "DevSnips Curated Design Store",
-      "path": "Tailwind/Templates/devsnips-store/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "id": "Tailwind/Templates/devsnips-store",
-          "name": "DevSnips Curated Design Store",
-          "type": "template",
-          "path": "Tailwind/Templates/devsnips-store/",
-          "description": "A premium six-page Tailwind CSS ecommerce template for DevSnips, a fictional curated store of considered design objects. Editorial Modern meets Monochrome Luxury — a warm neutral palette (ink, paper, bone, cream) with a single clay accent, a high-contrast Fraunces serif for display, Inter for body and JetBrains Mono for labels. Six connected pages (home, shop, product, cart, checkout, journal) plus an about/atelier page share one design system of hairline rules, square geometry and generous whitespace. Tailwind CDN + scoped vanilla JS, fully responsive from 320px up.",
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "pages/about.html",
-            "pages/cart.html",
-            "pages/checkout.html",
-            "pages/index.html",
-            "pages/journal.html",
-            "pages/product.html",
-            "pages/shop.html"
-          ],
-          "tags": [
-            "ecommerce",
-            "shopping",
-            "store",
-            "editorial",
-            "monochrome-luxury",
-            "design-objects",
-            "homewares",
-            "tailwind",
-            "multipage",
-            "template"
-          ],
-          "features": [
-            "6 connected pages sharing one editorial-luxury design system",
-            "shared sticky navbar (centered [D] logo, cart badge, scoped mobile menu) and footer",
-            "editorial issue-cover hero with oversized serif headline, featured object panel and numbered collection index",
-            "product grid with hover-reveal detail strips and inline SVG object illustrations",
-            "material-spectrum swatch visualization and a quiet metrics band",
-            "shop page with category filter chips, sort dropdown and live result count (scoped JS)",
-            "product page with thumbnail gallery, finish swatches, quantity stepper and single-open care-guide accordion (CSS-grid, ARIA, keyboard)",
-            "receipt-style cart order summary with working quantity steppers, line totals, shipping estimate and empty state (scoped JS)",
-            "stepper-led checkout with contact, shipping, payment and a fixed order summary",
-            "editorial journal index with featured entry, tag filters and magazine-style article cards",
-            "atelier/about page with principles, process timeline and maker studio cards",
-            "consistent token system: warm neutrals, hairline rules, square radii, single clay accent, no gradients/shadows",
-            "semantic HTML, skip link, ARIA, visible focus states and prefers-reduced-motion support",
-            "Tailwind CSS via CDN with no build step"
-          ],
-          "styles": [
-            "editorial-modern-monochrome-luxury"
-          ],
-          "install": "npx devsnips add Tailwind/Templates/devsnips-store"
-        }
-      ],
-      "tags": [
-        "ecommerce",
-        "shopping",
-        "store",
-        "editorial",
-        "monochrome-luxury",
-        "design-objects",
-        "homewares",
-        "tailwind",
         "multipage",
-        "template"
-      ]
-    },
-    {
-      "name": "Krat Adventure Wilderness",
-      "path": "Tailwind/Templates/krat-adventure/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "id": "Tailwind/Templates/krat-adventure",
-          "name": "Krat Adventure Wilderness",
-          "type": "template",
-          "path": "Tailwind/Templates/krat-adventure/",
-          "description": "A cinematic wilderness landing page inspired by premium outdoor editorial campaigns, combining oversized typography, saturated photography, asymmetrical adventure cards, field-note details, and a deep navy palette.",
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "pages/index.html"
-          ],
-          "tags": [
-            "adventure",
-            "travel",
-            "wilderness",
-            "editorial",
-            "cinematic",
-            "outdoor",
-            "dark",
-            "tailwind"
-          ],
-          "features": [
-            "cinematic full-screen hero with oversized editorial typography",
-            "asymmetrical three-card adventure grid",
-            "responsive field-notes editorial section",
-            "featured expedition image with route statistics",
-            "staggered journal cards",
-            "full-screen navigation overlay",
-            "scroll progress indicator and subtle hover motion",
-            "mobile-first layouts from 320px through 1920px+",
-            "semantic HTML, keyboard focus states, skip link, alt text, and reduced-motion support",
-            "no build step required; Tailwind CSS CDN"
-          ],
-          "styles": [
-            "cinematic-editorial"
-          ],
-          "install": "npx devsnips add Tailwind/Templates/krat-adventure"
-        }
-      ],
-      "tags": [
-        "adventure",
-        "travel",
-        "wilderness",
-        "editorial",
-        "cinematic",
-        "outdoor",
-        "dark",
-        "tailwind"
+        "neo-brutalism",
+        "schedule",
+        "tailwind",
+        "template",
+        "tickets"
       ]
     },
     {
@@ -641,7 +367,11 @@
             "README.md",
             "metadata.json",
             "preview.html",
-            "pages/index.html"
+            "tailwind.config.js",
+            "tailwind.css",
+            "pages/index.html",
+            "assets/icons/logo.svg",
+            "assets/images/og-image.svg"
           ],
           "tags": [
             "incident-management",
@@ -674,7 +404,7 @@
             "sticky navbar with scoped vanilla-JS mobile menu (escape-safe)",
             "consistent Neo-Industrial + Swiss Minimal token system: 1px hairlines, square radii, single amber accent, blueprint graph-paper surfaces, restrained tonal elevation",
             "semantic HTML, skip link, ARIA, visible focus states, and prefers-reduced-motion support",
-            "Tailwind CSS via CDN with no build step"
+            "precompiled Tailwind CSS with customizable theme tokens"
           ],
           "styles": [
             "neo-industrial-swiss-minimal"
@@ -711,128 +441,6 @@
       ]
     },
     {
-      "name": "Northline Atelier Architecture Studio",
-      "path": "Tailwind/Templates/northline-atelier/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "id": "Tailwind/Templates/northline-atelier",
-          "name": "Northline Atelier Architecture Studio",
-          "type": "template",
-          "path": "Tailwind/Templates/northline-atelier/",
-          "description": "A premium four-page architecture studio template pairing an editorial grid with warm neutrals, quiet typography, generous whitespace, and restrained interactions. Built as a responsive Tailwind CSS site without local assets.",
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "pages/contact.html",
-            "pages/index.html",
-            "pages/projects.html",
-            "pages/studio.html"
-          ],
-          "tags": [
-            "architecture",
-            "studio",
-            "portfolio",
-            "soft-modern",
-            "minimal",
-            "editorial",
-            "tailwind",
-            "multipage"
-          ],
-          "features": [
-            "4 connected pages sharing one Soft Modern design system",
-            "editorial home page with featured project and studio metrics",
-            "responsive project archive with category filters",
-            "studio page with practice principles and team profiles",
-            "contact page with project enquiry form and studio details",
-            "inline SVG project diagrams and architectural motifs",
-            "mobile-first layouts from 320px through 1920px+",
-            "semantic HTML, accessible labels, focus states, and reduced-motion support"
-          ],
-          "styles": [
-            "soft-modern"
-          ],
-          "install": "npx devsnips add Tailwind/Templates/northline-atelier"
-        }
-      ],
-      "tags": [
-        "architecture",
-        "studio",
-        "portfolio",
-        "soft-modern",
-        "minimal",
-        "editorial",
-        "tailwind",
-        "multipage"
-      ]
-    },
-    {
-      "name": "Quiet Place",
-      "path": "Tailwind/Templates/quiet-place/",
-      "tech": "Tailwind CSS",
-      "type": "template",
-      "category": "Templates",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "id": "Tailwind/Templates/quiet-place",
-          "name": "Quiet Place",
-          "type": "template",
-          "path": "Tailwind/Templates/quiet-place/",
-          "description": "A calm, illustration-led Tailwind landing page inspired by a quiet lakeside sanctuary, pairing a muted mint canvas, condensed editorial typography, soft coral CTAs, and a detailed inline SVG pixel-art landscape.",
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "pages/index.html"
-          ],
-          "tags": [
-            "wellness",
-            "mindfulness",
-            "creative",
-            "cozy",
-            "pixel-art",
-            "illustration",
-            "soft-modern",
-            "landing-page",
-            "tailwind"
-          ],
-          "features": [
-            "single-page responsive landing page",
-            "illustration-led hero composition",
-            "detailed inline SVG forest, lake, fisherman, clouds, flowers, reeds, and water reflections",
-            "soft mint and coral visual system",
-            "responsive three-column feature layout",
-            "mobile navigation and touch-friendly CTAs",
-            "semantic HTML and accessible SVG title/description",
-            "reduced-motion support",
-            "Tailwind CSS via CDN with no build step"
-          ],
-          "styles": [
-            "soft-modern"
-          ],
-          "install": "npx devsnips add Tailwind/Templates/quiet-place"
-        }
-      ],
-      "tags": [
-        "wellness",
-        "mindfulness",
-        "creative",
-        "cozy",
-        "pixel-art",
-        "illustration",
-        "soft-modern",
-        "landing-page",
-        "tailwind"
-      ]
-    },
-    {
       "name": "Stratum Fintech Ops Platform (Template)",
       "path": "Tailwind/Templates/stratum/",
       "tech": "Tailwind CSS",
@@ -851,7 +459,11 @@
             "README.md",
             "metadata.json",
             "preview.html",
-            "pages/index.html"
+            "tailwind.config.js",
+            "tailwind.css",
+            "pages/index.html",
+            "assets/icons/logo.svg",
+            "assets/images/og-image.svg"
           ],
           "tags": [
             "fintech",
@@ -883,7 +495,7 @@
             "sticky navbar with scoped vanilla-JS mobile menu (escape-safe)",
             "consistent Neo-Brutalist token system: 2px borders, square radii, 4/8/12px offset shadows, press interactions",
             "semantic HTML, skip link, ARIA, visible focus states, and prefers-reduced-motion support",
-            "Tailwind CSS via CDN with no build step"
+            "precompiled Tailwind CSS with customizable theme tokens"
           ],
           "styles": [
             "neo-brutalism-editorial"
@@ -937,7 +549,11 @@
             "README.md",
             "metadata.json",
             "preview.html",
-            "pages/index.html"
+            "tailwind.config.js",
+            "tailwind.css",
+            "pages/index.html",
+            "assets/icons/logo.svg",
+            "assets/images/og-image.svg"
           ],
           "tags": [
             "cybersecurity",
@@ -970,7 +586,7 @@
             "sticky glass navbar with scoped vanilla-JS mobile menu (escape-safe)",
             "consistent Glassmorphism + Cyber Minimal token system: translucent surfaces, 1px white hairlines, rounded-2xl glass, single cyan accent, amber/red/ok severity-only",
             "semantic HTML, skip link, ARIA, visible focus states, and prefers-reduced-motion support",
-            "Tailwind CSS via CDN with no build step"
+            "precompiled Tailwind CSS with customizable theme tokens"
           ],
           "styles": [
             "glassmorphism-cyber-minimal"
@@ -1284,133 +900,6 @@
         "technical",
         "developer documentation",
         "devsnips docs"
-      ]
-    },
-    {
-      "name": "Event Conference",
-      "path": "Vanilla/Templates/event-conference/",
-      "tech": "Vanilla HTML/CSS/JS",
-      "type": "template",
-      "category": "Templates",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "id": "Vanilla/Templates/event-conference",
-          "name": "Event Conference",
-          "type": "template",
-          "path": "Vanilla/Templates/event-conference/",
-          "description": "A dense, structured single-track conference website template built with semantic HTML, CSS, and vanilla JavaScript. Light, neutral, and typography-driven: a sticky header with brand mark, date, anchor nav, theme toggle, and responsive mobile drawer; an editorial hero with a clamp() headline, facts grid (dates / location / talks / capacity), and a live countdown card; an about section with highlights table and a four-up stat row; a speakers grid (avatar initials, name, role, talk); a two-day schedule with an ARIA tablist (arrow-key nav, Home/End) and a time-rail slot list; a venue section with details table; a capped sponsorship tier list; and a three-tier register panel (early-bird / standard / workshop) + footer. Split into modular files: code.html + style.css (the --ds-* design-token system from design-tokens.md, light-default + calm opt-in dark mode, reduced-motion guard) + script.js (theme toggle, mobile nav, schedule tabs, live countdown, reveal), with preview.html as a self-contained single-file preview. No React, Vue, Next.js, Tailwind, Bootstrap, or backend.",
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "pages/code.html",
-            "pages/script.js",
-            "pages/style.css"
-          ],
-          "tags": [
-            "event",
-            "conference",
-            "schedule",
-            "speakers",
-            "tickets",
-            "countdown",
-            "tabs",
-            "tablist",
-            "venue",
-            "sponsors",
-            "pricing",
-            "design-system",
-            "css-variables",
-            "responsive",
-            "dark-mode",
-            "accessibility",
-            "vanilla-js",
-            "editorial",
-            "minimal",
-            "light-default"
-          ],
-          "features": [
-            "sticky header with brand mark, date, anchor nav, theme toggle, and responsive mobile drawer (aria-expanded)",
-            "editorial hero with clamp() headline and facts grid (dates / location / talks / capacity)",
-            "live countdown card counting down to event start (days/hours/mins/secs), paused when tab hidden",
-            "about section with highlights table and four-up stat row",
-            "speakers grid (avatar initials, name, role, talk title)",
-            "two-day schedule with ARIA tablist (arrow-key + Home/End navigation) and time-rail slot list",
-            "venue section with details table (venue / address / transit / doors / access)",
-            "capped sponsorship tier list (Partner / Supporter)",
-            "three-tier register panel (early-bird / standard / workshop) with feature lists",
-            "light-default theme with calm opt-in dark mode (no-flash pre-paint script + persisted toggle)",
-            "IntersectionObserver scroll-reveal (.reveal -> .is-visible, reduced-motion safe)",
-            "DevSnips --ds-* shared design-token layer (design-tokens.md) with template tokens on top",
-            "hairline 1px borders, small controlled radii, restrained shadows, single controlled accent",
-            "modular file split (code.html + style.css + script.js)"
-          ],
-          "install": "npx devsnips add Vanilla/Templates/event-conference"
-        }
-      ],
-      "subcategory": "event-conference",
-      "tags": [
-        "animation",
-        "hover-effect",
-        "gradient",
-        "shadow",
-        "typing-effect",
-        "flexbox",
-        "grid",
-        "center"
-      ]
-    },
-    {
-      "name": "Html5 Boilerplate",
-      "path": "Vanilla/Templates/html5-boilerplate/",
-      "tech": "Vanilla HTML/CSS/JS",
-      "type": "template",
-      "category": "Templates",
-      "variantsCount": 1,
-      "variants": [
-        {
-          "id": "Vanilla/Templates/html5-boilerplate",
-          "name": "HTML5 Boilerplate",
-          "type": "template",
-          "path": "Vanilla/Templates/html5-boilerplate/",
-          "description": "A minimal, clean HTML5 starter template aligned with the DevSnips design system. A single self-contained index.html with the doctype, head, and body, plus the core --ds-* design-token foundation (light-default + calm opt-in dark mode via [data-theme=\"dark\"]), a no-flash pre-paint theme script, system-font stack (Inter + JetBrains Mono with fallbacks), box-sizing reset, :focus-visible ring, and a prefers-reduced-motion guard. Intentionally bare so a new page can build on the shared token base from the first line. No framework, no build step, no external dependencies.",
-          "files": [
-            "AGENTS.md",
-            "README.md",
-            "metadata.json",
-            "preview.html",
-            "pages/index.html"
-          ],
-          "tags": [
-            "boilerplate",
-            "starter",
-            "html5",
-            "minimal",
-            "design-system",
-            "css-variables",
-            "dark-mode",
-            "accessibility",
-            "reduced-motion",
-            "light-default"
-          ],
-          "features": [
-            "minimal HTML5 document skeleton (doctype, head, body)",
-            "core --ds-* design-token foundation (semantic + accent tokens, fonts, radii, spacing, motion)",
-            "light-default theme with calm opt-in dark mode via [data-theme=\"dark\"]",
-            "no-flash pre-paint theme script (saved preference or system preference)",
-            "system-font stack (Inter + JetBrains Mono with fallbacks; no external download required to function)",
-            "box-sizing reset and base body styles on tokens",
-            ":focus-visible ring for keyboard users",
-            "prefers-reduced-motion guard"
-          ],
-          "install": "npx devsnips add Vanilla/Templates/html5-boilerplate"
-        }
-      ],
-      "subcategory": "html5-boilerplate",
-      "tags": [
-        "table"
       ]
     },
     {

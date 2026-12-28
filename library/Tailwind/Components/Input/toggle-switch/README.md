@@ -1,12 +1,5 @@
-# Toggle Switch
+# Toggle switch
 
-Toggle switch control.
+A native checkbox with a switch appearance and visible keyboard focus.
 
-## Usage
-```bash
-npx devsnips add Tailwind/Components/Input/toggle-switch
-```
-Copy from `code.html`. Prefer switch semantics (`role="switch"`) when appropriate.
-
-## File Structure
-`code.html` · `preview.html` · `metadata.json` · `README.md`
+Copy `code.html` into your Tailwind project. Keep labels and their input IDs paired when adapting the example.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register — Baseline Conference</title>
   <meta name="description" content="Get your ticket for Baseline 2026 — earlybird, standard, and supporter tiers. Two days, four tracks, Lisbon.">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -108,7 +108,7 @@
 
             <!-- form -->
             <h2 class="mt-10 text-2xl font-black uppercase tracking-tight sm:text-3xl">03 · Your details</h2>
-            <form data-register-form class="mt-6 grid gap-5 sm:grid-cols-2" novalidate>
+            <form id="registration-form" data-register-form class="mt-6 grid gap-5 sm:grid-cols-2" novalidate>
               <div class="sm:col-span-1">
                 <label for="first" class="mb-1.5 block text-xs font-bold uppercase tracking-widest">First name</label>
                 <input id="first" name="first" type="text" required autocomplete="given-name" class="field-input w-full px-3.5 py-2.5 text-sm font-medium">
@@ -140,7 +140,7 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="flex items-start gap-3 text-sm font-medium">
-                  <input data-consent type="checkbox" class="mt-1 h-4 w-4 accent-black">
+                  <input id="consent" data-consent type="checkbox" class="mt-1 h-4 w-4 accent-black">
                   <span>I agree to the <a href="conduct.html" class="underline decoration-2 underline-offset-2 hover:bg-[#FFE600]">code of conduct</a> and confirm the details above are correct.</span>
                 </label>
                 <p data-err="consent" class="mt-1 hidden font-mono text-xs font-bold text-[#FF4FA3]">Please confirm to continue</p>
@@ -177,10 +177,10 @@
                   <span class="text-sm font-extrabold uppercase">Total</span>
                   <span class="font-mono text-3xl font-black">€<span data-sum-total>420</span></span>
                 </div>
-                <button type="button" data-submit class="nb-press nb-shadow mt-5 inline-flex w-full items-center justify-center gap-2 border-2 border-black bg-[#FF4FA3] px-5 py-3 text-sm font-bold uppercase text-white">
+                <button type="submit" form="registration-form" data-submit class="nb-press nb-shadow mt-5 inline-flex w-full items-center justify-center gap-2 border-2 border-black bg-[#FF4FA3] px-5 py-3 text-sm font-bold uppercase text-white">
                   Confirm &amp; pay
                 </button>
-                <p data-success class="mt-3 hidden border-2 border-black bg-[#00E676] p-3 text-sm font-bold">Booking confirmed. A confirmation email is on its way (demo only — no payment is taken).</p>
+                <p data-success role="status" class="mt-3 hidden border-2 border-black bg-[#00E676] p-3 text-sm font-bold">Registration preview complete. No booking was made, payment taken, or email sent.</p>
                 <ul class="mt-5 space-y-1.5 text-xs font-medium text-black/60">
                   <li class="flex items-center gap-2"><span class="grid h-4 w-4 shrink-0 place-items-center border-2 border-black bg-[#FFE600] text-[9px] font-bold">✓</span> Free cancellation until Apr 1</li>
                   <li class="flex items-center gap-2"><span class="grid h-4 w-4 shrink-0 place-items-center border-2 border-black bg-[#FFE600] text-[9px] font-bold">✓</span> Invoice on request</li>
@@ -295,7 +295,16 @@
         if(!el) return;
         el.classList.toggle('hidden', !on);
         var input = document.getElementById(name);
-        if(input){ input.classList.toggle('field-error', on); }
+        if (input) {
+          input.classList.toggle('field-error', on);
+          input.setAttribute('aria-invalid', String(on));
+          if (on) {
+            el.id = name + '-error';
+            input.setAttribute('aria-describedby', el.id);
+          } else {
+            input.removeAttribute('aria-describedby');
+          }
+        }
       }
       function valid(){
         var ok = true;
@@ -310,10 +319,15 @@
         setError('consent', !consent.checked); if(!consent.checked) ok = false;
         return ok;
       }
-      if(submit){ submit.addEventListener('click', function(){
-        if(!valid()){ return; }
-        if(success){ success.classList.remove('hidden'); submit.disabled = true; submit.textContent = 'Confirmed ✓'; }
-      }); }
+      var registration = document.getElementById('registration-form');
+      if (registration && submit) registration.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!valid()) {
+          registration.querySelector('[aria-invalid="true"]')?.focus();
+          return;
+        }
+        if(success){ success.classList.remove('hidden'); submit.disabled = true; submit.textContent = 'Demo complete'; }
+      });
       render();
     })();
   </script>

@@ -10,6 +10,7 @@ Install UI components from the [DevSnips](https://github.com/sarthakbystander/De
 
 ```bash
 npx devsnips add <path>
+npx devsnips add kit <slug>
 npx devsnips init
 ```
 
@@ -19,10 +20,30 @@ npx devsnips init
 npx devsnips add Tailwind/Sections/AI-Product/agent-workflow/vercel
 npx devsnips add React/Components/Buttons/solid-button
 npx devsnips add Vanilla/Components/Buttons/split-button
+npx devsnips add kit vanilla-starter
 npx devsnips init
 ```
 
 Paths match the repository layout under `Tailwind/`, `React/`, or `Vanilla/`.
+
+### Install a kit
+
+Kits are curated, installable bundles that reference several library resources around a single outcome:
+
+```bash
+npx devsnips add kit vanilla-starter
+npx devsnips add kit vanilla-starter --dry-run
+npx devsnips add kit vanilla-starter --force
+```
+
+| Slug | What you get |
+|------|--------------|
+| `vanilla-starter` | 11 Vanilla HTML/CSS/JS sections — a zero-dependency marketing landing page |
+| `tailwind-starter` | 11 Tailwind sections — a Vercel-inspired SaaS landing page |
+| `monochrome-style` | 10 Tailwind sections sharing one high-contrast monochrome visual language |
+| `mailient-reports` | 6 Vanilla email and print-ready HTML/PDF report templates |
+
+The CLI resolves the slug against `kits-index.json`, prints the kit's group/resource install plan, and installs every referenced resource through the same installer used by `add <path>` (so `config.json` is updated as usual).
 
 ### Destination layout
 
@@ -92,11 +113,13 @@ npx devsnips --version
 ## Notes
 
 - Any registry entry can be installed: components, sections, or templates
+- `add kit <slug>` installs every resource a kit references, in the kit's group order
 - Source files (`code.html`, `code.jsx`, `code.tsx`, `pages/*.html`, etc.) are installed.
 - `README.md` is installed when present.
 - `AGENTS.md` is installed when present in the resource directory (this is separate from the project-level `devsnips/AGENTS.md`).
 - `metadata.json` and `preview.html` are skipped.
-- Existing files are not overwritten (remove them first if you need to reinstall).
+- Existing files are not overwritten — pass `--force` to overwrite them, or remove them first to reinstall.
+- `--dry-run` resolves and reports what would be written (per resource and per kit) without touching disk.
 - All writes are confined to the `./devsnips` directory under the current working directory.
 - The `devsnips/config.json` file is updated automatically after each successful installation.
 - The `devsnips/AGENTS.md` file is created only once and never overwritten.

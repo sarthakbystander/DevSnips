@@ -1,27 +1,76 @@
 # devsnips-mcp
 
-A lightweight, read-only [MCP](https://modelcontextprotocol.io) server that exposes the
-[DevSnips](https://github.com/sarthakbystander/DevSnips) UI library — components, sections
-and templates — to AI coding agents over stdio.
+A lightweight, read-only [MCP](https://modelcontextprotocol.io) server that exposes
+[DevSnips](https://github.com/sarthakbystander/DevSnips) — the source-first UI library for
+marketing sites — to AI coding agents. Use it to find landing-page sections, product-page
+templates, pricing blocks, and the components those pages use.
 
-It is a **consumer of the existing DevSnips registry** (`snippets-index.json`), never a
-second source of truth. It adds no database, no web server, no embeddings, and only one
-runtime dependency (the MCP SDK).
+## Connect online
+
+Add **DevSnips** as a Streamable HTTP server at `https://mcp.devsnips.site/mcp`.
+No Python installation, DevSnips account or API key is needed.
+Try asking your agent to find a Tailwind pricing section and read its `code.html`.
+
+The [remote Worker](worker/README.md) provides `plan_page`, `extract_design_system`,
+`review_ui`, `search_resources`, `get_resource`,
+`get_resource_file`, `list_facets`, `list_skills` and `get_skill` from a deployed
+snapshot. Use the local server below for decision plugins and offline workflows.
+
+## Local Python server
+
+Python 0.2.0 includes all nine remote tools plus two decision tools. It reads
+`snippets-index.json` and runs over stdio with the MCP SDK. CSS parsing and color
+analysis run locally using tinycss2 and ColorAide.
 
 ```
 AI coding agent → devsnips-mcp → snippets-index.json → library/<path>/<file>
 ```
 
-## What it does
+### Local tools
 
 | Tool | Purpose |
 | --- | --- |
+| `plan_page` | Choose ordered sections, source files and install commands for a single stack |
+| `extract_design_system` | Find CSS variables, theme overrides, repeated values and reuse suggestions |
+| `review_ui` | Check supplied HTML, CSS, color pairs and measured overflow |
+| `get_skill` | Read the full guide for a name from `list_skills` offline |
 | `search_resources` | Deterministic keyword/filter search over the whole library |
 | `get_resource` | Metadata, README, template AGENTS.md and file manifest for one resource |
 | `get_resource_file` | One allowlisted source/doc file from a resource |
 | `list_facets` | Current inventory: technologies, types, categories, families (with counts) |
+| `list_decision_plugins` | Structured decision plugins + active decision engine (free local/cloud) |
+| `decide` | Run a decision plugin: choice/noul/score questions, interpreted verdict, offline fallback |
+| `list_skills` | The DevSnips skill catalog with install commands, triggers and use cases |
 
 Everything is read-only. Nothing writes outside the cache directory.
+
+## The AI MCP: decision models, free local or cloud
+
+The same server also carries a small decision-model layer. It asks typed questions
+(`choice`, `noul`, `score`) through the
+[System One API](https://github.com/typesafe-ai) (`/v1/systemone`) and is free either
+way: run it locally with Ollama or point it at any compatible cloud endpoint. With no
+model reachable, every plugin falls back to a deterministic heuristic and says so.
+
+```bash
+# Free local path (about 100ms per decision)
+ollama pull nimble
+export TYPESAFE_BASE_URL=http://localhost:11434
+export TYPESAFE_API_KEY=ollama
+export TYPESAFE_DEFAULT_MODEL=nimble
+
+# Or any System One compatible cloud endpoint
+export DEVSNIPS_DECISION_BASE_URL=https://your-endpoint
+export DEVSNIPS_DECISION_API_KEY=...
+export DEVSNIPS_DECISION_MODEL=...
+```
+
+Built-in plugins: `ui-direction` (visual direction, density, motion),
+`skill-router` (which DevSnips skill should lead), `ship-gate` (ship / fix first /
+block), and `component-choice` (pick and integrate between candidates). Add your own
+through the `devsnips_mcp.decision_plugins` entry point group or a `*.py` folder in
+`DEVSNIPS_MCP_PLUGINS`. Full guide:
+[docs/mcp/decision-models.md](../../docs/mcp/decision-models.md).
 
 ## Install
 
@@ -30,15 +79,15 @@ Requires Python 3.10+.
 ### Option 1 — from PyPI (published releases)
 
 ```bash
-pip install devsnips-mcp
+python -m pip install --upgrade devsnips-mcp
 ```
 
 ### Option 2 — directly from the DevSnips repository
 
-Installs the latest `main` without waiting for a PyPI release:
+Use this command to try development changes. For the released 0.2.0 package, use [PyPI](https://pypi.org/project/devsnips-mcp/0.2.0/). See the [MCP guide](../../docs/mcp/overview.md) for client setup, offline configuration and troubleshooting.
 
 ```bash
-pip install "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
+pip install --upgrade "devsnips-mcp @ git+https://github.com/sarthakbystander/DevSnips.git#subdirectory=integrations/mcp"
 ```
 
 Run the server directly:
@@ -66,7 +115,7 @@ command (and any `env` overrides) in the client's MCP configuration.
 }
 ```
 
-### Cursor / Windsurf / VS Code (`.mcp.json` or settings)
+### Cursor and Windsurf
 
 ```json
 {
@@ -126,8 +175,26 @@ is reserved for a future DevSnips registry API.
 
 ## Tool usage
 
-Search first, then fetch — every response carries a `registry` provenance block
-(source, ref, last-updated, stale flag, variant count).
+### Plan and review a page
+
+1. Call `extract_design_system(css=":root { --surface: white } .dark { --surface: #111 }")`.
+   Pass the returned `designTokens` names into the planner.
+2. Call `plan_page(brief="Portfolio with a gallery", technology="React", exclude=["navbar"], designTokens=["--surface"])`.
+   Set `sections` to request a specific order. Check for missing roles and pass each
+   matched `source` to `get_resource_file`.
+3. Read `get_skill(name="match-reference")` for a guide to comparing the implementation.
+4. Call `review_ui` with rendered HTML, CSS, `contrastPairs` or browser `measurements`.
+   For example, pass `[{"target":"main","viewport":320,"clientWidth":320,"scrollWidth":405}]`
+   as `measurements`. Repeat at 375 and 768 px. The tool checks the evidence you
+   supply without running scripts or opening a browser.
+
+The local server keeps CSS and HTML analysis on your machine. Registry tools
+report the data source in `registry`. If the default GitHub registry and its cache
+are unavailable in `auto` mode, `plan_page` can use the index bundled with the
+package. It flags that data as `source: snapshot` and `stale: true`. The package
+includes skill guides and metadata. To read source code offline, use a local
+checkout or a populated file cache. Set `DEVSNIPS_DECISION_BASE_URL=off` to
+disable model requests from the separate decision tools.
 
 ### search_resources
 

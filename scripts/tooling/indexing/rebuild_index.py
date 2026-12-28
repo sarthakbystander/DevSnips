@@ -211,6 +211,33 @@ VANILLA_SECTION_FAMILY_NAMES = {
     "Navigation": "Navigation (Sections)",
 }
 
+VANILLA_COMPONENT_FAMILY_NAMES = {
+    "Loaders": "Loaders",
+    "Badges": "Badges",
+    "Input": "Input",
+    "Progress": "Progress",
+}
+
+TAILWIND_COMPONENT_FAMILY_NAMES = {
+    "Navbar": "Navbar",
+}
+
+TAILWIND_COMPONENT_FAMILY_DESCRIPTIONS = {
+    "Accordions": "Expandable disclosure panels for docs trees, status metrics, and application settings.",
+    "Buttons": "Action buttons covering primary, destructive, ghost, icon, loading, prompt, and split controls.",
+    "Cards": "Developer-tools cards for analytics trends, activity feeds, files, notifications, and KPI metrics.",
+    "Dropdowns": "Menus and pickers including action, command, context, filter, sort, date, and multi-select controls.",
+    "Input": "Form and search inputs including command search, autocomplete, markdown editor, file upload, OTP, tags, and toggles.",
+    "Modals": "Overlays for command palettes, confirmations, destructive delete guards, settings, slide-overs, and release updates.",
+    "Navbar": "Dual-theme developer-tools navbar layouts covering docs search, workspace headers, and sticky product bars.",
+    "Navigation": "Application navigation including breadcrumbs, collapsible and dashboard sidebars, docs navbar, dock, and pagination.",
+    "Progress": "Loading and quota feedback covering skeletons, upload queues, and plan-usage meters.",
+    "Tables": "Data tables with expandable rows, filtering, sorting, live search, bulk selection, and file browsing.",
+    "Tabs": "Tab interfaces for segmented controls, workspace settings panels, and documentation sidebars.",
+    "Toasts": "Transient notifications for undo actions, async promise states, and semantic status feedback.",
+    "Tooltips": "Accessible hints for icon-only toolbar controls and floating text-selection toolbars.",
+}
+
 SECTION_FAMILY_DESCRIPTIONS = {
     "Testimonials": "Customer testimonial layouts with ratings, avatars, and quotes for social proof.",
     "FAQ": "Frequently-asked-question sections with accordions, search, and categorized layouts.",
@@ -229,6 +256,12 @@ SECTION_FAMILY_DESCRIPTIONS = {
     "Marketing": "Marketing sections — feature grids and hero landings for top-of-funnel pages.",
     "Premium-Visual": "Premium visual sections — aurora hero and other high-impact, animation-forward headers.",
     "SaaS": "SaaS sections — heroes, pricing, testimonials, metrics, CTAs, and footers for SaaS sites.",
+}
+
+FAMILY_DESCRIPTION_OVERRIDES = {
+    "Vanilla/Components/Buttons/": "Pure HTML, CSS, and JS button controls covering back-to-top, split action menus, and an animated carbon fluid loading button.",
+    "Vanilla/Sections/Hero/": "Hero sections covering bento-grid, minimal, product showcase, and SaaS layouts.",
+    "React/Components/Buttons/": "Action and toolbar buttons covering solid, outline, ghost, destructive, loading, icon, copy, command, export, filter, refresh, and split controls.",
 }
 
 
@@ -308,6 +341,14 @@ def build_index():
         if pages_dir.is_dir():
             files += sorted("pages/" + p.name
                             for p in pages_dir.iterdir() if p.is_file())
+        if leaf_rel.startswith("Tailwind/Templates/") and type_val == "template":
+            assets_dir = leaf / "assets"
+            if assets_dir.is_dir():
+                files += sorted(
+                    p.relative_to(leaf).as_posix()
+                    for p in assets_dir.rglob("*.svg")
+                    if p.is_file()
+                )
         # React templates keep their project in src/ (and optionally
         # components/, data/, sections/, styles/ parallel trees). src/ is real
         # code and nests (src/lib/, src/studio/, src/components/…), so it is
@@ -362,6 +403,10 @@ def build_index():
             names_map = SECTION_FAMILY_NAMES if tech == TAILWIND \
                 else VANILLA_SECTION_FAMILY_NAMES
             name = names_map.get(family_dir.name)
+        elif category == "Components" and tech == VANILLA:
+            name = VANILLA_COMPONENT_FAMILY_NAMES.get(family_dir.name)
+        elif category == "Components" and tech == TAILWIND:
+            name = TAILWIND_COMPONENT_FAMILY_NAMES.get(family_dir.name)
         if not name:
             name = old_fam.get("name")
         if not name:
@@ -395,7 +440,12 @@ def build_index():
             if re.fullmatch(r"[A-Za-z][A-Za-z0-9 ]*", folder_name or " "):
                 name = folder_name
         description = old_fam.get("description", "")
-        if not description and category == "Sections" and tech == TAILWIND:
+        if fam_path in FAMILY_DESCRIPTION_OVERRIDES:
+            description = FAMILY_DESCRIPTION_OVERRIDES[fam_path]
+        elif category == "Components" and tech == TAILWIND:
+            description = TAILWIND_COMPONENT_FAMILY_DESCRIPTIONS.get(
+                family_dir.name, description)
+        elif not description and category == "Sections" and tech == TAILWIND:
             description = SECTION_FAMILY_DESCRIPTIONS.get(family_dir.name, "")
 
         family = {

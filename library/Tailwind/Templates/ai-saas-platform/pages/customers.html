@@ -9,39 +9,10 @@
   <meta property="og:description" content="Customer stories, case studies, and metrics from teams building and scaling AI on Nexus AI.">
   <meta property="og:image" content="../assets/images/og-image.svg">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F9F7F4',
-            'paper-dark': '#F3EFEA',
-            ink: '#1C1917',
-            'ink-soft': '#44403C',
-            'ink-muted': '#78716C',
-            terracotta: {
-              50: '#FDF2EF', 100: '#FBE5DE', 200: '#F6C8BC', 300: '#EEA898',
-              400: '#E07A5F', 500: '#C85D42', 600: '#A84A34', 700: '#8A3D2C',
-              800: '#6E3226', 900: '#4E251C',
-            },
-            sand: '#E8E2D9',
-            clay: '#D6CCC2',
-          },
-          fontFamily: { display: ['Fraunces', 'serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
-          boxShadow: {
-            'card': '0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.06)',
-            'card-hover': '0 4px 8px rgba(28,25,23,0.08), 0 12px 32px rgba(28,25,23,0.1)',
-            'soft': '0 8px 30px rgba(28,25,23,0.08)',
-          },
-          borderRadius: { 'xl': '0.75rem', '2xl': '1rem', '3xl': '1.5rem' },
-        },
-      },
-    }
-  </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', system-ui, sans-serif; background-color: #F9F7F4; color: #1C1917; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6; }
@@ -58,7 +29,7 @@
     .btn-secondary { display:inline-flex; align-items:center; gap:10px; padding:12px 24px; border-radius:8px; font-weight:600; font-size:15px; background:transparent; color:#1C1917; border:1px solid rgba(28,25,23,0.15); cursor:pointer; transition:all .2s ease; text-decoration:none; }
     .btn-secondary:hover { border-color:rgba(28,25,23,0.4); background:rgba(28,25,23,0.03); }
     .accent-underline { text-decoration:underline; text-decoration-color:#E07A5F; text-decoration-thickness:2px; text-underline-offset:4px; }
-    [data-reveal] { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+    [data-reveal] { opacity: 1; transform: none; transition:opacity .6s ease, transform .6s ease; }
     [data-reveal].revealed { opacity:1; transform:translateY(0); }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (prefers-reduced-motion: reduce) {
@@ -74,7 +45,7 @@
   <!-- Navbar -->
   <header data-navbar class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-hairline">
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary">
-      <a href="../preview.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
+      <a href="index.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
         <span class="grid h-8 w-8 place-items-center rounded-lg bg-terracotta-500 text-white shadow-sm shadow-terracotta-500/20">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg>
         </span>
@@ -282,7 +253,7 @@
     <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-4">
-          <a href="../preview.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
+          <a href="index.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
             <span class="grid h-8 w-8 place-items-center rounded-lg bg-terracotta-500 text-white shadow-sm shadow-terracotta-500/20">
               <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg>
             </span>

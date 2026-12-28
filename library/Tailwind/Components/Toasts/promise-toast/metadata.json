@@ -4,31 +4,39 @@
   "component": "toast",
   "family": "toasts",
   "variant": "promise",
-  "description": "Async-operation toast that opens in a loading state and transitions in place to success or error when a promise settles. Pass any promise to showPromiseToast() with loading/success/error copy; once settled it auto-dismisses behind a pause-on-hover countdown bar.",
+  "description": "Dual-theme Monochrome ASCII Material async promise toast transitioning smoothly across Deploying, Deployed, and Failed states with spinner, DM Mono duration readout, and Retry action.",
   "framework": "Tailwind CSS",
   "language": "HTML",
   "tags": [
-    "toast",
+    "ascii",
+    "async",
+    "dark-mode",
+    "light-dark",
+    "loading",
+    "monochrome",
     "notification",
     "promise",
-    "async",
-    "loading",
-    "neo-brutal"
+    "toast"
   ],
   "related": [
     "status-toasts",
-    "action-toast",
-    "persistent-toast"
+    "action-toast"
   ],
   "features": [
-    "promise-driven loading → success / error transition",
-    "showPromiseToast() API",
-    "pause-on-hover countdown bar",
-    "role=status / role=alert by state",
-    "Escape key + focus-aware dismissal",
-    "reduced-motion safe",
-    "neo-brutal design language"
+    "Loading \u2192 Success/Error transition",
+    "DM Mono elapsed duration",
+    "Semantic failure Retry action",
+    "Inline live preview toast",
+    "prefers-reduced-motion support"
   ],
   "type": "component",
-  "category": "Components"
+  "category": "Components",
+  "darkMode": true,
+  "accessibility": [
+    "role=status",
+    "aria-live=polite",
+    "focus-visible",
+    "dismiss aria-label"
+  ],
+  "responsive": true
 }

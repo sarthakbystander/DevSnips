@@ -8,7 +8,7 @@ resource model start with `agents/resources/resources.md`; for QA see
 
 `library/Tailwind/` holds the three content types plus one gallery page:
 
-- `library/Tailwind/Components/` — 13 families, 259 variants: Accordions,
+- `library/Tailwind/Components/` — 13 families: Accordions,
   Buttons, Cards, Dropdowns, Input, Modals, Navbar, Navigation, Progress,
   Tables, Tabs, Toasts, Tooltips.
 - `library/Tailwind/Sections/` — 16 categories, 200 variants: the
@@ -31,7 +31,7 @@ Two shapes exist:
 
 1. Flat variants: `Components/<Family>/<variant>/` with exactly four files —
    `code.html`, `preview.html`, `metadata.json`, `README.md`. Example:
-   `library/Tailwind/Components/Accordions/basic-accordion/`.
+   `library/Tailwind/Components/Accordions/minimal-accordion/`.
 2. Grouped variants (3 levels): `Components/Buttons/<group>/<sub-variant>/`,
    e.g. `library/Tailwind/Components/Buttons/basic-button/primary/`. The group
    folder carries its own `metadata.json` + `README.md` (see

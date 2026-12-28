@@ -12,7 +12,7 @@ A template folder is a valid leaf whether it carries its own root `metadata.json
 
 ### React templates
 
-A complete Vite + TypeScript + Tailwind application. `library/React/Templates/spray-art-school/` is the reference:
+A complete Vite + TypeScript + Tailwind application. `library/React/Templates/northwind-studio/` is the reference:
 
 - Build setup at root: `package.json` (react, react-router-dom, framer-motion, vite, tailwindcss, typescript; `dev`/`build`/`preview` scripts), `tsconfig.json`, `tailwind.config.ts`, `postcss.config.js`, `.gitignore`.
 - App code under `src/`: `main.tsx`, `App.tsx`, `pages/`, `sections/`, `components/`, `data/`, `styles/globals.css`.

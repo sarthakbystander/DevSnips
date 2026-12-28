@@ -4,7 +4,7 @@ Guidance for an AI agent adapting this template. Read this before editing.
 
 ## What this template is
 
-A flagship **11-page** Tailwind CSS product-analytics application template for **Atlas Analytics**, a fictional enterprise analytics platform. Built in a **Minimal Editorial Analytics** design language — the opposite of a glassy, neon, AI-aesthetic dashboard. Tailwind CSS (via CDN) + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
+A flagship **11-page** Tailwind CSS product-analytics application template for **Atlas Analytics**, a fictional enterprise analytics platform. Built in a **Minimal Editorial Analytics** design language — the opposite of a glassy, neon, AI-aesthetic dashboard. Tailwind CSS + vanilla HTML + scoped vanilla JS. No frameworks, no build step.
 
 The template is a reference implementation for **composition**: eleven independently-usable application pages sharing one shell, demonstrating how dozens of small pieces combine into a coherent product UI without a framework, build system, backend, or JavaScript application.
 
@@ -62,3 +62,4 @@ No `css/`, `js/` or `images/` directories beyond `assets/` — all visuals are i
 
 Semantic landmarks (`header`, `nav`, `main`, `footer`), skip link, a single `h1` per page, ARIA on the drawer, command palette and settings tabs, visible focus rings in the accent color, `prefers-reduced-motion` disables transitions. Validate with `python3 scripts/tooling/validators/validate.py` after changes.
 
+Keep the bundled `tailwind.css` in sync with the markup. See README.md for the pinned rebuild command.

@@ -1,41 +1,44 @@
 {
-  "name": "OTP 6-Digit Input",
+  "name": "Verification code",
   "component": "Input",
   "variant": "OTP 6-Digit",
-  "description": "One-time password input components with verification code styling",
+  "description": "Dual-theme (light/dark) six-digit OTP/2FA input backed by a single native text field for SMS autofill and password managers, with a traveling focus ring, diagonal entry ripples, and completion sweep.",
   "category": "Components",
   "subcategory": "Input",
   "tech": [
     "Tailwind CSS",
-    "HTML"
+    "HTML",
+    "JavaScript"
   ],
   "tags": [
     "input",
     "otp",
     "verification",
     "code",
-    "auth"
+    "auth",
+    "2fa",
+    "dark-mode",
+    "light-dark"
   ],
   "searchTerms": [
     "otp input",
     "verification code",
     "2fa",
-    "one time password"
+    "one time password",
+    "sms autofill"
   ],
   "related": [
-    "split-input",
-    "validation-states",
-    "number-stepper"
+    "outlined",
+    "textarea"
   ],
   "styles": [
-    "Standard",
-    "Dark",
-    "With Resend"
+    "Light/Dark",
+    "Traveling focus ring"
   ],
   "accessibility": {
-    "focus": "Each digit independently focusable",
-    "aria": "Labels properly associated",
-    "touch": "Touch-friendly digit sizes"
+    "focus": "Traveling focus ring tracking the active digit cell",
+    "keyboard": "Single native input with numeric inputmode, one-time-code autocomplete, paste handling, and prefers-reduced-motion support",
+    "labels": "Screen-reader label and aria-live completion hint"
   },
   "files": {
     "preview": "preview.html",

@@ -1,7 +1,20 @@
 # DevSnips — MCP integration
 
 Everything an agent needs to know about `devsnips-mcp`, the read-only MCP server that exposes
-the DevSnips UI library to AI coding agents over stdio.
+DevSnips — the source-first UI library for marketing sites — to AI coding agents over stdio
+or Streamable HTTP.
+
+## Remote access
+
+Use `https://mcp.devsnips.site/mcp` with a Streamable HTTP client. The Cloudflare
+Worker in `integrations/mcp/worker/` serves a build-time snapshot of the public
+library and skills. Its nine tools are `plan_page`, `extract_design_system`,
+`review_ui`, `search_resources`, `get_resource`,
+`get_resource_file`, `list_facets`, `list_skills` and `get_skill`. Test it with
+`npm test` and `npm run check` in that directory. See
+[Worker setup](../../integrations/mcp/worker/README.md) for deployment details.
+
+## Local Python integration
 
 Implementation: `integrations/mcp/`. Package: `devsnips-mcp` (PyPI). Console script
 `devsnips-mcp`; module form `python -m devsnips_mcp`.
@@ -13,8 +26,8 @@ registers/writes resources. v1 is strictly read-only.
 ## Location and packaging
 
 - Root: `integrations/mcp/`
-- Manifest: `integrations/mcp/pyproject.toml` — name `devsnips-mcp`, version `0.1.0`,
-  requires-python `>=3.10`, **single runtime dependency** `mcp>=1.28`.
+- Manifest: `integrations/mcp/pyproject.toml` — name `devsnips-mcp`, version `0.2.0`,
+  Python 3.10+, MCP SDK, tinycss2 and ColorAide.
 - Console script: `devsnips-mcp = devsnips_mcp.server:main`
 - Package source: `integrations/mcp/src/devsnips_mcp/` (src layout)
 - Tests: `integrations/mcp/tests/` (plain `unittest`, no pytest; stdlib-only tests run
@@ -35,7 +48,7 @@ SDK-agnostic (`@mcp.tool()`). Stdio is the transport on both lines (`server.run(
 **stdout is the JSON-RPC wire.** All logging goes to stderr (`setup_logging`); the tool layer
 never prints to stdout. `test_stdio_smoke.py` asserts stdout carries protocol frames only.
 
-## Tools (v1)
+## Local tools
 
 Registered by `src/devsnips_mcp/tools/__init__.py` `register_all()`. Every tool body runs
 through `run_guarded()`, so a failure is always a structured JSON payload with a stable
@@ -47,10 +60,20 @@ through `run_guarded()`, so a failure is always a structured JSON payload with a
 | `get_resource` | `tools/get_resource.py` | Metadata + README + template AGENTS.md + file manifest |
 | `get_resource_file` | `tools/get_resource_file.py` | One allowlisted source/doc file |
 | `list_facets` | `tools/list_facets.py` | Technologies/types/categories/families inventory with counts |
+| `list_skills` | `tools/decision.py` | Find guide names and install commands |
+| `get_skill` | `tools/workflow.py` | Load the complete bundled guide by name |
+| `plan_page` | `tools/workflow.py` | Map a brief to ordered source requests for one technology |
+| `extract_design_system` | `tools/workflow.py` | Extract CSS tokens and repeated declarations locally |
+| `review_ui` | `tools/workflow.py` | Check supplied HTML, CSS, colors and measured widths locally |
+| `list_decision_plugins` | `tools/decision.py` | Inspect available decision plugins |
+| `decide` | `tools/decision.py` | Run a plugin with a model or offline heuristics |
 
-All four return a JSON string; every response carries a `registry` provenance block
-(source, ref, origin, schema_version, last_updated, fetched_at, stale, variant_count,
-warnings).
+Tools return JSON strings. Registry-backed results include a `registry` provenance block.
+The Worker and Python planner share `src/devsnips_mcp/page_patterns.json`.
+Build the Python package from a full checkout. `setup.py` bundles the allowlisted
+skill guides and a copy of the index into source archives and wheels. Only
+`plan_page` falls back to the packaged index when the default GitHub source and cache
+are unavailable in `auto` mode. Check `registry.stale` before relying on a plan.
 
 ## Tool contracts
 
@@ -82,7 +105,7 @@ No randomness, no embeddings. See `search/engine.py`, `search/scoring.py`,
 get_resource(id, include?, maxBytes?)
 ```
 
-- `id`: canonical registry id, e.g. `Tailwind/Components/Accordions/basic-accordion`.
+- `id`: canonical registry id, e.g. `Tailwind/Components/Accordions/minimal-accordion`.
 - `include`: subset of `metadata`, `readme`, `agents`, `files`, `family` (default
   `metadata`+`readme`+`files`; templates auto-add `agents` when `AGENTS.md` exists).
 - Returns metadata, docs (README/AGENTS), file manifest, and `files_complete` honesty flag.
@@ -214,10 +237,8 @@ mypy src/devsnips_mcp
   real stdio subprocess smoke test when the SDK is installed.
 - Live network: opt-in via `DEVSNIPS_MCP_NETWORK_TESTS=1`.
 
-Current expected result: 101 tests pass, 3 skipped (live-network opt-in).
+## Boundaries
 
-## Not in the MCP (v1)
-
-Verified absent; do not document these as features: any write/install tool, HTTP/SSE
-transport, hosted server, embeddings/vector search, a second registry, PyPI publishing
-tooling, or a Registry API. `http` source is reserved but has no provider implementation yet.
+Neither transport has a write or install tool. The hosted service uses the same
+registry as the Python server. The Python `http` registry source setting is separate
+from the remote MCP transport.

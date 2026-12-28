@@ -28,7 +28,7 @@ Path format:
   <Technology>/<Category>/<Family>/<variant>/[style]
 
   Examples:
-    Tailwind/Components/Accordions/basic-accordion
+    Tailwind/Components/Accordions/minimal-accordion
     Tailwind/Sections/AI-Product/agent-workflow/vercel
     React/Components/Buttons/solid-button
     Vanilla/Components/Buttons/split-button

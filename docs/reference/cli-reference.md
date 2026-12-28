@@ -33,6 +33,30 @@ npx devsnips add Vanilla/Components/Buttons/split-button
 npx devsnips add Tailwind/Templates/meridian
 ```
 
+### `add kit <slug>`
+
+Install every resource a curated kit references, one after another.
+
+```bash
+npx devsnips add kit <slug>
+```
+
+| Argument | Required | Description |
+|---|---|---|
+| `<slug>` | yes | Kit slug from `kits-index.json`. Case-insensitive. |
+
+Behavior: fetch `kits-index.json` → resolve slug → print the grouped install plan → install each resource through the `add` pipeline in the kit's `resources[]` order. Each resource is recorded in `devsnips/config.json`. Not atomic: a failure midway leaves earlier resources installed. Exits 0 on success; non-zero with a named error otherwise. Full detail: [add kit](../cli/add-kit.md).
+
+Examples:
+
+```bash
+npx devsnips add kit vanilla-starter
+npx devsnips add kit tailwind-starter --dry-run
+npx devsnips add kit mailient-reports --force
+```
+
+Available slugs: `vanilla-starter`, `tailwind-starter`, `monochrome-style`, `mailient-reports` ([kits overview](../kits/overview.md)).
+
 ### `init`
 
 Initialize the DevSnips project context (`./devsnips/config.json`, `./devsnips/AGENTS.md`) without installing anything. Idempotent; local-only (no network). Full detail: [init](../cli/init.md).
@@ -55,7 +79,9 @@ npx devsnips init
 | Input | Behavior |
 |---|---|
 | `npx devsnips add <path>` | Install resource at path |
+| `npx devsnips add kit <slug>` | Install every resource in the kit |
 | `npx devsnips add` | Usage + example, exit 1 |
+| `npx devsnips add kit` | Usage + example, exit 1 |
 | `npx devsnips init` | Create project context (idempotent) |
 | `npx devsnips --help` / `-h` | Help, exit 0 |
 | `npx devsnips --version` / `-v` | Version, exit 0 |
@@ -94,9 +120,9 @@ Confirmed absent; do not use or script against: `list`, `search`, `remove`, `upd
 
 `--force` **is** available on `add`: it re-installs and overwrites the existing destination files.
 
-`--dry-run` **is** available on `add`: it resolves and downloads normally but writes nothing — no files, no project-context changes — and reports what would have been installed.
+`--dry-run` **is** available on `add`: it resolves and downloads normally but writes nothing — no files, no project-context changes — and reports what would have been installed. Both flags apply per resource when used with `add kit`.
 
-The registry and file-download endpoints can be redirected for tests, mirrors, and offline use via the `DEVSNIPS_REGISTRY_URL` and `DEVSNIPS_RAW_BASE` environment variables (defaults are unchanged).
+The registry, kits index, and file-download endpoints can be redirected for tests, mirrors, and offline use via the `DEVSNIPS_REGISTRY_URL`, `DEVSNIPS_KITS_INDEX_URL`, and `DEVSNIPS_RAW_BASE` environment variables (defaults are unchanged).
 
 ## Exit codes
 

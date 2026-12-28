@@ -4,11 +4,11 @@ Description: Dark monochrome Cmd+K command palette with hairline borders, a teal
 Author: DevSnips Contributors
 Usage Example: Drop into a dark product shell. Click the trigger (or press Cmd/Ctrl+K) to open the palette.
 -->
-<div class="relative" data-cmd="vc">
+<div class="relative flex min-h-[260px] items-center justify-center p-6" data-cmd="vc">
 
   <!-- Trigger -->
   <button type="button" data-cmd-open
-    class="vc-mono group inline-flex items-center gap-2.5 rounded-lg border border-white/10 bg-[#0a0a0a] px-3.5 py-2 text-[13px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">
+    class="vc-mono group inline-flex items-center gap-2.5 rounded-lg border border-white/10 bg-[#0a0a0a] px-3.5 py-2 text-[13px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
     Search commands
     <span class="ml-1 inline-flex items-center gap-0.5 rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-white/40">⌘K</span>
@@ -67,7 +67,7 @@ Usage Example: Drop into a dark product shell. Click the trigger (or press Cmd/C
 
   <script>
     (function () {
-      var root = document.currentScript.closest('[data-cmd="vc"]');
+      var root = (document.currentScript.closest('[data-cmd="vc"]') || document.body);
       if (!root) return;
       var openBtn = root.querySelector('[data-cmd-open]');
       var overlay = root.querySelector('[data-cmd-overlay]');
@@ -116,7 +116,7 @@ Usage Example: Drop into a dark product shell. Click the trigger (or press Cmd/C
             filtered.push(it);
             html +=
               '<li role="option" data-idx="' + idx + '" aria-selected="false" tabindex="-1"' +
-              ' class="cmd-item group mx-2 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white aria-selected:bg-white/[0.08] aria-selected:text-white">' +
+              ' class="cmd-item group mx-2 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white aria-selected:bg-white/[0.08] aria-selected:text-white motion-reduce:transition-none">' +
               '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-white/60 group-hover:text-white aria-selected:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="' + it.icon + '"/></svg></span>' +
               '<span class="min-w-0 flex-1"><span class="block font-g text-[14px] leading-tight">' + it.label + '</span></span>' +
               '<span class="vc-mono shrink-0 text-[11px] text-white/35">' + it.hint + '</span>' +

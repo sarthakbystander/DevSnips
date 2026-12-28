@@ -87,6 +87,12 @@ check(
 // Nested template files are preserved,and files not present are never
 // invented (this mirrors a real template registry file list).
 check(
+  'template stylesheet, config, and SVG artwork are installed with the pages',
+  ['pages/index.html', 'tailwind.css', 'tailwind.config.js', 'assets/icons/logo.svg', 'preview.html'],
+  ['pages/index.html', 'tailwind.css', 'tailwind.config.js', 'assets/icons/logo.svg']
+);
+
+check(
   'realistic template file list installs exactly the present files',
   [
     'pages/index.html',
@@ -99,5 +105,11 @@ check(
   ],
   ['pages/index.html', 'pages/about.html', 'pages/pricing.html', 'README.md', 'AGENTS.md']
 );
+
+test('React templates install the files required to build the project', () => {
+  const files = ['index.html', 'src/App.tsx', 'tsconfig.json', 'package.json', 'package-lock.json', '.gitignore', 'metadata.json', 'preview.html', 'unrelated.json'];
+  assert.deepStrictEqual(getSourceFiles(files, 'React', 'template'), files.slice(0, 6));
+  assert.deepStrictEqual(getSourceFiles(files, 'React', 'component'), files.slice(0, 2));
+});
 
 console.log('All downloader tests passed');

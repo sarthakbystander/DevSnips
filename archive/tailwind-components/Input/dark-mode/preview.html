@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode Input | DevSnips</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' };
+    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
+    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.ds-preview-dark {
+      color-scheme: dark;
+      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+    }
+    @media (prefers-color-scheme: dark) {
+      body.ds-preview-adaptive {
+        color-scheme: dark;
+        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0a0a0b] text-[#fafafa] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased ds-preview-dark">
+  <div class="w-full max-w-4xl mx-auto min-w-0">
+    <!-- Dark Mode - Default -->
+    <div class="p-6 bg-slate-900 rounded-xl">
+      <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+      <input type="email" placeholder="you@example.com" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors motion-reduce:transition-none" />
+    </div>
+
+    <!-- Dark Mode - Subtle Border -->
+    <div class="p-6 mt-4 bg-slate-900 rounded-xl">
+      <label class="block text-sm font-medium text-gray-400 mb-2">API Key</label>
+      <input type="password" placeholder="sk-..." class="w-full px-4 py-3 bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors motion-reduce:transition-none" />
+    </div>
+
+    <!-- Dark Mode - Glow Effect -->
+    <div class="p-6 mt-4 bg-slate-900 rounded-xl">
+      <label class="block text-sm font-medium text-gray-400 mb-2">Username</label>
+      <input type="text" placeholder="username" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:shadow-[0_0_0_2px_rgba(168,85,247,0.2)] transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" />
+    </div>
+
+    <!-- Dark Mode - Terminal Style -->
+    <div class="p-6 mt-4 bg-black rounded-xl font-mono">
+      <label class="block text-sm font-medium text-green-400 mb-2">$ command</label>
+      <div class="flex items-center">
+        <span class="text-green-400 mr-2">›</span>
+        <input type="text" placeholder="Enter command..." class="flex-1 bg-transparent text-green-400 placeholder-green-700 focus:outline-none" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>

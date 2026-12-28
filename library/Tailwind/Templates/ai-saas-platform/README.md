@@ -1,6 +1,6 @@
 # AI SaaS Platform — Multi-Page Tailwind Template
 
-A premium, production-ready multi-page website template for an AI SaaS startup. Built with **Tailwind CSS only** (via CDN), vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
+A premium, production-ready multi-page website template for an AI SaaS startup. Built with **Tailwind CSS only**, vanilla HTML, and scoped vanilla JS. No frameworks, no build step.
 
 Brand used in the template: **Nexus AI** — a fictional unified AI inference platform.
 
@@ -91,7 +91,7 @@ python3 -m http.server
 
 ## Tech
 
-- Tailwind CSS via CDN (`https://cdn.tailwindcss.com`)
+- Precompiled Tailwind CSS with a local theme configuration
 - Google Fonts: Fraunces (display) + Inter (body)
 - Pure HTML + scoped vanilla JS. No React/Vue/Bootstrap/DaisyUI/Flowbite.
 
@@ -100,3 +100,20 @@ python3 -m http.server
 - Swap the brand name/mark, copy, and colors to fit your product.
 - The palette lives inline in the per-page `tailwind.config` (`paper` / `ink` / `terracotta` ramp). Adjust those values to retheme every page at once.
 - Replace SVG placeholders in `assets/` with real product screenshots when ready.
+
+## Tailwind styles
+
+The installable pages use the included `tailwind.css` file. Open `pages/index.html` or serve the template folder with a static web server. Keep `tailwind.css` alongside the `pages/` directory.
+
+Edit colors, fonts, and shared utilities in `tailwind.config.js`. After changing Tailwind classes or the theme, run this command from the template folder:
+
+```bash
+npx --yes tailwindcss@3.4.17 --config tailwind.config.js --output tailwind.css --minify
+```
+
+The generated stylesheet is ready to publish. Node.js is only needed to regenerate it.
+
+## Before publishing
+
+- Start with `pages/index.html`, then follow the product, integrations, pricing, and docs pages. Update the shared wordmark and navigation on every page and its reusable component copies.
+- The dashboard, SDK samples, sign-in, and signup are mock product surfaces. Connect your real auth and model APIs, replace sample tokens and usage data, and edit the privacy and support links before launch.

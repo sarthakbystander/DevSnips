@@ -18,30 +18,11 @@
       } catch (e) {}
     })();
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            canvas: '#ffffff', surface: '#ffffff', subtle: '#f9fafb',
-            ink: '#111111', secondary: '#4b5563', muted: '#6b7280', faint: '#9ca3af',
-            line: '#e5e7eb', linestrong: '#d1d5db',
-            accent: '#2563eb', accentsoft: '#eff6ff',
-            ok: '#16a34a', warn: '#d97706', danger: '#dc2626', info: '#0ea5e9'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
   <style>
     :root {
       --bg-canvas:#ffffff; --bg-surface:#ffffff; --bg-subtle:#f9fafb; --bg-raised:#ffffff;
@@ -92,7 +73,7 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
 
   <!-- ============ TOPBAR ============ -->
-  <header class="sticky top-0 z-50 border-b bd bg-surface/90 backdrop-blur-md">
+  <header class="sticky top-0 z-50 border-b bd bg-surface">
     <div class="flex h-16 items-center gap-3 px-4 sm:px-5">
       <button type="button" data-drawer-toggle class="grid h-9 w-9 shrink-0 place-items-center rounded-md border bd-strong lg:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="atlas-sidebar">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>

@@ -33,7 +33,7 @@ OUT_DIR = ROOT / "agents" / "resources" / "indexes"
 
 # Source extensions the CLI installs (cli/src/install/downloader.js
 # getSourceFiles). metadata.json / preview.html are never installed.
-SOURCE_EXTS = {".html", ".jsx", ".tsx", ".js", ".ts", ".css"}
+SOURCE_EXTS = {".html", ".jsx", ".tsx", ".js", ".ts", ".css", ".svg"}
 NEVER_INSTALL = {"metadata.json", "preview.html"}
 DOCS_INSTALL = {"README.md", "AGENTS.md"}
 

@@ -21,7 +21,7 @@ def register(mcp: Any) -> None:
         limit: int = 10,
         offset: int = 0,
     ) -> str:
-        """Search the DevSnips UI library (components, sections, templates).
+        """Search DevSnips marketing UI: sections, templates, and supporting components.
 
         Deterministic keyword search over names, ids, family names, curated
         searchTerms, tags, styles, features and descriptions. Provide a natural

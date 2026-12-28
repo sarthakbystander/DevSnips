@@ -1,6 +1,6 @@
 # CLI — `add`
 
-`npx devsnips add <path>` installs one DevSnips resource into the current project. Implementation: `cli/src/commands/add.js`.
+`npx devsnips add <path>` installs one DevSnips resource into the current project. Implementation: `cli/src/commands/add.js`. To install a curated set of resources at once, see [add kit](add-kit.md).
 
 ## Syntax
 
