@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Roulette — DevSnips React</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            "ds-bg": "var(--ds-color-background)",
+            "ds-fg": "var(--ds-color-foreground)",
+            "ds-surface": "var(--ds-color-surface)",
+            "ds-subtle": "var(--ds-color-surface-subtle)",
+            "ds-border": "var(--ds-color-border)",
+            "ds-muted": "var(--ds-color-muted-foreground)",
+            "ds-primary": "var(--ds-color-primary)",
+            "ds-focus": "var(--ds-color-focus-ring)",
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SF Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    try {
+      const saved = localStorage.getItem('ds-preview-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ds-color-background: #FAFAFA;
+      --ds-color-foreground: #171717;
+      --ds-color-surface: #FFFFFF;
+      --ds-color-surface-subtle: #F4F4F5;
+      --ds-color-border: #E4E4E7;
+      --ds-color-muted-foreground: #71717A;
+      --ds-color-primary: #171717;
+      --ds-color-focus-ring: #2563EB;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --ds-color-background: #0A0A0A;
+      --ds-color-foreground: #FAFAFA;
+      --ds-color-surface: #141416;
+      --ds-color-surface-subtle: #1D1D20;
+      --ds-color-border: #27272A;
+      --ds-color-muted-foreground: #A1A1AA;
+      --ds-color-primary: #FAFAFA;
+      --ds-color-focus-ring: #3B82F6;
+    }
+    body {
+      margin: 0;
+      background: var(--ds-color-background);
+      color: var(--ds-color-foreground);
+      font-family: Inter, system-ui, sans-serif;
+      min-height: 100vh;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "motion/react": "https://esm.sh/motion@12.0.6/react?external=react,react-dom",
+        "lucide-react": "https://esm.sh/lucide-react@0.469.0?external=react",
+        "clsx": "https://esm.sh/clsx@2.1.1",
+        "tailwind-merge": "https://esm.sh/tailwind-merge@2.6.0",
+        "react-useanimations": "https://esm.sh/react-useanimations@3.1.1?external=react",
+        "react-useanimations/lib/lock": "https://esm.sh/react-useanimations@3.1.1/lib/lock?external=react",
+        "react-useanimations/lib/visibility3": "https://esm.sh/react-useanimations@3.1.1/lib/visibility3?external=react"
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.5/babel.min.js"></script>
+</head>
+<body class="bg-ds-bg text-ds-fg antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 border-b border-ds-border bg-ds-surface/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <span class="rounded-md bg-ds-primary px-2 py-0.5 text-[11px] font-semibold tracking-tight text-ds-surface">DevSnips</span>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-semibold leading-tight">Apple Roulette</p>
+            <p class="truncate text-xs text-ds-muted">Widgets · React Component</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-flex rounded-full border border-ds-border px-2.5 py-0.5 font-mono text-[11px] text-ds-muted">TSX + JSX</span>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-ds-border bg-ds-surface px-3 text-xs font-medium text-ds-fg transition hover:bg-ds-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-focus"
+          >
+            <span id="theme-label">Theme</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 py-8">
+      <section class="rounded-2xl border border-ds-border bg-ds-surface p-6 sm:p-10 shadow-sm min-h-[420px] flex items-center justify-center overflow-x-auto">
+        <div id="root" class="w-full flex items-center justify-center">
+          <p class="text-xs font-mono text-ds-muted">Loading interactive preview…</p>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-ds-border bg-ds-surface p-5">
+        <p class="text-sm text-ds-muted leading-relaxed">Deep-3D European roulette wheel with champagne-brass rings, radial brushed-steel cone, 4-arm turret spinner, cubic pixelated readout, and physical impact audio.</p>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-ds-muted mr-1">Dependencies:</span>
+          <span class="inline-flex items-center rounded-md border border-ds-border bg-ds-subtle px-2 py-0.5 font-mono text-[11px] text-ds-muted">motion</span>
+<span class="inline-flex items-center rounded-md border border-ds-border bg-ds-subtle px-2 py-0.5 font-mono text-[11px] text-ds-muted">lucide-react</span>
+<span class="inline-flex items-center rounded-md border border-ds-border bg-ds-subtle px-2 py-0.5 font-mono text-[11px] text-ds-muted">clsx</span>
+<span class="inline-flex items-center rounded-md border border-ds-border bg-ds-subtle px-2 py-0.5 font-mono text-[11px] text-ds-muted">tailwind-merge</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const label = document.getElementById('theme-label');
+      function syncLabel() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        label.textContent = dark ? 'Light mode' : 'Dark mode';
+      }
+      syncLabel();
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        document.documentElement.classList.toggle('dark', next === 'dark');
+        try { localStorage.setItem('ds-preview-theme', next); } catch (e) {}
+        syncLabel();
+      });
+    })();
+  </script>
+
+  <script type="module">
+    import React from 'react';
+    import { createRoot } from 'react-dom/client';
+
+    class ErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { error: null };
+      }
+      static getDerivedStateFromError(error) {
+        return { error };
+      }
+      render() {
+        if (this.state.error) {
+          return React.createElement(
+            'div',
+            { className: 'max-w-lg rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-xs font-mono text-red-500 whitespace-pre-wrap' },
+            'Preview error: ' + (this.state.error.message || String(this.state.error))
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    
+        async function loadComponent() {
+          const src = await fetch('./code.jsx').then(r => { if (!r.ok) throw new Error('Failed to load code.jsx'); return r.text(); });
+          const code = Babel.transform(src, {
+            filename: 'code.jsx',
+            presets: [['react', { runtime: 'automatic' }]],
+          }).code;
+          const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+          const mod = await import(url);
+          return mod.default || Object.values(mod)[0];
+        }
+        
+
+    const container = document.getElementById('root');
+    const root = createRoot(container);
+
+    loadComponent()
+      .then((Component) => {
+        if (!Component) throw new Error('Component module has no default export.');
+        root.render(React.createElement(ErrorBoundary, null, React.createElement(Component)));
+      })
+      .catch((err) => {
+        console.error(err);
+        container.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'max-w-lg rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-xs font-mono text-red-500 whitespace-pre-wrap';
+        box.textContent = 'Failed to load component preview:\n' + (err.message || String(err));
+        container.appendChild(box);
+      });
+  </script>
+</body>
+</html>

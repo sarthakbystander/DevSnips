@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Music Player (Waveform) — DevSnips React</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "ds-bg": "var(--ds-color-background)",
+          "ds-fg": "var(--ds-color-foreground)",
+          "ds-surface": "var(--ds-color-surface)",
+          "ds-subtle": "var(--ds-color-surface-subtle)",
+          "ds-border": "var(--ds-color-border)",
+          "ds-muted": "var(--ds-color-muted-foreground)",
+          "ds-primary": "var(--ds-color-primary)",
+          "ds-focus": "var(--ds-color-focus-ring)",
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          body: ['Inter', 'system-ui', 'sans-serif'],
+          mono: ['JetBrains Mono', 'ui-monospace', 'SF Mono', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --ds-color-background: #FAFAFA;
+    --ds-color-foreground: #171717;
+    --ds-color-surface: #FFFFFF;
+    --ds-color-surface-subtle: #F5F5F5;
+    --ds-color-muted-foreground: #737373;
+    --ds-color-border: #E5E5E5;
+    --ds-color-primary: #171717;
+    --ds-color-focus-ring: #2563EB;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --ds-color-background: #0A0A0A;
+    --ds-color-foreground: #F5F1E8;
+    --ds-color-surface: #141414;
+    --ds-color-surface-subtle: #1C1C1F;
+    --ds-color-muted-foreground: #A1A1AA;
+    --ds-color-border: #262626;
+    --ds-color-primary: #F5F1E8;
+    --ds-color-focus-ring: #8B5CF6;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ds-color-background);
+    color: var(--ds-color-foreground);
+    font-family: Inter, system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Required Music Player & WakeSlider styles */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  @keyframes eqBarBounce {
+    0%, 100% { transform: scaleY(0.22); }
+    50% { transform: scaleY(1); }
+  }
+  .eq-bar { transform-origin: bottom; will-change: transform; }
+  .eq-bar-1 { animation: eqBarBounce 0.9s ease-in-out infinite 0s; }
+  .eq-bar-2 { animation: eqBarBounce 0.9s ease-in-out infinite 0.3s; }
+  .eq-bar-3 { animation: eqBarBounce 0.9s ease-in-out infinite 0.6s; }
+
+  @keyframes vinylSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .vinyl-spin { animation: vinylSpin 7s linear infinite; will-change: transform; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eq-bar-1, .eq-bar-2, .eq-bar-3, .vinyl-spin { animation: none !important; }
+  }
+
+  .wks { display: flex; align-items: center; gap: 16px; padding: 16px; color: var(--ds-color-foreground, #F5F1E8); }
+  .wks-compact { gap: 8px; padding: 0; }
+  .wks-track { display: flex; align-items: center; gap: 4px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 6px; }
+  .wks-track:focus-visible { outline: 2px solid var(--ds-color-focus-ring, #8B5CF6); outline-offset: 6px; }
+  .wks-bar { flex: none; width: 3px; border-radius: 3px; background: color-mix(in srgb, #F5F1E8 32%, #141414); transform-origin: 50% 50%; transition: background-color 160ms ease; }
+  .wks-bar[data-on] { background: #F5F1E8; }
+  .wks-value { min-width: 3ch; font-size: 12px; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: color-mix(in srgb, #F5F1E8 72%, #141414); }
+</style>
+<script>
+  try {
+    const saved = localStorage.getItem("ds-preview-theme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useCallback, useEffect, useMemo, useRef, useState } = React;
+const { createPortal } = ReactDOM;
+
+const STORAGE_VOLUME_KEY = "music_player_waveform_volume";
+const STORAGE_MUTED_KEY = "music_player_waveform_muted";
+const HUE_STORAGE_KEY = "music_player_waveform_hue_v1";
+
+const DEFAULT_VOLUME = 0.35;
+const DEFAULT_HUE = 158;
+const WAVEFORM_BAR_COUNT = 56;
+const WAKE_BAR_HEIGHT = 20;
+const WAKE_GAP = 4;
+const WAKE_BAR = 3;
+const TRACK_PALETTE = [152, 24, 198, 38, 12, 168, 46, 212, 344, 88, 184, 28];
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function formatDuration(seconds) {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+}
+
+function hashSeed(input) {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function getTrackBaseHue(trackId, index) {
+  if (index >= 0) return TRACK_PALETTE[index % TRACK_PALETTE.length];
+  return hashSeed(trackId) % 360;
+}
+
+function generateWaveformBars(seedKey) {
+  let state = hashSeed(seedKey) || 1;
+  const bars = [];
+  for (let i = 0; i < WAVEFORM_BAR_COUNT; i++) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const rand = (state & 0xffff) / 0xffff;
+    const pos = i / (WAVEFORM_BAR_COUNT - 1);
+    const envelope = 0.55 + 0.45 * Math.sin(pos * Math.PI);
+    const height = Math.round((0.22 + rand * 0.78) * envelope * 100);
+    bars.push(Math.max(20, Math.min(100, height)));
+  }
+  return bars;
+}
+
+function readHuePreference(fallbackHue = DEFAULT_HUE) {
+  try {
+    const raw = localStorage.getItem(HUE_STORAGE_KEY);
+    if (!raw) return { followTrack: true, lockedHue: fallbackHue };
+    const parsed = JSON.parse(raw);
+    const hue = typeof parsed.lockedHue === "number" && Number.isFinite(parsed.lockedHue)
+      ? ((parsed.lockedHue % 360) + 360) % 360
+      : fallbackHue;
+    return {
+      followTrack: typeof parsed.followTrack === "boolean" ? parsed.followTrack : true,
+      lockedHue: hue,
+    };
+  } catch {
+    return { followTrack: true, lockedHue: fallbackHue };
+  }
+}
+
+function writeHuePreference(pref) {
+  try { localStorage.setItem(HUE_STORAGE_KEY, JSON.stringify(pref)); } catch {}
+}
+
+/* Icons */
+function PlayerPlayIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M7 4v16l13 -8z" />
+    </svg>
+  );
+}
+function PlayerPauseIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+      <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" />
+    </svg>
+  );
+}
+function PlayerSkipForwardIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M4 5v14l12 -7z" /><path d="M20 5l0 14" />
+    </svg>
+  );
+}
+function PlayerSkipBackIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M20 5v14l-12 -7z" /><path d="M4 5l0 14" />
+    </svg>
+  );
+}
+function VolumeIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M15 8a5 5 0 0 1 0 8" /><path d="M17.7 5a9 9 0 0 1 0 14" />
+      <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />
+    </svg>
+  );
+}
+function VolumeOffIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" />
+      <path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615" />
+      <path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664" />
+      <path d="M3 3l18 18" />
+    </svg>
+  );
+}
+function ArrowsShuffleIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M18 4l3 3l-3 3" /><path d="M18 20l3 -3l-3 -3" />
+      <path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5" />
+      <path d="M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3" />
+    </svg>
+  );
+}
+function RepeatOnceIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3" />
+      <path d="M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3" />
+      <path d="M11 11l1 -1v4" />
+    </svg>
+  );
+}
+
+/* WakeSlider */
+function WakeSlider({ bars = 15, wake = 60, value = 50, onChange, ariaLabel = "Volume", tabIndex = 0, barHeight = 14, compact = true, showValue = true }) {
+  const n = Math.round(clamp(bars, 12, 64));
+  const track = useRef(null);
+  const els = useRef([]);
+  const st = useRef({ energy: new Float32Array(n), down: false, lastX: 0, lastT: 0, speed: 0, raf: 0, at: value / 100 });
+
+  useEffect(() => {
+    if (!st.current.down) st.current.at = clamp(value, 0, 100) / 100;
+  }, [value]);
+
+  const loop = () => {
+    const s = st.current;
+    if (s.raf) return;
+    let prev = performance.now();
+    const run = (now) => {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      let live = false;
+      const fall = Math.exp(-dt * 6.5);
+      for (let i = 0; i < s.energy.length; i++) {
+        s.energy[i] *= fall;
+        if (s.energy[i] < 0.002) s.energy[i] = 0;
+        else live = true;
+        const b = els.current[i];
+        if (b) b.style.transform = `scaleY(${(1 + s.energy[i] * 1.6).toFixed(3)})`;
+      }
+      s.raf = live || s.down ? requestAnimationFrame(run) : 0;
+    };
+    s.raf = requestAnimationFrame(run);
+  };
+
+  useEffect(() => () => cancelAnimationFrame(st.current.raf), []);
+
+  const to = (f, speed) => {
+    const s = st.current;
+    f = clamp(f, 0, 1);
+    const a = Math.round(s.at * (n - 1)), b = Math.round(f * (n - 1));
+    s.at = f;
+    const push = (1 - Math.exp(-speed / 900)) * (wake / 60);
+    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) s.energy[i] = Math.max(s.energy[i], push);
+    onChange?.(Math.round(f * 100));
+    loop();
+  };
+
+  const frac = (clientX) => {
+    const r = track.current.getBoundingClientRect();
+    return (clientX - r.left) / r.width;
+  };
+
+  const lit = Math.round((value / 100) * (n - 1));
+
+  return (
+    <div className={`wks${compact ? " wks-compact" : ""}`}>
+      <div
+        ref={track}
+        className="wks-track"
+        role="slider"
+        tabIndex={tabIndex}
+        aria-label={ariaLabel}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={value}
+        style={{ width: n * (WAKE_BAR + WAKE_GAP) - WAKE_GAP, height: barHeight * 2.6 }}
+        onPointerDown={(e) => {
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+          st.current.down = true;
+          st.current.lastX = e.clientX;
+          st.current.lastT = performance.now();
+          st.current.speed = 0;
+          to(frac(e.clientX), 0);
+        }}
+        onPointerMove={(e) => {
+          const s = st.current;
+          if (!s.down) return;
+          const now = performance.now();
+          const dt = Math.max(0.008, (now - s.lastT) / 1000);
+          s.speed = s.speed * 0.5 + (Math.abs(e.clientX - s.lastX) / dt) * 0.5;
+          s.lastX = e.clientX; s.lastT = now;
+          to(frac(e.clientX), s.speed);
+        }}
+        onPointerUp={(e) => { st.current.down = false; try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {} }}
+        onPointerCancel={() => { st.current.down = false; }}
+        onKeyDown={(e) => {
+          const step = e.shiftKey ? 10 : 1;
+          let next = null;
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") next = value + step;
+          if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = value - step;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = 100;
+          if (next === null) return;
+          e.preventDefault();
+          to(clamp(next, 0, 100) / 100, 600);
+        }}
+      >
+        {Array.from({ length: n }, (_, i) => (
+          <span key={i} ref={(b) => { els.current[i] = b; }} className="wks-bar" data-on={(value > 0 && i <= lit) || undefined} style={{ height: barHeight }} />
+        ))}
+      </div>
+      {showValue && <span className="wks-value">{value}</span>}
+    </div>
+  );
+}
+
+function EqualizerBars({ active, colorClass = "bg-current", heightClass = "h-3" }) {
+  return (
+    <span className={`inline-flex items-end gap-[2px] ${heightClass}`} aria-hidden="true">
+      <span className={`w-[2.5px] h-full rounded-full eq-bar ${colorClass} ${active ? "eq-bar-1" : "scale-y-[0.35] opacity-55"}`} />
+      <span className={`w-[2.5px] h-full rounded-full eq-bar ${colorClass} ${active ? "eq-bar-2" : "scale-y-[0.55] opacity-55"}`} />
+      <span className={`w-[2.5px] h-full rounded-full eq-bar ${colorClass} ${active ? "eq-bar-3" : "scale-y-[0.3] opacity-55"}`} />
+    </span>
+  );
+}
+
+function VinylDisc({ sizePx, spinning, accentColor, muted, labelSize = "md" }) {
+  const labelPct = labelSize === "sm" ? "38%" : "36%";
+  return (
+    <div
+      aria-hidden="true"
+      className="relative rounded-full shrink-0 vinyl-spin select-none shadow-[0_6px_22px_rgba(0,0,0,0.65)]"
+      style={{
+        width: `${sizePx}px`,
+        height: `${sizePx}px`,
+        animationPlayState: spinning ? "running" : "paused",
+        background: `
+          radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 44%, rgba(255,255,255,0.04) 45%, transparent 46%, rgba(255,255,255,0.04) 58%, transparent 59%, rgba(255,255,255,0.04) 72%, transparent 73%, rgba(255,255,255,0.05) 86%, transparent 87%),
+          conic-gradient(from 40deg, #121316 0deg, #26282e 45deg, #121316 110deg, #1e2025 190deg, #111215 260deg, #25272d 320deg, #121316 360deg)
+        `,
+        border: "1px solid rgba(255,255,255,0.14)",
+        opacity: muted ? 0.55 : 1,
+      }}
+    >
+      <span
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/35 flex items-center justify-center"
+        style={{ width: labelPct, height: labelPct, background: `radial-gradient(circle at 35% 35%, ${accentColor}, hsl(var(--h) 48% 36%))` }}
+      >
+        <span className="w-[26%] h-[26%] rounded-full bg-[#0A0A0A] border border-white/25" />
+      </span>
+      <span className="absolute left-1/2 top-[7%] -translate-x-1/2 w-[6%] h-[6%] rounded-full bg-white/75" />
+    </div>
+  );
+}
+
+/* Demo tracks — no external MP3 required; simulated playback advances smoothly */
+const DEMO_TRACKS = [
+  { id: "retro-game-the-mountain", title: "Retro Game", artist: "The_Mountain", duration: 158 },
+  { id: "velariomusic-lounge-chill", title: "Lounge Chill", artist: "velariomusic", duration: 194 },
+  { id: "zephiramusic-chill-hop", title: "Chill Hop", artist: "zephiramusic", duration: 172 },
+  { id: "atlasaudio-chill-vibe", title: "Chill Vibe", artist: "atlasaudio", duration: 206 },
+  { id: "finley-chill-sunset-chill-nature", title: "Sunset Chill Nature", artist: "finley-chill", duration: 184 },
+  { id: "leberch-playful", title: "Playful", artist: "leberch", duration: 142 },
+];
+
+function DemoMusicPlayer() {
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
+  const [activeView, setActiveView] = useState("player");
+  const [shuffle, setShuffle] = useState(true);
+  const [repeatOne, setRepeatOne] = useState(false);
+  const [volume, setVolume] = useState(65);
+  const [muted, setMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(42);
+  const [huePref, setHuePref] = useState(() => readHuePreference(DEFAULT_HUE));
+  const [wheelOpen, setWheelOpen] = useState(false);
+  const [hoverScrub, setHoverScrub] = useState(null);
+
+  const waveformRef = useRef(null);
+  const waveformBarRefs = useRef([]);
+  const haloRef = useRef(null);
+  const wheelRef = useRef(null);
+  const wheelContainerRef = useRef(null);
+  const isScrubbingRef = useRef(false);
+  const isDraggingWheelRef = useRef(false);
+
+  const track = DEMO_TRACKS[currentIdx];
+  const activeHue = huePref.followTrack ? getTrackBaseHue(track.id, currentIdx) : huePref.lockedHue;
+  const accentColor = "hsl(var(--h) 65% 68%)";
+  const isAudible = isPlaying && !muted;
+  const progressRatio = track.duration > 0 ? Math.min(1, Math.max(0, currentTime / track.duration)) : 0;
+  const ringCircumference = 2 * Math.PI * 13;
+  const waveformBars = useMemo(() => generateWaveformBars(track.id), [track.id]);
+
+  // Simulated playback clock + live waveform bounce
+  useEffect(() => {
+    if (!isPlaying) return;
+    let rafId = 0;
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      setCurrentTime((t) => {
+        if (t + dt >= track.duration) {
+          if (!repeatOne) {
+            setCurrentIdx((i) => (i + 1) % DEMO_TRACKS.length);
+          }
+          return 0;
+        }
+        return t + dt;
+      });
+      if (!muted) {
+        const s = now / 1000;
+        for (let i = 0; i < WAVEFORM_BAR_COUNT; i++) {
+          const el = waveformBarRefs.current[i];
+          if (!el) continue;
+          const wave = 0.72 + 0.36 * Math.sin(s * 6.5 + i * 0.45) * Math.cos(s * 2.3 + i * 0.17);
+          el.style.transform = `scaleY(${wave.toFixed(3)})`;
+        }
+        if (haloRef.current) {
+          const pulse = 0.5 + 0.5 * Math.sin(s * 5.2);
+          haloRef.current.style.transform = `scale(${(1 + pulse * 0.22).toFixed(3)})`;
+          haloRef.current.style.opacity = (0.3 + pulse * 0.38).toFixed(3);
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      waveformBarRefs.current.forEach((el) => { if (el) el.style.transform = ""; });
+      if (haloRef.current) { haloRef.current.style.transform = ""; haloRef.current.style.opacity = ""; }
+    };
+  }, [isPlaying, muted, track.duration, repeatOne]);
+
+  const seekFromClientX = (clientX) => {
+    const el = waveformRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    setCurrentTime(ratio * track.duration);
+  };
+
+  const updateLockedHue = (nextHue) => {
+    const normalized = ((Math.round(nextHue) % 360) + 360) % 360;
+    const nextPref = { followTrack: false, lockedHue: normalized };
+    setHuePref(nextPref);
+    writeHuePreference(nextPref);
+  };
+
+  const updateHueFromPointer = (clientX, clientY) => {
+    const el = wheelRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    let deg = (Math.atan2(clientX - (rect.left + rect.width / 2), -(clientY - (rect.top + rect.height / 2))) * 180) / Math.PI;
+    if (deg < 0) deg += 360;
+    updateLockedHue(deg);
+  };
+
+  const wheelAngleRad = ((activeHue - 90) * Math.PI) / 180;
+  const handleX = 66 + Math.cos(wheelAngleRad) * 53;
+  const handleY = 66 + Math.sin(wheelAngleRad) * 53;
+
+  return (
+    <div style={{ "--h": activeHue }} className="relative flex flex-col items-end font-body">
+      {/* Trigger Pill */}
+      <div className="inline-flex items-center gap-1.5 h-10 pl-1 pr-2.5 rounded-full border border-white/[0.14] bg-[#141416]/95 text-[#F5F1E8]">
+        <button
+          type="button"
+          onClick={() => setIsPlaying((p) => !p)}
+          aria-label={isPlaying ? "Pause music" : "Play music"}
+          className="relative w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer"
+        >
+          <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 30 30">
+            <circle cx="15" cy="15" r="13" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.75" />
+            <circle
+              cx="15" cy="15" r="13" fill="none" stroke={accentColor} strokeWidth="1.75" strokeLinecap="round"
+              strokeDasharray={ringCircumference} strokeDashoffset={ringCircumference * (1 - progressRatio)}
+            />
+          </svg>
+          <VinylDisc sizePx={22} spinning={isAudible} accentColor={accentColor} muted={muted} labelSize="sm" />
+          {!isAudible && (
+            <span className="absolute inset-0 rounded-full bg-black/35 flex items-center justify-center pointer-events-none">
+              <PlayerPlayIcon className="w-2.5 h-2.5 text-[#F5F1E8] ml-0.5" />
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((o) => !o)}
+          aria-expanded={isOpen}
+          aria-haspopup="dialog"
+          className="inline-flex items-center gap-1.5 h-full cursor-pointer"
+        >
+          <EqualizerBars active={isAudible} colorClass="bg-[hsl(var(--h)_65%_68%)]" heightClass="h-3" />
+          <svg className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Popover Panel */}
+      {isOpen && (
+        <div
+          role="dialog"
+          aria-label="Music Player"
+          className="mt-3 w-[352px] max-w-[calc(100vw-2rem)] rounded-3xl border border-white/[0.1] bg-[#0c0d10]/90 backdrop-blur-xl shadow-2xl text-[#F5F1E8] overflow-x-hidden"
+        >
+          <div className="flex w-[200%] transition-transform duration-[320ms] ease-out" style={{ transform: activeView === "player" ? "translateX(0%)" : "translateX(-50%)" }}>
+            {/* Player View */}
+            <div className="w-1/2 p-4 flex flex-col gap-3.5">
+              <div
+                className="relative h-[156px] w-full rounded-2xl overflow-hidden border border-white/[0.16] flex items-center justify-between px-4"
+                style={{ background: "linear-gradient(135deg, hsl(var(--h) 92% 62%) 0%, hsl(calc(var(--h) + 26) 88% 50%) 55%, hsl(calc(var(--h) + 12) 84% 34%) 100%)" }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/45 via-black/10 to-transparent pointer-events-none" />
+                <div className="relative z-10 flex flex-col justify-start h-full py-3.5 pr-2 min-w-0 flex-1">
+                  <p className="text-[16px] font-semibold leading-snug text-[#F5F1E8] truncate">{track.title}</p>
+                  <p className="text-xs text-[#F5F1E8]/70 truncate mt-0.5">{track.artist}</p>
+                </div>
+                <div className="relative shrink-0 flex items-center justify-center w-[120px] h-[120px]">
+                  <div ref={haloRef} className="absolute inset-1 rounded-full blur-xl pointer-events-none" style={{ backgroundColor: accentColor, opacity: isAudible ? 0.35 : 0.14 }} />
+                  <VinylDisc sizePx={108} spinning={isAudible} accentColor={accentColor} muted={muted} />
+                  <div className="absolute -top-1 -right-1 w-10 h-14 pointer-events-none origin-[78%_16%] transition-transform duration-500 ease-out" style={{ transform: isAudible ? "rotate(22deg)" : "rotate(-4deg)" }}>
+                    <span className="absolute right-1.5 top-1.5 w-3.5 h-3.5 rounded-full bg-[#2A2C32] border border-white/25 shadow" />
+                    <span className="absolute right-[11px] top-3 w-[2.5px] h-10 bg-gradient-to-b from-white/75 to-white/40 rounded-full origin-top rotate-[12deg]" />
+                    <span className="absolute right-[15px] bottom-1.5 w-2.5 h-3.5 rounded-sm border border-white/25 rotate-[12deg]" style={{ backgroundColor: accentColor }} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Waveform */}
+              <div className="relative flex flex-col gap-1.5">
+                {hoverScrub && (
+                  <div className="absolute -top-6 -translate-x-1/2 px-1.5 py-0.5 rounded bg-black/85 border border-white/15 text-[10px] font-mono tabular-nums pointer-events-none z-20" style={{ left: `${Math.min(94, Math.max(6, hoverScrub.ratio * 100))}%` }}>
+                    {formatDuration(hoverScrub.time)}
+                  </div>
+                )}
+                <div
+                  ref={waveformRef}
+                  role="slider"
+                  tabIndex={0}
+                  aria-label="Seek track position"
+                  aria-valuemin={0}
+                  aria-valuemax={track.duration}
+                  aria-valuenow={Math.round(currentTime)}
+                  onPointerDown={(e) => { isScrubbingRef.current = true; e.currentTarget.setPointerCapture(e.pointerId); seekFromClientX(e.clientX); }}
+                  onPointerMove={(e) => {
+                    const rect = waveformRef.current.getBoundingClientRect();
+                    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                    setHoverScrub({ ratio, time: ratio * track.duration });
+                    if (isScrubbingRef.current) seekFromClientX(e.clientX);
+                  }}
+                  onPointerUp={(e) => { isScrubbingRef.current = false; try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {} }}
+                  onPointerLeave={() => { if (!isScrubbingRef.current) setHoverScrub(null); }}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowRight") setCurrentTime((t) => Math.min(track.duration, t + 5));
+                    if (e.key === "ArrowLeft") setCurrentTime((t) => Math.max(0, t - 5));
+                    if (e.key === "Home") setCurrentTime(0);
+                    if (e.key === "End") setCurrentTime(track.duration);
+                  }}
+                  className="h-11 w-full flex items-center gap-[2px] cursor-pointer touch-none select-none rounded-lg px-0.5"
+                >
+                  {waveformBars.map((barHeight, idx) => {
+                    const isPlayed = (idx + 0.5) / WAVEFORM_BAR_COUNT <= progressRatio;
+                    return (
+                      <span
+                        key={idx}
+                        ref={(el) => { waveformBarRefs.current[idx] = el; }}
+                        className="flex-1 rounded-full transition-colors duration-100 origin-center"
+                        style={{ height: `${barHeight}%`, backgroundColor: isPlayed ? accentColor : "rgba(255,255,255,0.18)" }}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-[#F5F1E8]/55 tabular-nums px-0.5">
+                  <span>{formatDuration(currentTime)}</span>
+                  <span>{formatDuration(track.duration)}</span>
+                </div>
+              </div>
+
+              {/* Transport */}
+              <div className="flex items-center justify-between px-1">
+                <button type="button" onClick={() => setShuffle((s) => !s)} aria-label="Toggle shuffle" aria-pressed={shuffle} className="relative min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[#F5F1E8]/65 hover:text-[#F5F1E8] cursor-pointer" style={shuffle ? { color: accentColor } : undefined}>
+                  <ArrowsShuffleIcon className="w-[18px] h-[18px]" />
+                  {shuffle && <span className="absolute bottom-1.5 w-1 h-1 rounded-full" style={{ backgroundColor: accentColor }} />}
+                </button>
+                <button type="button" onClick={() => { setCurrentIdx((i) => (i - 1 + DEMO_TRACKS.length) % DEMO_TRACKS.length); setCurrentTime(0); }} aria-label="Previous track" className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[#F5F1E8]/80 hover:text-[#F5F1E8] cursor-pointer">
+                  <PlayerSkipBackIcon className="w-5 h-5" />
+                </button>
+                <button type="button" onClick={() => setIsPlaying((p) => !p)} aria-label={isPlaying ? "Pause" : "Play"} className="w-[58px] h-[58px] rounded-full bg-[#F5F1E8] text-[#0A0A0A] hover:bg-white inline-flex items-center justify-center shadow-lg cursor-pointer">
+                  {isPlaying ? <PlayerPauseIcon className="w-6 h-6" /> : <PlayerPlayIcon className="w-6 h-6 ml-0.5" />}
+                </button>
+                <button type="button" onClick={() => { setCurrentIdx((i) => (i + 1) % DEMO_TRACKS.length); setCurrentTime(0); }} aria-label="Next track" className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[#F5F1E8]/80 hover:text-[#F5F1E8] cursor-pointer">
+                  <PlayerSkipForwardIcon className="w-5 h-5" />
+                </button>
+                <button type="button" onClick={() => setRepeatOne((r) => !r)} aria-label="Toggle repeat current track" aria-pressed={repeatOne} className="relative min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[#F5F1E8]/65 hover:text-[#F5F1E8] cursor-pointer" style={repeatOne ? { color: accentColor } : undefined}>
+                  <RepeatOnceIcon className="w-[18px] h-[18px]" />
+                  {repeatOne && <span className="absolute bottom-1.5 w-1 h-1 rounded-full" style={{ backgroundColor: accentColor }} />}
+                </button>
+              </div>
+
+              {/* Bottom Row */}
+              <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.07]">
+                <div ref={wheelContainerRef} className="relative">
+                  <button type="button" onClick={() => setWheelOpen((w) => !w)} aria-label="Choose player colour" aria-expanded={wheelOpen} className="w-9 h-9 rounded-full inline-flex items-center justify-center border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] cursor-pointer">
+                    <span className="w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "conic-gradient(from 0deg, hsl(0 65% 58%), hsl(60 65% 58%), hsl(120 65% 58%), hsl(180 65% 58%), hsl(240 65% 58%), hsl(300 65% 58%), hsl(360 65% 58%))" }}>
+                      <span className="w-2.5 h-2.5 rounded-full border border-black/40" style={{ backgroundColor: accentColor }} />
+                    </span>
+                  </button>
+                  {wheelOpen && (
+                    <div role="dialog" aria-label="Accent colour picker" className="absolute left-0 bottom-full mb-2.5 z-30 p-3.5 rounded-2xl border border-white/[0.12] bg-[#131416]/95 backdrop-blur-xl shadow-2xl flex flex-col items-center gap-3 w-[176px]">
+                      <div
+                        ref={wheelRef}
+                        role="slider"
+                        tabIndex={0}
+                        aria-label="Player accent hue"
+                        aria-valuemin={0}
+                        aria-valuemax={360}
+                        aria-valuenow={Math.round(activeHue)}
+                        onPointerDown={(e) => { isDraggingWheelRef.current = true; e.currentTarget.setPointerCapture(e.pointerId); updateHueFromPointer(e.clientX, e.clientY); }}
+                        onPointerMove={(e) => { if (isDraggingWheelRef.current) updateHueFromPointer(e.clientX, e.clientY); }}
+                        onPointerUp={(e) => { isDraggingWheelRef.current = false; try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {} }}
+                        className="relative w-[132px] h-[132px] rounded-full cursor-pointer touch-none"
+                      >
+                        <div className="w-full h-full rounded-full" style={{ background: "conic-gradient(from 0deg, hsl(0 65% 58%), hsl(60 65% 58%), hsl(120 65% 58%), hsl(180 65% 58%), hsl(240 65% 58%), hsl(300 65% 58%), hsl(360 65% 58%))", WebkitMaskImage: "radial-gradient(circle, transparent 41px, black 42px)", maskImage: "radial-gradient(circle, transparent 41px, black 42px)" }} />
+                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-white/20" style={{ backgroundColor: accentColor }} />
+                        <span className="absolute w-4 h-4 -ml-2 -mt-2 rounded-full border-2 border-white shadow-md pointer-events-none" style={{ left: `${handleX}px`, top: `${handleY}px`, backgroundColor: accentColor }} />
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={huePref.followTrack}
+                        onClick={() => setHuePref((p) => { const n = { followTrack: !p.followTrack, lockedHue: p.followTrack ? activeHue : p.lockedHue }; writeHuePreference(n); return n; })}
+                        className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-white/[0.05] text-xs cursor-pointer"
+                      >
+                        <span>Follow track</span>
+                        <span className={`w-8 h-4 rounded-full p-0.5 flex items-center ${huePref.followTrack ? "justify-end" : "justify-start bg-white/20"}`} style={huePref.followTrack ? { backgroundColor: accentColor } : undefined}>
+                          <span className="w-3 h-3 rounded-full bg-[#0A0A0A]" />
+                        </span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-center gap-1 flex-1 min-w-0">
+                  <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#F5F1E8]/70 hover:text-[#F5F1E8] cursor-pointer">
+                    {muted || volume === 0 ? <VolumeOffIcon className="w-4 h-4" /> : <VolumeIcon className="w-4 h-4" />}
+                  </button>
+                  <WakeSlider bars={15} barHeight={14} compact value={muted ? 0 : volume} onChange={(v) => { setVolume(v); if (v > 0 && muted) setMuted(false); }} />
+                </div>
+
+                <button type="button" onClick={() => setActiveView("playlist")} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.08] text-xs font-medium cursor-pointer">
+                  <span>Playlist</span>
+                  <span className="px-1.5 py-0.5 rounded-full text-[11px] leading-none font-semibold text-[#0A0A0A]" style={{ backgroundColor: accentColor }}>{DEMO_TRACKS.length}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Playlist View */}
+            <div className="w-1/2 p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2 pb-1">
+                <div className="flex items-center gap-2">
+                  <button type="button" onClick={() => setActiveView("player")} aria-label="Back to player" className="w-9 h-9 -ml-1 inline-flex items-center justify-center rounded-xl text-[#F5F1E8]/75 hover:bg-white/[0.07] cursor-pointer">
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+                  </button>
+                  <div>
+                    <h2 className="text-sm font-semibold leading-tight">Playlist</h2>
+                    <p className="text-[11px] text-[#F5F1E8]/55">{DEMO_TRACKS.length} tracks</p>
+                  </div>
+                </div>
+                <button type="button" onClick={() => { setCurrentIdx(Math.floor(Math.random() * DEMO_TRACKS.length)); setCurrentTime(0); setIsPlaying(true); }} className="px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.08] text-xs font-medium cursor-pointer">
+                  Play random
+                </button>
+              </div>
+
+              <div className="max-h-[268px] overflow-y-auto no-scrollbar flex flex-col gap-1">
+                {DEMO_TRACKS.map((item, idx) => {
+                  const isActive = idx === currentIdx;
+                  const itemHue = getTrackBaseHue(item.id, idx);
+                  const itemAccent = `hsl(${itemHue} 65% 68%)`;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => { setCurrentIdx(idx); setCurrentTime(0); setIsPlaying(true); }}
+                      className={`w-full flex items-center gap-3 p-2 rounded-2xl text-left transition-colors cursor-pointer ${isActive ? "bg-white/[0.09]" : "hover:bg-white/[0.04]"}`}
+                    >
+                      <div className="relative w-10 h-10 rounded-xl shrink-0 overflow-hidden border border-white/10 flex items-center justify-center" style={{ background: `linear-gradient(160deg, hsl(${itemHue} 32% 24%), hsl(${itemHue} 28% 11%))` }}>
+                        <VinylDisc sizePx={28} spinning={isActive && isAudible} accentColor={itemAccent} labelSize="sm" />
+                        {isActive && isAudible && (
+                          <span className="absolute inset-0 flex items-center justify-center bg-black/40">
+                            <EqualizerBars active colorClass="bg-[hsl(var(--h)_65%_68%)]" heightClass="h-3" />
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[13px] font-medium truncate" style={isActive ? { color: accentColor } : undefined}>{item.title}</p>
+                        <p className="text-[11px] text-[#F5F1E8]/55 truncate">by {item.artist}</p>
+                      </div>
+                      <span className="text-[11px] text-[#F5F1E8]/45 tabular-nums">{formatDuration(item.duration)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Showcase() {
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "dark");
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ds-preview-theme", next); } catch {}
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--ds-color-border)]">
+        <div>
+          <h1 className="text-sm font-semibold">Music Player (Waveform)</h1>
+          <p className="text-xs text-[var(--ds-color-muted-foreground)]">DevSnips React • Turntable + live waveform + WakeSlider</p>
+        </div>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="px-3 py-1.5 rounded-lg border border-[var(--ds-color-border)] text-xs font-medium hover:opacity-80 cursor-pointer"
+        >
+          {theme === "dark" ? "Light mode" : "Dark mode"}
+        </button>
+      </header>
+      <main className="flex-1 flex flex-col items-center justify-start pt-10 px-4 pb-16">
+        <DemoMusicPlayer />
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Showcase />);
+</script>
+</body>
+</html>
