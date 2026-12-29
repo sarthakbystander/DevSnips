@@ -116,7 +116,7 @@ Navigation uses plain relative links (`<a href="analytics.html">`), so the entir
 
 ## Notable design decisions
 
-- **Light, not dark.** Atlas is deliberately the one light, minimal, data-dense product UI in the Tailwind templates — a deliberate contrast to stratum (neo-brutalist dark), meridian (hairline amber) and vesper (glassmorphism cyber). Dark mode is a calm inversion of the same system.
+- **Light, not dark.** Atlas is deliberately a light, minimal, data-dense product UI in the Tailwind templates — contrasting with stratum (neo-brutalist) and meridian (hairline amber). Dark mode is a calm inversion of the same system.
 - **Charts are hand-built SVG**, not a charting library — sparklines, area charts, bar charts, a funnel, a triangular cohort heatmap and overlapping retention curves. The palette stays neutral with the blue accent reserved for the primary series.
 - **Density over decoration.** Hierarchy comes from typography, spacing, alignment and 1px borders — not from cards, shadows or color blocks. Tables use light row dividers; KPIs are unboxed where a clean grid suffices.
 - **One controlled accent.** Blue `#2563eb` appears only on interactive emphasis, links, primary buttons and chart data. Status colors (green/amber/red) appear only on status — never as decoration.

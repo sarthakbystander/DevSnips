@@ -17,7 +17,7 @@ resource model start with `agents/resources/resources.md`; for QA see
   (AI-Product, App-UI, Developer, Marketing, Premium-Visual, SaaS).
 - `library/Tailwind/Templates/` — 10 templates (ai-saas-platform,
   atlas-analytics, baseline-conference, devsnips-store, krat-adventure,
-  meridian, northline-atelier, quiet-place, stratum, vesper).
+  meridian, northline-atelier, quiet-place, stratum).
 - `library/Tailwind/index.html` — category-index gallery fetching
   `snippets-index.json`.
 
