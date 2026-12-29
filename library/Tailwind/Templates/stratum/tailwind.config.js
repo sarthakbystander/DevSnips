@@ -1,4 +1,5 @@
 export default {
+  "darkMode": "class",
   "content": {
     "relative": true,
     "files": [
@@ -10,19 +11,20 @@ export default {
     "extend": {
       "fontFamily": {
         "sans": [
+          "Space Grotesk",
           "Inter",
           "ui-sans-serif",
           "system-ui",
           "sans-serif"
         ],
         "display": [
-          "Archivo",
+          "Space Grotesk",
           "Inter",
           "ui-sans-serif",
           "sans-serif"
         ],
         "mono": [
-          "JetBrains Mono",
+          "DM Mono",
           "ui-monospace",
           "SFMono-Regular",
           "monospace"

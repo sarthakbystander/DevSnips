@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme-key="stratum-theme" data-default-theme="light" data-meta-light="#FBFAF7" data-meta-dark="#0D0E10">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,12 +9,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            display: ['Archivo', 'Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+            sans: ['Space Grotesk', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['DM Mono', 'ui-monospace', 'monospace']
           },
           colors: {
             ink: '#0A0A0A', paper: '#FBFAF7', cream: '#F4F1EA',
@@ -27,21 +28,54 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
-    body { background:#FBFAF7; color:#0A0A0A; font-family:'Inter',sans-serif; }
-    .display { font-family:'Archivo',sans-serif; }
-    .mono { font-family:'JetBrains Mono',monospace; }
-    .nb { border:2px solid #0A0A0A; }
-    .shadow-brutal { box-shadow:8px 8px 0 0 #0A0A0A; }
-    .shadow-brutal-sm { box-shadow:4px 4px 0 0 #0A0A0A; }
-    .press-sm { transition:transform .12s ease, box-shadow .12s ease; }
-    .press-sm:hover { transform:translate(-2px,-2px); box-shadow:10px 10px 0 0 #0A0A0A; }
-    .press-sm:active { transform:translate(2px,2px); box-shadow:0 0 0 0 #0A0A0A; }
-    .link-underline { background-image:linear-gradient(currentColor,currentColor); background-size:0% 2px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .3s ease; }
-    .link-underline:hover { background-size:100% 2px; }
-    .ledger-grid { background-image:linear-gradient(to right, rgba(10,10,10,0.06) 1px, transparent 1px); background-size:calc(100%/12) 100%; }
+    :root { color-scheme: light; --p-paper:#FBFAF7; --p-nav:rgba(251,250,247,.92); --p-cream:#F4F1EA; --p-ink:#0A0A0A; --p-ink-70:rgba(10,10,10,.72); --p-ink-60:#57554F; --p-border:#0A0A0A; --p-shadow:#0A0A0A; --p-grid:rgba(10,10,10,.06); --p-focus:#0A0A0A; }
+    html[data-theme="dark"], html.dark { color-scheme: dark; --p-paper:#0D0E10; --p-nav:rgba(13,14,16,.90); --p-cream:#15171B; --p-ink:#F4F2EC; --p-ink-70:rgba(244,242,236,.78); --p-ink-60:#A8A69E; --p-border:#3B3E45; --p-shadow:#000000; --p-grid:rgba(244,242,236,.045); --p-focus:#C6F24E; }
+    html { scroll-padding-top: 5rem; background: var(--p-paper); }
+    body { background: var(--p-paper); color: var(--p-ink); font-family: 'Space Grotesk', 'Inter', sans-serif; transition: background-color .2s ease, color .2s ease; }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'DM Mono', monospace; font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; border-radius: 2px; }
+    .bg-paper { background-color: var(--p-paper); }
+    .bg-paper\/90 { background-color: var(--p-nav); }
+    .bg-cream { background-color: var(--p-cream); }
+    .text-ink { color: var(--p-ink); }
+    .text-ink\/70 { color: var(--p-ink-70); }
+    .text-ink\/60 { color: var(--p-ink-60); }
+    .border-ink { border-color: var(--p-border); }
+    .bg-lime { background-color: #C6F24E; color: #0A0A0A; }
+    .bg-lime .text-ink\/60, .bg-lime .text-ink\/80 { color: rgba(10,10,10,.78); }
+    html[data-theme="dark"] a.bg-ink, html.dark a.bg-ink,
+    html[data-theme="dark"] a.bg-ink.text-paper, html.dark a.bg-ink.text-paper { background-color: #C6F24E; color: #0A0A0A; border-color: #C6F24E; }
+    .nb { border: 2px solid var(--p-border); }
+    .shadow-brutal { box-shadow: 8px 8px 0 0 var(--p-shadow); }
+    .shadow-brutal-sm { box-shadow: 4px 4px 0 0 var(--p-shadow); }
+    .shadow-brutal-lg { box-shadow: 10px 10px 0 0 var(--p-shadow); }
+    .press-sm { transition: transform .12s ease, box-shadow .12s ease; }
+    .press-sm:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 0 var(--p-shadow); }
+    .press-sm:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--p-shadow); }
+    .link-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s ease; }
+    .link-underline:hover { background-size: 100% 2px; }
+    .ledger-grid { background-image: linear-gradient(to right, var(--p-grid) 1px, transparent 1px); background-size: calc(100%/12) 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   </style>
+  <script>
+    (function () {
+      try {
+        var html = document.documentElement;
+        var key = html.getAttribute('data-theme-key') || 'devsnips-theme';
+        var def = html.getAttribute('data-default-theme') || 'light';
+        var explicit = html.getAttribute('data-theme') || (html.classList.contains('dark') ? 'dark' : html.classList.contains('light') ? 'light' : '');
+        var saved = localStorage.getItem(key);
+        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var theme = saved || explicit || (def === 'dark' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : mq);
+        html.setAttribute('data-theme', theme);
+        html.classList.toggle('dark', theme === 'dark');
+        html.classList.toggle('light', theme === 'light');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="min-h-screen antialiased">
   <!-- Template shell navbar -->
@@ -56,6 +90,7 @@
       </a>
       <div class="hidden items-center gap-3 lg:flex">
         <span class="mono text-[11px] font-medium text-ink/60">Single-page · Neo-Brutalism + Editorial</span>
+        <button id="theme-toggle" type="button" class="press-sm grid h-10 w-10 shrink-0 place-items-center border-2 border-ink bg-paper text-ink shadow-brutal-sm" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle color theme"><svg id="theme-moon" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg id="theme-sun" viewBox="0 0 24 24" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
         <a href="pages/index.html" class="press-sm border-2 border-ink bg-ink px-4 py-2 text-[13px] font-bold text-paper shadow-brutal-sm">Open site →</a>
       </div>
       <a href="pages/index.html" class="press-sm border-2 border-ink bg-ink px-4 py-2 text-[13px] font-bold text-paper shadow-brutal-sm lg:hidden">Open →</a>
@@ -73,7 +108,7 @@
           <span class="mono text-[11px] font-medium text-ink/60">1 page · production-ready</span>
         </div>
         <h1 id="overview-heading" class="display mt-6 text-[2.6rem] font-extrabold leading-[0.95] tracking-tightest sm:text-5xl lg:text-[4.4rem]">Stratum — a vertical fintech ops template.</h1>
-        <p class="mt-6 max-w-xl text-[16px] leading-relaxed text-ink/70 lg:text-lg">A premium single-page website for a fictional finance-operations platform. Neo-Brutalist geometry meets editorial typography: thick borders, offset shadows, Archivo display type, JetBrains Mono metadata, and a hand-built treasury command-surface hero.</p>
+        <p class="mt-6 max-w-xl text-[16px] leading-relaxed text-ink/70 lg:text-lg">A premium single-page website for a fictional finance-operations platform. Neo-Brutalist geometry meets editorial typography: thick borders, offset shadows, Space Grotesk display type, DM Mono metadata, and a hand-built treasury command-surface hero.</p>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="pages/index.html" class="press-sm inline-flex items-center justify-center gap-2 border-2 border-ink bg-ink px-6 py-3.5 text-sm font-bold text-paper shadow-brutal">
@@ -215,11 +250,11 @@
         <!-- typography -->
         <div class="border-2 border-ink bg-cream p-6 shadow-brutal-sm">
           <p class="mono text-[10px] font-bold uppercase tracking-wide text-ink/60">Typography</p>
-          <p class="display mt-4 text-3xl font-extrabold tracking-tight">Archivo</p>
+          <p class="display mt-4 text-3xl font-bold tracking-tight">Space Grotesk</p>
           <p class="mono text-[11px] text-ink/60">display · 500–900</p>
           <p class="mt-4 text-base font-medium">Inter</p>
           <p class="mono text-[11px] text-ink/60">body · 400–700</p>
-          <p class="mono mt-4 text-sm">JetBrains Mono</p>
+          <p class="mono mt-4 text-sm">DM Mono</p>
           <p class="mono text-[11px] text-ink/60">labels &amp; metadata · 400–700</p>
         </div>
         <!-- geometry -->
@@ -255,5 +290,42 @@
       <a href="pages/index.html" class="mono text-[11px] font-bold link-underline">Open the live site →</a>
     </div>
   </footer>
+  <script>(function(){
+      // Theme toggle (host-safe + localStorage + prefers-color-scheme sync)
+      var tBtn = document.getElementById('theme-toggle');
+      var htmlEl = document.documentElement;
+      var tKey = htmlEl.getAttribute('data-theme-key') || 'devsnips-theme';
+      var sunIcon = document.getElementById('theme-sun');
+      var moonIcon = document.getElementById('theme-moon');
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(t, persist) {
+        htmlEl.setAttribute('data-theme', t);
+        htmlEl.classList.toggle('dark', t === 'dark');
+        htmlEl.classList.toggle('light', t === 'light');
+        if (tBtn) {
+          tBtn.setAttribute('aria-pressed', String(t === 'dark'));
+          tBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          tBtn.setAttribute('title', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+        if (sunIcon && moonIcon) {
+          sunIcon.classList.toggle('hidden', t !== 'dark');
+          moonIcon.classList.toggle('hidden', t === 'dark');
+        }
+        if (metaTheme) {
+          metaTheme.setAttribute('content', t === 'dark' ? (htmlEl.getAttribute('data-meta-dark') || '#0D0E10') : (htmlEl.getAttribute('data-meta-light') || '#FBFAF7'));
+        }
+        if (persist) {
+          try { localStorage.setItem(tKey, t); } catch (e) {}
+        }
+      }
+      var initT = htmlEl.getAttribute('data-theme') || (htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      applyTheme(initT, false);
+      if (tBtn) {
+        tBtn.addEventListener('click', function () {
+          var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
+        });
+      }
+})();</script>
 </body>
 </html>

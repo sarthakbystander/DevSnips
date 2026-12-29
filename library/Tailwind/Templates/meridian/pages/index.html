@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme-key="meridian-theme" data-default-theme="light" data-meta-light="#F5F6F8" data-meta-dark="#0A0C10">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,90 +15,210 @@
   <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 
   <style>
-    :root { color-scheme: light; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { background:#F5F6F8; color:#0B0D10; font-family:'Inter',sans-serif; overflow-x:hidden; }
-    ::selection { background:#E8A33C; color:#0B0D10; }
+    :root {
+      color-scheme: light;
+      --m-canvas: #F5F6F8;
+      --m-nav-bg: rgba(245, 246, 248, 0.92);
+      --m-surface: #FFFFFF;
+      --m-panel: #EDEFF3;
+      --m-panel2: #E2E5EB;
+      --m-ink: #0B0D10;
+      --m-ink-85: rgba(11, 13, 16, 0.86);
+      --m-ink-75: rgba(11, 13, 16, 0.78);
+      --m-ink-70: rgba(11, 13, 16, 0.72);
+      --m-ink-65: rgba(11, 13, 16, 0.66);
+      --m-ink-45: rgba(11, 13, 16, 0.56);
+      --m-muted: #505864;
+      --m-line: rgba(11, 13, 16, 0.14);
+      --m-line-strong: #0B0D10;
+      --m-grid: rgba(11, 13, 16, 0.045);
+      --m-amber: #E8A33C;
+      --m-amber-ink: #7A4B08;
+      --m-band-dark: #0B0D10;
+      --m-on-dark: #F5F6F8;
+      --m-on-dark-75: rgba(245, 246, 248, 0.82);
+      --m-on-dark-70: rgba(245, 246, 248, 0.76);
+      --m-on-dark-65: rgba(245, 246, 248, 0.72);
+      --m-on-dark-55: rgba(245, 246, 248, 0.66);
+      --m-shadow: rgba(11, 13, 16, 0.07);
+      --m-focus: #0B0D10;
+    }
+    html[data-theme="dark"], html.dark {
+      color-scheme: dark;
+      --m-canvas: #0A0C10;
+      --m-nav-bg: rgba(10, 12, 16, 0.90);
+      --m-surface: #11141B;
+      --m-panel: #171B24;
+      --m-panel2: #202633;
+      --m-ink: #ECEFF4;
+      --m-ink-85: rgba(236, 239, 244, 0.88);
+      --m-ink-75: rgba(236, 239, 244, 0.80);
+      --m-ink-70: rgba(236, 239, 244, 0.76);
+      --m-ink-65: rgba(236, 239, 244, 0.72);
+      --m-ink-45: rgba(236, 239, 244, 0.60);
+      --m-muted: #9BA4B5;
+      --m-line: rgba(236, 239, 244, 0.14);
+      --m-line-strong: rgba(236, 239, 244, 0.30);
+      --m-grid: rgba(236, 239, 244, 0.04);
+      --m-amber: #E8A33C;
+      --m-amber-ink: #F5C26B;
+      --m-band-dark: #07090C;
+      --m-on-dark: #ECEFF4;
+      --m-on-dark-75: rgba(236, 239, 244, 0.82);
+      --m-on-dark-70: rgba(236, 239, 244, 0.76);
+      --m-on-dark-65: rgba(236, 239, 244, 0.72);
+      --m-on-dark-55: rgba(236, 239, 244, 0.68);
+      --m-shadow: rgba(0, 0, 0, 0.45);
+      --m-focus: #E8A33C;
+    }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; background: var(--m-canvas); }
+    body { background: var(--m-canvas); color: var(--m-ink); font-family: 'Space Grotesk', 'Inter', sans-serif; overflow-x: hidden; transition: background-color .2s ease, color .2s ease; }
+    ::selection { background: #E8A33C; color: #0B0D10; }
 
-    .display { font-family:'Space Grotesk',sans-serif; }
-    .mono { font-family:'JetBrains Mono',monospace; }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'DM Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    :focus-visible { outline: 2px solid var(--m-focus); outline-offset: 2px; border-radius: 2px; }
 
     /* hairline rule system (Swiss / Neo-Industrial) */
-    .hl { border:1px solid rgba(11,13,16,0.14); }
-    .hl-b { border-bottom:1px solid rgba(11,13,16,0.14); }
-    .hl-t { border-top:1px solid rgba(11,13,16,0.14); }
-    .hl-l { border-left:1px solid rgba(11,13,16,0.14); }
-    .hl-r { border-right:1px solid rgba(11,13,16,0.14); }
-    .hl-strong { border:1px solid #0B0D10; }
-    .hl-strong-b { border-bottom:1px solid #0B0D10; }
-    .hl-strong-t { border-top:1px solid #0B0D10; }
+    .hl { border: 1px solid var(--m-line); }
+    .hl-b { border-bottom: 1px solid var(--m-line); }
+    .hl-t { border-top: 1px solid var(--m-line); }
+    .hl-l { border-left: 1px solid var(--m-line); }
+    .hl-r { border-right: 1px solid var(--m-line); }
+    .hl-strong { border-color: var(--m-line-strong); border-width: 1px; border-style: solid; }
+    .hl-strong-b { border-bottom: 1px solid var(--m-line-strong); }
+    .hl-strong-t { border-top: 1px solid var(--m-line-strong); }
+    .hl-strong-r { border-right: 1px solid var(--m-line-strong); }
+
+    /* Dual-theme utility bridge */
+    header { background-color: var(--m-nav-bg); }
+    .bg-canvas { background-color: var(--m-canvas); }
+    .bg-surface { background-color: var(--m-surface); }
+    .bg-panel { background-color: var(--m-panel); }
+    .bg-panel2 { background-color: var(--m-panel2); }
+    .text-ink { color: var(--m-ink); }
+    .text-ink\/85 { color: var(--m-ink-85); }
+    .text-ink\/75 { color: var(--m-ink-75); }
+    .text-ink\/70 { color: var(--m-ink-70); }
+    .text-ink\/65 { color: var(--m-ink-65); }
+    .text-ink\/45 { color: var(--m-ink-45); }
+    .text-muted { color: var(--m-muted); }
+    .hover\:text-ink:hover { color: var(--m-ink); }
+    .bg-ink\/20 { background-color: var(--m-line); }
+    .bg-amber { background-color: #E8A33C; color: #0B0D10; }
+    .bg-amber.text-ink, .bg-amber .text-ink { color: #0B0D10; }
+    .hover\:bg-amber:hover { background-color: #E8A33C; color: #0B0D10; }
+    .bg-ink.text-canvas { background-color: var(--m-band-dark); color: var(--m-on-dark); }
+    .text-canvas { color: var(--m-on-dark); }
+    .text-canvas\/75 { color: var(--m-on-dark-75); }
+    .text-canvas\/70 { color: var(--m-on-dark-70); }
+    .text-canvas\/65 { color: var(--m-on-dark-65); }
+    .text-canvas\/60 { color: var(--m-on-dark-65); }
+    .text-canvas\/55 { color: var(--m-on-dark-55); }
+    .text-canvas\/50 { color: var(--m-on-dark-55); }
+    html[data-theme="dark"] a.bg-ink, html.dark a.bg-ink { background-color: #E8A33C; color: #0B0D10; border-color: #E8A33C; }
+    html[data-theme="dark"] a.bg-ink:hover, html.dark a.bg-ink:hover { background-color: #ECEFF4; color: #0B0D10; border-color: #ECEFF4; }
+    html[data-theme="dark"] #outcomes, html.dark #outcomes, html[data-theme="dark"] footer.bg-ink, html.dark footer.bg-ink { background-color: var(--m-band-dark); }
+    html[data-theme="dark"] article.bg-ink, html.dark article.bg-ink { background-color: #0D1017; border-color: rgba(232, 163, 60, 0.45) !important; }
+    html[data-theme="dark"] .m-check, html.dark .m-check { stroke: #E8A33C; }
+    .m-console-shadow { box-shadow: 10px 10px 0 0 var(--m-shadow); }
+    .m-mini-shadow { box-shadow: 6px 6px 0 0 var(--m-shadow); }
+    .m-adaptive-stroke { stroke: var(--m-ink); }
+    .m-graph-bg { fill: var(--m-surface); stroke: var(--m-line-strong); }
+    .m-graph-edge { stroke: var(--m-ink); }
+    .m-graph-title { fill: var(--m-ink); }
+    .m-graph-muted { fill: var(--m-muted); }
+    .m-graph-amber-ink { fill: var(--m-amber-ink); }
+    .m-graph-node-dark { fill: var(--m-band-dark); stroke: rgba(236, 239, 244, 0.25); }
+    .m-brand-box { fill: #0B0D10; }
+    html[data-theme="dark"] .m-brand-box, html.dark .m-brand-box { fill: #171B24; stroke: #E8A33C; stroke-width: 1.2; }
+    .m-card-icon-dark { background-color: #0B0D10; color: #E8A33C; }
+    .m-pillar-amber-stroke { stroke: #0B0D10; }
+    html[data-theme="dark"] .m-pillar-icon-muted, html.dark .m-pillar-icon-muted { stroke: #ECEFF4; }
 
     /* graph-paper blueprint background */
     .blueprint {
       background-image:
-        linear-gradient(to right, rgba(11,13,16,0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(11,13,16,0.045) 1px, transparent 1px);
+        linear-gradient(to right, var(--m-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--m-grid) 1px, transparent 1px);
       background-size: 28px 28px;
     }
     .blueprint-fine {
       background-image:
-        linear-gradient(to right, rgba(11,13,16,0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(11,13,16,0.04) 1px, transparent 1px);
+        linear-gradient(to right, var(--m-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--m-grid) 1px, transparent 1px);
       background-size: 14px 14px;
     }
 
-    /* hairline card hover — tonal + border lift, NO offset shadow */
-    .card { transition:border-color .18s ease, background-color .18s ease, transform .18s ease; }
-    .card:hover { border-color:#0B0D10; }
-    .card-press { transition:transform .14s ease, background-color .14s ease; }
-    .card-press:hover { background-color:#EDEFF3; }
-    .card-press:active { transform:translateY(1px); }
+    /* hairline card hover */
+    .card { transition: border-color .18s ease, background-color .18s ease, transform .18s ease; }
+    .card:hover { border-color: var(--m-ink); }
+    .card-press { transition: transform .14s ease, background-color .14s ease; }
+    .card-press:hover { background-color: var(--m-panel); }
+    .card-press:active { transform: translateY(1px); }
 
     /* link underline grow */
-    .link-underline { background-image:linear-gradient(currentColor,currentColor); background-size:0% 1px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .28s ease; }
-    .link-underline:hover { background-size:100% 1px; }
-    .link-underline-amber { background-image:linear-gradient(#E8A33C,#E8A33C); background-size:0% 2px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .28s ease; }
-    .link-underline-amber:hover { background-size:100% 2px; }
+    .link-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .28s ease; }
+    .link-underline:hover { background-size: 100% 1px; }
+    .link-underline-amber { background-image: linear-gradient(#E8A33C, #E8A33C); background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .28s ease; }
+    .link-underline-amber:hover { background-size: 100% 2px; }
 
     /* sparkline draw */
-    .spark-path { stroke-dasharray:1000; stroke-dashoffset:1000; animation:draw 2.6s ease forwards .15s; }
-    @keyframes draw { to { stroke-dashoffset:0; } }
+    .spark-path { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.6s ease forwards .15s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
 
     /* pulse dot for live status */
-    .live-dot { box-shadow:0 0 0 0 rgba(220,38,38,0.55); animation:pulse 1.8s infinite; }
-    .live-dot-amber { box-shadow:0 0 0 0 rgba(232,163,60,0.6); animation:pulse-amber 1.8s infinite; }
-    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(220,38,38,0.5);} 70%{box-shadow:0 0 0 7px rgba(220,38,38,0);} 100%{box-shadow:0 0 0 0 rgba(220,38,38,0);} }
-    @keyframes pulse-amber { 0%{box-shadow:0 0 0 0 rgba(232,163,60,0.55);} 70%{box-shadow:0 0 0 0 rgba(232,163,60,0);} 100%{box-shadow:0 0 0 0 rgba(232,163,60,0);} }
+    .live-dot { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); animation: pulse 1.8s infinite; }
+    .live-dot-amber { box-shadow: 0 0 0 0 rgba(232, 163, 60, 0.6); animation: pulse-amber 1.8s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); } 70% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); } }
+    @keyframes pulse-amber { 0% { box-shadow: 0 0 0 0 rgba(232, 163, 60, 0.55); } 70% { box-shadow: 0 0 0 7px rgba(232, 163, 60, 0); } 100% { box-shadow: 0 0 0 0 rgba(232, 163, 60, 0); } }
 
     /* routing edges animated dash */
-    .edge { stroke-dasharray:5 4; animation:flow 1.4s linear infinite; }
-    @keyframes flow { to { stroke-dashoffset:-18; } }
+    .edge { stroke-dasharray: 5 4; animation: flow 1.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -18; } }
 
     /* mobile menu */
-    .mobile-menu { max-height:0; overflow:hidden; transition:max-height .38s ease; }
-    .mobile-menu.open { max-height:560px; }
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .38s ease; }
+    .mobile-menu.open { max-height: 560px; }
 
     /* accordion */
-    .acc-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
-    .acc-panel.open { grid-template-rows:1fr; }
-    .acc-chevron { transition:transform .3s ease; }
-    .acc-chevron.open { transform:rotate(180deg); }
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .acc-panel.open { grid-template-rows: 1fr; }
+    .acc-chevron { transition: transform .3s ease; color: var(--m-ink); }
+    .acc-chevron.open { transform: rotate(180deg); }
 
     /* marquee */
-    .marquee-track { animation:marquee 32s linear infinite; }
-    @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    .marquee-track { animation: marquee 32s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior:auto; }
-      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
-      .spark-path { stroke-dashoffset:0; }
-      .edge { animation:none; }
-      .marquee-track { animation:none; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .spark-path { stroke-dashoffset: 0; }
+      .edge { animation: none; }
+      .marquee-track { animation: none; }
     }
   </style>
+  <script>
+    (function () {
+      try {
+        var html = document.documentElement;
+        var key = html.getAttribute('data-theme-key') || 'devsnips-theme';
+        var def = html.getAttribute('data-default-theme') || 'light';
+        var explicit = html.getAttribute('data-theme') || (html.classList.contains('dark') ? 'dark' : html.classList.contains('light') ? 'light' : '');
+        var saved = localStorage.getItem(key);
+        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var theme = saved || explicit || (def === 'dark' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : mq);
+        html.setAttribute('data-theme', theme);
+        html.classList.toggle('dark', theme === 'dark');
+        html.classList.toggle('light', theme === 'light');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas">Skip to content</a>
@@ -107,7 +227,7 @@
   <header class="sticky top-0 z-50 hl-strong-b bg-canvas/92 backdrop-blur-md">
     <nav class="mx-auto flex h-16 max-w-sheet items-center justify-between gap-4 px-5 sm:px-8" aria-label="Primary">
       <a href="#top" class="flex shrink-0 items-center gap-2.5" aria-label="Meridian home">
-        <svg viewBox="0 0 24 24" class="h-7 w-7" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" fill="#0B0D10"/><path d="M5 16 L9 9 L12 13 L15 6 L19 16" fill="none" stroke="#E8A33C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="16" r="2.1" fill="#E8A33C" stroke="#0B0D10" stroke-width="1"/></svg>
+        <svg viewBox="0 0 24 24" class="h-7 w-7" aria-hidden="true"><rect class="m-brand-box" x="1.5" y="1.5" width="21" height="21" class="m-graph-node-dark" fill="#0B0D10"/><path d="M5 16 L9 9 L12 13 L15 6 L19 16" fill="none" stroke="#E8A33C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="16" r="2.1" fill="#E8A33C" stroke="#0B0D10" stroke-width="1"/></svg>
         <span class="display text-[17px] font-bold tracking-tight">Meridian</span>
         <span class="mono ml-1 hidden border hl px-1.5 py-0.5 text-[10px] font-medium text-muted sm:inline">v3.8</span>
       </a>
@@ -124,10 +244,14 @@
       <div class="flex items-center gap-2.5">
         <a href="#" class="mono hidden text-[12.5px] font-semibold link-underline md:inline">Sign in</a>
         <a href="#cta" class="card-press hidden border hl-strong bg-surface px-4 py-2 text-[12.5px] font-bold md:inline-block">Book a demo</a>
+        <button id="theme-toggle" type="button" class="card-press grid h-10 w-10 shrink-0 place-items-center border hl-strong bg-surface text-ink" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle color theme">
+          <svg id="theme-moon" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-sun" viewBox="0 0 24 24" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a href="#cta" class="border hl-strong bg-ink px-4 py-2 text-[12.5px] font-bold text-canvas transition-colors hover:bg-amber hover:text-ink">Start free</a>
         <button id="menu-btn" type="button" class="grid h-10 w-10 place-items-center border hl-strong bg-surface lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
     </nav>
@@ -187,7 +311,7 @@
               <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a href="#platform" class="card-press inline-flex items-center justify-center gap-2 border hl-strong bg-surface px-6 py-3.5 text-sm font-bold">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               Watch 3-min tour
             </a>
           </div>
@@ -210,22 +334,8 @@
 
         <!-- Right: incident command panel -->
         <div class="relative lg:col-span-6">
-          <!-- floating mini signal card (desktop enhancement) -->
-          <div class="absolute -left-3 top-24 z-20 hidden w-52 border hl-strong bg-surface shadow-[6px_6px_0_0_rgba(11,13,16,0.06)] lg:block">
-            <div class="flex items-center justify-between hl-strong-b px-3 py-1.5 bg-ink text-canvas">
-              <span class="mono text-[10px] font-bold">SIGNAL · correlated</span>
-              <span class="h-1.5 w-1.5 rounded-full bg-amber live-dot-amber" aria-hidden="true"></span>
-            </div>
-            <div class="p-3">
-              <p class="mono text-[10px] text-muted">checkout-api / p99</p>
-              <p class="display mt-1 text-2xl font-bold">8.4s</p>
-              <p class="mono mt-1 text-[10px] text-alert">▲ +612% baseline</p>
-              <p class="mono mt-2 border hl-t pt-2 text-[10px] text-muted">3 alerts → 1 incident</p>
-            </div>
-          </div>
-
           <!-- main incident console -->
-          <div class="relative z-10 border hl-strong bg-surface shadow-[10px_10px_0_0_rgba(11,13,16,0.07)]">
+          <div class="relative z-10 border hl-strong bg-surface m-console-shadow">
             <!-- console title bar -->
             <div class="flex items-center justify-between hl-strong-b bg-ink px-4 py-2.5 text-canvas">
               <div class="flex items-center gap-2">
@@ -257,8 +367,8 @@
                       <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
                     </linearGradient>
                   </defs>
-                  <line x1="0" y1="72" x2="320" y2="72" stroke="#0B0D10" stroke-opacity="0.1" stroke-width="1"/>
-                  <line x1="0" y1="48" x2="320" y2="48" stroke="#0B0D10" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="72" x2="320" y2="72" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+                  <line x1="0" y1="48" x2="320" y2="48" stroke="currentColor" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="3 3"/>
                   <path d="M0,70 L40,68 L80,66 L120,60 L160,54 L200,40 L240,28 L280,16 L320,8 L320,90 L0,90 Z" fill="url(#sparkfill)"/>
                   <path class="spark-path" d="M0,70 L40,68 L80,66 L120,60 L160,54 L200,40 L240,28 L280,16 L320,8" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   <circle cx="320" cy="8" r="3.5" fill="#DC2626"/>
@@ -305,7 +415,7 @@
             <!-- console footer -->
             <div class="flex flex-col gap-2 hl-strong-t bg-panel px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <div class="flex items-center gap-2 mono text-[11px] text-muted">
-                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4z M8 20h8 M12 16v4"/></svg>
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4z M8 20h8 M12 16v4"/></svg>
                 runbook · checkout-latency.runbook
               </div>
               <div class="flex items-center gap-2">
@@ -315,17 +425,33 @@
             </div>
           </div>
 
-          <!-- floating escalation card (desktop enhancement) -->
-          <div class="absolute -right-3 bottom-6 z-20 hidden w-56 border hl-strong bg-surface shadow-[6px_6px_0_0_rgba(11,13,16,0.06)] lg:block">
-            <div class="hl-strong-b px-3 py-1.5">
-              <p class="mono text-[10px] font-bold uppercase tracking-wide">Escalation · stepped</p>
+          <!-- companion signal + escalation cards (aligned beneath console, zero overlap) -->
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="border hl-strong bg-surface m-mini-shadow">
+              <div class="flex items-center justify-between hl-strong-b px-3 py-1.5 bg-ink text-canvas">
+                <span class="mono text-[10px] font-bold">SIGNAL · correlated</span>
+                <span class="h-1.5 w-1.5 rounded-full bg-amber live-dot-amber" aria-hidden="true"></span>
+              </div>
+              <div class="p-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <p class="mono text-[10px] text-muted">checkout-api / p99</p>
+                  <p class="mono text-[10px] text-alert">▲ +612%</p>
+                </div>
+                <p class="display mt-1 text-2xl font-bold">8.4s</p>
+                <p class="mono mt-2 hl-t pt-2 text-[10px] text-muted">3 alerts → 1 incident</p>
+              </div>
             </div>
-            <div class="p-3">
-              <ol class="space-y-2 mono text-[10px]">
-                <li class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 bg-ink"></span>primary · A. Kapoor</span><span class="text-muted">+0m</span></li>
-                <li class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 bg-amber"></span>secondary · R. Mendez</span><span class="text-muted">+5m</span></li>
-                <li class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 bg-panel2"></span>manager · D. Okafor</span><span class="text-muted">+15m</span></li>
-              </ol>
+            <div class="border hl-strong bg-surface m-mini-shadow">
+              <div class="hl-strong-b px-3 py-1.5">
+                <p class="mono text-[10px] font-bold uppercase tracking-wide">Escalation · stepped</p>
+              </div>
+              <div class="p-3">
+                <ol class="space-y-2 mono text-[10px]">
+                  <li class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 bg-ink" style="background:var(--m-ink)"></span>primary · A. Kapoor</span><span class="text-muted">+0m</span></li>
+                  <li class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 bg-amber"></span>secondary · R. Mendez</span><span class="text-muted">+5m</span></li>
+                  <li class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 bg-panel2"></span>manager · D. Okafor</span><span class="text-muted">+15m</span></li>
+                </ol>
+              </div>
             </div>
           </div>
         </div>
@@ -410,7 +536,7 @@
           <article class="card border hl bg-surface p-7">
             <div class="flex items-center justify-between">
               <span class="grid h-11 w-11 place-items-center border hl-strong bg-panel">
-                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12 M4 12h16 M4 18h9"/><circle cx="19" cy="6" r="2"/></svg>
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" class="m-pillar-icon-muted" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12 M4 12h16 M4 18h9"/><circle cx="19" cy="6" r="2"/></svg>
               </span>
               <span class="mono text-[10px] font-bold text-muted">PILLAR 03</span>
             </div>
@@ -461,7 +587,7 @@
               <div class="blueprint-fine">
                 <svg viewBox="0 0 720 380" class="w-full" role="img" aria-label="Alert routing graph: three input signals are correlated, evaluated against a routing rule, and routed to the on-call team, which pages the primary responder">
                   <!-- edges -->
-                  <g fill="none" stroke="#0B0D10" stroke-width="1.5">
+                  <g class="m-graph-edge" fill="none" stroke="#0B0D10" stroke-width="1.5">
                     <path class="edge" d="M150 70 C210 70 210 140 270 140"/>
                     <path class="edge" d="M150 140 C210 140 210 150 270 150"/>
                     <path class="edge" d="M150 210 C210 210 210 160 270 160"/>
@@ -471,42 +597,42 @@
                   </g>
                   <!-- signal nodes -->
                   <g>
-                    <rect x="30" y="50" width="120" height="40" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5"/>
-                    <text x="42" y="68" font-family="JetBrains Mono,monospace" font-size="10" fill="#5C6470">signal</text>
-                    <text x="42" y="82" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#0B0D10">p99 latency</text>
+                    <rect x="30" y="50" width="120" height="40" class="m-graph-bg" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5"/>
+                    <text x="42" y="68" font-family="DM Mono,monospace" font-size="10" class="m-graph-muted" fill="#5C6470">signal</text>
+                    <text x="42" y="82" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" class="m-graph-title" fill="#0B0D10">p99 latency</text>
 
-                    <rect x="30" y="120" width="120" height="40" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5"/>
-                    <text x="42" y="138" font-family="JetBrains Mono,monospace" font-size="10" fill="#5C6470">signal</text>
-                    <text x="42" y="152" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#0B0D10">5xx rate</text>
+                    <rect x="30" y="120" width="120" height="40" class="m-graph-bg" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5"/>
+                    <text x="42" y="138" font-family="DM Mono,monospace" font-size="10" class="m-graph-muted" fill="#5C6470">signal</text>
+                    <text x="42" y="152" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" class="m-graph-title" fill="#0B0D10">5xx rate</text>
 
-                    <rect x="30" y="190" width="120" height="40" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5"/>
-                    <text x="42" y="208" font-family="JetBrains Mono,monospace" font-size="10" fill="#5C6470">signal</text>
-                    <text x="42" y="222" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#0B0D10">pod restarts</text>
+                    <rect x="30" y="190" width="120" height="40" class="m-graph-bg" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5"/>
+                    <text x="42" y="208" font-family="DM Mono,monospace" font-size="10" class="m-graph-muted" fill="#5C6470">signal</text>
+                    <text x="42" y="222" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" class="m-graph-title" fill="#0B0D10">pod restarts</text>
                   </g>
                   <!-- correlate -->
                   <g>
-                    <rect x="270" y="110" width="120" height="80" fill="#0B0D10"/>
-                    <text x="330" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#E8A33C" font-weight="700">CORRELATE</text>
+                    <rect x="270" y="110" width="120" height="80" class="m-graph-node-dark" fill="#0B0D10"/>
+                    <text x="330" y="142" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#E8A33C" font-weight="700">CORRELATE</text>
                     <text x="330" y="162" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" fill="#F5F6F8" font-weight="700">checkout-api</text>
-                    <text x="330" y="178" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F5F6F8" opacity="0.6">3 → 1 incident</text>
+                    <text x="330" y="178" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#F5F6F8" opacity="0.6">3 → 1 incident</text>
                   </g>
                   <!-- rule -->
                   <g>
-                    <rect x="510" y="110" width="120" height="80" fill="#FFFFFF" stroke="#E8A33C" stroke-width="2"/>
-                    <text x="570" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5C6470" font-weight="700">RULE</text>
-                    <text x="570" y="158" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" fill="#0B0D10" font-weight="700">sev-2 → SRE</text>
-                    <text x="570" y="176" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8C5A12">owner: platform</text>
+                    <rect x="510" y="110" width="120" height="80" class="m-graph-bg" fill="#FFFFFF" stroke="#E8A33C" stroke-width="2"/>
+                    <text x="570" y="138" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" class="m-graph-muted" fill="#5C6470" font-weight="700">RULE</text>
+                    <text x="570" y="158" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" class="m-graph-title" fill="#0B0D10" font-weight="700">sev-2 → SRE</text>
+                    <text x="570" y="176" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" class="m-graph-amber-ink" fill="#8C5A12">owner: platform</text>
                   </g>
                   <!-- page / ack -->
                   <g>
-                    <rect x="612" y="76" width="108" height="38" fill="#0B0D10"/>
+                    <rect x="612" y="76" width="108" height="38" class="m-graph-node-dark" fill="#0B0D10"/>
                     <circle cx="628" cy="95" r="4" fill="#E8A33C"/>
-                    <text x="640" y="92" font-family="JetBrains Mono,monospace" font-size="9" fill="#F5F6F8" font-weight="700">PAGE</text>
+                    <text x="640" y="92" font-family="DM Mono,monospace" font-size="9" fill="#F5F6F8" font-weight="700">PAGE</text>
                     <text x="640" y="106" font-family="Space Grotesk,sans-serif" font-size="11" fill="#F5F6F8" font-weight="700">A. Kapoor</text>
 
-                    <rect x="612" y="186" width="108" height="38" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5" stroke-dasharray="4 3"/>
-                    <text x="624" y="202" font-family="JetBrains Mono,monospace" font-size="9" fill="#5C6470">if no ack +5m</text>
-                    <text x="624" y="216" font-family="Space Grotesk,sans-serif" font-size="11" fill="#0B0D10" font-weight="700">→ R. Mendez</text>
+                    <rect x="612" y="186" width="108" height="38" class="m-graph-bg" class="m-graph-bg" fill="#FFFFFF" stroke="#0B0D10" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <text x="624" y="202" font-family="DM Mono,monospace" font-size="9" class="m-graph-muted" fill="#5C6470">if no ack +5m</text>
+                    <text x="624" y="216" font-family="Space Grotesk,sans-serif" font-size="11" class="m-graph-title" fill="#0B0D10" font-weight="700">→ R. Mendez</text>
                   </g>
                 </svg>
               </div>
@@ -702,10 +828,10 @@
             <p class="display mt-3 text-4xl font-bold tracking-tight">$24<span class="text-lg text-muted">/team/mo</span></p>
             <p class="mt-1 text-[13px] text-ink/65">For a single on-call rotation.</p>
             <ul class="mt-6 space-y-2.5 border hl-t pt-5">
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Unlimited responders</li>
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Alert routing + correlation</li>
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> 20 integrations</li>
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> 30-day incident archive</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Unlimited responders</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Alert routing + correlation</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> 20 integrations</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> 30-day incident archive</li>
             </ul>
             <a href="#cta" class="card-press mt-7 block border hl-strong bg-surface px-4 py-3 text-center text-sm font-bold">Start free trial</a>
           </article>
@@ -732,10 +858,10 @@
             <p class="display mt-3 text-4xl font-bold tracking-tight">Custom</p>
             <p class="mt-1 text-[13px] text-ink/65">For platform orgs 100+ engineers.</p>
             <ul class="mt-6 space-y-2.5 border hl-t pt-5">
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Everything in Squad</li>
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> SSO/SAML + SCIM</li>
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Custom retention + on-prem sink</li>
-              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Dedicated CSM + SLA</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Everything in Squad</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> SSO/SAML + SCIM</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Custom retention + on-prem sink</li>
+              <li class="flex items-center gap-2.5 mono text-[12px]"><svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" class="m-check" stroke="#0B0D10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg> Dedicated CSM + SLA</li>
             </ul>
             <a href="#cta" class="card-press mt-7 block border hl-strong bg-surface px-4 py-3 text-center text-sm font-bold">Talk to sales</a>
           </article>
@@ -761,7 +887,7 @@
               <h3>
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded="true" aria-controls="faq-panel-1">
                   <span id="faq-label-1" class="display text-base font-bold tracking-tight sm:text-lg">Does Meridian replace our existing APM and monitoring?</span>
-                  <svg class="acc-chevron open h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  <svg class="acc-chevron open h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
               </h3>
               <div id="faq-panel-1" class="acc-panel open" role="region" aria-labelledby="faq-label-1">
@@ -773,7 +899,7 @@
               <h3>
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded="false" aria-controls="faq-panel-2">
                   <span id="faq-label-2" class="display text-base font-bold tracking-tight sm:text-lg">How does correlation decide what becomes one incident?</span>
-                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
               </h3>
               <div id="faq-panel-2" class="acc-panel" role="region" aria-labelledby="faq-label-2">
@@ -785,7 +911,7 @@
               <h3>
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded="false" aria-controls="faq-panel-3">
                   <span id="faq-label-3" class="display text-base font-bold tracking-tight sm:text-lg">Can it respect a follow-the-sun rotation across regions?</span>
-                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
               </h3>
               <div id="faq-panel-3" class="acc-panel" role="region" aria-labelledby="faq-label-3">
@@ -797,7 +923,7 @@
               <h3>
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded="false" aria-controls="faq-panel-4">
                   <span id="faq-label-4" class="display text-base font-bold tracking-tight sm:text-lg">Is the audit trail exportable for compliance?</span>
-                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
               </h3>
               <div id="faq-panel-4" class="acc-panel" role="region" aria-labelledby="faq-label-4">
@@ -809,7 +935,7 @@
               <h3>
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left" aria-expanded="false" aria-controls="faq-panel-5">
                   <span id="faq-label-5" class="display text-base font-bold tracking-tight sm:text-lg">How long does it take to get value after we connect sources?</span>
-                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  <svg class="acc-chevron h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
               </h3>
               <div id="faq-panel-5" class="acc-panel" role="region" aria-labelledby="faq-label-5">
@@ -943,6 +1069,42 @@
   <!-- ===== SCOPED JS: mobile menu + accordion ===== -->
   <script>
     (function () {
+      // Theme toggle (host-safe + localStorage + prefers-color-scheme sync)
+      var tBtn = document.getElementById('theme-toggle');
+      var htmlEl = document.documentElement;
+      var tKey = htmlEl.getAttribute('data-theme-key') || 'devsnips-theme';
+      var sunIcon = document.getElementById('theme-sun');
+      var moonIcon = document.getElementById('theme-moon');
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(t, persist) {
+        htmlEl.setAttribute('data-theme', t);
+        htmlEl.classList.toggle('dark', t === 'dark');
+        htmlEl.classList.toggle('light', t === 'light');
+        if (tBtn) {
+          tBtn.setAttribute('aria-pressed', String(t === 'dark'));
+          tBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          tBtn.setAttribute('title', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+        if (sunIcon && moonIcon) {
+          sunIcon.classList.toggle('hidden', t !== 'dark');
+          moonIcon.classList.toggle('hidden', t === 'dark');
+        }
+        if (metaTheme) {
+          metaTheme.setAttribute('content', t === 'dark' ? (htmlEl.getAttribute('data-meta-dark') || '#0D0E10') : (htmlEl.getAttribute('data-meta-light') || '#FBFAF7'));
+        }
+        if (persist) {
+          try { localStorage.setItem(tKey, t); } catch (e) {}
+        }
+      }
+      var initT = htmlEl.getAttribute('data-theme') || (htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      applyTheme(initT, false);
+      if (tBtn) {
+        tBtn.addEventListener('click', function () {
+          var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
+        });
+      }
+
       // Mobile menu
       var btn = document.getElementById('menu-btn');
       var menu = document.getElementById('mobile-menu');

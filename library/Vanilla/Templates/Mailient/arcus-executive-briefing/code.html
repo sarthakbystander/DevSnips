@@ -6,6 +6,11 @@
   <meta name="color-scheme" content="light dark">
   <meta name="supported-color-schemes" content="light dark">
   <title>{{agentName}} — Arcus briefing</title>
+  <!--[if !mso]><!-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <!--<![endif]-->
   <!--[if mso]>
   <xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
   <style>
@@ -15,6 +20,8 @@
   <![endif]-->
   <style>
     :root{color-scheme:light dark;}
+    .ec-mono{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important;font-variant-numeric:tabular-nums;}
+    a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #0A0A0A;outline-offset:2px;border-radius:4px;}
     @media only screen and (max-width:520px){
       .ec-shell{padding:16px 8px !important;}
       .ec-card{border-radius:10px !important;}
@@ -24,58 +31,85 @@
       .ec-cta-pad{padding:8px 18px 22px !important;}
       .ec-banner{padding:16px 16px 0 !important;}
     }
-    @media (prefers-color-scheme:dark){
-      .ec-page{background:#0F0F0F !important;}
-      .ec-card{background:#161616 !important;border-color:#2A2A2A !important;}
-      .ec-ink,.ec-cta{background:#FFFFFF !important;color:#0A0A0A !important;}
-      .ec-banner{background:#1C1C1C !important;border-color:#2A2A2A !important;}
-      .ec-banner-ink{color:#EAEAEA !important;}
-      .ec-banner-sub{color:#9A9A9A !important;}
-      .ec-body{color:#D6D6D6 !important;}
-      .ec-foot{color:#8A8A8A !important;}
-      .ec-brand{color:#FFFFFF !important;}
-      .ec-tag{color:#8A8A8A !important;}
-      .ec-meta{color:#B0B0B0 !important;}
-      .ec-redivider{color:#5A5A5A !important;}
-      a.ec-link{color:#FAFAFA !important;}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto;}
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
     }
-    [data-ogsc] .ec-page{background:#0F0F0F !important;}
-    [data-ogsc] .ec-card{background:#161616 !important;border-color:#2A2A2A !important;}
-    [data-ogsc] .ec-banner{background:#1C1C1C !important;border-color:#2A2A2A !important;}
-    [data-ogsc] .ec-body{color:#D6D6D6 !important;}
+    @media (prefers-color-scheme:dark){
+      html:not([data-theme="light"]):not(.light) body.ec-page{background:#0D0D0E !important;color:#ECECEC !important;}
+      html:not([data-theme="light"]):not(.light) .ec-card{background:#151517 !important;border-color:#2E2E2E !important;}
+      html:not([data-theme="light"]):not(.light) .ec-ink,
+      html:not([data-theme="light"]):not(.light) .ec-cta{background:#FAFAFA !important;color:#0A0A0A !important;}
+      html:not([data-theme="light"]):not(.light) .ec-ink a.ec-link{color:#0A0A0A !important;}
+      html:not([data-theme="light"]):not(.light) .ec-banner-card{background:#1C1C20 !important;background-image:none !important;border-color:#2E2E2E !important;border-left-color:#FAFAFA !important;}
+      html:not([data-theme="light"]):not(.light) .ec-banner-ink{color:#FAFAFA !important;}
+      html:not([data-theme="light"]):not(.light) .ec-banner-sub{color:#B5B5B5 !important;}
+      html:not([data-theme="light"]):not(.light) .ec-body,
+      html:not([data-theme="light"]):not(.light) .ec-body p{color:#D4D4D8 !important;}
+      html:not([data-theme="light"]):not(.light) .ec-body h2,
+      html:not([data-theme="light"]):not(.light) .ec-body h3{color:#FAFAFA !important;}
+      html:not([data-theme="light"]):not(.light) .ec-body hr{border-top-color:#2A2A2E !important;}
+      html:not([data-theme="light"]):not(.light) .ec-foot{color:#9E9E9E !important;}
+      html:not([data-theme="light"]):not(.light) .ec-brand{color:#FFFFFF !important;}
+      html:not([data-theme="light"]):not(.light) .ec-tag{color:#A6A6A6 !important;}
+      html:not([data-theme="light"]):not(.light) .ec-meta{color:#C8C8C8 !important;}
+      html:not([data-theme="light"]):not(.light) a.ec-link{color:#0A0A0A !important;}
+      html:not([data-theme="light"]):not(.light) a:focus-visible{outline-color:#FAFAFA;}
+    }
+    html[data-theme="dark"] body.ec-page,html.dark body.ec-page{background:#0D0D0E !important;color:#ECECEC !important;}
+    html[data-theme="dark"] .ec-card,html.dark .ec-card{background:#151517 !important;border-color:#2E2E2E !important;}
+    html[data-theme="dark"] .ec-ink,html.dark .ec-ink,html[data-theme="dark"] .ec-cta,html.dark .ec-cta{background:#FAFAFA !important;color:#0A0A0A !important;}
+    html[data-theme="dark"] .ec-ink a.ec-link,html.dark .ec-ink a.ec-link{color:#0A0A0A !important;}
+    html[data-theme="dark"] .ec-banner-card,html.dark .ec-banner-card{background:#1C1C20 !important;background-image:none !important;border-color:#2E2E2E !important;border-left-color:#FAFAFA !important;}
+    html[data-theme="dark"] .ec-banner-ink,html.dark .ec-banner-ink{color:#FAFAFA !important;}
+    html[data-theme="dark"] .ec-banner-sub,html.dark .ec-banner-sub{color:#B5B5B5 !important;}
+    html[data-theme="dark"] .ec-body,html.dark .ec-body,html[data-theme="dark"] .ec-body p,html.dark .ec-body p{color:#D4D4D8 !important;}
+    html[data-theme="dark"] .ec-body h2,html.dark .ec-body h2,html[data-theme="dark"] .ec-body h3,html.dark .ec-body h3{color:#FAFAFA !important;}
+    html[data-theme="dark"] .ec-body hr,html.dark .ec-body hr{border-top-color:#2A2A2E !important;}
+    html[data-theme="dark"] .ec-foot,html.dark .ec-foot{color:#9E9E9E !important;}
+    html[data-theme="dark"] .ec-brand,html.dark .ec-brand{color:#FFFFFF !important;}
+    html[data-theme="dark"] .ec-tag,html.dark .ec-tag{color:#A6A6A6 !important;}
+    html[data-theme="dark"] .ec-meta,html.dark .ec-meta{color:#C8C8C8 !important;}
+    html[data-theme="dark"] a:focus-visible,html.dark a:focus-visible{outline-color:#FAFAFA;}
+    [data-ogsc] .ec-page{background:#0D0D0E !important;}
+    [data-ogsc] .ec-card{background:#151517 !important;border-color:#2E2E2E !important;}
+    [data-ogsc] .ec-banner-card{background:#1C1C20 !important;background-image:none !important;border-color:#2E2E2E !important;}
+    [data-ogsc] .ec-ink a.ec-link{color:#0A0A0A !important;}
+    [data-ogsc] .ec-body,[data-ogsc] .ec-body p{color:#D4D4D8 !important;}
+    [data-ogsc] .ec-body h2{color:#FAFAFA !important;}
   </style>
 </head>
-<body class="ec-page" style="margin:0;padding:24px 12px;background:#F4F4F5;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Inter,system-ui,sans-serif;color:#111111;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<body class="ec-page" style="margin:0;padding:24px 12px;background:#F4F4F5;font-family:&quot;Space Grotesk&quot;,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,system-ui,sans-serif;color:#111111;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
 
   <!-- Hidden preheader: rendered from the report's one-line outcome; adapter may override -->
   <div style="display:none;max-height:0;max-width:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F4F4F5;opacity:0;">{{preheader}}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
     <tr><td class="ec-shell" align="center" style="padding:24px 12px;">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E2E2E2;border-radius:12px;overflow:hidden;">
+      <table class="ec-card" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #DEDEDE;border-radius:12px;overflow:hidden;">
         <tr><td class="ec-head" bgcolor="#0A0A0A" style="padding:25px 28px 24px;background-color:#0A0A0A;color:#FFFFFF;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>
-            <td align="left" class="ec-brand" style="font-size:15px;font-weight:700;letter-spacing:-.5px;color:#FFFFFF;">mailient</td>
-            <td align="right" class="ec-tag" style="font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#AFAFAF;">ARCUS / BRIEFING</td>
+            <td align="left" class="ec-brand" style="font-size:15px;font-weight:700;letter-spacing:-.02em;color:#FFFFFF;">mailient</td>
+            <td align="right" class="ec-tag ec-mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#B8B8B8;">ARCUS / BRIEFING</td>
           </tr></table>
-          <p class="ec-tag" style="margin:25px 0 8px;font-size:10px;line-height:1.3;letter-spacing:1.5px;text-transform:uppercase;color:#AFAFAF;">YOUR DAILY SUMMARY</p>
-          <h1 class="ec-title" style="margin:0;font-size:23px;line-height:1.24;font-weight:700;letter-spacing:-.55px;color:#FFFFFF;">{{outcome}}</h1>
-          <p class="ec-meta" style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#C8C8C8;">{{agentName}} <span aria-hidden="true" style="color:#6E6E6E;">/</span> {{date}}</p>
+          <p class="ec-tag ec-mono" style="margin:25px 0 8px;font-size:10px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#B8B8B8;">YOUR DAILY SUMMARY</p>
+          <h1 class="ec-title" style="margin:0;font-size:24px;line-height:1.22;font-weight:700;letter-spacing:-.03em;color:#FFFFFF;">{{outcome}}</h1>
+          <p class="ec-meta ec-mono" style="margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#D0D0D0;">{{agentName}} <span aria-hidden="true" style="color:#7A7A7A;">/</span> {{date}}</p>
         </td></tr>
 
         {{#if hasPending}}
         <tr><td class="ec-banner" style="padding:18px 22px 0;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border-spacing:0;background-color:#F7F7F7;background-image:linear-gradient(180deg,#FFFFFF 0%,#F4F4F4 100%);border:1px solid #E2E2E2;border-left:3px solid #0A0A0A;border-radius:10px;">
+          <table class="ec-banner-card" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border-spacing:0;background-color:#F7F7F7;background-image:linear-gradient(180deg,#FFFFFF 0%,#F4F4F5 100%);border:1px solid #DEDEDE;border-left:3px solid #0A0A0A;border-radius:10px;">
             <tr><td style="padding:15px 16px;">
-              <p class="ec-banner-ink" style="margin:0 0 4px;font-size:13px;font-weight:600;line-height:1.4;color:#111111;">Waiting on your approval</p>
-              <p class="ec-banner-sub" style="margin:0;font-size:12px;line-height:1.6;color:#626262;">This run queued actions that send on your behalf. Nothing goes out until you approve it.</p>
+              <p class="ec-banner-ink" style="margin:0 0 4px;font-size:13.5px;font-weight:600;line-height:1.4;color:#111111;">Waiting on your approval</p>
+              <p class="ec-banner-sub" style="margin:0;font-size:12.5px;line-height:1.6;color:#525252;">This run queued actions that send on your behalf. Nothing goes out until you approve it.</p>
             </td></tr>
           </table>
         </td></tr>
         {{/if}}
 
         <tr><td class="ec-pad" style="padding:24px 28px 10px;">
-          <div class="ec-body" style="font-size:13px;line-height:1.75;color:#242424;">
+          <div class="ec-body" style="font-size:13.5px;line-height:1.72;color:#242424;">
             {{{reportHtml}}}
           </div>
         </td></tr>
@@ -90,14 +124,14 @@
             <![endif]-->
             <!--[if !mso]><!-->
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;border-spacing:0;"><tr><td class="ec-ink" bgcolor="#0A0A0A" style="background-color:#0A0A0A;border-radius:7px;">
-              <a class="ec-link" href="{{ctaUrl}}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 17px;font-size:12px;line-height:1.2;font-weight:600;color:#FFFFFF;text-decoration:none;">{{ctaLabel}}</a>
+              <a class="ec-link" href="{{ctaUrl}}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;font-size:12.5px;line-height:1.2;font-weight:600;color:#FFFFFF;text-decoration:none;">{{ctaLabel}}</a>
             </td></tr></table>
             <!--<![endif]-->
           </div>
-          <p class="ec-foot" style="margin:15px 0 0;font-size:11px;line-height:1.5;color:#858585;">{{footerNote}}</p>
+          <p class="ec-foot ec-mono" style="margin:15px 0 0;font-size:11px;line-height:1.5;color:#595959;">{{footerNote}}</p>
         </td></tr>
       </table>
-      <p class="ec-foot" style="margin:13px 0 0;font-size:10px;line-height:1.5;color:#999999;">mailient <span aria-hidden="true" style="color:#C2C2C2;">·</span> Your inbox, handled.</p>
+      <p class="ec-foot ec-mono" style="margin:13px 0 0;font-size:10.5px;line-height:1.5;color:#5F5F5F;">mailient <span aria-hidden="true">·</span> Your inbox, handled.</p>
     </td></tr>
   </table>
 </body>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme-key="stratum-theme" data-default-theme="light" data-meta-light="#FBFAF7" data-meta-dark="#0D0E10">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,74 +15,197 @@
   <link rel="stylesheet" href="../tailwind.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 
   <style>
-    :root { color-scheme: light; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { background:#FBFAF7; color:#0A0A0A; font-family:'Inter',sans-serif; overflow-x:hidden; }
-    ::selection { background:#C6F24E; color:#0A0A0A; }
+    :root {
+      color-scheme: light;
+      --st-paper: #FBFAF7;
+      --st-paper-nav: rgba(251, 250, 247, 0.92);
+      --st-cream: #F4F1EA;
+      --st-band-dark: #0A0A0A;
+      --st-band-panel: #14161A;
+      --st-ink: #0A0A0A;
+      --st-ink-80: rgba(10, 10, 10, 0.84);
+      --st-ink-70: rgba(10, 10, 10, 0.72);
+      --st-ink-60: #57554F;
+      --st-border: #0A0A0A;
+      --st-border-soft: rgba(10, 10, 10, 0.14);
+      --st-border-30: rgba(10, 10, 10, 0.30);
+      --st-shadow: #0A0A0A;
+      --st-grid: rgba(10, 10, 10, 0.06);
+      --st-lime: #C6F24E;
+      --st-forest: #006B47;
+      --st-focus: #0A0A0A;
+      --st-on-dark: #FBFAF7;
+      --st-on-dark-70: rgba(251, 250, 247, 0.76);
+      --st-on-dark-60: rgba(251, 250, 247, 0.68);
+    }
+    html[data-theme="dark"], html.dark {
+      color-scheme: dark;
+      --st-paper: #0D0E10;
+      --st-paper-nav: rgba(13, 14, 16, 0.90);
+      --st-cream: #15171B;
+      --st-band-dark: #060708;
+      --st-band-panel: #111317;
+      --st-ink: #F4F2EC;
+      --st-ink-80: rgba(244, 242, 236, 0.88);
+      --st-ink-70: rgba(244, 242, 236, 0.78);
+      --st-ink-60: #A8A69E;
+      --st-border: #3B3E45;
+      --st-border-soft: rgba(244, 242, 236, 0.14);
+      --st-border-30: rgba(244, 242, 236, 0.30);
+      --st-shadow: #000000;
+      --st-grid: rgba(244, 242, 236, 0.045);
+      --st-lime: #C6F24E;
+      --st-forest: #4ADE80;
+      --st-focus: #C6F24E;
+      --st-on-dark: #F4F2EC;
+      --st-on-dark-70: rgba(244, 242, 236, 0.80);
+      --st-on-dark-60: rgba(244, 242, 236, 0.68);
+    }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; background: var(--st-paper); }
+    body { background: var(--st-paper); color: var(--st-ink); font-family: 'Space Grotesk', 'Inter', sans-serif; overflow-x: hidden; transition: background-color .2s ease, color .2s ease; }
+    ::selection { background: #C6F24E; color: #0A0A0A; }
 
-    .display { font-family:'Archivo',sans-serif; font-stretch:100%; }
-    .mono { font-family:'JetBrains Mono',monospace; }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'DM Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Focus visibility (WCAG 2.2) */
+    :focus-visible { outline: 2px solid var(--st-focus); outline-offset: 2px; border-radius: 2px; }
+    .bg-ink :focus-visible { outline-color: #C6F24E; }
 
     /* Project-wide border / shadow system */
-    .nb { border:2px solid #0A0A0A; }
-    .nb-b { border-bottom:2px solid #0A0A0A; }
-    .nb-t { border-top:2px solid #0A0A0A; }
-    .nb-r { border-right:2px solid #0A0A0A; }
-    .nb-l { border-left:2px solid #0A0A0A; }
-    .shadow-brutal { box-shadow:8px 8px 0 0 #0A0A0A; }
-    .shadow-brutal-sm { box-shadow:4px 4px 0 0 #0A0A0A; }
-    .shadow-brutal-lg { box-shadow:12px 12px 0 0 #0A0A0A; }
+    .nb { border: 2px solid var(--st-border); }
+    .nb-b { border-bottom: 2px solid var(--st-border); }
+    .nb-t { border-top: 2px solid var(--st-border); }
+    .nb-r { border-right: 2px solid var(--st-border); }
+    .nb-l { border-left: 2px solid var(--st-border); }
+    .shadow-brutal { box-shadow: 8px 8px 0 0 var(--st-shadow); }
+    .shadow-brutal-sm { box-shadow: 4px 4px 0 0 var(--st-shadow); }
+    .shadow-brutal-lg { box-shadow: 12px 12px 0 0 var(--st-shadow); }
 
-    .press { transition:transform .12s ease, box-shadow .12s ease; }
-    .press:hover { transform:translate(-2px,-2px); box-shadow:12px 12px 0 0 #0A0A0A; }
-    .press:active { transform:translate(4px,4px); box-shadow:0 0 0 0 #0A0A0A; }
-    .press-sm { transition:transform .12s ease, box-shadow .12s ease; }
-    .press-sm:hover { transform:translate(-1px,-1px); box-shadow:6px 6px 0 0 #0A0A0A; }
-    .press-sm:active { transform:translate(2px,2px); box-shadow:0 0 0 0 #0A0A0A; }
+    .press { transition: transform .12s ease, box-shadow .12s ease; }
+    .press:hover { transform: translate(-2px, -2px); box-shadow: 12px 12px 0 0 var(--st-shadow); }
+    .press:active { transform: translate(4px, 4px); box-shadow: 0 0 0 0 var(--st-shadow); }
+    .press-sm { transition: transform .12s ease, box-shadow .12s ease; }
+    .press-sm:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 0 var(--st-shadow); }
+    .press-sm:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--st-shadow); }
+
+    /* Dual-theme utility bridge for precompiled Tailwind classes */
+    .bg-paper { background-color: var(--st-paper); }
+    .bg-paper\/90 { background-color: var(--st-paper-nav); }
+    .bg-cream { background-color: var(--st-cream); }
+    .text-ink { color: var(--st-ink); }
+    .text-ink\/80 { color: var(--st-ink-80); }
+    .text-ink\/70 { color: var(--st-ink-70); }
+    .text-ink\/60 { color: var(--st-ink-60); }
+    .hover\:text-ink:hover { color: var(--st-ink); }
+    .border-ink { border-color: var(--st-border); }
+    .border-ink\/10 { border-color: var(--st-border-soft); }
+    .border-ink\/15 { border-color: var(--st-border-soft); }
+    .border-ink\/30 { border-color: var(--st-border-30); }
+    .divide-ink\/10 > :not([hidden]) ~ :not([hidden]) { border-color: var(--st-border-soft); }
+    .text-forest { color: var(--st-forest); }
+    .bg-lime { background-color: #C6F24E; color: #0A0A0A; }
+    .bg-ember { background-color: #FF4FA3; color: #0A0A0A; }
+    .bg-sky { background-color: #00C2FF; color: #0A0A0A; }
+    .bg-lime .text-ink\/60, .bg-lime .text-ink\/70, .bg-lime .text-ink\/80,
+    .bg-sky .text-ink\/60, .bg-sky .text-ink\/70, .bg-sky .text-ink\/80,
+    .bg-ember .text-ink\/60, .bg-ember .text-ink\/70, .bg-ember .text-ink\/80 { color: rgba(10, 10, 10, 0.78); }
+    .bg-lime .border-ink, .bg-sky .border-ink, .bg-ember .border-ink { border-color: #0A0A0A; }
+    .bg-lime .border-ink\/15 { border-color: rgba(10, 10, 10, 0.18); }
+    .bg-lime .bg-ink { background-color: #0A0A0A; color: #FBFAF7; }
+
+    html[data-theme="dark"] .bg-ink, html.dark .bg-ink { background-color: var(--st-band-dark); color: var(--st-on-dark); }
+    html[data-theme="dark"] a.bg-ink, html.dark a.bg-ink,
+    html[data-theme="dark"] a.bg-ink.text-paper, html.dark a.bg-ink.text-paper { background-color: #C6F24E; color: #0A0A0A; border-color: #C6F24E; }
+    html[data-theme="dark"] .bg-lime a.bg-ink, html.dark .bg-lime a.bg-ink,
+    html[data-theme="dark"] .bg-lime a.bg-ink.text-paper, html.dark .bg-lime a.bg-ink.text-paper { background-color: #0A0A0A; color: #C6F24E; border-color: #0A0A0A; }
+    html[data-theme="dark"] section.bg-ink, html.dark section.bg-ink { background-color: var(--st-band-dark); }
+    html[data-theme="dark"] .spark-line, html.dark .spark-line { stroke: #C6F24E; }
+    html[data-theme="dark"] .spark-baseline, html.dark .spark-baseline { stroke: #F4F2EC; }
+    html[data-theme="dark"] .bg-paper .bg-ink.w-1\.5, html.dark .bg-paper .bg-ink.w-1\.5 { background-color: #C6F24E; }
+    html[data-theme="dark"] .bg-cream .bg-ink.w-1\.5, html.dark .bg-cream .bg-ink.w-1\.5 { background-color: #C6F24E; }
+    html[data-theme="dark"] .border-paper, html.dark .border-paper { border-color: var(--st-border); }
+    html[data-theme="dark"] .bg-paper\/\[0\.03\], html.dark .bg-paper\/\[0\.03\] { background-color: var(--st-band-panel); }
+    html[data-theme="dark"] .acc-chevron, html.dark .acc-chevron { background-color: var(--st-cream); color: var(--st-ink); }
+    html[data-theme="dark"] .shadow-brutal, html.dark .shadow-brutal { box-shadow: 6px 6px 0 0 #000000; }
+    html[data-theme="dark"] .shadow-brutal-sm, html.dark .shadow-brutal-sm { box-shadow: 3px 3px 0 0 #000000; }
+    html[data-theme="dark"] .shadow-brutal-lg, html.dark .shadow-brutal-lg { box-shadow: 8px 8px 0 0 #000000; }
+    html[data-theme="dark"] .bg-lime.shadow-brutal, html.dark .bg-lime.shadow-brutal,
+    html[data-theme="dark"] .bg-lime.shadow-brutal-sm, html.dark .bg-lime.shadow-brutal-sm,
+    html[data-theme="dark"] .bg-sky.shadow-brutal-sm, html.dark .bg-sky.shadow-brutal-sm { border-color: #2A2D34; }
+    html[data-theme="dark"] .bg-ink.text-paper, html.dark .bg-ink.text-paper { color: var(--st-on-dark); }
+    html[data-theme="dark"] .text-lime, html.dark .text-lime { color: #C6F24E; }
+    html[data-theme="dark"] .bg-lime .text-ink, html.dark .bg-lime .text-ink { color: #0A0A0A; }
+    html[data-theme="dark"] a.bg-ink.text-paper:hover, html.dark a.bg-ink.text-paper:hover { background-color: #F4F2EC; color: #0A0A0A; border-color: #F4F2EC; }
+    html[data-theme="dark"] .bg-lime a.bg-ink.text-paper:hover, html.dark .bg-lime a.bg-ink.text-paper:hover { background-color: #1F2227; color: #C6F24E; border-color: #0A0A0A; }
+    html[data-theme="dark"] .bg-lime.text-ink, html.dark .bg-lime.text-ink { color: #0A0A0A; }
+    html[data-theme="dark"] .hero-hl-bar, html.dark .hero-hl-bar { background-color: rgba(198, 242, 78, 0.34); }
+    .bg-paper .w-1\.5.h-1\.5.bg-ink { background-color: var(--st-ink); }
+    .bg-ink .text-paper { color: var(--st-on-dark); }
+    .bg-ink .text-paper\/70 { color: var(--st-on-dark-70); }
+    .bg-ink .text-paper\/60 { color: var(--st-on-dark-60); }
+    .bg-ink.text-paper { background-color: var(--st-band-dark); color: var(--st-on-dark); }
 
     /* Marquee for logos */
-    .marquee-track { animation:marquee 30s linear infinite; }
-    @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    .marquee-track { animation: marquee 30s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     /* ledger rule paper */
     .ledger-grid {
-      background-image:linear-gradient(to right, rgba(10,10,10,0.06) 1px, transparent 1px);
-      background-size:calc(100%/12) 100%;
+      background-image: linear-gradient(to right, var(--st-grid) 1px, transparent 1px);
+      background-size: calc(100% / 12) 100%;
     }
 
     /* sparkline stroke draw */
-    .spark-path { stroke-dasharray:1000; stroke-dashoffset:1000; animation:draw 2.4s ease forwards .2s; }
-    @keyframes draw { to { stroke-dashoffset:0; } }
+    .spark-path { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.4s ease forwards .2s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
 
     /* accordion */
-    .acc-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
-    .acc-panel.open { grid-template-rows:1fr; }
-    .acc-chevron { transition:transform .3s ease; }
-    .acc-chevron.open { transform:rotate(180deg); }
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .acc-panel.open { grid-template-rows: 1fr; }
+    .acc-chevron { transition: transform .3s ease; color: var(--st-ink); }
+    .acc-chevron.open { transform: rotate(180deg); }
 
     /* live status dot */
-    .live-dot { box-shadow:0 0 0 0 rgba(0,168,107,0.6); animation:pulse 2s infinite; }
+    .live-dot { box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.6); animation: pulse 2s infinite; }
     @keyframes pulse {
-      0% { box-shadow:0 0 0 0 rgba(0,168,107,0.55); }
-      70% { box-shadow:0 0 0 8px rgba(0,168,107,0); }
-      100% { box-shadow:0 0 0 0 rgba(0,168,107,0); }
+      0% { box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(0, 168, 107, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 168, 107, 0); }
     }
 
-    .mobile-menu { max-height:0; overflow:hidden; transition:max-height .4s ease; }
-    .mobile-menu.open { max-height:560px; }
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .mobile-menu.open { max-height: 560px; }
 
-    .link-underline { background-image:linear-gradient(currentColor,currentColor); background-size:0% 2px; background-position:0 100%; background-repeat:no-repeat; transition:background-size .3s ease; }
-    .link-underline:hover { background-size:100% 2px; }
+    .link-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s ease; }
+    .link-underline:hover { background-size: 100% 2px; }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior:auto; }
-      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
-      .spark-path { stroke-dashoffset:0; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .spark-path { stroke-dashoffset: 0; }
+      .marquee-track { animation: none; }
     }
   </style>
+  <script>
+    (function () {
+      try {
+        var html = document.documentElement;
+        var key = html.getAttribute('data-theme-key') || 'devsnips-theme';
+        var def = html.getAttribute('data-default-theme') || 'light';
+        var explicit = html.getAttribute('data-theme') || (html.classList.contains('dark') ? 'dark' : html.classList.contains('light') ? 'light' : '');
+        var saved = localStorage.getItem(key);
+        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var theme = saved || explicit || (def === 'dark' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : mq);
+        html.setAttribute('data-theme', theme);
+        html.classList.toggle('dark', theme === 'dark');
+        html.classList.toggle('light', theme === 'light');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper">Skip to content</a>
@@ -110,10 +233,14 @@
       <div class="flex items-center gap-2.5">
         <a href="#" class="mono hidden text-[13px] font-semibold link-underline md:inline">Sign in</a>
         <a href="#cta" class="press-sm hidden border-2 border-ink bg-paper px-4 py-2 text-[13px] font-bold shadow-brutal-sm md:inline-block">Book a demo</a>
+        <button id="theme-toggle" type="button" class="press-sm grid h-10 w-10 shrink-0 place-items-center border-2 border-ink bg-paper text-ink shadow-brutal-sm" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle color theme">
+          <svg id="theme-moon" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-sun" viewBox="0 0 24 24" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <a href="#cta" class="press-sm border-2 border-ink bg-ink px-4 py-2 text-[13px] font-bold text-paper shadow-brutal-sm">Start free</a>
         <button id="menu-btn" type="button" class="grid h-10 w-10 place-items-center border-2 border-ink bg-paper lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#0A0A0A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="#0A0A0A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
     </nav>
@@ -154,7 +281,7 @@
             Finance ops,<br>
             <span class="relative inline-block">
               <span class="relative z-10">finally unified.</span>
-              <span class="absolute inset-x-0 bottom-1 -z-0 h-3 bg-lime sm:bottom-2 sm:h-4" aria-hidden="true"></span>
+              <span class="hero-hl-bar absolute inset-x-0 bottom-1 -z-0 h-3 bg-lime sm:bottom-2 sm:h-4" aria-hidden="true"></span>
             </span>
           </h1>
 
@@ -192,23 +319,6 @@
         <!-- Right: product visualization — treasury command surface -->
         <div class="lg:col-span-5 xl:col-span-5">
           <div class="relative">
-            <!-- floating mini-card: approvals -->
-            <div class="absolute -left-3 top-6 z-20 hidden w-44 border-2 border-ink bg-paper p-3 shadow-brutal sm:block lg:-left-6">
-              <p class="mono text-[10px] uppercase tracking-wide text-ink/60">Approval needed</p>
-              <p class="mt-1 text-sm font-bold leading-tight">Mercury → $48,200</p>
-              <div class="mt-2 flex items-center gap-1.5">
-                <span class="h-2 w-2 rounded-full bg-ember" aria-hidden="true"></span>
-                <span class="mono text-[10px] text-ink/60">2 of 3 signers</span>
-              </div>
-            </div>
-
-            <!-- floating mini-card: fx -->
-            <div class="absolute -right-3 bottom-24 z-20 hidden w-40 border-2 border-ink bg-sky p-3 text-ink shadow-brutal sm:block lg:-right-6">
-              <p class="mono text-[10px] uppercase tracking-wide text-ink/60">FX hedge</p>
-              <p class="display mt-1 text-lg font-extrabold">EUR/USD 1.0842</p>
-              <p class="mono text-[10px] text-ink/70">Locked 30d · saved $12.4k</p>
-            </div>
-
             <!-- main panel: cash position -->
             <div class="relative z-10 border-2 border-ink bg-cream shadow-brutal-lg">
               <!-- panel header -->
@@ -233,8 +343,8 @@
               <!-- sparkline -->
               <div class="border-b-2 border-ink px-4 py-3">
                 <svg viewBox="0 0 320 80" class="h-16 w-full" preserveAspectRatio="none" role="img" aria-label="Cash position over the last 30 days trending upward">
-                  <polyline points="0,62 30,58 60,64 90,52 120,55 150,44 180,48 210,38 240,41 270,30 300,26 320,18" fill="none" stroke="#0A0A0A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="spark-path"/>
-                  <line x1="0" y1="70" x2="320" y2="70" stroke="#0A0A0A" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.35"/>
+                  <polyline points="0,62 30,58 60,64 90,52 120,55 150,44 180,48 210,38 240,41 270,30 300,26 320,18" fill="none" stroke="#0A0A0A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="spark-path spark-line"/>
+                  <line x1="0" y1="70" x2="320" y2="70" stroke="#0A0A0A" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.35" class="spark-baseline"/>
                 </svg>
                 <div class="mt-1 flex justify-between mono text-[9px] text-ink/60">
                   <span>JUL 10</span><span>JUL 24</span><span>AUG 09</span>
@@ -279,6 +389,23 @@
               <div class="flex items-center justify-between border-t-2 border-ink bg-paper px-4 py-2">
                 <span class="mono text-[10px] text-ink/60">3 banks synced · 12s ago</span>
                 <span class="mono text-[10px] font-bold text-forest">HEALTHY</span>
+              </div>
+            </div>
+
+            <!-- companion mini-cards (aligned below console, zero overlap) -->
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="press-sm border-2 border-ink bg-paper p-3.5 shadow-brutal-sm">
+                <p class="mono text-[10px] uppercase tracking-wide text-ink/60">Approval needed</p>
+                <p class="mt-1 text-sm font-bold leading-tight">Mercury → $48,200</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-ember" aria-hidden="true"></span>
+                  <span class="mono text-[10px] text-ink/60">2 of 3 signers</span>
+                </div>
+              </div>
+              <div class="press-sm border-2 border-ink bg-sky p-3.5 text-ink shadow-brutal-sm">
+                <p class="mono text-[10px] uppercase tracking-wide text-ink/60">FX hedge</p>
+                <p class="display mt-1 text-lg font-bold">EUR/USD 1.0842</p>
+                <p class="mono text-[10px] text-ink/70">Locked 30d · saved $12.4k</p>
               </div>
             </div>
           </div>
@@ -691,7 +818,7 @@
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-a1">
                   <span class="display text-lg font-extrabold tracking-tight sm:text-xl">How does Stratum connect to our banks?</span>
                   <span class="acc-chevron grid h-7 w-7 shrink-0 place-items-center border-2 border-ink bg-paper" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                   </span>
                 </button>
               </h3>
@@ -707,7 +834,7 @@
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-a2">
                   <span class="display text-lg font-extrabold tracking-tight sm:text-xl">Will it replace our ERP or accounting system?</span>
                   <span class="acc-chevron grid h-7 w-7 shrink-0 place-items-center border-2 border-ink bg-paper" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                   </span>
                 </button>
               </h3>
@@ -723,7 +850,7 @@
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-a3">
                   <span class="display text-lg font-extrabold tracking-tight sm:text-xl">What controls exist for fraud and out-of-policy spend?</span>
                   <span class="acc-chevron grid h-7 w-7 shrink-0 place-items-center border-2 border-ink bg-paper" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                   </span>
                 </button>
               </h3>
@@ -739,7 +866,7 @@
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-a4">
                   <span class="display text-lg font-extrabold tracking-tight sm:text-xl">How long does implementation take?</span>
                   <span class="acc-chevron grid h-7 w-7 shrink-0 place-items-center border-2 border-ink bg-paper" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                   </span>
                 </button>
               </h3>
@@ -755,7 +882,7 @@
                 <button type="button" class="acc-trigger flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded="false" aria-controls="faq-a5">
                   <span class="display text-lg font-extrabold tracking-tight sm:text-xl">Is our money held by Stratum?</span>
                   <span class="acc-chevron grid h-7 w-7 shrink-0 place-items-center border-2 border-ink bg-paper" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                   </span>
                 </button>
               </h3>
@@ -876,6 +1003,42 @@
   <!-- ===== SCOPED JS: mobile menu + accordion ===== -->
   <script>
     (function () {
+      // Theme toggle (host-safe + localStorage + prefers-color-scheme sync)
+      var tBtn = document.getElementById('theme-toggle');
+      var htmlEl = document.documentElement;
+      var tKey = htmlEl.getAttribute('data-theme-key') || 'devsnips-theme';
+      var sunIcon = document.getElementById('theme-sun');
+      var moonIcon = document.getElementById('theme-moon');
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(t, persist) {
+        htmlEl.setAttribute('data-theme', t);
+        htmlEl.classList.toggle('dark', t === 'dark');
+        htmlEl.classList.toggle('light', t === 'light');
+        if (tBtn) {
+          tBtn.setAttribute('aria-pressed', String(t === 'dark'));
+          tBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+          tBtn.setAttribute('title', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+        if (sunIcon && moonIcon) {
+          sunIcon.classList.toggle('hidden', t !== 'dark');
+          moonIcon.classList.toggle('hidden', t === 'dark');
+        }
+        if (metaTheme) {
+          metaTheme.setAttribute('content', t === 'dark' ? (htmlEl.getAttribute('data-meta-dark') || '#0D0E10') : (htmlEl.getAttribute('data-meta-light') || '#FBFAF7'));
+        }
+        if (persist) {
+          try { localStorage.setItem(tKey, t); } catch (e) {}
+        }
+      }
+      var initT = htmlEl.getAttribute('data-theme') || (htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      applyTheme(initT, false);
+      if (tBtn) {
+        tBtn.addEventListener('click', function () {
+          var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
+        });
+      }
+
       // Mobile menu
       var btn = document.getElementById('menu-btn');
       var menu = document.getElementById('mobile-menu');
