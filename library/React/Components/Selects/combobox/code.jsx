@@ -42,6 +42,7 @@ export function Combobox({
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
   const listboxRef = useRef(null);
+  const containerRef = useRef(null);
   const normalized = query.trim().toLowerCase();
   const filtered = normalized === "" ? options : options.filter((o) => o.label.toLowerCase().includes(normalized));
   const displayText = open ? query : selected ? selected.label : query;
@@ -139,7 +140,7 @@ export function Combobox({
       <label htmlFor={inputId} className="mb-2 block text-[13px] font-medium leading-5 text-[var(--ds-color-foreground)]">
         {label}
       </label>
-      <div className="relative">
+      <div ref={containerRef} className="relative">
         {name ? <input type="hidden" name={name} value={selectedValue} disabled={disabled} readOnly /> : null}
         <input
     ref={inputRef}
@@ -180,7 +181,8 @@ export function Combobox({
           <ChevronDown className={cx("transition-transform duration-150 motion-reduce:transition-none", open && "rotate-180")} />
         </button>
         {open ? <ComboboxPanel
-    ref={listboxRef}
+    panelRef={listboxRef}
+    containerRef={containerRef}
     id={listboxId}
     labelledby={inputId}
     filtered={filtered}
@@ -195,7 +197,8 @@ export function Combobox({
     </div>;
 }
 function ComboboxPanel({
-  ref,
+  panelRef,
+  containerRef,
   id,
   labelledby,
   filtered,
@@ -208,17 +211,17 @@ function ComboboxPanel({
 }) {
   useEffect(() => {
     function onDown(e) {
-      if (ref.current && !ref.current.contains(e.target)) onOutside();
+      if (containerRef.current && !containerRef.current.contains(e.target)) onOutside();
     }
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
-  }, [onOutside, ref]);
+  }, [onOutside, containerRef]);
   useEffect(() => {
-    const el = ref.current?.querySelector(`[data-i="${activeIndex}"]`);
+    const el = panelRef.current?.querySelector(`[data-i="${activeIndex}"]`);
     el?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex, ref]);
+  }, [activeIndex, panelRef]);
   return <div
-    ref={ref}
+    ref={panelRef}
     id={id}
     role="listbox"
     aria-labelledby={labelledby}

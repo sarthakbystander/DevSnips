@@ -204,7 +204,7 @@ kbd{
 .set-sw[aria-checked="true"]{background:linear-gradient(158deg,var(--primary-top),var(--primary-bottom));border-color:var(--primary-rim)}
 .set-sw[aria-checked="true"]::after{transform:translateX(18px);background:var(--primary-ink)}
 .set-foot{border-top:1px solid var(--rule);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface)}
-@media(max-width:560px){.set-card{grid-template-columns:1fr}.set-rail{border-right:0;border-bottom:1px solid var(--rule);grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.set-rail h2{display:none}}`;
+.set-card{min-width:0;max-width:100%}.set-tablist{display:grid;gap:4px;align-content:start}@media(max-width:560px){.set-card{grid-template-columns:minmax(0,1fr)}.set-rail{border-right:0;border-bottom:1px solid var(--rule);display:flex;flex-direction:row;overflow-x:auto;padding:8px;gap:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.set-rail h2{display:none}.set-tablist{display:flex;flex-direction:row;gap:6px;min-width:max-content}.set-tab{flex:0 0 auto;width:auto;white-space:nowrap;padding:0 12px}.set-body{padding:16px}.set-row{flex-wrap:wrap}.set-foot{flex-wrap:wrap;padding:12px 16px}}`;
 
 export function SettingsTabs({ className = '' }: SettingsTabsProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -386,6 +386,10 @@ export function SettingsTabs({ className = '' }: SettingsTabsProps) {
       const FULL_KEY = 'ds_live_91f0c4a82b6e8f2a';
       let shown = false;
     
+      const tablist = root.querySelector('[role="tablist"]');
+      const mqMobile = matchMedia('(max-width:560px)');
+      const syncOrient = () => { if (tablist) tablist.setAttribute('aria-orientation', mqMobile.matches ? 'horizontal' : 'vertical'); };
+      syncOrient(); mqMobile.addEventListener?.('change', syncOrient);
       const select = idx => {
         const i = (idx + tabs.length) % tabs.length;
         tabs.forEach((t, k) => {
@@ -430,7 +434,7 @@ export function SettingsTabs({ className = '' }: SettingsTabsProps) {
       <section className="ds-card set-card" data-set aria-label="Workspace settings">
   <nav className="set-rail" aria-label="Settings">
     <h2>Settings</h2>
-    <div role="tablist" aria-orientation="vertical" aria-label="Settings panels" style={{ display: "contents" }}>
+    <div role="tablist" aria-orientation="vertical" aria-label="Settings panels" className="set-tablist">
       <button type="button" className="set-tab ds-thumb" role="tab" id="set-t0" aria-selected="true" aria-controls="set-p0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" /></svg><span>General</span></button>
       <button type="button" className="set-tab" role="tab" id="set-t1" aria-selected="false" aria-controls="set-p1" tabIndex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4Z" /></svg><span>Security</span></button>
       <button type="button" className="set-tab" role="tab" id="set-t2" aria-selected="false" aria-controls="set-p2" tabIndex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m10.8 12.2 9.2-9.2M17 6l3 3" /></svg><span>API keys</span></button>

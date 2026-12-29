@@ -511,11 +511,15 @@ kbd{
         const dx = u - ptr.u, dy = v - ptr.v;
         bloom = Math.exp(-(dx * dx * 4.5 + dy * dy * 4.5)) * .28;
       }
-      const baseAlpha = isPrimary ? .025 : (isHeader ? .012 : .008);
-      const amp = isPrimary ? .22 : (isHeader ? .18 : .11);
-      const a = (baseAlpha + amp * band * edge + .26 * ripple + bloom) * (.30 + .70 * n);
+      const isLightNonPrimary = !d && !isPrimary;
+      const baseAlpha = isPrimary ? .025 : (isHeader ? (d ? .012 : .042) : (d ? .008 : .036));
+      const amp = isPrimary ? .22 : (isHeader ? (d ? .18 : .32) : (d ? .11 : .30));
+      const rippleAmp = isLightNonPrimary ? .44 : .26;
+      const bloomBoost = isLightNonPrimary ? bloom * 1.45 : bloom;
+      const maxAlpha = isPrimary ? .36 : (isLightNonPrimary ? .48 : .30);
+      const a = (baseAlpha + amp * band * edge + rippleAmp * ripple + bloomBoost) * (isLightNonPrimary ? (.42 + .58 * n) : (.30 + .70 * n));
       if (a < .018) continue;
-      ctx.fillStyle = `rgba(${tone},${tone},${tone},${Math.min(isPrimary ? .36 : .30, a)})`;
+      ctx.fillStyle = `rgba(${tone},${tone},${tone},${Math.min(maxAlpha, a)})`;
       ctx.fillText(ch, x, y);
     }
   }

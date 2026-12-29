@@ -589,12 +589,22 @@ function FilterMenu({ className = '' }) {
       const match = root.querySelector('#fm-match');
       const status = root.querySelector('#fm-status');
     
-      const render = () => {
-        list.innerHTML = '';
+      const sync = () => {
         const active = ITEMS.filter(x => x.on);
         const total = active.reduce((s, x) => s + x.count, 0);
         badge.textContent = String(active.length);
         match.textContent = `${total} hits`;
+        ITEMS.forEach(item => {
+          const b = itemButtons.get(item.id);
+          if (!b) return;
+          b.classList.toggle('is-active', item.on);
+          b.setAttribute('aria-checked', String(item.on));
+        });
+        window.__dsRefreshTex?.();
+      };
+      const itemButtons = new Map();
+      const build = () => {
+        list.innerHTML = '';
         ITEMS.forEach(item => {
           const b = document.createElement('button');
           b.type = 'button';
@@ -602,11 +612,14 @@ function FilterMenu({ className = '' }) {
           b.setAttribute('role', 'checkbox');
           b.setAttribute('aria-checked', String(item.on));
           b.innerHTML = `<span class="ds-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="ds-dot" style="color:${item.dot}"></span><span class="ds-item-text">${item.label}</span><span class="mono muted">${item.count}</span>`;
-          b.addEventListener('click', () => { item.on = !item.on; render(); });
+          b.addEventListener('click', (e) => { e.stopPropagation(); item.on = !item.on; sync(); });
+          itemButtons.set(item.id, b);
           list.appendChild(b);
         });
-        window.__dsRefreshTex?.();
+        sync();
       };
+      const render = sync;
+      build();
       btn.addEventListener('click', () => {
         panel.hidden = !panel.hidden;
         btn.setAttribute('aria-expanded', String(!panel.hidden));

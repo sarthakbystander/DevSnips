@@ -10,20 +10,6 @@
 @media(prefers-color-scheme:dark){:root:not(.light):not([data-theme="light"]){color-scheme:dark;--page-bg:#181818;--page-fg:#ededed;--tt-bg:#242424;--tt-hover:#303030;--tt-fg:#ededed;--tt-line:#3b3b3b;--tt-line-strong:#595959;--tt-focus:#d4d4d4;--tt-shadow:rgba(0,0,0,.35);}}
 :root:is(.dark,[data-theme="dark"]){color-scheme:dark;--page-bg:#181818;--page-fg:#ededed;--tt-bg:#242424;--tt-hover:#303030;--tt-fg:#ededed;--tt-line:#3b3b3b;--tt-line-strong:#595959;--tt-focus:#d4d4d4;--tt-shadow:rgba(0,0,0,.35);}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--page-bg);color:var(--page-fg);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s;}@media(max-width:420px){body{padding:20px}}
-.ds-theme-toggle{
- position:fixed;top:16px;right:16px;z-index:50;width:36px;height:36px;
- border-radius:9px;border:1px solid var(--tt-line);background:var(--tt-bg);color:var(--tt-fg);
- display:grid;place-items:center;cursor:pointer;padding:0;
- box-shadow:0 2px 6px var(--tt-shadow);
- transition:background .18s,border-color .18s,color .18s,transform .14s;
-}
-.ds-theme-toggle:hover{background:var(--tt-hover);border-color:var(--tt-line-strong);}
-.ds-theme-toggle:active{transform:scale(.95);}
-.ds-theme-toggle:focus-visible{outline:2px solid var(--tt-focus);outline-offset:2px;}
-.ds-theme-toggle svg{width:16px;height:16px;display:block;}
-.ds-theme-toggle .ds-icon-sun{display:none;}
-:is(.dark,[data-theme="dark"]) .ds-theme-toggle .ds-icon-moon{display:none;}
-:is(.dark,[data-theme="dark"]) .ds-theme-toggle .ds-icon-sun{display:block;}
 .ds-password{
  color-scheme:light;
  --page:#f4f4f5;--field:#e9eaed;--field-hover:#e2e4e8;--ink:#18181b;--label:#27272a;
@@ -254,10 +240,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style>
 </head>
 <body>
-<button type="button" class="ds-theme-toggle" id="ds-theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme">
- <svg class="ds-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
- <svg class="ds-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
-</button>
 <div class="ds-password" data-visible="false" data-disabled="false">
  <label class="ds-password-label" for="account-password">Password</label>
  <div class="ds-password-shell">
@@ -410,19 +392,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  syncDisabled();
 })();
 </script>
-<script>(()=>{
- const btn=document.getElementById('ds-theme-toggle');if(!btn)return;
- const html=document.documentElement;
- const sync=()=>{const d=html.classList.contains('dark')||html.dataset.theme==='dark';btn.setAttribute('aria-pressed',String(d));btn.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');};
- btn.addEventListener('click',()=>{
-  const next=!(html.classList.contains('dark')||html.dataset.theme==='dark');
-  const t=next?'dark':'light';
-  html.classList.toggle('dark',next);html.classList.toggle('light',!next);
-  html.setAttribute('data-theme',t);html.style.colorScheme=t;
-  try{localStorage.setItem('devsnips-theme',t);}catch{}
-  sync();
- });
- sync();
-})();</script>
 </body>
 </html>

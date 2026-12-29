@@ -102,6 +102,10 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
     <input
       data-input
       type="text"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-controls="fluid-search-results"
       inputmode="search"
       enterkeyhint="search"
       aria-label="Search query"
@@ -128,9 +132,23 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
   </div>
 
   <div
+    id="fluid-search-results"
+    data-results
+    role="listbox"
+    aria-label="Search suggestions"
+    hidden
+    class="absolute left-0 right-0 top-[66px] z-[5] overflow-hidden rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] dark:border-zinc-800 dark:bg-[#191a1c] dark:shadow-[0_18px_40px_-14px_rgba(0,0,0,0.72)]"
+  >
+    <ul data-results-list class="m-0 list-none space-y-0.5 p-0"></ul>
+    <div data-results-empty hidden class="px-3 py-4 text-center text-xs text-zinc-500 dark:text-zinc-400">
+      No matching results.
+    </div>
+  </div>
+
+  <div
     data-status
     role="status"
-    class="absolute left-0 right-0 top-[76px] break-words text-xs text-neutral-600 dark:text-neutral-400"
+    class="sr-only"
   ></div>
 </form>
 <script>
@@ -147,12 +165,26 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
     const clear = form.querySelector('[data-clear]');
     const key = form.querySelector('[data-key]');
     const status = form.querySelector('[data-status]');
+    const resultsBox = form.querySelector('[data-results]');
+    const resultsList = form.querySelector('[data-results-list]');
+    const resultsEmpty = form.querySelector('[data-results-empty]');
     const shapesWrap = form.querySelector('[data-shapes]');
     const gooFilter = form.querySelector('[data-goo-filter]');
     const shapeEls = form.querySelectorAll('[data-shape]');
     const canvas = form.querySelector('[data-pixel-wave]');
     const ctx = canvas.getContext('2d');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const ITEMS = [
+      { label: 'Deployments', meta: 'env' },
+      { label: 'API Keys', meta: 'auth' },
+      { label: 'Webhooks', meta: 'events' },
+      { label: 'Audit Logs', meta: 'security' },
+      { label: 'CLI Reference', meta: 'docs' },
+      { label: 'Usage & Quotas', meta: 'billing' },
+    ];
+    let activeIdx = 0;
+    let visibleItems = [...ITEMS];
 
     // Ensure unique filter and control IDs when multiple snippets share a page.
     const uid = (window.__dsFluidSearchSeq = (window.__dsFluidSearchSeq || 0) + 1);
@@ -165,6 +197,82 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
       const fieldId = `fluid-search-field-${uid}`;
       field.id = fieldId;
       trigger.setAttribute('aria-controls', fieldId);
+    }
+    if (resultsBox && (uid > 1 || document.getElementById(resultsBox.id) !== resultsBox)) {
+      const resultsId = `fluid-search-results-${uid}`;
+      resultsBox.id = resultsId;
+      input.setAttribute('aria-controls', resultsId);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderResults() {
+      if (!resultsBox || !resultsList || !resultsEmpty) return;
+      const q = input.value.trim().toLowerCase();
+      visibleItems = q ? ITEMS.filter((it) => it.label.toLowerCase().includes(q) || it.meta.toLowerCase().includes(q)) : [...ITEMS];
+      if (activeIdx >= visibleItems.length) activeIdx = 0;
+      resultsList.innerHTML = '';
+      resultsEmpty.hidden = visibleItems.length > 0;
+      visibleItems.forEach((it, idx) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'presentation');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `${resultsBox.id}-opt-${idx}`;
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', String(idx === activeIdx));
+        btn.className = 'flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition-colors ' +
+          (idx === activeIdx
+            ? 'bg-zinc-100 text-zinc-950 font-medium dark:bg-zinc-800 dark:text-zinc-50'
+            : 'text-zinc-700 hover:bg-zinc-100/70 dark:text-zinc-300 dark:hover:bg-zinc-800/60');
+        let labelHtml = escapeHtml(it.label);
+        if (q) {
+          const pos = it.label.toLowerCase().indexOf(q);
+          if (pos >= 0) {
+            labelHtml = escapeHtml(it.label.slice(0, pos)) +
+              '<mark class="rounded bg-zinc-900/10 px-0.5 text-inherit dark:bg-white/15">' +
+              escapeHtml(it.label.slice(pos, pos + q.length)) + '</mark>' +
+              escapeHtml(it.label.slice(pos + q.length));
+          }
+        }
+        btn.innerHTML = `<span>${labelHtml}</span><span class="font-mono text-[10px] uppercase tracking-wide text-zinc-400 dark:text-zinc-500">${escapeHtml(it.meta)}</span>`;
+        btn.addEventListener('pointerenter', () => { activeIdx = idx; syncActive(); });
+        btn.addEventListener('click', () => selectItem(it));
+        li.appendChild(btn);
+        resultsList.appendChild(li);
+      });
+      syncActive();
+    }
+
+    function syncActive() {
+      if (!resultsList || !resultsBox) return;
+      const opts = resultsList.querySelectorAll('[role="option"]');
+      opts.forEach((btn, idx) => {
+        const on = idx === activeIdx;
+        btn.setAttribute('aria-selected', String(on));
+        btn.classList.toggle('bg-zinc-100', on);
+        btn.classList.toggle('text-zinc-950', on);
+        btn.classList.toggle('font-medium', on);
+        btn.classList.toggle('dark:bg-zinc-800', on);
+        btn.classList.toggle('dark:text-zinc-50', on);
+        btn.classList.toggle('text-zinc-700', !on);
+        btn.classList.toggle('dark:text-zinc-300', !on);
+      });
+      if (!resultsBox.hidden && visibleItems[activeIdx]) {
+        input.setAttribute('aria-activedescendant', `${resultsBox.id}-opt-${activeIdx}`);
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function selectItem(it) {
+      input.value = it.label;
+      status.textContent = `Selected: ${it.label}`;
+      if (resultsBox) resultsBox.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      update(false);
     }
 
     let raf = 0;
@@ -278,6 +386,14 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
       trigger.setAttribute('aria-expanded', String(open));
       trigger.setAttribute('aria-label', open ? 'Close search' : 'Open search');
       field.inert = !open;
+      if (resultsBox) resultsBox.hidden = !open;
+      input.setAttribute('aria-expanded', String(open));
+      if (open) {
+        activeIdx = 0;
+        renderResults();
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
       if (focus) {
         if (open) {
           input.focus({ preventScroll: true });
@@ -287,7 +403,7 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
       }
     }
 
-    function update() {
+    function update(showList = true) {
       const hasValue = Boolean(input.value);
       clear.hidden = !hasValue;
       clear.classList.toggle('hidden', !hasValue);
@@ -295,13 +411,33 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
       key.hidden = hasValue;
       key.classList.toggle('hidden', hasValue);
       status.textContent = '';
+      if (showList && isOpen() && resultsBox) {
+        resultsBox.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        renderResults();
+      }
     }
 
     trigger.addEventListener('click', () => toggle(!isOpen()));
-    input.addEventListener('input', update);
+    input.addEventListener('input', () => update(true));
+    input.addEventListener('keydown', (e) => {
+      if (!isOpen() || !visibleItems.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % visibleItems.length;
+        syncActive();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + visibleItems.length) % visibleItems.length;
+        syncActive();
+      } else if (e.key === 'Enter' && resultsBox && !resultsBox.hidden) {
+        e.preventDefault();
+        selectItem(visibleItems[activeIdx]);
+      }
+    });
     clear.addEventListener('click', () => {
       input.value = '';
-      update();
+      update(true);
       input.focus({ preventScroll: true });
     });
     form.addEventListener('submit', (e) => {
@@ -309,6 +445,7 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
       const query = input.value.trim();
       if (query) {
         status.textContent = `Search submitted: ${query}`;
+        if (resultsBox) resultsBox.hidden = true;
       }
     });
     document.addEventListener('keydown', (e) => {
@@ -321,8 +458,10 @@ Usage Example: Place in a header or toolbar and attach a submit listener to the 
       }
     });
     document.addEventListener('pointerdown', (e) => {
-      if (!form.contains(e.target) && !input.value) {
-        toggle(false, false);
+      if (!form.contains(e.target)) {
+        if (resultsBox) resultsBox.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        if (!input.value) toggle(false, false);
       }
     });
   })();

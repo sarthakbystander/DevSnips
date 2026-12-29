@@ -134,19 +134,19 @@ export function CornerPeelCompare({ className }: CornerPeelCompareProps = {}) {
         onPointerMove={(e) => { if (draggingRef.current) updateFromClientX(e.clientX); }}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="relative h-64 rounded-[12px] border border-[var(--ds-color-border-strong)] overflow-hidden cursor-ew-resize select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+        className="relative h-80 sm:h-96 rounded-[12px] border border-[var(--ds-color-border-strong)] overflow-hidden cursor-ew-resize select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a52736] dark:focus-visible:ring-[#dc2626] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
       >
         <CompareSurface variant="light" />
         <CompareSurface variant="dark" clipRightPct={100 - split} />
 
         <div
-          className={`absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-[var(--ds-color-accent)] pointer-events-none motion-reduce:transition-none ${
+          className={`absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-[#a52736] dark:bg-[#dc2626] pointer-events-none motion-reduce:transition-none ${
             isDragging ? "transition-none" : "transition-[left] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           }`}
           style={{ left: `${split}%` }}
         >
           <div
-            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[34px] h-[34px] rounded-full bg-[var(--ds-color-accent)] text-[var(--ds-color-accent-foreground)] grid place-items-center shadow-[0_4px_16px_rgba(0,0,0,0.45)] transition-transform duration-150 ease-in-out motion-reduce:transition-none ${
+            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36px] h-[36px] rounded-full bg-[#a52736] dark:bg-[#dc2626] text-white grid place-items-center shadow-[0_4px_16px_rgba(0,0,0,0.45)] transition-transform duration-150 ease-in-out motion-reduce:transition-none ${
               isDragging ? "scale-[1.06]" : "scale-100"
             }`}
           >
@@ -165,9 +165,9 @@ export function CornerPeelCompare({ className }: CornerPeelCompareProps = {}) {
               key={v}
               type="button"
               onClick={() => setSplit(v)}
-              className={`mono px-[9px] py-[5px] text-[11px] rounded-[6px] border text-[var(--ds-color-foreground)] transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
+              className={`mono px-[9px] py-[5px] text-[11px] rounded-[6px] border text-[var(--ds-color-foreground)] transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a52736] dark:focus-visible:ring-[#dc2626] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)] ${
                 Math.round(split) === v
-                  ? "border-[var(--ds-color-accent)] bg-[var(--ds-color-accent-soft)]"
+                  ? "border-[#a52736] bg-[#a52736]/10 dark:border-[#dc2626] dark:bg-[#dc2626]/18"
                   : "border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)]"
               }`}
             >

@@ -96,7 +96,14 @@
 .ds-otp-slot.ripple::before{animation:otp-diagonal-ripple .64s cubic-bezier(.18,.58,.33,1) both;animation-delay:var(--ripple-delay,0ms);}
 @keyframes otp-diagonal-ripple{0%{transform:scale(.035);opacity:0}12%{opacity:1}76%{opacity:.8}100%{transform:scale(1.1);opacity:0}}
 @media(max-width:380px){.ds-otp-focus-ring{border-width:2.5px;}}
-@media(prefers-reduced-motion:reduce){.ds-otp-slot,.ds-otp-slot .digit,.ds-otp-focus-ring,.ds-otp-slot::after,.ds-otp-slot.ripple::before{transition:none!important;animation:none!important;}}
+@keyframes otp-shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-6px)}38%{transform:translateX(5px)}58%{transform:translateX(-4px)}78%{transform:translateX(2px)}}
+.ds-otp.is-invalid .ds-otp-cells{animation:otp-shake .34s cubic-bezier(.36,.07,.19,.97) both;}
+.ds-otp.is-invalid .ds-otp-slot{border-color:#dc2626!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(220,38,38,.28)!important;}
+.ds-otp.is-invalid .ds-otp-focus-ring{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.2)!important;}
+:is(.dark,[data-theme="dark"]) .ds-otp.is-invalid .ds-otp-slot,.ds-otp:is(.dark,[data-theme="dark"]).is-invalid .ds-otp-slot{border-color:#ef4444!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(239,68,68,.38)!important;}
+:is(.dark,[data-theme="dark"]) .ds-otp.is-invalid .ds-otp-focus-ring,.ds-otp:is(.dark,[data-theme="dark"]).is-invalid .ds-otp-focus-ring{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.26)!important;}
+@media(prefers-color-scheme:dark){:where(:root:not(.light):not([data-theme="light"])) .ds-otp.is-invalid .ds-otp-slot{border-color:#ef4444!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(239,68,68,.38)!important;}:where(:root:not(.light):not([data-theme="light"])) .ds-otp.is-invalid .ds-otp-focus-ring{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.26)!important;}}
+@media(prefers-reduced-motion:reduce){.ds-otp-slot,.ds-otp-slot .digit,.ds-otp-focus-ring,.ds-otp-slot::after,.ds-otp-slot.ripple::before,.ds-otp.is-invalid .ds-otp-cells{transition:none!important;animation:none!important;}}
 </style>
 <div class="ds-otp" data-complete="false" data-disabled="false">
   <div class="ds-otp-label sr-only">
@@ -130,7 +137,19 @@
   const count=root.querySelector('.ds-otp-count b');
   const hint=root.querySelector('.ds-otp-help');
   const limit=slots.length;
-  let previous='',lastComplete=false,ringReady=false;
+  let previous='',lastComplete=false,ringReady=false,invalidTimer=0;
+  function flashInvalid(){
+    clearTimeout(invalidTimer);
+    root.classList.remove('is-invalid');
+    void root.offsetWidth;
+    root.classList.add('is-invalid');
+    hint.textContent='Digits only (0–9).';
+    invalidTimer=setTimeout(()=>{
+      root.classList.remove('is-invalid');
+      const complete=input.value.length===limit;
+      hint.textContent=complete?'All six digits entered.':'Enter or paste the six digits from your message.';
+    },520);
+  }
   slots.forEach((slot,i)=>slot.style.setProperty('--cell-index',String(i)));
   const digitsOnly=value=>value.replace(/[^0-9]/g,'');
   function moveRing(caret,visible){
@@ -187,10 +206,18 @@
       root.dispatchEvent(new CustomEvent('otpcomplete',{bubbles:true,detail:{code:value}}));
     }
   }
+  input.addEventListener('keydown',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey)return;
+    if(event.key.length===1&&!/[0-9]/.test(event.key)){
+      event.preventDefault();
+      flashInvalid();
+    }
+  });
   input.addEventListener('input',()=>{
     const raw=input.value,start=input.selectionStart??raw.length;
     const clean=digitsOnly(raw).slice(0,limit);
     if(clean!==raw){
+      if(/[^0-9]/.test(raw))flashInvalid();
       const caret=Math.min(digitsOnly(raw.slice(0,start)).length,clean.length);
       input.value=clean;input.setSelectionRange(caret,caret);
     }
@@ -201,7 +228,8 @@
     if(text==null)return;
     event.preventDefault();
     const pasted=digitsOnly(text);
-    if(!pasted)return;
+    if(!pasted){flashInvalid();return;}
+    if(/[^0-9\s-]/.test(text))flashInvalid();
     const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
     if(pasted.length>=limit){
       input.value=pasted.slice(0,limit);

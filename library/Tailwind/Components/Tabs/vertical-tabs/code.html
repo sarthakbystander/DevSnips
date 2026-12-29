@@ -395,7 +395,7 @@ kbd{
 .vt-body p{color:var(--muted);font-size:13.5px;line-height:1.58}
 .vt-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--well);font:400 12px/1.4 var(--mono);color:var(--ink)}
 .vt-code code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:560px){.vt-card{grid-template-columns:1fr}.vt-rail{border-right:0;border-bottom:1px solid var(--rule);grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.vt-rail-title{display:none}}
+.vt-card{min-width:0;max-width:100%}.vt-body{min-width:0}.vt-code{min-width:0;max-width:100%}.vt-code code{min-width:0;flex:1}@media(max-width:560px){.vt-card{grid-template-columns:minmax(0,1fr)}.vt-rail{border-right:0;border-bottom:1px solid var(--rule);display:flex;flex-direction:row;overflow-x:auto;padding:8px;gap:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.vt-rail-title{display:none}.vt-tab{flex:0 0 auto;width:auto;white-space:nowrap;padding:0 12px}.vt-body{padding:16px}}
 
 
 </style>
@@ -603,7 +603,11 @@ kbd{
   const cmd = root.querySelector('#vt-cmd');
   const copyBtn = root.querySelector('#vt-copy-btn');
 
-  const select = idx => {
+  const tablist = root.querySelector('[role="tablist"]');
+      const mqMobile = matchMedia('(max-width:560px)');
+      const syncOrient = () => { if (tablist) tablist.setAttribute('aria-orientation', mqMobile.matches ? 'horizontal' : 'vertical'); };
+      syncOrient(); mqMobile.addEventListener?.('change', syncOrient);
+      const select = idx => {
     const i = (idx + tabs.length) % tabs.length;
     tabs.forEach((t, k) => {
       const on = k === i;

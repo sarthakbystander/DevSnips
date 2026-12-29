@@ -85,6 +85,7 @@ export function Combobox({
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const normalized = query.trim().toLowerCase();
   const filtered = normalized === ""
@@ -201,7 +202,7 @@ export function Combobox({
       <label htmlFor={inputId} className="mb-2 block text-[13px] font-medium leading-5 text-[var(--ds-color-foreground)]">
         {label}
       </label>
-      <div className="relative">
+      <div ref={containerRef} className="relative">
         {name ? <input type="hidden" name={name} value={selectedValue} disabled={disabled} readOnly /> : null}
         <input
           ref={inputRef}
@@ -241,7 +242,8 @@ export function Combobox({
         </button>
         {open ? (
           <ComboboxPanel
-            ref={listboxRef}
+            panelRef={listboxRef}
+            containerRef={containerRef}
             id={listboxId}
             labelledby={inputId}
             filtered={filtered}
@@ -261,7 +263,8 @@ export function Combobox({
 export default Combobox;
 
 function ComboboxPanel({
-  ref,
+  panelRef,
+  containerRef,
   id,
   labelledby,
   filtered,
@@ -272,7 +275,8 @@ function ComboboxPanel({
   onHover,
   onOutside,
 }: {
-  ref: RefObject<HTMLDivElement>;
+  panelRef: RefObject<HTMLDivElement>;
+  containerRef: RefObject<HTMLDivElement>;
   id: string;
   labelledby: string;
   filtered: ComboboxOption[];
@@ -285,20 +289,20 @@ function ComboboxPanel({
 }) {
   useEffect(() => {
     function onDown(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) onOutside();
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) onOutside();
     }
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
-  }, [onOutside, ref]);
+  }, [onOutside, containerRef]);
 
   useEffect(() => {
-    const el = ref.current?.querySelector(`[data-i="${activeIndex}"]`);
+    const el = panelRef.current?.querySelector(`[data-i="${activeIndex}"]`);
     el?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex, ref]);
+  }, [activeIndex, panelRef]);
 
   return (
     <div
-      ref={ref}
+      ref={panelRef}
       id={id}
       role="listbox"
       aria-labelledby={labelledby}

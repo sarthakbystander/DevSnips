@@ -202,7 +202,7 @@
   .ds-label{font:500 12px/1.35 var(--ds-font-sans);color:var(--ds-color-muted-foreground);margin:0 0 8px;text-transform:uppercase;letter-spacing:0.04em;}
   .ds-card{background:var(--ds-color-surface);border:1px solid var(--ds-color-border);border-radius:var(--ds-radius-md);padding:20px;}
   .ds-canvas{background:var(--ds-color-surface);border:1px solid var(--ds-color-border);border-radius:var(--ds-radius-md);padding:20px;}
-  .ds-pos-wrap{position:relative;}
+  .ds-pos-wrap{position:relative;width:min(100%,480px);}
   .ds-footer{border-top:1px solid var(--ds-color-border);padding:24px;text-align:center;font:400 12px/1.4 var(--ds-font-sans);color:var(--ds-color-muted-foreground);}
   .ds-footer code{font-family:var(--ds-font-mono);}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
@@ -222,7 +222,7 @@
   var saved = null; try{ saved = localStorage.getItem("ds-react-theme"); }catch(e){}
   if(!saved){ saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"; }
   apply(saved);
-  document.getElementById("ds-theme-toggle").addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
+  var _dsTt = document.getElementById("ds-theme-toggle"); if (_dsTt) _dsTt.addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
 })();
 </script>
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>

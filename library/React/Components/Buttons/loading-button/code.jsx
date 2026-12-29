@@ -4,8 +4,9 @@
  */
 import { useEffect, useRef } from 'react';
 
-const COMPONENT_CSS = `.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.w-full{width:100%}
+const COMPONENT_CSS = `.flex{display:flex}.inline-flex{display:inline-flex}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.w-full{width:100%}.shrink-0{flex-shrink:0}.opacity-25{opacity:.25}.opacity-75{opacity:.75}.opacity-90{opacity:.9}
 .ds-loading-group{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;
  --ds-btn-height:49px;--ds-btn-font-size:15px;--ds-btn-weight:700;--ds-btn-radius:9px;--ds-btn-border-width:1px;
  --ds-btn-font:'Space Grotesk',system-ui,-apple-system,sans-serif;
  --ds-btn-duration:240ms;--ds-btn-ease:cubic-bezier(.22,.8,.28,1.06);
@@ -43,6 +44,8 @@ const COMPONENT_CSS = `.flex{display:flex}.items-center{align-items:center}.just
 }
 .ds-loading-group .ds-btn-mat{
  position:relative;isolation:isolate;overflow:hidden;
+ display:inline-flex;align-items:center;justify-content:center;
+ height:var(--ds-btn-height);min-width:144px;padding:0 22px;text-align:center;
  font-family:var(--ds-btn-font);font-size:var(--ds-btn-font-size);font-weight:var(--ds-btn-weight);letter-spacing:-0.03em;line-height:1;
  border-radius:var(--ds-btn-radius);border:var(--ds-btn-border-width) solid var(--ds-btn-rim);border-top-color:var(--ds-btn-highlight);
  color:var(--ds-btn-fg);text-shadow:var(--ds-btn-label-shadow);
@@ -54,7 +57,8 @@ const COMPONENT_CSS = `.flex{display:flex}.items-center{align-items:center}.just
 .ds-loading-group .ds-ascii-layer{position:absolute;inset:1px;z-index:-1;border-radius:7px;overflow:hidden;pointer-events:none;}
 .ds-loading-group .ds-ascii-layer::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 var(--ds-btn-inset),inset 0 -1px 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(255,255,255,.03);}
 .ds-loading-group .ds-ascii-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
-.ds-loading-group .ds-btn-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;}
+.ds-loading-group .ds-btn-label{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;}
+.ds-loading-group .ds-spinner{width:16px;height:16px;flex-shrink:0;display:block;animation:devsnips-button-spin .85s linear infinite;}
 .ds-loading-group .ds-btn-mat:focus-visible{outline:2px solid var(--ds-btn-focus);outline-offset:4px;}
 @media(hover:hover) and (pointer:fine){
  .ds-loading-group .ds-btn-mat:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 1px 0 var(--ds-btn-rim),0 6px 14px var(--ds-btn-shadow),inset 0 1px 0 var(--ds-btn-inset);}

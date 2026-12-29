@@ -32,19 +32,19 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
         </defs>
       </svg>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         {/* 1. Sharp Liquid Tab Bar with White <-> Black text contrast flip */}
-        <div className="p-[22px] rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center justify-between gap-[18px] min-h-[168px]">
-          <div className="w-full flex justify-between items-center">
+        <div className="min-w-0 p-4 sm:p-[22px] rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center justify-between gap-[18px] min-h-[168px]">
+          <div className="w-full flex justify-between items-center gap-2">
             <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
               01 / LIQUID TAB BAR
             </span>
-            <span className="mono text-[11px] text-[var(--ds-color-accent)] font-semibold">
+            <span className="mono text-[11px] text-[var(--ds-color-foreground)] font-semibold">
               {TABS[activeTab]}
             </span>
           </div>
 
-          <div className="relative p-1 rounded-full bg-[var(--ds-color-surface)] border border-[var(--ds-color-border-strong)]">
+          <div className="relative w-full max-w-[320px] p-1 rounded-full bg-[var(--ds-color-surface)] border border-[var(--ds-color-border-strong)]">
             {/* Gooey pill background layer */}
             <div
               aria-hidden="true"
@@ -52,16 +52,16 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
               style={{ filter: `url(#${filterId})` }}
             >
               <div
-                className="w-[74px] h-[32px] rounded-full bg-[var(--ds-color-primary)] motion-reduce:transition-none"
+                className="w-1/4 h-[32px] rounded-full bg-[var(--ds-color-primary)] motion-reduce:transition-none"
                 style={{
-                  transform: `translateX(${activeTab * 76}px)`,
+                  transform: `translateX(${activeTab * 100}%)`,
                   transition: `transform 460ms ${animDelay}ms cubic-bezier(0.34, 1.45, 0.64, 1)`,
                 }}
               />
             </div>
 
             {/* Base sharp text layer */}
-            <div role="tablist" aria-label="Liquid tab selector" className="relative flex gap-0.5 z-[1]">
+            <div role="tablist" aria-label="Liquid tab selector" className="relative grid grid-cols-4 z-[1]">
               {TABS.map((tab, idx) => (
                 <button
                   key={tab}
@@ -69,7 +69,7 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
                   role="tab"
                   aria-selected={activeTab === idx}
                   onClick={() => setActiveTab(idx)}
-                  className="w-[74px] h-[32px] border-0 bg-transparent rounded-full text-[12px] font-semibold text-[var(--ds-color-foreground)] antialiased focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
+                  className="h-[32px] px-1 border-0 bg-transparent rounded-full text-[11.5px] sm:text-[12px] font-semibold text-[var(--ds-color-foreground)] truncate antialiased focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-color-surface)]"
                 >
                   {tab}
                 </button>
@@ -79,7 +79,7 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
             {/* Clipped high-contrast inverse text layer that sweeps across as the pill moves */}
             <div
               aria-hidden="true"
-              className="absolute inset-1 flex gap-0.5 z-[2] pointer-events-none motion-reduce:transition-none"
+              className="absolute inset-1 grid grid-cols-4 z-[2] pointer-events-none motion-reduce:transition-none"
               style={{
                 clipPath: `inset(0 ${rightPct}% 0 ${leftPct}% round 999px)`,
                 transition: `clip-path 460ms ${animDelay}ms cubic-bezier(0.34, 1.45, 0.64, 1)`,
@@ -88,7 +88,7 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
               {TABS.map((tab) => (
                 <span
                   key={tab}
-                  className="w-[74px] h-[32px] inline-flex items-center justify-center text-[12px] font-semibold text-[var(--ds-color-primary-foreground)]"
+                  className="h-[32px] px-1 inline-flex items-center justify-center text-[11.5px] sm:text-[12px] font-semibold text-[var(--ds-color-primary-foreground)] truncate"
                 >
                   {tab}
                 </span>
@@ -102,7 +102,7 @@ export function GooeyMetaballMenu({ delay = 0, className }: GooeyMetaballMenuPro
         </div>
 
         {/* 2. Minimalist Droplet Switch */}
-        <div className="p-[22px] rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center justify-between gap-[18px] min-h-[168px]">
+        <div className="min-w-0 p-4 sm:p-[22px] rounded-[12px] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] flex flex-col items-center justify-between gap-[18px] min-h-[168px]">
           <div className="w-full flex justify-between items-center">
             <span className="mono text-[11px] text-[var(--ds-color-muted-foreground)]">
               02 / DROPLET SWITCH

@@ -7,169 +7,146 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'media' };
-    window.openModal = function (id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); };
-    window.closeModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); };
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    /* Shared preview canvas. The copy-paste snippet keeps its own styles. */
-    body {
-      background-image: radial-gradient(ellipse at 50% 0%, rgb(99 102 241 / 0.07), transparent 55%);
-      -webkit-font-smoothing: antialiased;
-    }
-    body.ds-preview-dark {
-      color-scheme: dark;
-      background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
-    }
-    @media (prefers-color-scheme: dark) {
-      body.ds-preview-adaptive {
-        color-scheme: dark;
-        background-image: radial-gradient(ellipse at 50% 0%, rgb(129 140 248 / 0.14), transparent 62%);
-      }
-    }
+    body { font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-mono { font-family: 'DM Mono', ui-monospace, monospace; }
   </style>
 </head>
-<body class="min-h-screen bg-[#fafafa] text-[#09090b] dark:bg-[#0a0a0b] dark:text-[#fafafa] px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased ds-preview-adaptive">
-  <div class="w-full max-w-4xl mx-auto min-w-0">
+<body class="min-h-screen bg-[#f5f5f5] text-zinc-900 dark:bg-[#141414] dark:text-zinc-100 px-4 py-8 sm:px-8 sm:py-12 grid place-items-center antialiased">
+  <div class="w-full max-w-md mx-auto flex justify-center min-w-0">
     <!-- Update Available Modal -->
-    <div id="update-modal" class="fixed inset-0 z-50 hidden">
-      <!-- Backdrop -->
-      <div data-update-available-modal>
-    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" data-bind="1"></div>
+    <div data-update-available-modal>
+      <button
+        type="button"
+        data-modal-open
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="update-modal"
+        class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-zinc-900 bg-zinc-900 px-4 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.98] dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:ring-zinc-100 dark:focus-visible:ring-offset-[#141414]"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Check for update
+      </button>
 
-      <!-- Modal Container -->
-      <div class="fixed inset-0 flex items-center justify-center p-4">
-        <div class="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md transform transition-[transform,box-shadow,background-color,border-color,color,opacity] motion-reduce:transition-none" role="dialog" aria-modal="true">
+      <div id="update-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+        <div class="fixed inset-0 bg-zinc-950/55 backdrop-blur-[2px]" data-modal-close></div>
 
-          <!-- Header with Update Icon -->
-          <div class="p-6 pb-4">
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30">
-                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                  </svg>
+        <div class="fixed inset-0 flex items-center justify-center p-4">
+          <div class="relative w-full max-w-md rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-[#141416]">
+            <div class="flex items-start justify-between gap-4 border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="update-modal-title" class="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                    Update available
+                  </h3>
+                  <span class="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+                    v3.2.0
+                  </span>
                 </div>
-                <div>
-                  <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Update Available</h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">Version 3.2.0</p>
-                </div>
+                <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                  Ready to install. Restart takes a few seconds.
+                </p>
               </div>
-              <button class="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              <button
+                type="button"
+                data-modal-close
+                aria-label="Close dialog"
+                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 motion-reduce:transition-none dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 dark:focus-visible:ring-zinc-100"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
               </button>
             </div>
 
-            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">A new version of DevSnips is available with improved performance and bug fixes.</p>
-          </div>
+            <div class="px-5 py-4">
+              <div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/70">
+                <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Release notes
+                </p>
+                <ul class="mt-2.5 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" aria-hidden="true"></span>
+                    <span>Reduced bundle overhead and faster initial paint</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" aria-hidden="true"></span>
+                    <span>Fixed keyboard focus handling in nested menus</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" aria-hidden="true"></span>
+                    <span>Stability fixes for offline cache updates</span>
+                  </li>
+                </ul>
+              </div>
 
-          <!-- Changelog -->
-          <div class="px-6 pb-4">
-            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-4">
-              <h4 class="text-sm font-medium text-gray-900 dark:text-white mb-3">What's New</h4>
-              <ul class="space-y-2">
-                <li class="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                  <svg class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  <span>Performance improvements and faster load times</span>
-                </li>
-                <li class="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                  <svg class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  <span>New component library additions</span>
-                </li>
-                <li class="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                  <svg class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  <span>Bug fixes and stability improvements</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Update Info -->
-            <div class="flex items-center justify-between mt-4 text-sm">
-              <div class="flex items-center gap-4">
-                <span class="text-gray-500 dark:text-gray-400">Size: 24.5 MB</span>
-                <span class="text-gray-500 dark:text-gray-400">•</span>
-                <span class="text-gray-500 dark:text-gray-400">~2 min install</span>
+              <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                <span>24.5 MB</span>
+                <span aria-hidden="true">/</span>
+                <span>sha256 verified</span>
+                <span aria-hidden="true">/</span>
+                <span>~2 min</span>
               </div>
             </div>
-          </div>
 
-          <!-- Actions -->
-          <div class="flex items-center gap-3 p-6 pt-0">
-            <button class="flex-1 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-2 motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="3">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              Remind Me Later
-            </button>
-            <button class="flex-1 py-3 text-sm font-medium text-white bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-colors shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 motion-reduce:transition-none enabled:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2" data-bind="4">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-              </svg>
-              Update Now
-            </button>
+            <div class="flex flex-col-reverse gap-2 border-t border-zinc-200 px-5 py-4 sm:flex-row sm:justify-end dark:border-zinc-800">
+              <button
+                type="button"
+                data-modal-close
+                class="inline-flex h-9 w-full items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 motion-reduce:transition-none sm:w-auto dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-100"
+              >
+                Later
+              </button>
+              <button
+                type="button"
+                data-modal-install
+                class="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 motion-reduce:transition-none sm:w-auto dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:ring-zinc-100 dark:focus-visible:ring-offset-[#141416]"
+              >
+                Install update
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Demo Trigger Button -->
-    <button class="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-medium rounded-xl hover:from-emerald-600 hover:to-teal-700 transition-[transform,box-shadow,background-color,border-color,color,opacity] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 motion-reduce:transition-none enabled:active:scale-[0.97]" aria-haspopup="dialog" aria-expanded="false" aria-controls="update-modal" data-bind="5">Open Update Modal</button>
     <script>
       (function () {
-        const root = document.currentScript.closest('[data-update-available-modal]') || document.body;
+        const root = document.querySelector('[data-update-available-modal]');
+        if (!root) return;
+        const modal = root.querySelector('#update-modal');
+        const trigger = root.querySelector('[data-modal-open]');
+        const closeButtons = root.querySelectorAll('[data-modal-close]');
+        const installBtn = root.querySelector('[data-modal-install]');
+        if (!modal || !trigger) return;
 
-        function bind(selector, handler) {
-          root.querySelectorAll(selector).forEach(function (el) {
-            el.addEventListener('click', handler);
-          });
-      }
+        function open() {
+          modal.classList.remove('hidden');
+          trigger.setAttribute('aria-expanded', 'true');
+          const focusTarget = modal.querySelector('[data-modal-install]') || modal.querySelector('button');
+          if (focusTarget) focusTarget.focus();
+        }
 
-        bind('[data-bind="1"]', function (event) { closeModal('update-modal') });
-        bind('[data-bind="2"]', function (event) { closeModal('update-modal') });
-        bind('[data-bind="3"]', function (event) { closeModal('update-modal') });
-        bind('[data-bind="4"]', function (event) { closeModal('update-modal') });
-        bind('[data-bind="5"]', function (event) { openModal('update-modal') });
-        const menus = [
-          { id: 'update-modal', close: function () { closeModal('update-modal') } },
-        ];
-        const observer = new MutationObserver(function () {
-          root.querySelectorAll('[aria-controls]').forEach(function (trigger) {
-            const menu = document.getElementById(trigger.getAttribute('aria-controls'));
-            if (menu) {
-              trigger.setAttribute('aria-expanded', menu.classList.contains('hidden') ? 'false' : 'true');
-            }
-          });
-        });
-        menus.forEach(function (m) {
-          const menu = document.getElementById(m.id);
-          if (menu) observer.observe(menu, { attributes: true, attributeFilter: ['class'] });
-        });
+        function close() {
+          modal.classList.add('hidden');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.focus();
+        }
+
+        trigger.addEventListener('click', open);
+        closeButtons.forEach(function (btn) { btn.addEventListener('click', close); });
+        if (installBtn) installBtn.addEventListener('click', close);
         document.addEventListener('keydown', function (event) {
-          if (event.key !== 'Escape') return;
-          menus.forEach(function (m) {
-            const menu = document.getElementById(m.id);
-            if (menu && !menu.classList.contains('hidden')) {
-              m.close();
-              const trigger = root.querySelector('[aria-controls="' + m.id + '"]');
-              if (trigger) trigger.focus();
-            }
-          });
+          if (event.key === 'Escape' && !modal.classList.contains('hidden')) close();
         });
       })();
     </script>
-
-    </div>
   </div>
 </body>
 </html>

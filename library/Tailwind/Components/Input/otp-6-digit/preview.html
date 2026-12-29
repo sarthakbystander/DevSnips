@@ -6,24 +6,10 @@
 <title>OTP — DevSnips</title>
 <script>(()=>{try{const s=localStorage.getItem('devsnips-theme');const d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;const t=d?'dark':'light';document.documentElement.classList.add(t);document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch{}})();</script>
 <style>
-:root{color-scheme:light;--page-bg:#f4f4f5;--page-fg:#18181b;--tt-bg:#ffffff;--tt-hover:#eceef2;--tt-fg:#18181b;--tt-line:#d4d6dc;--tt-line-strong:#a1a5b0;--tt-focus:#18181b;--tt-shadow:rgba(17,19,24,.08);}
-@media(prefers-color-scheme:dark){:root:not(.light):not([data-theme="light"]){color-scheme:dark;--page-bg:#181818;--page-fg:#ededed;--tt-bg:#242424;--tt-hover:#303030;--tt-fg:#ededed;--tt-line:#3b3b3b;--tt-line-strong:#595959;--tt-focus:#d4d4d4;--tt-shadow:rgba(0,0,0,.35);}}
-:root:is(.dark,[data-theme="dark"]){color-scheme:dark;--page-bg:#181818;--page-fg:#ededed;--tt-bg:#242424;--tt-hover:#303030;--tt-fg:#ededed;--tt-line:#3b3b3b;--tt-line-strong:#595959;--tt-focus:#d4d4d4;--tt-shadow:rgba(0,0,0,.35);}
+:root{color-scheme:light;--page-bg:#f4f4f5;--page-fg:#18181b;}
+@media(prefers-color-scheme:dark){:root:not(.light):not([data-theme="light"]){color-scheme:dark;--page-bg:#181818;--page-fg:#ededed;}}
+:root:is(.dark,[data-theme="dark"]){color-scheme:dark;--page-bg:#181818;--page-fg:#ededed;}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--page-bg);color:var(--page-fg);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s;}@media(max-width:380px){body{padding:18px}}
-.ds-theme-toggle{
- position:fixed;top:16px;right:16px;z-index:50;width:36px;height:36px;
- border-radius:9px;border:1px solid var(--tt-line);background:var(--tt-bg);color:var(--tt-fg);
- display:grid;place-items:center;cursor:pointer;padding:0;
- box-shadow:0 2px 6px var(--tt-shadow);
- transition:background .18s,border-color .18s,color .18s,transform .14s;
-}
-.ds-theme-toggle:hover{background:var(--tt-hover);border-color:var(--tt-line-strong);}
-.ds-theme-toggle:active{transform:scale(.95);}
-.ds-theme-toggle:focus-visible{outline:2px solid var(--tt-focus);outline-offset:2px;}
-.ds-theme-toggle svg{width:16px;height:16px;display:block;}
-.ds-theme-toggle .ds-icon-sun{display:none;}
-:is(.dark,[data-theme="dark"]) .ds-theme-toggle .ds-icon-moon{display:none;}
-:is(.dark,[data-theme="dark"]) .ds-theme-toggle .ds-icon-sun{display:block;}
 .ds-otp{
  color-scheme:light;--background:#f4f4f5;
  --cell-bg:linear-gradient(155deg,#ffffff 0%,#f1f2f4 88%);
@@ -121,14 +107,17 @@
 .ds-otp-slot.ripple::before{animation:otp-diagonal-ripple .64s cubic-bezier(.18,.58,.33,1) both;animation-delay:var(--ripple-delay,0ms);}
 @keyframes otp-diagonal-ripple{0%{transform:scale(.035);opacity:0}12%{opacity:1}76%{opacity:.8}100%{transform:scale(1.1);opacity:0}}
 @media(max-width:380px){.ds-otp-focus-ring{border-width:2.5px;}}
-@media(prefers-reduced-motion:reduce){.ds-otp-slot,.ds-otp-slot .digit,.ds-otp-focus-ring,.ds-otp-slot::after,.ds-otp-slot.ripple::before{transition:none!important;animation:none!important;}}
+@keyframes otp-shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-6px)}38%{transform:translateX(5px)}58%{transform:translateX(-4px)}78%{transform:translateX(2px)}}
+.ds-otp.is-invalid .ds-otp-cells{animation:otp-shake .34s cubic-bezier(.36,.07,.19,.97) both;}
+.ds-otp.is-invalid .ds-otp-slot{border-color:#dc2626!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(220,38,38,.28)!important;}
+.ds-otp.is-invalid .ds-otp-focus-ring{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.2)!important;}
+:is(.dark,[data-theme="dark"]) .ds-otp.is-invalid .ds-otp-slot,.ds-otp:is(.dark,[data-theme="dark"]).is-invalid .ds-otp-slot{border-color:#ef4444!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(239,68,68,.38)!important;}
+:is(.dark,[data-theme="dark"]) .ds-otp.is-invalid .ds-otp-focus-ring,.ds-otp:is(.dark,[data-theme="dark"]).is-invalid .ds-otp-focus-ring{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.26)!important;}
+@media(prefers-color-scheme:dark){:where(:root:not(.light):not([data-theme="light"])) .ds-otp.is-invalid .ds-otp-slot{border-color:#ef4444!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(239,68,68,.38)!important;}:where(:root:not(.light):not([data-theme="light"])) .ds-otp.is-invalid .ds-otp-focus-ring{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.26)!important;}}
+@media(prefers-reduced-motion:reduce){.ds-otp-slot,.ds-otp-slot .digit,.ds-otp-focus-ring,.ds-otp-slot::after,.ds-otp-slot.ripple::before,.ds-otp.is-invalid .ds-otp-cells{transition:none!important;animation:none!important;}}
 </style>
 </head>
 <body>
-<button type="button" class="ds-theme-toggle" id="ds-theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme">
- <svg class="ds-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
- <svg class="ds-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
-</button>
 <div class="ds-otp" data-complete="false" data-disabled="false">
   <div class="ds-otp-label sr-only">
     <label for="verify-code">Verification code</label>
@@ -161,7 +150,19 @@
   const count=root.querySelector('.ds-otp-count b');
   const hint=root.querySelector('.ds-otp-help');
   const limit=slots.length;
-  let previous='',lastComplete=false,ringReady=false;
+  let previous='',lastComplete=false,ringReady=false,invalidTimer=0;
+  function flashInvalid(){
+    clearTimeout(invalidTimer);
+    root.classList.remove('is-invalid');
+    void root.offsetWidth;
+    root.classList.add('is-invalid');
+    hint.textContent='Digits only (0–9).';
+    invalidTimer=setTimeout(()=>{
+      root.classList.remove('is-invalid');
+      const complete=input.value.length===limit;
+      hint.textContent=complete?'All six digits entered.':'Enter or paste the six digits from your message.';
+    },520);
+  }
   slots.forEach((slot,i)=>slot.style.setProperty('--cell-index',String(i)));
   const digitsOnly=value=>value.replace(/[^0-9]/g,'');
   function moveRing(caret,visible){
@@ -218,10 +219,18 @@
       root.dispatchEvent(new CustomEvent('otpcomplete',{bubbles:true,detail:{code:value}}));
     }
   }
+  input.addEventListener('keydown',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey)return;
+    if(event.key.length===1&&!/[0-9]/.test(event.key)){
+      event.preventDefault();
+      flashInvalid();
+    }
+  });
   input.addEventListener('input',()=>{
     const raw=input.value,start=input.selectionStart??raw.length;
     const clean=digitsOnly(raw).slice(0,limit);
     if(clean!==raw){
+      if(/[^0-9]/.test(raw))flashInvalid();
       const caret=Math.min(digitsOnly(raw.slice(0,start)).length,clean.length);
       input.value=clean;input.setSelectionRange(caret,caret);
     }
@@ -232,7 +241,8 @@
     if(text==null)return;
     event.preventDefault();
     const pasted=digitsOnly(text);
-    if(!pasted)return;
+    if(!pasted){flashInvalid();return;}
+    if(/[^0-9\s-]/.test(text))flashInvalid();
     const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
     if(pasted.length>=limit){
       input.value=pasted.slice(0,limit);
@@ -267,19 +277,5 @@
   // The real field remains in the DOM and is the value submitted by any parent form.
 })();
 </script>
-<script>(()=>{
- const btn=document.getElementById('ds-theme-toggle');if(!btn)return;
- const html=document.documentElement;
- const sync=()=>{const d=html.classList.contains('dark')||html.dataset.theme==='dark';btn.setAttribute('aria-pressed',String(d));btn.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');};
- btn.addEventListener('click',()=>{
-  const next=!(html.classList.contains('dark')||html.dataset.theme==='dark');
-  const t=next?'dark':'light';
-  html.classList.toggle('dark',next);html.classList.toggle('light',!next);
-  html.setAttribute('data-theme',t);html.style.colorScheme=t;
-  try{localStorage.setItem('devsnips-theme',t);}catch{}
-  sync();
- });
- sync();
-})();</script>
 </body>
 </html>

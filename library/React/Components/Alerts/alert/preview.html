@@ -222,7 +222,7 @@
   var saved = null; try{ saved = localStorage.getItem("ds-react-theme"); }catch(e){}
   if(!saved){ saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"; }
   apply(saved);
-  document.getElementById("ds-theme-toggle").addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
+  var _dsTt = document.getElementById("ds-theme-toggle"); if (_dsTt) _dsTt.addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
 })();
 </script>
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
@@ -584,27 +584,19 @@ const LINK = "font-medium text-[var(--ds-color-link)] underline underline-offset
 
 function Showcase() {
   return (
-    <div className="w-full space-y-8">
+    <div className="w-full max-w-[480px] space-y-5">
       <div className="space-y-2">
-        <p className={LABEL}>Title + description</p>
+        <p className={LABEL}>Default</p>
         <Alert>
           <AlertTitle>Usage resets on the 1st</AlertTitle>
-          <AlertDescription>
-            Your plan&apos;s request quota renews at the start of each billing cycle.
-            Current period usage is preserved in the usage export.
-          </AlertDescription>
+          <AlertDescription>Quota renews automatically each billing cycle.</AlertDescription>
         </Alert>
-        <p className={NOTE}>The default variant is neutral: surface background, no automatic icon, polite role=&quot;status&quot;.</p>
       </div>
       <div className="space-y-2">
-        <p className={LABEL}>Description only, static content</p>
+        <p className={LABEL}>Notice</p>
         <Alert role={null}>
-          <AlertDescription>
-            API version 2026-08 is the default for keys created after August 1.
-            Existing keys keep their pinned version until rotated.
-          </AlertDescription>
+          <AlertDescription>API v2026-08 is the default for new keys.</AlertDescription>
         </Alert>
-        <p className={NOTE}>role=&#123;null&#125; keeps static page content out of the live region — it is part of the page, not an event.</p>
       </div>
     </div>
   );

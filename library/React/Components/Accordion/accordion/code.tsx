@@ -404,7 +404,7 @@ export function AccordionContent({
       >
         <div
           className={cx(
-            "break-words px-4 pb-4 text-sm leading-6 text-[var(--ds-color-muted-foreground)]",
+            "break-words pl-7 pr-4 pb-4 text-sm leading-6 text-[var(--ds-color-muted-foreground)]",
             className,
           )}
           {...rest}

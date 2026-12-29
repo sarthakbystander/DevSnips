@@ -222,7 +222,7 @@
   var saved = null; try{ saved = localStorage.getItem("ds-react-theme"); }catch(e){}
   if(!saved){ saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"; }
   apply(saved);
-  document.getElementById("ds-theme-toggle").addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
+  var _dsTt = document.getElementById("ds-theme-toggle"); if (_dsTt) _dsTt.addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
 })();
 </script>
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
@@ -408,7 +408,6 @@ const NOTE = "m-0 text-xs leading-4 text-[var(--ds-color-muted-foreground)]";
 const LABEL = "m-0 text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--ds-color-muted-foreground)]";
 
 function Showcase() {
-  const hash = useDemoHash();
   return (
     <div className="w-full space-y-8">
       <div className="space-y-2">
@@ -441,7 +440,6 @@ function Showcase() {
           </BreadcrumbList>
         </Breadcrumbs>
       </div>
-      <p className={NOTE}>Links are real anchors — clicking one updates the demo location (<code>{hash || "(root)"}</code>) without a page reload. The last level is the current page, plain text with <code>aria-current="page"</code>, not a link.</p>
     </div>
   );
 }

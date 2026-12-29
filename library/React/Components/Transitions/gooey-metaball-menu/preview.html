@@ -264,11 +264,12 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
         </defs>
       </svg>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 14 }}>
         {/* 1. Sharp Liquid Tab Bar with White <-> Black text contrast flip */}
         <div
           style={{
-            padding: 22,
+            minWidth: 0,
+            padding: "clamp(14px, 4vw, 22px)",
             borderRadius: 12,
             border: "1px solid var(--ds-color-border)",
             background: "var(--ds-color-surface-subtle)",
@@ -280,11 +281,11 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
             minHeight: 168,
           }}
         >
-          <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
             <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-muted-foreground)" }}>
               01 / LIQUID TAB BAR
             </span>
-            <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-accent)", fontWeight: 600 }}>
+            <span className="mono" style={{ fontSize: 11, color: "var(--ds-color-foreground)", fontWeight: 600 }}>
               {TABS[activeTab]}
             </span>
           </div>
@@ -292,6 +293,8 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
           <div
             style={{
               position: "relative",
+              width: "100%",
+              maxWidth: 320,
               padding: 4,
               borderRadius: 999,
               background: "var(--ds-color-surface)",
@@ -310,18 +313,18 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
             >
               <div
                 style={{
-                  width: 74,
+                  width: "25%",
                   height: 32,
                   borderRadius: 999,
                   background: "var(--ds-color-primary)",
-                  transform: `translateX(${activeTab * 76}px)`,
+                  transform: `translateX(${activeTab * 100}%)`,
                   transition: `transform 460ms ${animDelay}ms cubic-bezier(0.34, 1.45, 0.64, 1)`,
                 }}
               />
             </div>
 
             {/* Base sharp text layer */}
-            <div role="tablist" aria-label="Liquid tab selector" style={{ position: "relative", display: "flex", gap: 2, zIndex: 1 }}>
+            <div role="tablist" aria-label="Liquid tab selector" style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", zIndex: 1 }}>
               {TABS.map((tab, idx) => (
                 <button
                   key={tab}
@@ -330,14 +333,17 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
                   aria-selected={activeTab === idx}
                   onClick={() => setActiveTab(idx)}
                   style={{
-                    width: 74,
                     height: 32,
+                    padding: "0 4px",
                     border: "none",
                     background: "transparent",
                     borderRadius: 999,
-                    fontSize: 12,
+                    fontSize: "clamp(10.5px, 3vw, 12px)",
                     fontWeight: 600,
                     color: "var(--ds-color-foreground)",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
                     WebkitFontSmoothing: "antialiased",
                   }}
                 >
@@ -352,8 +358,8 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
               style={{
                 position: "absolute",
                 inset: 4,
-                display: "flex",
-                gap: 2,
+                display: "grid",
+                gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
                 zIndex: 2,
                 pointerEvents: "none",
                 clipPath: `inset(0 ${rightPct}% 0 ${leftPct}% round 999px)`,
@@ -364,13 +370,16 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
                 <span
                   key={tab}
                   style={{
-                    width: 74,
                     height: 32,
+                    padding: "0 4px",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 12,
+                    fontSize: "clamp(10.5px, 3vw, 12px)",
                     fontWeight: 600,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
                     color: "var(--ds-color-primary-foreground)",
                   }}
                 >
@@ -388,7 +397,8 @@ function GooeyMetaballMenu({ delay = 0, className } = {}) {
         {/* 2. Minimalist Droplet Switch */}
         <div
           style={{
-            padding: 22,
+            minWidth: 0,
+            padding: "clamp(14px, 4vw, 22px)",
             borderRadius: 12,
             border: "1px solid var(--ds-color-border)",
             background: "var(--ds-color-surface-subtle)",

@@ -1,5 +1,5 @@
 /* DevSnips React — JavaScript parity build. Same API and behavior as code.tsx; TypeScript types removed. */
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 function cx(...parts) {
   return parts.filter(Boolean).join(" ");
@@ -36,13 +36,133 @@ function Spinner() {
   );
 }
 
-export function CommandInput({ label = "Command", commands = ["Open settings", "Invite member", "Create project"], size = "md", id, className, value, defaultValue = "", onChange, ...props }) {
-  const generatedId = useId(); const inputId = id ?? `input-${generatedId}`; const listboxId = `${inputId}-listbox`;
-  const [internalValue, setInternalValue] = useState(String(defaultValue ?? "")); const [open, setOpen] = useState(false); const [activeIndex, setActiveIndex] = useState(0);
+export function CommandInput({
+  label = "Command",
+  commands = ["Open settings", "Invite member", "Create project", "View deploy logs"],
+  defaultOpen = false,
+  size = "md",
+  id,
+  className,
+  value,
+  defaultValue = "",
+  onChange,
+  ...props
+}) {
+  const generatedId = useId();
+  const inputId = id ?? `input-${generatedId}`;
+  const listboxId = `${inputId}-listbox`;
+  const containerRef = useRef(null);
+  const [internalValue, setInternalValue] = useState(String(defaultValue ?? ""));
+  const [open, setOpen] = useState(defaultOpen);
+  const [activeIndex, setActiveIndex] = useState(0);
   const currentValue = value === undefined ? internalValue : String(value);
-  function handleChange(event) { if (value === undefined) setInternalValue(event.target.value); onChange?.(event); setOpen(true); }
-  function choose(command) { if (value === undefined) setInternalValue(command); setOpen(false); }
-  return <div className="w-full"><label htmlFor={inputId} className="mb-2 block text-[13px] font-medium leading-5 text-[var(--ds-color-foreground)]">{label}</label><div className="relative"><input id={inputId} type="search" role="combobox" aria-expanded={open} aria-controls={listboxId} aria-activedescendant={open ? `${inputId}-option-${activeIndex}` : undefined} className={cx(inputClasses(size, "default"), className)} value={currentValue} onFocus={() => setOpen(true)} onChange={handleChange} onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); if (event.key === "ArrowDown") { event.preventDefault(); setOpen(true); setActiveIndex((activeIndex + 1) % commands.length); } if (event.key === "ArrowUp") { event.preventDefault(); setOpen(true); setActiveIndex((activeIndex - 1 + commands.length) % commands.length); } if (event.key === "Enter" && open) { event.preventDefault(); choose(commands[activeIndex]); } }} placeholder="Search commands" {...props} />{open ? <div id={listboxId} role="listbox" className="absolute z-10 mt-2 w-full rounded-[var(--ds-radius-md)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-elevated)] p-1 shadow-[var(--ds-shadow-sm)]">{commands.map((command, index) => <button id={`${inputId}-option-${index}`} role="option" aria-selected={activeIndex === index} key={command} type="button" className={cx("block w-full rounded-[var(--ds-radius-sm)] px-3 py-2 text-left text-sm text-[var(--ds-color-foreground)] hover:bg-[var(--ds-color-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]", activeIndex === index && "bg-[var(--ds-color-surface-selected)]")} onMouseEnter={() => setActiveIndex(index)} onClick={() => choose(command)}>{command}</button>)}</div> : null}</div></div>;
+  const normalized = currentValue.trim().toLowerCase();
+  const filtered = normalized === ""
+    ? commands
+    : commands.filter((cmd) => cmd.toLowerCase().includes(normalized));
+
+  useEffect(() => {
+    if (activeIndex >= filtered.length) setActiveIndex(0);
+  }, [filtered.length, activeIndex]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(event) {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [open]);
+
+  function handleChange(event) {
+    if (value === undefined) setInternalValue(event.target.value);
+    onChange?.(event);
+    setActiveIndex(0);
+    setOpen(true);
+  }
+  function choose(command) {
+    if (value === undefined) setInternalValue(command);
+    setOpen(false);
+  }
+
+  return (
+    <div ref={containerRef} className="w-full">
+      <label htmlFor={inputId} className="mb-2 block text-[13px] font-medium leading-5 text-[var(--ds-color-foreground)]">
+        {label}
+      </label>
+      <div className="relative">
+        <input
+          id={inputId}
+          type="search"
+          role="combobox"
+          aria-expanded={open}
+          aria-controls={listboxId}
+          aria-activedescendant={open && filtered[activeIndex] ? `${inputId}-option-${activeIndex}` : undefined}
+          className={cx(inputClasses(size, "default"), className)}
+          value={currentValue}
+          onFocus={() => setOpen(true)}
+          onChange={handleChange}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setOpen(false);
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              setOpen(true);
+              if (filtered.length > 0) setActiveIndex((activeIndex + 1) % filtered.length);
+            }
+            if (event.key === "ArrowUp") {
+              event.preventDefault();
+              setOpen(true);
+              if (filtered.length > 0) setActiveIndex((activeIndex - 1 + filtered.length) % filtered.length);
+            }
+            if (event.key === "Enter" && open && filtered[activeIndex]) {
+              event.preventDefault();
+              choose(filtered[activeIndex]);
+            }
+          }}
+          placeholder="Search commands"
+          {...props}
+        />
+        {open ? (
+          <div
+            id={listboxId}
+            role="listbox"
+            className="absolute z-10 mt-2 w-full rounded-[var(--ds-radius-md)] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface-elevated)] p-1 shadow-[var(--ds-shadow-md)]"
+          >
+            {filtered.length === 0 ? (
+              <p className="px-3 py-2 text-xs text-[var(--ds-color-muted-foreground)]">No matching commands</p>
+            ) : (
+              filtered.map((command, index) => {
+                const isActive = activeIndex === index;
+                return (
+                  <button
+                    id={`${inputId}-option-${index}`}
+                    role="option"
+                    aria-selected={isActive}
+                    data-active={isActive ? "true" : "false"}
+                    key={command}
+                    type="button"
+                    className={cx(
+                      "flex w-full items-center justify-between rounded-[var(--ds-radius-sm)] px-3 py-2 text-left text-sm transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]",
+                      isActive
+                        ? "bg-[var(--ds-color-surface-selected)] font-medium text-[var(--ds-color-foreground)] ring-1 ring-inset ring-[var(--ds-color-border-strong)]"
+                        : "text-[var(--ds-color-foreground)] hover:bg-[var(--ds-color-surface-hover)]",
+                    )}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onClick={() => choose(command)}
+                  >
+                    <span>{command}</span>
+                    {isActive ? <span aria-hidden="true" className="font-mono text-[11px] text-[var(--ds-color-muted-foreground)]">↵</span> : null}
+                  </button>
+                );
+              })
+            )}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 export default CommandInput;

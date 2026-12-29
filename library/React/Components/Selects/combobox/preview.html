@@ -222,7 +222,7 @@
   var saved = null; try{ saved = localStorage.getItem("ds-react-theme"); }catch(e){}
   if(!saved){ saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"; }
   apply(saved);
-  document.getElementById("ds-theme-toggle").addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
+  var _dsTt = document.getElementById("ds-theme-toggle"); if (_dsTt) _dsTt.addEventListener("click", function(){ var cur = root.getAttribute("data-theme") === "dark" ? "light":"dark"; apply(cur); });
 })();
 </script>
 <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
@@ -339,6 +339,7 @@ function useCopy(resetMs) {
     const [activeIndex, setActiveIndex] = useState(0);
     const inputRef = useRef(null);
     const listboxRef = useRef(null);
+    const containerRef = useRef(null);
     const normalized = query.trim().toLowerCase();
     const filtered = normalized === "" ? options : options.filter((o) => o.label.toLowerCase().includes(normalized));
     const displayText = open ? query : selected ? selected.label : query;
@@ -436,7 +437,7 @@ function useCopy(resetMs) {
         <label htmlFor={inputId} className="mb-2 block text-[13px] font-medium leading-5 text-[var(--ds-color-foreground)]">
           {label}
         </label>
-        <div className="relative">
+        <div ref={containerRef} className="relative">
           {name ? <input type="hidden" name={name} value={selectedValue} disabled={disabled} readOnly /> : null}
           <input
       ref={inputRef}
@@ -477,7 +478,8 @@ function useCopy(resetMs) {
             <ChevronDown className={cx("transition-transform duration-150 motion-reduce:transition-none", open && "rotate-180")} />
           </button>
           {open ? <ComboboxPanel
-      ref={listboxRef}
+      panelRef={listboxRef}
+      containerRef={containerRef}
       id={listboxId}
       labelledby={inputId}
       filtered={filtered}
@@ -492,7 +494,8 @@ function useCopy(resetMs) {
       </div>;
   }
   function ComboboxPanel({
-    ref,
+    panelRef,
+    containerRef,
     id,
     labelledby,
     filtered,
@@ -505,17 +508,17 @@ function useCopy(resetMs) {
   }) {
     useEffect(() => {
       function onDown(e) {
-        if (ref.current && !ref.current.contains(e.target)) onOutside();
+        if (containerRef.current && !containerRef.current.contains(e.target)) onOutside();
       }
       document.addEventListener("mousedown", onDown);
       return () => document.removeEventListener("mousedown", onDown);
-    }, [onOutside, ref]);
+    }, [onOutside, containerRef]);
     useEffect(() => {
-      const el = ref.current?.querySelector(`[data-i="${activeIndex}"]`);
+      const el = panelRef.current?.querySelector(`[data-i="${activeIndex}"]`);
       el?.scrollIntoView({ block: "nearest" });
-    }, [activeIndex, ref]);
+    }, [activeIndex, panelRef]);
     return <div
-      ref={ref}
+      ref={panelRef}
       id={id}
       role="listbox"
       aria-labelledby={labelledby}
@@ -559,7 +562,7 @@ function Showcase() {
   const envs = [{value:"production",label:"Production"},{value:"staging",label:"Staging"},{value:"development",label:"Development"},{value:"preview",label:"Preview"}];
   const [val, setVal] = React.useState("production");
   return (
-    <div className="ds-stack" style={{maxWidth:420}}>
+    <div className="ds-stack" style={{width:320,maxWidth:"100%",alignItems:"stretch"}}>
       <Combobox label="Environment" options={envs} value={val} onChange={(v)=>setVal(v)} />
     </div>
   );

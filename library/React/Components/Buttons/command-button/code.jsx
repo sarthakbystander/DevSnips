@@ -8,19 +8,24 @@ function cx(...parts) {
   return parts.filter(Boolean).join(" ");
 }
 const SIZES = {
-  xs: "h-7 gap-1 px-2 text-xs [&_svg]:size-[14px]",
-  sm: "h-10 gap-2 px-4 text-[13px] [&_svg]:size-[14px]",
-  md: "h-[49px] gap-2.5 px-5 text-[15px] [&_svg]:size-4",
-  lg: "h-[54px] gap-2.5 px-6 text-[16px] [&_svg]:size-[18px]",
-  xl: "h-11 gap-2 px-5 text-sm [&_svg]:size-5"
+  xs: "h-7 gap-2 px-2 text-xs [&_svg]:size-[13px]",
+  sm: "h-9 gap-2.5 px-3 text-[13px] [&_svg]:size-3.5",
+  md: "h-10 gap-3 px-3.5 text-sm [&_svg]:size-4",
+  lg: "h-11 gap-3 px-4 text-[14px] [&_svg]:size-4",
+  xl: "h-12 gap-3.5 px-4 text-[15px] [&_svg]:size-[18px]"
 };
 const VARIANTS = {
-  outline: "border-[var(--ds-btn-secondary-rim,#cfd2da)] border-t-[var(--ds-btn-secondary-highlight,#ffffff)] text-[var(--ds-btn-secondary-fg,#18181b)] bg-[image:var(--ds-btn-tex-sec,none),linear-gradient(160deg,var(--ds-btn-secondary-top,#ffffff),var(--ds-btn-secondary-bottom,#eceef2))] bg-[length:cover,100%_100%] shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] hover:shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_5px_12px_rgba(0,0,0,0.10),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] active:shadow-[inset_0_2px_3px_rgba(0,0,0,0.10)]",
-  secondary: "border-[var(--ds-btn-secondary-rim,#cfd2da)] border-t-[var(--ds-btn-secondary-highlight,#ffffff)] text-[var(--ds-btn-secondary-fg,#18181b)] bg-[image:var(--ds-btn-tex-sec,none),linear-gradient(160deg,var(--ds-btn-secondary-top,#ffffff),var(--ds-btn-secondary-bottom,#eceef2))] bg-[length:cover,100%_100%] shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_3px_8px_rgba(0,0,0,0.08),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] hover:shadow-[0_1px_0_var(--ds-btn-secondary-rim,#cfd2da),0_5px_12px_rgba(0,0,0,0.11),inset_0_1px_0_var(--ds-btn-secondary-inset,rgba(255,255,255,0.9))] active:shadow-[inset_0_2px_3px_rgba(0,0,0,0.10)]"
+  outline:
+    "border-[var(--ds-color-border-strong,#c7c7c7)] bg-[var(--ds-color-surface,#ffffff)] text-[var(--ds-color-muted-foreground,#52525b)] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_1px_2px_rgba(0,0,0,0.04)] hover:border-[var(--ds-color-foreground,#18181b)]/35 hover:text-[var(--ds-color-foreground,#18181b)] hover:bg-[var(--ds-color-surface-subtle,#f4f4f5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_1px_2px_rgba(0,0,0,0.35)]",
+  secondary:
+    "border-[var(--ds-color-border,#d4d4d8)] bg-[var(--ds-color-surface-subtle,#f4f4f5)] text-[var(--ds-color-muted-foreground,#52525b)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)] hover:border-[var(--ds-color-border-strong,#a1a1aa)] hover:text-[var(--ds-color-foreground,#18181b)] hover:bg-[var(--ds-color-surface,#ffffff)] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.45)]"
 };
-const KBD = "inline-flex items-center rounded-[var(--ds-radius-xs)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-subtle)] px-1.5 py-0.5 font-['DM_Mono',ui-monospace,monospace] text-[11px] leading-none text-[var(--ds-color-muted-foreground)]";
+const KBD =
+  "inline-flex shrink-0 items-center rounded-[5px] border border-[var(--ds-color-border-strong,#d4d4d8)] " +
+  "bg-[var(--ds-color-background,#fafafa)] px-1.5 py-0.5 font-['DM_Mono',ui-monospace,monospace] text-[10.5px] font-medium leading-none tracking-[-0.02em] " +
+  "text-[var(--ds-color-muted-foreground,#52525b)] shadow-[0_1px_0_rgba(0,0,0,0.06)]";
 export function CommandButton({
-  placeholder = "Search or run a command\u2026",
+  placeholder = "Search commands\u2026",
   shortcut = "\u2318K",
   onOpen,
   variant = "outline",
@@ -44,21 +49,20 @@ export function CommandButton({
   return <button
     type={type}
     className={cx(
-      "inline-flex select-none items-center justify-center whitespace-nowrap rounded-[var(--ds-btn-radius,9px)] border font-['Space_Grotesk',var(--ds-font-sans,system-ui,sans-serif)] font-bold tracking-[-0.03em] leading-none transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-[240ms] ease-[cubic-bezier(.22,.8,.28,1.06)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-btn-focus,#242424)] disabled:pointer-events-none disabled:transform-none disabled:opacity-55 aria-[busy=true]:opacity-95 motion-reduce:transition-none motion-reduce:hover:transform-none motion-reduce:active:transform-none",
+      "inline-flex w-full max-w-[360px] select-none items-center justify-between whitespace-nowrap rounded-[8px] border font-['Space_Grotesk',var(--ds-font-sans,system-ui,sans-serif)] font-medium tracking-[-0.015em] leading-none transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-foreground,#18181b)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
       VARIANTS[variant],
       SIZES[size],
-      "w-full max-w-[420px] justify-between text-[var(--ds-color-muted-foreground)]",
       className
     )}
     onClick={onOpen}
     {...rest}
   >
-      <span className="inline-flex items-center gap-2">
-        <svg className="h-[1em] w-[1em] shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <span className="inline-flex min-w-0 items-center gap-2">
+        <svg className="h-[1em] w-[1em] shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.75" />
           <path d="m21 21-4.3-4.3" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span>{placeholder}</span>
+        <span className="truncate">{placeholder}</span>
       </span>
       <kbd className={KBD} aria-hidden="true">{shortcut}</kbd>
     </button>;
