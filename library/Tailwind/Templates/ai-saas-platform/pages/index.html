@@ -3,650 +3,705 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus AI — The AI workspace for modern teams</title>
-  <meta name="description" content="Nexus AI is the unified platform to build, ship, and scale AI products. Models, evaluation, observability, and deployment in one workspace.">
-  <meta property="og:title" content="Nexus AI — The AI workspace for modern teams">
-  <meta property="og:description" content="Build, ship, and scale intelligent products from a single platform.">
+  <title>Nexus AI — Ship faster. Scale smarter.</title>
+  <meta name="description" content="Nexus AI is the unified inference, evaluation, and observability platform for engineering teams shipping production AI.">
+  <meta property="og:title" content="Nexus AI — Ship faster. Scale smarter.">
+  <meta property="og:description" content="Unified inference, automated evals, and real-time observability in one workspace.">
   <meta property="og:image" content="../assets/images/og-image.svg">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../tailwind.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #F9F7F4; color: #1C1917; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .border-hairline { border-color: rgba(28,25,23,0.08); }
-    .bg-paper { background-color: #F9F7F4; }
-    .bg-paper-dark { background-color: #F3EFEA; }
-    .text-ink { color: #1C1917; }
-    .text-ink-soft { color: #44403C; }
-    .text-ink-muted { color: #78716C; }
-    .badge-pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:9999px; font-size:13px; font-weight:500; background:#FDF2EF; border:1px solid #FBE5DE; color:#C85D42; }
-    .btn-primary { display:inline-flex; align-items:center; gap:10px; padding:12px 24px; border-radius:8px; font-weight:600; font-size:15px; background:#E07A5F; color:#FFFFFF; border:none; cursor:pointer; transition:all .2s ease; text-decoration:none; box-shadow:0 2px 6px rgba(224,122,95,0.25); }
-    .btn-primary:hover { background:#C85D42; box-shadow:0 4px 12px rgba(224,122,95,0.35); transform:translateY(-1px); }
-    .btn-secondary { display:inline-flex; align-items:center; gap:10px; padding:12px 24px; border-radius:8px; font-weight:600; font-size:15px; background:transparent; color:#1C1917; border:1px solid rgba(28,25,23,0.15); cursor:pointer; transition:all .2s ease; text-decoration:none; }
-    .btn-secondary:hover { border-color:rgba(28,25,23,0.4); background:rgba(28,25,23,0.03); }
-    .accent-underline { text-decoration:underline; text-decoration-color:#E07A5F; text-decoration-thickness:2px; text-underline-offset:4px; }
-    [data-reveal] { opacity: 1; transform: none; transition:opacity .6s ease, transform .6s ease; }
-    [data-reveal].revealed { opacity:1; transform:translateY(0); }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    .animate-floaty { animation: floaty 6s ease-in-out infinite; }
-    .animate-floaty-slow { animation: floaty 9s ease-in-out infinite; }
-    .text-balance { text-wrap: balance; }
-    :focus-visible { outline: 2px solid #E07A5F; outline-offset: 2px; border-radius: 4px; }
-    ::selection { background: rgba(224,122,95,0.25); }
-    @media (prefers-reduced-motion: reduce) {
-      [data-reveal] { opacity:1; transform:none; transition:none; }
-      .animate-floaty, .animate-floaty-slow { animation: none; }
-      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    }
-  </style>
+  <script>document.documentElement.classList.add('nx-js');</script>
 </head>
-<body class="bg-paper text-ink">
+<body class="bg-void text-bone">
 
-  <!-- Navbar -->
-  <header data-navbar class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-hairline">
+  <!-- Translucent Floating Navbar -->
+  <header data-navbar class="nx-navbar fixed inset-x-0 top-0 z-50">
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary">
-      <a href="index.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
-        <span class="grid h-8 w-8 place-items-center rounded-lg bg-terracotta-500 text-white shadow-sm shadow-terracotta-500/20">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg>
-        </span>
-        <span class="font-display text-[17px] font-semibold tracking-tight text-ink">Nexus <span class="text-terracotta-500">AI</span></span>
+      <a href="index.html" class="flex items-center gap-2.5 text-bone transition-opacity hover:opacity-90" aria-label="Nexus AI home">
+        <img src="../assets/icons/logo.svg" alt="" class="h-7 w-7" width="28" height="28">
+        <span class="font-display text-[15px] font-semibold tracking-tight">Nexus <span class="font-normal text-bone-muted">AI</span></span>
       </a>
 
       <div class="hidden items-center gap-1 md:flex">
-        <a href="features.html" data-nav-link="features" class="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-500">Features</a>
-        <a href="integrations.html" data-nav-link="integrations" class="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-500">Integrations</a>
-        <a href="pricing.html" data-nav-link="pricing" class="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-500">Pricing</a>
-        <a href="customers.html" data-nav-link="customers" class="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-500">Customers</a>
-        <a href="blog.html" data-nav-link="blog" class="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-500">Blog</a>
-        <a href="docs.html" data-nav-link="docs" class="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-terracotta-500">Docs</a>
+        <a href="features.html" data-nav-link="features" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-bone-soft transition-colors hover:bg-white/[0.06] hover:text-white">Features</a>
+        <a href="integrations.html" data-nav-link="integrations" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-bone-soft transition-colors hover:bg-white/[0.06] hover:text-white">Integrations</a>
+        <a href="pricing.html" data-nav-link="pricing" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-bone-soft transition-colors hover:bg-white/[0.06] hover:text-white">Pricing</a>
+        <a href="customers.html" data-nav-link="customers" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-bone-soft transition-colors hover:bg-white/[0.06] hover:text-white">Customers</a>
+        <a href="blog.html" data-nav-link="blog" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-bone-soft transition-colors hover:bg-white/[0.06] hover:text-white">Blog</a>
+        <a href="docs.html" data-nav-link="docs" class="rounded-full px-3.5 py-1.5 text-[13px] font-medium text-bone-soft transition-colors hover:bg-white/[0.06] hover:text-white">Docs</a>
       </div>
 
-      <div class="hidden items-center gap-3 md:flex">
-        <a href="login.html" class="text-sm font-medium text-ink-soft transition-colors hover:text-ink">Sign in</a>
-        <a href="signup.html" class="group inline-flex items-center gap-1.5 rounded-lg bg-terracotta-500 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-terracotta-500/25 transition-all hover:bg-terracotta-600 hover:shadow-terracotta-500/30">
-          Start free
-          <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+      <div class="hidden items-center gap-2.5 md:flex">
+        <a href="login.html" class="nx-btn-glass !px-4 !py-2 !text-[13px]">Sign in</a>
+        <a href="signup.html" class="nx-btn-ember !px-4 !py-2 !text-[13px]">Start Free</a>
       </div>
 
-      <button type="button" data-nav-toggle class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink-soft hover:bg-black/5 md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button type="button" data-nav-toggle class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-bone transition-colors hover:bg-white/10 md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
     </nav>
 
-    <div id="mobile-menu" data-mobile-menu class="hidden border-t border-hairline bg-paper px-4 py-3 md:hidden">
+    <div id="mobile-menu" data-mobile-menu class="hidden border-t border-white/[0.08] bg-obsidian/95 px-4 py-4 backdrop-blur-xl md:hidden">
       <div class="flex flex-col gap-1">
-        <a href="features.html" class="rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-paper-dark">Features</a>
-        <a href="integrations.html" class="rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-paper-dark">Integrations</a>
-        <a href="pricing.html" class="rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-paper-dark">Pricing</a>
-        <a href="customers.html" class="rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-paper-dark">Customers</a>
-        <a href="blog.html" class="rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-paper-dark">Blog</a>
-        <a href="docs.html" class="rounded-lg px-3 py-2.5 text-sm text-ink-soft hover:bg-paper-dark">Docs</a>
-        <div class="mt-3 flex gap-2">
-          <a href="login.html" class="flex-1 rounded-lg border border-hairline px-4 py-2.5 text-center text-sm font-medium text-ink">Sign in</a>
-          <a href="signup.html" class="flex-1 rounded-lg bg-terracotta-500 px-4 py-2.5 text-center text-sm font-semibold text-white">Start free</a>
+        <a href="features.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-bone-soft hover:bg-white/[0.06] hover:text-white">Features</a>
+        <a href="integrations.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-bone-soft hover:bg-white/[0.06] hover:text-white">Integrations</a>
+        <a href="pricing.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-bone-soft hover:bg-white/[0.06] hover:text-white">Pricing</a>
+        <a href="customers.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-bone-soft hover:bg-white/[0.06] hover:text-white">Customers</a>
+        <a href="blog.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-bone-soft hover:bg-white/[0.06] hover:text-white">Blog</a>
+        <a href="docs.html" class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-bone-soft hover:bg-white/[0.06] hover:text-white">Docs</a>
+        <div class="mt-3 flex gap-2 border-t border-white/[0.08] pt-3">
+          <a href="login.html" class="nx-btn-glass flex-1 !py-2.5">Sign in</a>
+          <a href="signup.html" class="nx-btn-ember flex-1 !py-2.5">Start Free</a>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="relative overflow-hidden">
-      <div class="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-6 lg:px-8 lg:pt-28">
-        <div class="mx-auto max-w-3xl text-center" data-reveal>
-          <a href="blog.html" class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 py-1 pl-1 pr-3 text-xs font-medium text-terracotta-600 transition-colors hover:bg-terracotta-100">
-            <span class="rounded-full bg-terracotta-500 px-2 py-0.5 text-[10px] font-semibold text-white">New</span>
-            Nexus AI 3.0 — unified inference layer
-            <svg class="h-3.5 w-3.5 text-terracotta-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-          </a>
-          <h1 class="mt-6 font-display text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-            The AI workspace
-            <span class="block text-terracotta-500 accent-underline">for modern teams.</span>
-          </h1>
-          <p class="mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-ink-soft">
-            Build, evaluate, and ship AI features from a single platform. One API across every model, with the guardrails and observability your team needs.
+    <!-- 01 · Full-Bleed Hero (Edge-to-Edge Obsidian Ember Horizon) -->
+    <section class="nx-hero-stage relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden px-4 pb-24 pt-28 sm:px-6 lg:pb-32 lg:pt-32">
+      <!-- Atmospheric halftone dot field bleeding behind navbar -->
+      <div class="nx-dot-field pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-45 [mask-image:radial-gradient(ellipse_68%_78%_at_50%_0%,#000,transparent_78%)]" aria-hidden="true"></div>
+      <!-- Full-bleed molten horizon photograph (masked top & softly grounded bottom) -->
+      <img src="../assets/images/hero-ember-wave.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] w-full object-cover object-bottom opacity-95 mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,#000_46%,#000_82%,transparent_100%)] sm:h-[400px] lg:h-[460px]">
+      <!-- Subtle warm horizon floor glow -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-void via-ember-900/10 to-transparent" aria-hidden="true"></div>
+
+      <div class="relative z-10 mx-auto w-full max-w-3xl text-center">
+        <a href="blog.html" class="nx-eyebrow transition-colors hover:border-ember-400/40 hover:text-white">
+          <span class="h-1.5 w-1.5 rounded-full bg-ember-400 shadow-[0_0_8px_#ff7828]"></span>
+          <span>Nexus AI 3.0 — unified inference layer</span>
+          <svg class="h-3.5 w-3.5 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <h1 class="nx-display-title mt-7 text-[clamp(2.85rem,6.8vw,5.25rem)] font-bold">
+          Ship faster.<br>Scale smarter.
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-xl text-balance text-base leading-relaxed text-bone-soft sm:text-lg">
+          One API across every frontier model — with automated evals, policy guardrails, and sub-150ms observability built for production teams.
+        </p>
+
+        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="signup.html" class="nx-btn-ember w-full px-7 py-3 text-[15px] sm:w-auto">Start Building Free</a>
+          <a href="dashboard.html" class="nx-btn-glass w-full px-7 py-3 text-[15px] sm:w-auto">Open Live Console</a>
+        </div>
+
+        <p class="mt-14 text-xs font-medium tracking-wide text-bone-muted">
+          Trusted by <span class="text-bone-soft">4,000+</span> engineering teams worldwide
+        </p>
+      </div>
+
+      <!-- Trusted Wordmark Strip above horizon -->
+      <div class="relative z-10 mx-auto mt-6 w-full max-w-5xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+        <div class="nx-marquee flex w-max items-center gap-12 text-sm font-semibold tracking-[0.06em] text-bone/75 sm:gap-16">
+          <span>LINEAR</span><span>VERCEL</span><span>RAYCAST</span><span>STRIPE</span><span>FRAMER</span><span>NOTION</span><span>FIGMA</span><span>GITHUB</span>
+          <span>LINEAR</span><span>VERCEL</span><span>RAYCAST</span><span>STRIPE</span><span>FRAMER</span><span>NOTION</span><span>FIGMA</span><span>GITHUB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Why Teams Stick With Us (Ref #1 2×2 Illustrated Bento) -->
+    <section class="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:py-32">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <span class="nx-eyebrow">Why Nexus?</span>
+        <h2 class="nx-display-title mt-5 text-3xl font-semibold sm:text-5xl">
+          Why Teams Stick With Us
+        </h2>
+        <p class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-bone-muted sm:text-base">
+          Reliability, clear economics, and precision observability — engineered as one cohesive surface.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-4 md:grid-cols-12">
+        <!-- Bento 1: Unified Inference (5 cols) -->
+        <article class="nx-card nx-card-interactive relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl p-7 md:col-span-5" data-reveal>
+          <div class="pointer-events-none absolute -left-8 -top-12 h-52 w-52 rounded-full bg-ember-500/20 blur-3xl" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <h3 class="font-display text-2xl font-semibold tracking-tight text-white">Unified inference<br>and routing</h3>
+            <p class="mt-2.5 max-w-xs text-sm leading-relaxed text-bone-muted">
+              One typed API across OpenAI, Anthropic, Llama, and self-hosted clusters with instant failover.
+            </p>
+          </div>
+          <!-- Sculpted Glowing Prism Orb -->
+          <div class="relative mt-8 grid h-36 place-items-center" aria-hidden="true">
+            <div class="absolute h-44 w-44 rounded-full bg-ember-500/25 blur-2xl"></div>
+            <div class="absolute h-36 w-36 rounded-full border border-ember-400/20"></div>
+            <div class="absolute h-24 w-24 rounded-full border border-ember-300/30 bg-gradient-to-b from-ember-500/20 to-transparent"></div>
+            <div class="relative grid h-16 w-16 place-items-center rounded-full border border-white/25 bg-[#120b07] shadow-[0_0_40px_rgba(255,120,40,0.65),inset_0_1px_0_rgba(255,255,255,0.4)]">
+              <img src="../assets/icons/logo.svg" alt="" class="h-9 w-9" width="36" height="36">
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 2: Automated Evals & Guardrails (7 cols) -->
+        <article class="nx-card nx-card-interactive relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl p-7 md:col-span-7" data-reveal>
+          <div class="pointer-events-none absolute -bottom-16 right-0 h-60 w-72 rounded-full bg-ember-500/28 blur-3xl" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <h3 class="font-display text-2xl font-semibold tracking-tight text-white">High-confidence evals</h3>
+            <p class="mt-2.5 max-w-sm text-sm leading-relaxed text-bone-muted">
+              Automated regression suites, hallucination scoring, and zero-latency policy gates on every deploy.
+            </p>
+          </div>
+          <!-- Dual Node Circuit Visual -->
+          <div class="relative mt-8 flex h-36 items-center justify-center gap-6 px-4 sm:gap-12" aria-hidden="true">
+            <div class="h-px w-full max-w-[340px] bg-gradient-to-r from-transparent via-ember-400/70 to-transparent"></div>
+            <div class="absolute flex items-center gap-12 sm:gap-20">
+              <div class="grid h-14 w-14 place-items-center rounded-2xl border border-ember-300/35 bg-gradient-to-b from-ember-400/30 to-[#140a05] shadow-[0_0_32px_rgba(255,120,40,0.45),inset_0_1px_0_rgba(255,230,210,0.4)]">
+                <svg class="h-6 w-6 text-ember-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+              </div>
+              <div class="grid h-14 w-14 place-items-center rounded-2xl border border-white/25 bg-gradient-to-b from-ember-300/80 to-ember-600/80 shadow-[0_0_40px_rgba(255,120,40,0.75),inset_0_1px_0_rgba(255,255,255,0.65)]">
+                <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+              </div>
+            </div>
+            <span class="absolute bottom-2 left-6 font-mono text-[10px] uppercase tracking-[0.14em] text-bone-muted">Prompt Suite</span>
+            <span class="absolute bottom-2 right-6 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-300">94.8% Pass</span>
+          </div>
+        </article>
+
+        <!-- Bento 3: Maximum Return on Cost (7 cols) -->
+        <article class="nx-card nx-card-interactive relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl p-7 md:col-span-7" data-reveal>
+          <div class="pointer-events-none absolute -top-12 left-8 h-56 w-64 rounded-full bg-ember-500/22 blur-3xl" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <h3 class="font-display text-2xl font-semibold tracking-tight text-white">Maximum return on compute</h3>
+            <p class="mt-2.5 max-w-sm text-sm leading-relaxed text-bone-muted">
+              Semantic caching and automatic model routing slash token spend without sacrificing output quality.
+            </p>
+          </div>
+          <!-- Rising Amber Telemetry Curve -->
+          <div class="relative mt-6 h-36 w-full overflow-hidden rounded-2xl border border-white/[0.06] bg-obsidian/70 p-4">
+            <svg class="h-full w-full" viewBox="0 0 420 110" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="roiFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FF7828" stop-opacity="0.42"/>
+                  <stop offset="100%" stop-color="#FF7828" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 95 L70 84 L130 88 L195 62 L265 68 L335 34 L420 18 L420 110 L0 110 Z" fill="url(#roiFill)"/>
+              <path d="M0 95 L70 84 L130 88 L195 62 L265 68 L335 34 L420 18" stroke="#FF9B5A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="335" cy="34" r="5" fill="#FFF3E0" stroke="#EA580C" stroke-width="2.5"/>
+            </svg>
+            <div class="absolute bottom-4 left-4 rounded-xl border border-white/12 bg-black/75 px-3.5 py-2 backdrop-blur-md">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-bone-muted">Average savings</p>
+              <p class="tabular-nums text-lg font-semibold text-white">60% <span class="text-xs font-normal text-ember-300">lower cost</span></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 4: Clear steps and trust (5 cols) -->
+        <article class="nx-card nx-card-interactive relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl p-7 md:col-span-5" data-reveal>
+          <div class="pointer-events-none absolute -bottom-10 right-0 h-52 w-52 rounded-full bg-ember-500/20 blur-3xl" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <h3 class="font-display text-2xl font-semibold tracking-tight text-white">Clear traces<br>and trust</h3>
+            <p class="mt-2.5 max-w-xs text-sm leading-relaxed text-bone-muted">
+              Full request lineage, SOC 2 Type II compliance, and zero-retention privacy guarantees.
+            </p>
+          </div>
+          <!-- Stacked Luminous Glass Planes -->
+          <div class="relative mt-6 flex h-36 flex-col items-center justify-end gap-2 pb-2" aria-hidden="true">
+            <div class="h-3 w-16 rounded-full border border-ember-200/40 bg-gradient-to-r from-ember-500/30 via-ember-200/80 to-ember-500/30 shadow-[0_0_24px_rgba(255,130,50,0.6)]"></div>
+            <div class="h-3 w-28 rounded-full border border-ember-300/30 bg-gradient-to-r from-ember-600/20 via-ember-400/55 to-ember-600/20"></div>
+            <div class="h-3 w-40 rounded-full border border-white/15 bg-gradient-to-r from-white/5 via-ember-500/35 to-white/5"></div>
+            <div class="h-3 w-52 rounded-full border border-white/10 bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 · 3-Step Process Cards (Ref #1) -->
+    <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-24">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <span class="nx-eyebrow">Workflow</span>
+        <h2 class="nx-display-title mt-5 text-3xl font-semibold sm:text-5xl">
+          The Workflow: Fast, Clear, Done
+        </h2>
+        <p class="mx-auto mt-4 max-w-lg text-sm text-bone-muted sm:text-base">
+          No brittle wrappers. No fragmented dashboards. Ship AI reliably from commit one.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        <article class="nx-card nx-card-interactive overflow-hidden rounded-3xl p-6" data-reveal>
+          <div class="relative mb-5 h-36 overflow-hidden rounded-2xl border border-white/[0.07] bg-obsidian p-4">
+            <div class="pointer-events-none absolute -top-6 left-6 h-24 w-24 rounded-full bg-ember-500/28 blur-2xl" aria-hidden="true"></div>
+            <div class="relative space-y-2.5 font-mono text-[11px]">
+              <div class="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-bone-soft">
+                <span class="h-2 w-2 rounded-full bg-ember-400"></span> gpt-4.1 · primary
+              </div>
+              <div class="ml-auto flex w-fit items-center gap-2 rounded-lg border border-ember-400/30 bg-ember-500/15 px-3 py-2 text-ember-100">
+                claude-sonnet · fallback
+              </div>
+            </div>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white">1. Connect Your Stack</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-bone-muted">Bring API keys or self-hosted endpoints. Routing, retries, and caching work immediately.</p>
+        </article>
+
+        <article class="nx-card nx-card-interactive overflow-hidden rounded-3xl p-6" data-reveal>
+          <div class="relative mb-5 h-36 overflow-hidden rounded-2xl border border-white/[0.07] bg-obsidian p-4">
+            <div class="pointer-events-none absolute right-2 top-2 h-24 w-24 rounded-full bg-ember-500/25 blur-2xl" aria-hidden="true"></div>
+            <div class="relative space-y-2 font-mono text-[11px] text-bone-soft">
+              <div class="flex justify-between text-bone-muted"><span>eval.suite.ts</span><span class="text-emerald-400">PASS</span></div>
+              <div class="h-2 w-full rounded-full bg-white/[0.07]"><div class="h-full w-[94%] rounded-full bg-gradient-to-r from-ember-500 to-ember-300"></div></div>
+              <div class="flex justify-between pt-2 text-[10px] text-bone-muted"><span>hallucination</span><span class="tabular-nums text-white">0.4%</span></div>
+              <div class="flex justify-between text-[10px] text-bone-muted"><span>latency p95</span><span class="tabular-nums text-white">142ms</span></div>
+            </div>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white">2. Evaluate &amp; Guard</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-bone-muted">Version prompts like code, compare outputs side-by-side, and enforce policy checks in CI.</p>
+        </article>
+
+        <article class="nx-card nx-card-interactive overflow-hidden rounded-3xl p-6" data-reveal>
+          <div class="relative mb-5 grid h-36 place-items-center overflow-hidden rounded-2xl border border-white/[0.07] bg-obsidian">
+            <div class="pointer-events-none absolute h-28 w-28 rounded-full bg-ember-500/35 blur-2xl" aria-hidden="true"></div>
+            <div class="relative grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-black/70 shadow-[0_0_32px_rgba(255,120,40,0.6)]">
+              <img src="../assets/icons/logo.svg" alt="" class="h-8 w-8" width="32" height="32">
+            </div>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white">3. Ship to Production</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-bone-muted">Deploy behind instant rollback flags with full trace capture and live budget alerts.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 · Alternating Editorial Splits (Ref #1) -->
+    <section class="mx-auto max-w-5xl space-y-20 px-4 py-20 sm:px-6 lg:space-y-28 lg:py-28">
+      <div class="grid items-center gap-10 md:grid-cols-12">
+        <div class="md:col-span-5" data-reveal>
+          <h2 class="nx-display-title text-3xl font-semibold sm:text-4xl">
+            Don't settle for fragile AI glue code
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-bone-muted sm:text-base">
+            We replace brittle retry loops, scattered dashboards, and blind deploys with one durable control plane built for modern product teams.
           </p>
-          <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="signup.html" class="btn-primary group w-full justify-center sm:w-auto">
-              Start building free
-              <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="docs.html" class="btn-secondary w-full justify-center sm:w-auto">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              Watch demo
-            </a>
-          </div>
-          <p class="mt-5 text-xs text-ink-muted">No credit card required · 14-day Pro trial · Cancel anytime</p>
+          <a href="features.html" class="nx-btn-ember mt-7">Explore Features</a>
         </div>
+        <div class="md:col-span-7" data-reveal>
+          <div class="nx-card relative overflow-hidden rounded-3xl p-2">
+            <img src="../assets/images/editorial-glass.jpg" alt="Layered translucent smoked glass plates representing Nexus AI architecture" class="aspect-[16/10] w-full rounded-[1.25rem] object-cover">
+          </div>
+        </div>
+      </div>
 
-        <!-- Dashboard preview with floating cards -->
-        <div class="relative mx-auto mt-16 max-w-5xl" data-reveal>
-          <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-card">
-            <div class="flex items-center gap-2 border-b border-hairline bg-paper-dark px-4 py-3">
-              <span class="h-3 w-3 rounded-full bg-terracotta-400"></span>
-              <span class="h-3 w-3 rounded-full bg-sand"></span>
-              <span class="h-3 w-3 rounded-full bg-clay"></span>
-              <span class="ml-3 rounded-md bg-paper px-3 py-1 text-xs text-ink-muted">app.nexusai.dev/dashboard</span>
-            </div>
-            <img src="../assets/images/dashboard-mockup.svg" alt="Nexus AI analytics dashboard preview" class="w-full" loading="lazy"/>
-          </div>
-
-          <!-- Floating UI elements -->
-          <div class="animate-floaty absolute -left-4 top-24 hidden w-56 rounded-xl border border-hairline bg-white p-4 shadow-card sm:block">
-            <div class="flex items-center gap-2">
-              <span class="grid h-8 w-8 place-items-center rounded-lg bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
-              </span>
-              <div>
-                <p class="text-xs text-ink-muted">Inference latency</p>
-                <p class="text-sm font-semibold text-ink">142 ms <span class="text-terracotta-500">↓ 18%</span></p>
-              </div>
+      <div class="grid items-center gap-10 md:grid-cols-12">
+        <div class="order-2 md:order-1 md:col-span-7" data-reveal>
+          <div class="nx-card relative grid min-h-[280px] place-items-center overflow-hidden rounded-3xl p-8">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,112,36,0.22),transparent_68%)]" aria-hidden="true"></div>
+            <div class="nx-dot-field pointer-events-none absolute inset-0 opacity-35" aria-hidden="true"></div>
+            <div class="relative grid grid-cols-3 gap-4 sm:gap-6">
+              <div class="grid h-16 w-16 place-items-center rounded-2xl border border-ember-300/35 bg-ember-500/15 shadow-[0_0_24px_rgba(255,120,40,0.4)]"><span class="font-mono text-xs text-ember-100">99.99%</span></div>
+              <div class="grid h-16 w-16 translate-y-4 place-items-center rounded-2xl border border-white/20 bg-white/[0.06]"><span class="font-mono text-xs text-white">SOC 2</span></div>
+              <div class="grid h-16 w-16 place-items-center rounded-2xl border border-ember-300/30 bg-ember-500/12"><span class="font-mono text-xs text-ember-100">28 pop</span></div>
+              <div class="grid h-16 w-16 place-items-center rounded-2xl border border-white/15 bg-white/[0.04]"><span class="font-mono text-xs text-bone-soft">142ms</span></div>
+              <div class="grid h-16 w-16 translate-y-3 place-items-center rounded-2xl border border-ember-300/45 bg-gradient-to-b from-ember-400/35 to-ember-700/20 shadow-[0_0_32px_rgba(255,120,40,0.55)]"><span class="font-mono text-xs text-white">8B/d</span></div>
+              <div class="grid h-16 w-16 place-items-center rounded-2xl border border-white/15 bg-white/[0.04]"><span class="font-mono text-xs text-bone-soft">GDPR</span></div>
             </div>
           </div>
-          <div class="animate-floaty-slow absolute -right-4 bottom-24 hidden w-56 rounded-xl border border-hairline bg-white p-4 shadow-card sm:block">
-            <p class="text-xs text-ink-muted">Tokens this month</p>
-            <p class="text-lg font-semibold text-ink">8.4M</p>
-            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-paper-dark">
-              <div class="h-full w-3/4 rounded-full bg-terracotta-400"></div>
-            </div>
-          </div>
+        </div>
+        <div class="order-1 md:order-2 md:col-span-5" data-reveal>
+          <h2 class="nx-display-title text-3xl font-semibold sm:text-4xl">
+            Engineered deeply before you scale
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-bone-muted sm:text-base">
+            Track every token, latency spike, and prompt regression in real time inside a calm, zero-noise command console.
+          </p>
+          <a href="dashboard.html" class="nx-btn-ember mt-7">Inspect Dashboard</a>
         </div>
       </div>
     </section>
 
-    <!-- Trusted by logos -->
-    <section class="border-y border-hairline bg-paper-dark">
-      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <p class="text-center text-sm font-medium text-ink-muted">Trusted by fast-moving teams building the future</p>
-        <div class="relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
-          <div class="flex w-max animate-[marquee_32s_linear_infinite] items-center gap-16 text-ink-muted">
-            <span class="font-display text-xl font-semibold tracking-tight">Linear</span><span class="font-display text-xl font-semibold tracking-tight">Vercel</span><span class="font-display text-xl font-semibold tracking-tight">Raycast</span><span class="font-display text-xl font-semibold tracking-tight">Stripe</span><span class="font-display text-xl font-semibold tracking-tight">Framer</span><span class="font-display text-xl font-semibold tracking-tight">Notion</span><span class="font-display text-xl font-semibold tracking-tight">Figma</span><span class="font-display text-xl font-semibold tracking-tight">GitHub</span>
-            <span class="font-display text-xl font-semibold tracking-tight">Linear</span><span class="font-display text-xl font-semibold tracking-tight">Vercel</span><span class="font-display text-xl font-semibold tracking-tight">Raycast</span><span class="font-display text-xl font-semibold tracking-tight">Stripe</span><span class="font-display text-xl font-semibold tracking-tight">Framer</span><span class="font-display text-xl font-semibold tracking-tight">Notion</span><span class="font-display text-xl font-semibold tracking-tight">Figma</span><span class="font-display text-xl font-semibold tracking-tight">GitHub</span>
+    <!-- 05 · Testimonial Spotlight Carousel (Ref #1) -->
+    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <span class="nx-eyebrow">Testimonials</span>
+        <h2 class="nx-display-title mt-5 text-3xl font-semibold sm:text-5xl">
+          What Founders Are Saying
+        </h2>
+        <p class="mt-4 text-sm text-bone-muted sm:text-base">
+          Teams switch to Nexus AI when shipping AI stops being an experiment and becomes core revenue.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-4 md:grid-cols-3 md:items-center" data-testimonial-group>
+        <figure data-testimonial-card="0" class="nx-card cursor-pointer rounded-3xl p-7 opacity-60 transition-all duration-300 md:scale-[0.95]">
+          <div class="flex items-center gap-3">
+            <img src="../assets/placeholders/avatar.svg" alt="" class="h-9 w-9 rounded-full border border-white/15">
+            <div>
+              <p class="text-sm font-semibold text-white">Diego Alvarez</p>
+              <p class="text-xs text-bone-muted">Staff Engineer · Vector</p>
+            </div>
           </div>
-        </div>
+          <blockquote class="mt-5 text-sm leading-relaxed text-bone-soft">
+            "The observability alone paid for itself in week one. We caught a silent model regression before a single customer noticed."
+          </blockquote>
+        </figure>
+
+        <figure data-testimonial-card="1" class="nx-card-ember cursor-pointer rounded-3xl p-8 opacity-100 transition-all duration-300">
+          <div class="flex items-center gap-3">
+            <img src="../assets/placeholders/avatar.svg" alt="" class="h-10 w-10 rounded-full border border-ember-300/40">
+            <div>
+              <p class="text-sm font-semibold text-white">Maya Chen</p>
+              <p class="text-xs text-ember-200/80">Head of AI · Linearly</p>
+            </div>
+          </div>
+          <blockquote class="mt-5 text-[15px] leading-relaxed text-bone">
+            "We replaced four stitched-together tools with Nexus AI. Our eval pass rate jumped from 71% to 94% while inference spend dropped by half."
+          </blockquote>
+        </figure>
+
+        <figure data-testimonial-card="2" class="nx-card cursor-pointer rounded-3xl p-7 opacity-60 transition-all duration-300 md:scale-[0.95]">
+          <div class="flex items-center gap-3">
+            <img src="../assets/placeholders/avatar.svg" alt="" class="h-9 w-9 rounded-full border border-white/15">
+            <div>
+              <p class="text-sm font-semibold text-white">Priya Nair</p>
+              <p class="text-xs text-bone-muted">CTO · Lumos</p>
+            </div>
+          </div>
+          <blockquote class="mt-5 text-sm leading-relaxed text-bone-soft">
+            "Best developer experience in the AI stack, hands down. Our engineers shipped production guardrails in days instead of quarters."
+          </blockquote>
+        </figure>
+      </div>
+
+      <div class="mt-8 flex items-center justify-center gap-2" role="tablist" aria-label="Select testimonial">
+        <button type="button" data-testimonial-dot="0" aria-label="Show testimonial 1" aria-selected="false" class="h-2 w-2 rounded-full bg-white/25 transition-all"></button>
+        <button type="button" data-testimonial-dot="1" aria-label="Show testimonial 2" aria-selected="true" class="h-2 w-6 rounded-full bg-ember-400 transition-all"></button>
+        <button type="button" data-testimonial-dot="2" aria-label="Show testimonial 3" aria-selected="false" class="h-2 w-2 rounded-full bg-white/25 transition-all"></button>
       </div>
     </section>
 
-    <!-- AI feature showcase -->
-    <section class="py-24 lg:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center" data-reveal>
-          <div class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 px-3 py-1 text-xs font-medium text-terracotta-600">
-            <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500"></span> The platform
-          </div>
-          <h2 class="mt-5 font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Everything you need to ship <span class="text-terracotta-500 accent-underline">production AI</span></h2>
-          <p class="mt-4 text-lg text-ink-soft">From prompt to production in one workflow. Nexus AI unifies model access, evaluation, safety, and observability.</p>
-        </div>
+    <!-- 06 · Pricing Deck (Ref #1 Hex Ember + Ref #3 Glass Toggle) -->
+    <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <span class="nx-eyebrow">Pricing</span>
+        <h2 class="nx-display-title mt-5 text-3xl font-semibold sm:text-5xl">
+          Straightforward pricing that fits
+        </h2>
+        <p class="mt-4 text-sm text-bone-muted sm:text-base">
+          Start free on real traffic. Scale seamlessly with transparent token economics.
+        </p>
 
-        <div class="mt-16 grid gap-6 lg:grid-cols-3">
-          <!-- Feature 1 -->
-          <article class="group rounded-2xl border border-hairline bg-white p-7 shadow-card transition-all hover:-translate-y-1 hover:border-terracotta-400/40 hover:shadow-card-hover" data-reveal>
-            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 2 .8 3.5 2 5 1 1.2 1.5 2.4 1.5 4h7c0-1.6.5-2.8 1.5-4 1.2-1.5 2-3 2-5a7 7 0 0 0-7-7Z"/><path d="M9 21h6"/></svg>
-            </div>
-            <h3 class="text-lg font-semibold text-ink">Unified inference</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">One API across OpenAI, Anthropic, Llama, and self-hosted models. Swap providers without touching application code.</p>
-            <a href="features.html" class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-terracotta-500 transition-colors hover:text-terracotta-600">Explore <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </article>
-          <!-- Feature 2 -->
-          <article class="group rounded-2xl border border-hairline bg-white p-7 shadow-card transition-all hover:-translate-y-1 hover:border-terracotta-400/40 hover:shadow-card-hover" data-reveal>
-            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-6"/></svg>
-            </div>
-            <h3 class="text-lg font-semibold text-ink">Eval &amp; guardrails</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Automated evaluations, regression suites, and policy guardrails so you ship with confidence on every release.</p>
-            <a href="features.html" class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-terracotta-500 transition-colors hover:text-terracotta-600">Explore <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </article>
-          <!-- Feature 3 -->
-          <article class="group rounded-2xl border border-hairline bg-white p-7 shadow-card transition-all hover:-translate-y-1 hover:border-terracotta-400/40 hover:shadow-card-hover" data-reveal>
-            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3 class="text-lg font-semibold text-ink">Observability</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Full traces, token costs, and quality metrics in real time. Debug a single request or track fleet-wide trends.</p>
-            <a href="features.html" class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-terracotta-500 transition-colors hover:text-terracotta-600">Explore <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </article>
+        <div class="mt-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
+          <span class="text-xs font-medium text-bone-soft" data-billing-label="monthly">Monthly</span>
+          <button type="button" data-billing role="switch" aria-checked="true" aria-label="Toggle annual billing" class="nx-toggle">
+            <span class="nx-toggle-thumb"></span>
+          </button>
+          <span class="text-xs font-medium text-white" data-billing-label="yearly">Annual <span class="ml-1 rounded-full bg-ember-500/20 px-2 py-0.5 text-[10px] font-semibold text-ember-200">−20%</span></span>
         </div>
       </div>
-    </section>
 
-    <!-- Product workflow section -->
-    <section class="bg-paper-dark py-24 lg:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-16 lg:grid-cols-2">
-          <div data-reveal>
-            <div class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 px-3 py-1 text-xs font-medium text-terracotta-600">
-              <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500"></span> The workflow
-            </div>
-            <h2 class="mt-5 font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">From prompt to production in four steps</h2>
-            <p class="mt-4 text-lg text-ink-soft">Stop stitching together a dozen tools. Nexus AI gives your team a single surface for the entire AI lifecycle.</p>
-            <ol class="mt-8 space-y-5">
-              <li class="flex gap-4">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-hairline bg-white text-sm font-semibold text-terracotta-500">1</span>
-                <div><p class="font-medium text-ink">Connect your models</p><p class="text-sm text-ink-muted">Bring API keys or self-hosted endpoints. We handle routing, caching, and fallbacks.</p></div>
-              </li>
-              <li class="flex gap-4">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-hairline bg-white text-sm font-semibold text-terracotta-500">2</span>
-                <div><p class="font-medium text-ink">Build &amp; evaluate</p><p class="text-sm text-ink-muted">Version prompts, run eval suites, and compare outputs side by side before shipping.</p></div>
-              </li>
-              <li class="flex gap-4">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-hairline bg-white text-sm font-semibold text-terracotta-500">3</span>
-                <div><p class="font-medium text-ink">Deploy with guardrails</p><p class="text-sm text-ink-muted">Ship behind feature flags with safety policies and automatic rollbacks.</p></div>
-              </li>
-              <li class="flex gap-4">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-hairline bg-white text-sm font-semibold text-terracotta-500">4</span>
-                <div><p class="font-medium text-ink">Observe &amp; improve</p><p class="text-sm text-ink-muted">Track quality and cost in real time, then close the loop with one click.</p></div>
-              </li>
-            </ol>
-            <a href="features.html" class="btn-secondary mt-8">See the full workflow <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <div class="relative" data-reveal>
-            <div class="overflow-hidden rounded-2xl border border-hairline bg-white shadow-card">
-              <img src="../assets/images/workflow-mockup.svg" alt="Product workflow interface" class="w-full" loading="lazy"/>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bento feature grid -->
-    <section class="py-24 lg:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center" data-reveal>
-          <div class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 px-3 py-1 text-xs font-medium text-terracotta-600">
-            <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500"></span> Capabilities
-          </div>
-          <h2 class="mt-5 font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">A complete AI toolkit, beautifully integrated</h2>
-        </div>
-        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Large bento -->
-          <article class="relative overflow-hidden rounded-2xl border border-hairline bg-white p-8 shadow-card sm:col-span-2 lg:row-span-2" data-reveal>
-            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
-            </div>
-            <h3 class="text-xl font-semibold text-ink">Real-time streaming &amp; caching</h3>
-            <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">Stream tokens to users with sub-100ms first-byte, and cut costs up to 60% with semantic caching that respects your data boundaries.</p>
-            <div class="mt-6 rounded-xl border border-hairline bg-paper-dark p-4">
-              <div class="flex items-center justify-between text-xs text-ink-muted"><span>tokens/sec</span><span class="text-terracotta-500">live</span></div>
-              <div class="mt-2 flex h-20 items-end gap-1.5">
-                <div class="w-full rounded-t bg-terracotta-300" style="height:40%"></div>
-                <div class="w-full rounded-t bg-terracotta-400" style="height:65%"></div>
-                <div class="w-full rounded-t bg-terracotta-300" style="height:30%"></div>
-                <div class="w-full rounded-t bg-terracotta-400" style="height:80%"></div>
-                <div class="w-full rounded-t bg-terracotta-300" style="height:55%"></div>
-                <div class="w-full rounded-t bg-terracotta-500" style="height:95%"></div>
-                <div class="w-full rounded-t bg-terracotta-400" style="height:70%"></div>
-              </div>
-            </div>
-          </article>
-          <article class="rounded-2xl border border-hairline bg-white p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover" data-reveal>
-            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
-            </div>
-            <h3 class="font-semibold text-ink">SOC 2 &amp; GDPR</h3>
-            <p class="mt-2 text-sm text-ink-muted">Enterprise-grade security, regional data residency, and SSO out of the box.</p>
-          </article>
-          <article class="rounded-2xl border border-hairline bg-white p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover" data-reveal>
-            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-            </div>
-            <h3 class="font-semibold text-ink">Prompt versioning</h3>
-            <p class="mt-2 text-sm text-ink-muted">Git-like history, diffs, and rollbacks for every prompt and pipeline.</p>
-          </article>
-          <article class="rounded-2xl border border-hairline bg-white p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover" data-reveal>
-            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>
-            </div>
-            <h3 class="font-semibold text-ink">Global edge routing</h3>
-            <p class="mt-2 text-sm text-ink-muted">Route requests to the nearest region for the lowest latency worldwide.</p>
-          </article>
-          <article class="rounded-2xl border border-hairline bg-white p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-card-hover" data-reveal>
-            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-terracotta-50 text-terracotta-500 ring-1 ring-inset ring-terracotta-100">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-6"/></svg>
-            </div>
-            <h3 class="font-semibold text-ink">Cost analytics</h3>
-            <p class="mt-2 text-sm text-ink-muted">Per-feature, per-team token spend with budgets and alerts.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Integration showcase -->
-    <section class="bg-paper-dark py-24 lg:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-16 lg:grid-cols-2">
-          <div class="order-2 lg:order-1" data-reveal>
-            <div class="grid grid-cols-3 gap-3 sm:grid-cols-4">
-              <!-- integration tiles -->
-              <div class="aspect-square rounded-xl border border-hairline bg-white p-4 shadow-card transition-colors hover:border-terracotta-400/40"><div class="grid h-full place-items-center font-display text-2xl font-bold text-ink-soft">S</div></div>
-              <div class="aspect-square rounded-xl border border-hairline bg-white p-4 shadow-card transition-colors hover:border-terracotta-400/40"><div class="grid h-full place-items-center font-display text-2xl font-bold text-ink-soft">G</div></div>
-              <div class="aspect-square rounded-xl border border-hairline bg-white p-4 shadow-card transition-colors hover:border-terracotta-400/40"><div class="grid h-full place-items-center font-display text-2xl font-bold text-ink-soft">N</div></div>
-              <div class="aspect-square rounded-xl border border-hairline bg-white p-4 shadow-card transition-colors hover:border-terracotta-400/40"><div class="grid h-full place-items-center font-display text-2xl font-bold text-ink-soft">F</div></div>
-              <div class="aspect-square rounded-xl border border-hairline bg-white p-4 shadow-card transition-colors hover:border-terracotta-400/40"><div class="grid h-full place-items-center font-display text-2xl font-bold text-ink-soft">S</div></div>
-              <div class="aspect-square rounded-xl border border-hairline bg-white p-4 shadow-card transition-colors hover:border-terracotta-400/40"><div class="grid h-full place-items-center font-display text-2xl font-bold text-ink-soft">A</div></div>
-              <div class="aspect-square rounded-xl border border-hairline bg-white p-4 shadow-card transition-colors hover:border-terracotta-400/40"><div class="grid h-full place-items-center font-display text-2xl font-bold text-ink-soft">Z</div></div>
-              <div class="aspect-square rounded-xl border border-terracotta-300 bg-terracotta-50 p-4 shadow-card"><div class="grid h-full place-items-center text-xs font-semibold text-terracotta-600">+50</div></div>
-            </div>
-          </div>
-          <div class="order-1 lg:order-2" data-reveal>
-            <div class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 px-3 py-1 text-xs font-medium text-terracotta-600">
-              <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500"></span> Ecosystem
-            </div>
-            <h2 class="mt-5 font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Connects to your entire stack</h2>
-            <p class="mt-4 text-lg text-ink-soft">50+ native integrations and a typed SDK for every language. Sync data, trigger workflows, and pipe results where your team already works.</p>
-            <a href="integrations.html" class="btn-secondary mt-8">Browse integrations <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Customer testimonials -->
-    <section class="py-24 lg:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center" data-reveal>
-          <div class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 px-3 py-1 text-xs font-medium text-terracotta-600">
-            <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500"></span> Customers
-          </div>
-          <h2 class="mt-5 font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Loved by builders, trusted at scale</h2>
-        </div>
-        <div class="mt-14 grid gap-6 lg:grid-cols-3">
-          <figure class="rounded-2xl border border-hairline bg-white p-7 shadow-card" data-reveal>
-            <blockquote class="text-lg leading-relaxed text-ink-soft">"We replaced four tools with Nexus AI. Our eval pass rate went from 71% to 94% in a single quarter."</blockquote>
-            <figcaption class="mt-6 flex items-center gap-3">
-              <img src="../assets/placeholders/avatar.svg" alt="" class="h-10 w-10 rounded-full ring-2 ring-terracotta-100"/>
-              <div><p class="text-sm font-medium text-ink">Maya Chen</p><p class="text-xs text-ink-muted">Head of AI · Linearly</p></div>
-            </figcaption>
-          </figure>
-          <figure class="rounded-2xl border border-hairline bg-white p-7 shadow-card" data-reveal>
-            <blockquote class="text-lg leading-relaxed text-ink-soft">"The observability alone paid for itself. We caught a regression before it hit a single customer."</blockquote>
-            <figcaption class="mt-6 flex items-center gap-3">
-              <img src="../assets/placeholders/avatar.svg" alt="" class="h-10 w-10 rounded-full ring-2 ring-terracotta-100"/>
-              <div><p class="text-sm font-medium text-ink">Diego Alvarez</p><p class="text-xs text-ink-muted">Staff Eng · Vector</p></div>
-            </figcaption>
-          </figure>
-          <figure class="rounded-2xl border border-hairline bg-white p-7 shadow-card" data-reveal>
-            <blockquote class="text-lg leading-relaxed text-ink-soft">"Best developer experience in the AI tooling space, hands down. Our team shipped in days, not months."</blockquote>
-            <figcaption class="mt-6 flex items-center gap-3">
-              <img src="../assets/placeholders/avatar.svg" alt="" class="h-10 w-10 rounded-full ring-2 ring-terracotta-100"/>
-              <div><p class="text-sm font-medium text-ink">Priya Nair</p><p class="text-xs text-ink-muted">CTO · Lumos</p></div>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Metrics section -->
-    <section class="border-y border-hairline bg-paper-dark py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
-          <div data-reveal>
-            <div class="font-display text-5xl font-semibold tracking-tight text-terracotta-500">10x</div>
-            <p class="mt-2 text-sm text-ink-muted">Faster AI shipping</p>
-          </div>
-          <div data-reveal>
-            <div class="font-display text-5xl font-semibold tracking-tight text-terracotta-500">60%</div>
-            <p class="mt-2 text-sm text-ink-muted">Lower inference cost</p>
-          </div>
-          <div data-reveal>
-            <div class="font-display text-5xl font-semibold tracking-tight text-terracotta-500">8B+</div>
-            <p class="mt-2 text-sm text-ink-muted">Tokens / day</p>
-          </div>
-          <div data-reveal>
-            <div class="font-display text-5xl font-semibold tracking-tight text-terracotta-500">99.99%</div>
-            <p class="mt-2 text-sm text-ink-muted">Platform uptime</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing preview -->
-    <section class="py-24 lg:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center" data-reveal>
-          <div class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 px-3 py-1 text-xs font-medium text-terracotta-600">
-            <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500"></span> Pricing
-          </div>
-          <h2 class="mt-5 font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Simple, transparent pricing</h2>
-          <p class="mt-4 text-lg text-ink-soft">Start free. Scale as you grow. No hidden token fees.</p>
-        </div>
-        <div class="mt-14 grid gap-6 lg:grid-cols-3">
-          <!-- Starter -->
-          <div class="rounded-2xl border border-hairline bg-white p-8 shadow-card" data-reveal>
-            <p class="text-sm font-medium text-ink-muted">Starter</p>
-            <p class="mt-3 font-display text-4xl font-semibold text-ink">$0</p>
-            <p class="mt-1 text-sm text-ink-muted">Free forever</p>
-            <ul class="mt-6 space-y-3 text-sm text-ink-soft">
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> 1M tokens / month</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> 3 team members</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> Community support</li>
+      <div class="mt-14 grid gap-5 lg:grid-cols-3 lg:items-center">
+        <!-- Starter -->
+        <article class="nx-card relative overflow-hidden rounded-3xl p-7" data-reveal>
+          <div class="nx-hex-pattern pointer-events-none absolute inset-x-0 top-0 h-32 opacity-40 [mask-image:linear-gradient(to_bottom,#000,transparent)]" aria-hidden="true"></div>
+          <div class="relative">
+            <img src="../assets/icons/logo.svg" alt="" class="h-7 w-7 opacity-85" width="28" height="28">
+            <h3 class="mt-5 font-display text-xl font-semibold text-white">Starter Plan</h3>
+            <p class="mt-1 text-xs text-bone-muted">For prototypes &amp; indie builders</p>
+            <p class="tabular-nums mt-5 text-4xl font-semibold tracking-tight text-white">$0<span class="ml-1 text-sm font-normal text-bone-muted">/mo</span></p>
+            <ul class="mt-6 space-y-3 text-sm text-bone-soft">
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> 1M tokens / month</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> 3 workspace seats</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> Unified model API</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> Community support</li>
             </ul>
-            <a href="signup.html" class="btn-secondary mt-8 w-full justify-center">Get started</a>
+            <a href="signup.html" class="nx-btn-glass mt-8 w-full">Choose this plan</a>
           </div>
-          <!-- Pro (most popular) -->
-          <div class="relative rounded-2xl border-2 border-terracotta-400 bg-white p-8 shadow-card-hover lg:-mt-4 lg:mb-4" data-reveal>
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-terracotta-500 px-3 py-1 text-xs font-semibold text-white shadow-sm shadow-terracotta-500/25">Most popular</span>
-            <p class="text-sm font-medium text-terracotta-600">Pro</p>
-            <p class="mt-3 font-display text-4xl font-semibold text-ink">$49<span class="text-base font-normal text-ink-muted">/mo</span></p>
-            <p class="mt-1 text-sm text-ink-muted">per seat, billed annually</p>
-            <ul class="mt-6 space-y-3 text-sm text-ink-soft">
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> 50M tokens / month</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> Unlimited members</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> Evals &amp; guardrails</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> Priority support</li>
+        </article>
+
+        <!-- Pro (Elevated Ember Glow) -->
+        <article class="nx-card-ember relative overflow-hidden rounded-3xl p-8 lg:scale-[1.03]" data-reveal>
+          <div class="nx-hex-pattern pointer-events-none absolute inset-x-0 top-0 h-44 opacity-60 [mask-image:linear-gradient(to_bottom,#000,transparent)]" aria-hidden="true"></div>
+          <div class="relative">
+            <div class="flex items-center justify-between gap-2">
+              <img src="../assets/icons/logo.svg" alt="" class="h-8 w-8" width="32" height="32">
+              <span class="rounded-full border border-ember-300/40 bg-ember-500/25 px-2.5 py-0.5 text-[11px] font-semibold text-ember-100">Most Popular</span>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-semibold text-white">Pro Plan</h3>
+            <p class="mt-1 text-xs text-bone-soft">For startups shipping production AI</p>
+            <p class="tabular-nums mt-5 text-4xl font-semibold tracking-tight text-white">
+              <span data-price data-monthly="$59" data-yearly="$49">$49</span><span class="ml-1 text-sm font-normal text-bone-soft" data-period>/mo</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-bone">
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-ember-400/30 text-[10px] text-ember-100">✓</span> 50M tokens / month</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-ember-400/30 text-[10px] text-ember-100">✓</span> Unlimited seats</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-ember-400/30 text-[10px] text-ember-100">✓</span> Automated evals &amp; guardrails</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-ember-400/30 text-[10px] text-ember-100">✓</span> Semantic caching (-60% cost)</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-ember-400/30 text-[10px] text-ember-100">✓</span> Priority support</li>
             </ul>
-            <a href="signup.html" class="btn-primary mt-8 w-full justify-center">Start Pro trial</a>
+            <a href="signup.html" class="nx-btn-ember mt-8 w-full">Start Pro trial</a>
           </div>
-          <!-- Enterprise -->
-          <div class="rounded-2xl border border-hairline bg-white p-8 shadow-card" data-reveal>
-            <p class="text-sm font-medium text-ink-muted">Enterprise</p>
-            <p class="mt-3 font-display text-4xl font-semibold text-ink">Custom</p>
-            <p class="mt-1 text-sm text-ink-muted">Volume &amp; dedicated</p>
-            <ul class="mt-6 space-y-3 text-sm text-ink-soft">
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> Unlimited tokens</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> SSO, SAML &amp; audit logs</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> Dedicated infra</li>
-              <li class="flex gap-2"><svg class="h-5 w-5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm3.7 6.2-4 4.3a1 1 0 0 1-1.4 0L6.3 6.6a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.5a1 1 0 1 1 1.4 1.2Z"/></svg> 24/7 support + SLA</li>
+        </article>
+
+        <!-- Scale / Enterprise -->
+        <article class="nx-card relative overflow-hidden rounded-3xl p-7" data-reveal>
+          <div class="nx-hex-pattern pointer-events-none absolute inset-x-0 top-0 h-32 opacity-40 [mask-image:linear-gradient(to_bottom,#000,transparent)]" aria-hidden="true"></div>
+          <div class="relative">
+            <img src="../assets/icons/logo.svg" alt="" class="h-7 w-7 opacity-85" width="28" height="28">
+            <h3 class="mt-5 font-display text-xl font-semibold text-white">Enterprise</h3>
+            <p class="mt-1 text-xs text-bone-muted">Volume scale &amp; dedicated clusters</p>
+            <p class="tabular-nums mt-5 text-4xl font-semibold tracking-tight text-white">
+              <span data-price data-monthly="$249" data-yearly="$199">$199</span><span class="ml-1 text-sm font-normal text-bone-muted" data-period>/mo</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-bone-soft">
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> Unlimited tokens (BYO key)</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> SAML SSO &amp; audit logs</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> Dedicated regional endpoints</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-white/10 text-[10px] text-white">✓</span> 24/7 SLA engineering support</li>
             </ul>
-            <a href="#" class="btn-secondary mt-8 w-full justify-center">Contact sales</a>
+            <a href="pricing.html" class="nx-btn-glass mt-8 w-full">Compare all plans</a>
           </div>
-        </div>
-        <div class="mt-10 text-center"><a href="pricing.html" class="inline-flex items-center gap-1 text-sm font-medium text-terracotta-500 hover:text-terracotta-600">Compare all plans <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="bg-paper-dark py-24 lg:py-32">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div class="text-center" data-reveal>
-          <div class="inline-flex items-center gap-2 rounded-full border border-terracotta-200 bg-terracotta-50 px-3 py-1 text-xs font-medium text-terracotta-600">
-            <span class="h-1.5 w-1.5 rounded-full bg-terracotta-500"></span> FAQ
+    <!-- 07 · Illuminated FAQ Accordion (Ref #1) -->
+    <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:py-24">
+      <div class="text-center" data-reveal>
+        <span class="nx-eyebrow">FAQs</span>
+        <h2 class="nx-display-title mt-5 text-3xl font-semibold sm:text-5xl">
+          Questions? We've got answers.
+        </h2>
+        <p class="mt-4 text-sm text-bone-muted">Everything teams usually ask before migrating their inference layer.</p>
+      </div>
+
+      <div class="mt-12 space-y-3" data-accordion="faq" data-single-open data-reveal>
+        <div class="nx-faq-item is-open" data-accordion-item>
+          <button type="button" data-accordion-trigger id="faq-q1" aria-expanded="true" aria-controls="faq-a1" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-[15px] font-medium text-white">How does Nexus AI handle privacy and SOC 2 compliance?</span>
+            <span data-accordion-chevron class="grid h-6 w-6 shrink-0 place-items-center text-lg leading-none text-bone-soft transition-transform duration-200 rotate-45">+</span>
+          </button>
+          <div id="faq-a1" role="region" aria-labelledby="faq-q1" class="grid grid-rows-[1fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
+            <div class="min-h-0">
+              <p class="px-6 pb-5 text-sm leading-relaxed text-bone-muted">
+                Every request is encrypted end-to-end with optional zero-retention routing. Nexus AI is SOC 2 Type II compliant, GDPR ready, and never trains shared models on your data.
+              </p>
+            </div>
           </div>
-          <h2 class="mt-5 font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Questions, answered</h2>
         </div>
-        <div class="mt-12 divide-y divide-hairline border-y border-hairline" data-accordion="faq" data-single-open data-reveal>
-          <div data-accordion-item>
-            <button data-accordion-trigger id="faq-heading-1" aria-expanded="false" aria-controls="faq-panel-1" class="flex w-full items-center justify-between gap-4 py-5 text-left">
-              <span class="text-base font-medium text-ink">How does Nexus AI handle data privacy?</span>
-              <svg data-accordion-chevron class="h-5 w-5 shrink-0 text-ink-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div id="faq-panel-1" role="region" aria-labelledby="faq-heading-1" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
-              <div class="min-h-0"><p class="pb-5 text-sm leading-relaxed text-ink-muted">All data is encrypted in transit and at rest. We are SOC 2 Type II compliant and never train shared models on your private data.</p></div>
+
+        <div class="nx-faq-item" data-accordion-item>
+          <button type="button" data-accordion-trigger id="faq-q2" aria-expanded="false" aria-controls="faq-a2" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-[15px] font-medium text-white">Can I bring my own OpenAI, Anthropic, or local model keys?</span>
+            <span data-accordion-chevron class="grid h-6 w-6 shrink-0 place-items-center text-lg leading-none text-bone-soft transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-a2" role="region" aria-labelledby="faq-q2" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
+            <div class="min-h-0">
+              <p class="px-6 pb-5 text-sm leading-relaxed text-bone-muted">
+                Yes. Connect any provider key or vLLM/Ollama endpoint behind one unified OpenAI-compatible SDK with zero application rewrites.
+              </p>
             </div>
           </div>
-          <div data-accordion-item>
-            <button data-accordion-trigger id="faq-heading-2" aria-expanded="false" aria-controls="faq-panel-2" class="flex w-full items-center justify-between gap-4 py-5 text-left">
-              <span class="text-base font-medium text-ink">Can I bring my own model?</span>
-              <svg data-accordion-chevron class="h-5 w-5 shrink-0 text-ink-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div id="faq-panel-2" role="region" aria-labelledby="faq-heading-2" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
-              <div class="min-h-0"><p class="pb-5 text-sm leading-relaxed text-ink-muted">Yes. Connect OpenAI, Anthropic, or self-hosted models via our unified inference layer with a single API.</p></div>
+        </div>
+
+        <div class="nx-faq-item" data-accordion-item>
+          <button type="button" data-accordion-trigger id="faq-q3" aria-expanded="false" aria-controls="faq-a3" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-[15px] font-medium text-white">Does semantic caching affect output accuracy?</span>
+            <span data-accordion-chevron class="grid h-6 w-6 shrink-0 place-items-center text-lg leading-none text-bone-soft transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-a3" role="region" aria-labelledby="faq-q3" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
+            <div class="min-h-0">
+              <p class="px-6 pb-5 text-sm leading-relaxed text-bone-muted">
+                You control exact similarity thresholds per route, scoped by tenant ID so responses never leak across users or workspaces.
+              </p>
             </div>
           </div>
-          <div data-accordion-item>
-            <button data-accordion-trigger id="faq-heading-3" aria-expanded="false" aria-controls="faq-panel-3" class="flex w-full items-center justify-between gap-4 py-5 text-left">
-              <span class="text-base font-medium text-ink">Do you offer on-premise deployment?</span>
-              <svg data-accordion-chevron class="h-5 w-5 shrink-0 text-ink-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div id="faq-panel-3" role="region" aria-labelledby="faq-heading-3" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
-              <div class="min-h-0"><p class="pb-5 text-sm leading-relaxed text-ink-muted">Enterprise customers can deploy Nexus AI in their own VPC or on dedicated infrastructure with full data residency control.</p></div>
-            </div>
-          </div>
-          <div data-accordion-item>
-            <button data-accordion-trigger id="faq-heading-4" aria-expanded="false" aria-controls="faq-panel-4" class="flex w-full items-center justify-between gap-4 py-5 text-left">
-              <span class="text-base font-medium text-ink">What languages do the SDKs support?</span>
-              <svg data-accordion-chevron class="h-5 w-5 shrink-0 text-ink-muted transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div id="faq-panel-4" role="region" aria-labelledby="faq-heading-4" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
-              <div class="min-h-0"><p class="pb-5 text-sm leading-relaxed text-ink-muted">TypeScript, Python, Go, and Ruby, plus a REST API for anything else. All SDKs are fully typed and open source.</p></div>
+        </div>
+
+        <div class="nx-faq-item" data-accordion-item>
+          <button type="button" data-accordion-trigger id="faq-q4" aria-expanded="false" aria-controls="faq-a4" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-[15px] font-medium text-white">How fast is the migration from direct SDK calls?</span>
+            <span data-accordion-chevron class="grid h-6 w-6 shrink-0 place-items-center text-lg leading-none text-bone-soft transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-a4" role="region" aria-labelledby="faq-q4" class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-out">
+            <div class="min-h-0">
+              <p class="px-6 pb-5 text-sm leading-relaxed text-bone-muted">
+                Swap a single base URL and API key. Most engineering teams route staging traffic and verify full trace telemetry in under five minutes.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="relative overflow-hidden py-24 lg:py-32">
-      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 class="font-display text-balance text-4xl font-semibold tracking-tight text-ink sm:text-6xl" data-reveal>Ship your next AI feature <span class="text-terracotta-500 accent-underline">today.</span></h2>
-        <p class="mx-auto mt-5 max-w-xl text-lg text-ink-soft" data-reveal>Join 4,000+ teams building on Nexus AI. Start free, no credit card required.</p>
-        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
-          <a href="signup.html" class="btn-primary group w-full justify-center sm:w-auto">Start free <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="customers.html" class="btn-secondary w-full justify-center sm:w-auto">Read customer stories</a>
+    <!-- 08 · Volumetric Closing CTA Stage (Ref #1) -->
+    <section class="mx-auto max-w-5xl px-4 pb-8 pt-10 sm:px-6">
+      <div class="nx-card relative overflow-hidden rounded-[2rem] px-6 py-20 text-center sm:px-12 sm:py-24" data-reveal>
+        <div class="pointer-events-none absolute -top-24 left-1/2 h-64 w-[480px] -translate-x-1/2 rounded-full bg-ember-400/40 blur-[80px]" aria-hidden="true"></div>
+        <div class="nx-dot-field pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_60%_65%_at_50%_0%,#000,transparent_80%)]" aria-hidden="true"></div>
+        <div class="relative z-10 mx-auto max-w-2xl">
+          <div class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-[#120b07] shadow-[0_0_48px_rgba(255,140,60,0.75)]">
+            <img src="../assets/icons/logo.svg" alt="" class="h-8 w-8" width="32" height="32">
+          </div>
+          <h2 class="nx-display-title mt-7 text-3xl font-semibold sm:text-5xl">
+            Ready to launch something that actually scales?
+          </h2>
+          <p class="mx-auto mt-4 max-w-md text-sm text-bone-soft sm:text-base">
+            Start with 1M free tokens every month. No credit card required.
+          </p>
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="signup.html" class="nx-btn-ember px-7 py-3 text-[15px]">Get Started Now</a>
+            <a href="docs.html" class="nx-btn-glass px-7 py-3 text-[15px]">Read the Docs</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer data-footer class="border-t border-hairline bg-white">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <a href="index.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
-            <span class="grid h-8 w-8 place-items-center rounded-lg bg-terracotta-500 text-white shadow-sm shadow-terracotta-500/20">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg>
-            </span>
-            <span class="font-display text-[17px] font-semibold tracking-tight text-ink">Nexus <span class="text-terracotta-500">AI</span></span>
+  <!-- Signature Ember Horizon Footer -->
+  <footer class="mx-auto max-w-5xl px-4 pb-10 pt-6 sm:px-6">
+    <div class="nx-footer-ember relative overflow-hidden rounded-[2rem] p-8 sm:p-12">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-black/35 to-black/65" aria-hidden="true"></div>
+      <div class="nx-dot-field pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_70%_70%_at_75%_15%,#000,transparent_78%)]" aria-hidden="true"></div>
+      <div class="relative grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <a href="index.html" class="inline-flex items-center gap-2.5 text-bone">
+            <img src="../assets/icons/logo.svg" alt="" class="h-7 w-7" width="28" height="28">
+            <span class="font-display text-lg font-semibold tracking-tight">Nexus AI</span>
           </a>
-          <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">The AI workspace for modern teams. Build, ship, and scale intelligent products from a single platform.</p>
-          <form class="mt-6 max-w-sm" aria-label="Newsletter signup">
-            <label for="footer-email" class="sr-only">Email address</label>
-            <div class="flex gap-2">
-              <input id="footer-email" type="email" required placeholder="Enter your email" class="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/20"/>
-              <button type="submit" class="shrink-0 rounded-lg bg-terracotta-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-600">Subscribe</button>
-            </div>
-          </form>
+          <p class="mt-4 max-w-xs text-lg font-medium leading-snug tracking-tight text-bone">
+            Helping engineering teams ship faster with reliable AI infrastructure.
+          </p>
+          <p class="mt-2 text-sm text-bone-muted">One API. Full observability. Zero guesswork.</p>
+          <div class="mt-6">
+            <a href="signup.html" class="nx-btn-ember">Start Building Free</a>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
+        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:justify-items-end">
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Product</h3>
-            <ul class="mt-4 space-y-3 text-sm">
-              <li><a href="features.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Features</a></li>
-              <li><a href="integrations.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Integrations</a></li>
-              <li><a href="pricing.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Pricing</a></li>
-              <li><a href="dashboard.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Dashboard</a></li>
-              <li><a href="docs.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Documentation</a></li>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Platform</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-white/90">
+              <li><a href="features.html" class="transition-colors hover:text-white">Features</a></li>
+              <li><a href="integrations.html" class="transition-colors hover:text-white">Integrations</a></li>
+              <li><a href="pricing.html" class="transition-colors hover:text-white">Pricing</a></li>
+              <li><a href="dashboard.html" class="transition-colors hover:text-white">Dashboard</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Company</h3>
-            <ul class="mt-4 space-y-3 text-sm">
-              <li><a href="customers.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Customers</a></li>
-              <li><a href="blog.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Blog</a></li>
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Careers</a></li>
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">About</a></li>
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Contact</a></li>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Developers</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-white/90">
+              <li><a href="docs.html" class="transition-colors hover:text-white">Documentation</a></li>
+              <li><a href="blog.html" class="transition-colors hover:text-white">Blog</a></li>
+              <li><a href="customers.html" class="transition-colors hover:text-white">Customers</a></li>
+              <li><a href="../preview.html" class="transition-colors hover:text-white">All Pages</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Resources</h3>
-            <ul class="mt-4 space-y-3 text-sm">
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Changelog</a></li>
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Community</a></li>
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Support</a></li>
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Status</a></li>
-              <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Security</a></li>
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Account</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-white/90">
+              <li><a href="login.html" class="transition-colors hover:text-white">Sign in</a></li>
+              <li><a href="signup.html" class="transition-colors hover:text-white">Create account</a></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-hairline pt-8 sm:flex-row">
-        <p class="text-sm text-ink-muted">© 2026 Nexus AI, Inc. All rights reserved.</p>
-        <div class="flex items-center gap-5 text-ink-muted">
-          <a href="#" class="transition-colors hover:text-terracotta-500" aria-label="X"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.5 12h-6.6l-5.2-6.8L6 22H3l7.5-8.6L2 2h6.8l4.7 6.2L18.9 2Zm-1.1 18h1.8L7.3 4H5.4l12.4 16Z"/></svg></a>
-          <a href="#" class="transition-colors hover:text-terracotta-500" aria-label="GitHub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
-          <a href="#" class="transition-colors hover:text-terracotta-500" aria-label="LinkedIn"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-1 1.83-2.06 3.76-2.06 4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.34c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.81V21H9z"/></svg></a>
-        </div>
-        <div class="flex gap-5 text-sm">
-          <a href="#" class="text-ink-muted transition-colors hover:text-terracotta-500">Privacy</a>
-          <a href="#" class="text-ink-muted transition-colors hover:text-terracotta-500">Terms</a>
+      <div class="relative mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-bone-muted sm:flex-row sm:items-center">
+        <p>© 2026 Nexus AI. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" aria-label="X" class="transition-colors hover:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" aria-label="GitHub" class="transition-colors hover:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+          <a href="#" aria-label="LinkedIn" class="transition-colors hover:text-white"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg></a>
         </div>
       </div>
     </div>
   </footer>
 
   <script>
-    // Navbar toggle
-    (function () {
+    (() => {
+      // Translucent navbar scroll state
       const nav = document.querySelector('[data-navbar]');
-      if (!nav) return;
-      const toggle = nav.querySelector('[data-nav-toggle]');
-      const menu = nav.querySelector('[data-mobile-menu]');
-      if (!toggle || !menu) return;
-      toggle.addEventListener('click', () => {
-        const open = menu.classList.toggle('hidden') === false;
-        toggle.setAttribute('aria-expanded', String(open));
-        const svg = toggle.querySelector('svg');
-        if (svg) svg.innerHTML = open
-          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>'
-          : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>';
+      const syncNav = () => nav?.classList.toggle('is-scrolled', window.scrollY > 18);
+      syncNav();
+      window.addEventListener('scroll', syncNav, { passive: true });
+
+      // Mobile menu toggle
+      const navToggle = document.querySelector('[data-nav-toggle]');
+      const mobileMenu = document.querySelector('[data-mobile-menu]');
+      navToggle?.addEventListener('click', () => {
+        const open = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!open));
+        mobileMenu?.classList.toggle('hidden', open);
       });
-    })();
-    // Accordion (any [data-accordion] on the page, single-open per root)
-    (function () {
+
+      // Accordion (single-open, illuminated border)
       document.querySelectorAll('[data-accordion]').forEach((root) => {
+        const single = root.hasAttribute('data-single-open');
         const items = Array.from(root.querySelectorAll('[data-accordion-item]'));
+        const setItem = (item, open) => {
+          const btn = item.querySelector('[data-accordion-trigger]');
+          const panel = item.querySelector('[role="region"]');
+          const chev = item.querySelector('[data-accordion-chevron]');
+          item.classList.toggle('is-open', open);
+          btn?.setAttribute('aria-expanded', String(open));
+          if (panel) {
+            panel.classList.toggle('grid-rows-[1fr]', open);
+            panel.classList.toggle('grid-rows-[0fr]', !open);
+          }
+          chev?.classList.toggle('rotate-45', open);
+        };
         items.forEach((item) => {
-          const trigger = item.querySelector('[data-accordion-trigger]');
-          const panel = trigger.nextElementSibling;
-          const chevron = item.querySelector('[data-accordion-chevron]');
-          trigger.addEventListener('click', () => {
-            const open = trigger.getAttribute('aria-expanded') === 'true';
-            if (root.hasAttribute('data-single-open') && !open) {
-              items.forEach((other) => {
-                if (other === item) return;
-                const t = other.querySelector('[data-accordion-trigger]');
-                const p = t.nextElementSibling;
-                const c = other.querySelector('[data-accordion-chevron]');
-                t.setAttribute('aria-expanded', 'false');
-                p.classList.replace('grid-rows-[1fr]', 'grid-rows-[0fr]');
-                if (c) c.style.transform = '';
-              });
-            }
-            trigger.setAttribute('aria-expanded', String(!open));
-            panel.classList.toggle('grid-rows-[1fr]', !open);
-            panel.classList.toggle('grid-rows-[0fr]', open);
-            if (chevron) chevron.style.transform = !open ? 'rotate(180deg)' : '';
+          item.querySelector('[data-accordion-trigger]')?.addEventListener('click', () => {
+            const isOpen = item.classList.contains('is-open');
+            if (single) items.forEach((other) => { if (other !== item) setItem(other, false); });
+            setItem(item, !isOpen);
           });
         });
       });
-    })();
-    // Reveal on scroll
-    (function () {
-      const els = document.querySelectorAll('[data-reveal]');
-      if (!('IntersectionObserver' in window) || !els.length) { els.forEach(e => e.classList.add('revealed')); return; }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } });
-      }, { threshold: 0.12 });
-      els.forEach(e => io.observe(e));
+
+      // Pricing billing toggle (monthly / yearly)
+      const billing = document.querySelector('[data-billing]');
+      billing?.addEventListener('click', () => {
+        const yearly = billing.getAttribute('aria-checked') !== 'true';
+        billing.setAttribute('aria-checked', String(yearly));
+        document.querySelectorAll('[data-price]').forEach((el) => {
+          el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
+        });
+      });
+
+      // Testimonial spotlight selector
+      const tCards = Array.from(document.querySelectorAll('[data-testimonial-card]'));
+      const tDots = Array.from(document.querySelectorAll('[data-testimonial-dot]'));
+      const selectTestimonial = (idx) => {
+        tCards.forEach((card, i) => {
+          const active = i === idx;
+          card.classList.toggle('nx-card-ember', active);
+          card.classList.toggle('nx-card', !active);
+          card.classList.toggle('opacity-100', active);
+          card.classList.toggle('opacity-60', !active);
+          card.classList.toggle('md:scale-[0.95]', !active);
+        });
+        tDots.forEach((dot, i) => {
+          const active = i === idx;
+          dot.setAttribute('aria-selected', String(active));
+          dot.classList.toggle('w-6', active);
+          dot.classList.toggle('bg-ember-400', active);
+          dot.classList.toggle('w-2', !active);
+          dot.classList.toggle('bg-white/25', !active);
+        });
+      };
+      tCards.forEach((card, i) => card.addEventListener('click', () => selectTestimonial(i)));
+      tDots.forEach((dot, i) => dot.addEventListener('click', () => selectTestimonial(i)));
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('revealed'));
+      }
     })();
   </script>
 </body>

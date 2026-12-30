@@ -1,73 +1,64 @@
-<!--
-Snippet Name: Nexus AI Footer
-Description: Quiet, editorial SaaS footer — brand, link columns, newsletter, social, and legal bar on warm paper.
-Author: DevSnips Contributors
-Usage Example: Paste at the end of <body> on any marketing page. Links use relative paths (pages/...).
--->
-<footer data-footer class="border-t border-hairline bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <a href="../preview.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
-          <span class="grid h-8 w-8 place-items-center rounded-lg bg-terracotta-500 text-white shadow-sm shadow-terracotta-500/20">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg>
-          </span>
-          <span class="font-display text-[17px] font-semibold tracking-tight text-ink">Nexus <span class="text-terracotta-500">AI</span></span>
+<!-- Nexus AI — Ember Horizon Footer (reference snippet) -->
+<footer class="mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
+  <div class="nx-footer-ember relative overflow-hidden rounded-[2rem] p-8 sm:p-12 lg:p-14">
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-black/35 to-black/65" aria-hidden="true"></div>
+    <div class="nx-dot-field pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_70%_70%_at_75%_15%,#000,transparent_78%)]" aria-hidden="true"></div>
+    <div class="relative grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <a href="index.html" class="inline-flex items-center gap-2.5 text-bone">
+          <img src="../assets/icons/logo.svg" alt="" class="h-7 w-7" width="28" height="28">
+          <span class="font-display text-lg font-semibold tracking-tight">Nexus AI</span>
         </a>
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">The AI workspace for modern teams. Build, ship, and scale intelligent products from a single platform.</p>
-        <form class="mt-6 max-w-sm" aria-label="Newsletter signup">
-          <label for="footer-email" class="sr-only">Email address</label>
-          <div class="flex gap-2">
-            <input id="footer-email" type="email" required placeholder="Enter your email" class="w-full rounded-lg border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/20"/>
-            <button type="submit" class="shrink-0 rounded-lg bg-terracotta-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-600">Subscribe</button>
-          </div>
-        </form>
+        <p class="mt-4 max-w-xs text-lg font-medium leading-snug tracking-tight text-bone">
+          Helping engineering teams ship faster with reliable AI infrastructure.
+        </p>
+        <p class="mt-2 text-sm text-bone-muted">One API. Full observability. Zero guesswork.</p>
+        <div class="mt-6">
+          <a href="signup.html" class="nx-btn-ember">Start Building Free</a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:justify-items-end">
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Product</h3>
-          <ul class="mt-4 space-y-3 text-sm">
-            <li><a href="features.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Features</a></li>
-            <li><a href="integrations.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Integrations</a></li>
-            <li><a href="pricing.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Pricing</a></li>
-            <li><a href="dashboard.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Dashboard</a></li>
-            <li><a href="docs.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Documentation</a></li>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Platform</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/90">
+            <li><a href="features.html" class="transition-colors hover:text-white">Features</a></li>
+            <li><a href="integrations.html" class="transition-colors hover:text-white">Integrations</a></li>
+            <li><a href="pricing.html" class="transition-colors hover:text-white">Pricing</a></li>
+            <li><a href="dashboard.html" class="transition-colors hover:text-white">Dashboard</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Company</h3>
-          <ul class="mt-4 space-y-3 text-sm">
-            <li><a href="customers.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Customers</a></li>
-            <li><a href="blog.html" class="text-ink-soft transition-colors hover:text-terracotta-500">Blog</a></li>
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Careers</a></li>
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">About</a></li>
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Contact</a></li>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Developers</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/90">
+            <li><a href="docs.html" class="transition-colors hover:text-white">Documentation</a></li>
+            <li><a href="blog.html" class="transition-colors hover:text-white">Changelog &amp; Blog</a></li>
+            <li><a href="customers.html" class="transition-colors hover:text-white">Case Studies</a></li>
+            <li><a href="../preview.html" class="transition-colors hover:text-white">All Pages</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Resources</h3>
-          <ul class="mt-4 space-y-3 text-sm">
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Changelog</a></li>
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Community</a></li>
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Support</a></li>
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Status</a></li>
-            <li><a href="#" class="text-ink-soft transition-colors hover:text-terracotta-500">Security</a></li>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Account</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/90">
+            <li><a href="login.html" class="transition-colors hover:text-white">Sign in</a></li>
+            <li><a href="signup.html" class="transition-colors hover:text-white">Create account</a></li>
           </ul>
         </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-hairline pt-8 sm:flex-row">
-      <p class="text-sm text-ink-muted">© 2026 Nexus AI, Inc. All rights reserved.</p>
-      <div class="flex items-center gap-5 text-ink-muted">
-        <a href="#" class="transition-colors hover:text-terracotta-500" aria-label="X"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.5 12h-6.6l-5.2-6.8L6 22H3l7.5-8.6L2 2h6.8l4.7 6.2L18.9 2Zm-1.1 18h1.8L7.3 4H5.4l12.4 16Z"/></svg></a>
-        <a href="#" class="transition-colors hover:text-terracotta-500" aria-label="GitHub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
-        <a href="#" class="transition-colors hover:text-terracotta-500" aria-label="LinkedIn"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-1 1.83-2.06 3.76-2.06 4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.34c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.81V21H9z"/></svg></a>
-      </div>
-      <div class="flex gap-5 text-sm">
-        <a href="#" class="text-ink-muted transition-colors hover:text-terracotta-500">Privacy</a>
-        <a href="#" class="text-ink-muted transition-colors hover:text-terracotta-500">Terms</a>
+    <div class="relative mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-bone-muted sm:flex-row sm:items-center">
+      <p>© 2026 Nexus AI. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" aria-label="X" class="transition-colors hover:text-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" aria-label="GitHub" class="transition-colors hover:text-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="transition-colors hover:text-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
       </div>
     </div>
   </div>

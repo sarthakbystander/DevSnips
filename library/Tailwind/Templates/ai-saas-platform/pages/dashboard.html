@@ -1,552 +1,671 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus AI — Dashboard</title>
-  <meta name="description" content="Nexus AI application dashboard — analytics, AI usage metrics, charts, and recent activity.">
-  <meta property="og:title" content="Nexus AI — Dashboard">
-  <meta property="og:description" content="Nexus AI application dashboard — analytics, AI usage metrics, charts, and recent activity.">
-  <meta property="og:image" content="../assets/images/og-image.svg">
+  <meta name="description" content="Nexus AI full-bleed inference console — live telemetry, interactive crosshair chart, model mix, API keys, filterable traces, and eval suite sheet.">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../tailwind.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #F9F7F4; color: #1C1917; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .border-hairline { border-color: rgba(28,25,23,0.08); }
-    .bg-paper { background-color: #F9F7F4; }
-    .bg-paper-dark { background-color: #F3EFEA; }
-    .text-ink { color: #1C1917; }
-    .text-ink-soft { color: #44403C; }
-    .text-ink-muted { color: #78716C; }
-    .badge-pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:9999px; font-size:13px; font-weight:500; background:#FDF2EF; border:1px solid #FBE5DE; color:#C85D42; }
-    .btn-primary { display:inline-flex; align-items:center; gap:10px; padding:12px 24px; border-radius:8px; font-weight:600; font-size:15px; background:#E07A5F; color:#FFFFFF; border:none; cursor:pointer; transition:all .2s ease; text-decoration:none; box-shadow:0 2px 6px rgba(224,122,95,0.25); }
-    .btn-primary:hover { background:#C85D42; box-shadow:0 4px 12px rgba(224,122,95,0.35); transform:translateY(-1px); }
-    .btn-secondary { display:inline-flex; align-items:center; gap:10px; padding:12px 24px; border-radius:8px; font-weight:600; font-size:15px; background:transparent; color:#1C1917; border:1px solid rgba(28,25,23,0.15); cursor:pointer; transition:all .2s ease; text-decoration:none; }
-    .btn-secondary:hover { border-color:rgba(28,25,23,0.4); background:rgba(28,25,23,0.03); }
-    .accent-underline { text-decoration:underline; text-decoration-color:#E07A5F; text-decoration-thickness:2px; text-underline-offset:4px; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    ::selection { background: rgba(224,122,95,0.22); }
-
-    /* Focus-visible rings (terracotta) */
-    a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px #F9F7F4, 0 0 0 4px #E07A5F;
-      border-radius: 8px;
-    }
-
-    /* Active sidebar link: terracotta tint + left bar */
-    .nav-link { position: relative; }
-    .nav-link[aria-current="page"]::before {
-      content: ""; position: absolute; left: 0; top: 6px; bottom: 6px;
-      width: 3px; border-radius: 2px; background: #E07A5F;
-    }
-
-    /* Chart grid line helper */
-    .chart-grid { stroke: rgba(28,25,23,0.08); }
-
-    /* Bar chart grow animation (guarded) */
-    @media (prefers-reduced-motion: no-preference) {
-      @keyframes growbar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-      .bar { transform-origin: bottom; animation: growbar .8s cubic-bezier(0.22,1,0.36,1) both; }
-      @keyframes drawline { from { stroke-dashoffset: var(--dash, 1200); } to { stroke-dashoffset: 0; } }
-      .draw-line { stroke-dasharray: var(--dash, 1200); animation: drawline 1.6s ease-out forwards; }
-      @keyframes fadearea { from { opacity: 0; } to { opacity: 1; } }
-      .fade-area { animation: fadearea 1.6s ease-out forwards; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .bar { transform: none !important; animation: none !important; }
-      .draw-line { stroke-dashoffset: 0 !important; animation: none !important; }
-      .fade-area { opacity: 1 !important; animation: none !important; }
-      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    }
-
-    /* Mobile sidebar drawer */
-    .sidebar-closed { transform: translateX(-100%); }
-    @media (min-width: 1024px) {
-      .sidebar-closed { transform: translateX(0); }
-    }
-  </style>
 </head>
-<body class="bg-paper text-ink">
-  <div class="flex min-h-screen">
+<body class="min-h-screen bg-void text-bone antialiased">
+  <!-- Subtle ambient warm atmosphere (non-blocking, zero frame box) -->
+  <div class="pointer-events-none fixed inset-0 bg-[radial-gradient(50%_40%_at_75%_0%,rgba(255,110,32,0.09),transparent_65%)]" aria-hidden="true"></div>
 
-    <!-- Mobile sidebar backdrop -->
-    <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-ink/30 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+  <!-- Full-bleed App Shell -->
+  <div class="nx-workspace-shell relative flex min-h-screen w-full">
 
-    <!-- App Sidebar -->
-    <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-hairline bg-white transition-transform duration-300 lg:translate-x-0 sidebar-closed" aria-label="App navigation">
-      <!-- Logo -->
-      <div class="flex h-16 items-center justify-between border-b border-hairline px-5">
-        <a href="index.html" class="flex items-center gap-2.5" aria-label="Nexus AI home">
-          <span class="grid h-9 w-9 place-items-center rounded-xl bg-terracotta-400 text-white shadow-sm shadow-terracotta-400/30">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6"/></svg>
-          </span>
-          <span class="font-display text-[17px] font-semibold tracking-tight text-ink">Nexus AI</span>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-black/65 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Full-Height Left Sidebar -->
+    <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 flex w-[248px] shrink-0 -translate-x-full flex-col border-r border-white/[0.07] bg-[#0a0807]/95 backdrop-blur-2xl transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" aria-label="Workspace navigation">
+      <!-- Brand + Environment Switcher -->
+      <div class="flex h-14 items-center justify-between border-b border-white/[0.07] px-4">
+        <a href="index.html" class="flex items-center gap-2.5 text-white transition-opacity hover:opacity-90">
+          <img src="../assets/icons/logo.svg" alt="" class="h-7 w-7" width="28" height="28">
+          <span class="font-display text-[15px] font-semibold tracking-tight">Nexus <span class="font-normal text-bone-muted">AI</span></span>
         </a>
-        <button type="button" id="sidebarClose" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted hover:bg-paper-dark lg:hidden" aria-label="Close menu">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <button type="button" id="sidebarClose" class="grid h-8 w-8 place-items-center rounded-lg text-bone-muted hover:bg-white/10 hover:text-white lg:hidden" aria-label="Close sidebar">✕</button>
       </div>
 
-      <!-- Nav -->
-      <nav class="flex-1 overflow-y-auto px-3 py-5" aria-label="Primary">
-        <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">Workspace</p>
-        <ul class="space-y-1">
+      <div class="px-3 pt-3">
+        <div class="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-ember-500/20 font-mono text-[10px] font-semibold text-ember-200">PR</span>
+            <div class="min-w-0">
+              <p class="truncate text-xs font-medium text-white">production</p>
+              <p class="truncate font-mono text-[10px] text-bone-dim">us-east · eu-west</p>
+            </div>
+          </div>
+          <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" title="Healthy"></span>
+        </div>
+      </div>
+
+      <!-- Nav Sections -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 text-[13px] font-medium" aria-label="Dashboard sections">
+        <p class="px-3 pb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-bone-dim">Monitor</p>
+        <ul class="space-y-0.5">
           <li>
-            <a href="dashboard.html" class="nav-link flex items-center gap-3 rounded-lg bg-terracotta-50 px-3 py-2.5 text-sm font-medium text-terracotta-600" aria-current="page">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-              Overview
+            <a href="dashboard.html" aria-current="page" class="flex items-center justify-between rounded-lg border border-white/[0.09] bg-white/[0.07] px-3 py-2 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+              <span class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 text-ember-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                Overview
+              </span>
+              <span class="font-mono text-[10px] text-bone-dim">G O</span>
             </a>
           </li>
           <li>
-            <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark hover:text-ink">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
-              Models
+            <a href="#traces" class="flex items-center justify-between rounded-lg px-3 py-2 text-bone-soft transition-colors hover:bg-white/[0.04] hover:text-white">
+              <span class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+                Request Traces
+              </span>
+              <span class="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-bone-muted">6</span>
             </a>
           </li>
           <li>
-            <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark hover:text-ink">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              Evals
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark hover:text-ink">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-6"/></svg>
-              Observability
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark hover:text-ink">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5 3 22l5.5-1.5"/><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
-              Deployments
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark hover:text-ink">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 14H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 8a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 4.6V4a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.6 1.6 0 0 0 19.4 10H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>
-              Settings
-            </a>
+            <button type="button" data-open-modal class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-bone-soft transition-colors hover:bg-white/[0.04] hover:text-white">
+              <span class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Eval Suites
+              </span>
+              <span class="h-1.5 w-1.5 rounded-full bg-ember-400"></span>
+            </button>
           </li>
         </ul>
 
-        <p class="px-3 pb-2 pt-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">Account</p>
-        <ul class="space-y-1">
+        <p class="mt-5 px-3 pb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-bone-dim">Build</p>
+        <ul class="space-y-0.5">
           <li>
-            <a href="#" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark hover:text-ink">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-              Team
+            <a href="features.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-bone-soft transition-colors hover:bg-white/[0.04] hover:text-white">
+              <svg class="h-4 w-4 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+              Model Gateway
             </a>
           </li>
           <li>
-            <a href="pricing.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark hover:text-ink">
-              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-              Billing
+            <a href="integrations.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-bone-soft transition-colors hover:bg-white/[0.04] hover:text-white">
+              <svg class="h-4 w-4 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+              Integrations
+            </a>
+          </li>
+          <li>
+            <a href="pricing.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-bone-soft transition-colors hover:bg-white/[0.04] hover:text-white">
+              <svg class="h-4 w-4 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-6"/></svg>
+              Usage &amp; Billing
+            </a>
+          </li>
+          <li>
+            <a href="docs.html" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-bone-soft transition-colors hover:bg-white/[0.04] hover:text-white">
+              <svg class="h-4 w-4 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              Documentation
             </a>
           </li>
         </ul>
       </nav>
 
-      <!-- Usage card -->
-      <div class="mx-3 mb-5 rounded-xl border border-hairline bg-paper-dark p-4">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-medium text-ink-soft">Token usage</span>
-          <span class="mono text-ink-muted">68%</span>
-        </div>
-        <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-clay">
-          <div class="h-full w-[68%] rounded-full bg-terracotta-400"></div>
-        </div>
-        <p class="mt-2 text-xs text-ink-muted">34M / 50M used this month</p>
-        <a href="pricing.html" class="mt-3 block rounded-lg border border-terracotta-200 bg-terracotta-50 py-2 text-center text-xs font-semibold text-terracotta-600 transition-colors hover:bg-terracotta-100">Upgrade plan</a>
-      </div>
-
-      <!-- User block -->
-      <div class="border-t border-hairline px-3 py-3">
-        <div class="flex items-center gap-3 rounded-lg px-2 py-2">
-          <img src="../assets/placeholders/avatar.svg" alt="" class="h-9 w-9 rounded-full ring-1 ring-hairline"/>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium text-ink">Alex Rivera</p>
-            <p class="truncate text-xs text-ink-muted">Pro plan</p>
+      <!-- Quota Meter + User Profile Dock -->
+      <div class="border-t border-white/[0.07] p-3">
+        <div class="mb-3 rounded-xl border border-white/[0.06] bg-white/[0.025] p-3">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-bone-muted">Monthly tokens</span>
+            <span class="tabular-nums font-mono text-white">34.2 / 50M</span>
           </div>
-          <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-muted hover:bg-paper-dark" aria-label="Account menu">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
-          </button>
+          <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div class="h-full w-[68%] rounded-full bg-gradient-to-r from-ember-500 to-ember-300"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="../assets/placeholders/avatar.svg" alt="" class="h-7 w-7 shrink-0 rounded-full border border-white/15">
+            <div class="min-w-0">
+              <p class="truncate text-xs font-medium text-white">Elena Vance</p>
+              <p class="truncate text-[10px] text-bone-dim">Pro Workspace</p>
+            </div>
+          </div>
+          <a href="../preview.html" class="rounded-md px-2 py-1 text-[11px] text-bone-muted hover:bg-white/[0.06] hover:text-white" title="Back to template gallery">Exit</a>
         </div>
       </div>
     </aside>
 
-    <!-- Main column -->
-    <div class="flex min-w-0 flex-1 flex-col lg:pl-72">
-      <!-- Topbar -->
-      <header class="sticky top-0 z-20 border-b border-hairline bg-paper/90 backdrop-blur-xl">
-        <div class="flex h-16 items-center gap-4 px-4 sm:px-6 lg:px-8">
-          <button type="button" id="sidebarOpen" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-white text-ink-soft hover:bg-paper-dark lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="appSidebar">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <!-- Full-Width Main Column -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <!-- Sticky Edge-to-Edge Translucent Header -->
+      <header class="nx-navbar sticky top-0 z-20 flex h-14 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div class="flex min-w-0 flex-1 items-center gap-3">
+          <button type="button" id="sidebarOpen" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-bone lg:hidden" aria-label="Open menu">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
           </button>
-
-          <div class="hidden items-center gap-2 text-sm sm:flex">
-            <a href="index.html" class="text-ink-muted hover:text-ink">Nexus AI</a>
-            <span class="text-ink-muted">/</span>
-            <span class="font-medium text-ink">Overview</span>
+          <div class="hidden items-center gap-2 text-xs text-bone-muted sm:flex">
+            <span>production</span>
+            <span class="text-bone-dim">/</span>
+            <span class="font-medium text-white">Overview</span>
           </div>
+          <label class="relative ml-0 max-w-sm flex-1 sm:ml-4">
+            <span class="sr-only">Search traces, keys, and models</span>
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="dashSearch" type="search" placeholder="Search traces, models, routes…" class="w-full rounded-lg border border-white/[0.09] bg-white/[0.04] py-1.5 pl-9 pr-12 text-xs text-bone placeholder:text-bone-dim transition-colors focus:border-ember-400/60 focus:bg-white/[0.06] focus:outline-none">
+            <kbd class="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-bone-dim sm:inline">⌘K</kbd>
+          </label>
+        </div>
 
-          <!-- Search -->
-          <div class="ml-auto hidden flex-1 justify-end sm:flex">
-            <div class="relative w-full max-w-sm">
-              <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" aria-label="Search models, evaluations, and logs" placeholder="Search models, evals, logs…" class="w-full rounded-lg border border-hairline bg-paper py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-terracotta-400 focus:outline-none focus:ring-2 focus:ring-terracotta-400/20"/>
-            </div>
-          </div>
-
-          <!-- Notifications -->
-          <button type="button" class="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-white text-ink-soft hover:bg-paper-dark" aria-label="Notifications (3 unread)">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
-            <span class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-terracotta-500 ring-2 ring-paper"></span>
+        <div class="flex shrink-0 items-center gap-2.5">
+          <span class="hidden items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400 xl:inline-flex">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            All clusters healthy
+          </span>
+          <button type="button" class="relative grid h-9 w-9 place-items-center rounded-lg border border-white/[0.09] bg-white/[0.04] text-bone-soft transition-colors hover:bg-white/[0.08] hover:text-white" aria-label="Notifications">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-ember-400"></span>
           </button>
-
-          <!-- New project -->
-          <a href="#" class="hidden md:inline-flex items-center gap-2 rounded-lg bg-terracotta-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-terracotta-500/25 transition-all hover:bg-terracotta-600 hover:shadow-md">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            New project
-          </a>
-
-          <!-- User avatar -->
-          <button type="button" class="flex items-center gap-2.5 rounded-lg p-1 pr-2 hover:bg-paper-dark" aria-label="User menu">
-            <img src="../assets/placeholders/avatar.svg" alt="Alex Rivera" class="h-8 w-8 rounded-full ring-1 ring-hairline"/>
-            <svg class="hidden h-4 w-4 text-ink-muted sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
+          <button type="button" data-open-modal class="nx-btn-ember !rounded-lg !px-3.5 !py-2 !text-xs">Run Eval Suite</button>
         </div>
       </header>
 
-      <main class="bg-paper px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <!-- Page header -->
-        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <!-- Full-Bleed Fluid Workspace Content -->
+      <main class="flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
+        <!-- Page Title + Timeframe Controls -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-[34px]">Welcome back, Alex</h1>
-            <p class="mt-1 text-sm text-ink-muted">Here's what's happening with your AI workspace today.</p>
+            <h1 class="font-display text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">Inference Overview</h1>
+            <p class="mt-1 text-xs text-bone-muted">Live routing telemetry, spend breakdown, and eval checks across 28 edge regions.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-paper-dark">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
-              Last 30 days
-            </button>
-            <a href="#" class="inline-flex items-center gap-2 rounded-lg bg-terracotta-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-terracotta-500/25 transition-all hover:bg-terracotta-600 hover:shadow-md">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              New request
-            </a>
+          <div class="flex items-center gap-1 rounded-lg border border-white/[0.09] bg-white/[0.03] p-1 text-xs font-medium" role="tablist" aria-label="Timeframe">
+            <button type="button" data-range="7d" aria-selected="false" class="rounded-md px-3 py-1 text-bone-muted transition-colors hover:text-white">7D</button>
+            <button type="button" data-range="30d" aria-selected="true" class="rounded-md bg-white/[0.12] px-3 py-1 text-white">30D</button>
+            <button type="button" data-range="90d" aria-selected="false" class="rounded-md px-3 py-1 text-bone-muted transition-colors hover:text-white">90D</button>
           </div>
         </div>
 
-        <!-- Analytics stat cards -->
-        <section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Key metrics">
-          <!-- Total requests -->
-          <article class="rounded-2xl border border-hairline bg-white p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-terracotta-400/40 hover:shadow-card-hover">
-            <div class="flex items-center justify-between">
-              <span class="text-sm text-ink-muted">Total requests</span>
-              <span class="inline-flex items-center gap-1 rounded-md bg-terracotta-50 px-1.5 py-0.5 text-xs font-semibold text-terracotta-600">
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-                +12%
-              </span>
-            </div>
-            <p class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">284,920</p>
-            <div class="mt-3 flex h-10 items-end gap-1" aria-hidden="true">
-              <div class="bar w-full rounded-t bg-sand" style="height:30%"></div>
-              <div class="bar w-full rounded-t bg-sand" style="height:50%"></div>
-              <div class="bar w-full rounded-t bg-sand" style="height:40%"></div>
-              <div class="bar w-full rounded-t bg-sand" style="height:70%"></div>
-              <div class="bar w-full rounded-t bg-sand" style="height:55%"></div>
-              <div class="bar w-full rounded-t bg-sand" style="height:40%"></div>
-              <div class="bar w-full rounded-t bg-terracotta-400" style="height:90%"></div>
-            </div>
-          </article>
-
-          <!-- Tokens used -->
-          <article class="rounded-2xl border border-hairline bg-white p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-terracotta-400/40 hover:shadow-card-hover">
-            <div class="flex items-center justify-between">
-              <span class="text-sm text-ink-muted">Tokens used</span>
-              <span class="inline-flex items-center gap-1 rounded-md bg-terracotta-50 px-1.5 py-0.5 text-xs font-semibold text-terracotta-600">
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-                +8%
-              </span>
-            </div>
-            <p class="mt-3 font-display text-3xl font-semibold tracking-tight text-terracotta-500">34.2M</p>
-            <p class="mt-3 text-xs text-ink-muted">of 50M monthly</p>
-            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-sand">
-              <div class="h-full w-[68%] rounded-full bg-terracotta-400"></div>
-            </div>
-          </article>
-
-          <!-- Avg latency -->
-          <article class="rounded-2xl border border-hairline bg-white p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-terracotta-400/40 hover:shadow-card-hover">
-            <div class="flex items-center justify-between">
-              <span class="text-sm text-ink-muted">Avg latency</span>
-              <span class="inline-flex items-center gap-1 rounded-md bg-terracotta-50 px-1.5 py-0.5 text-xs font-semibold text-terracotta-600">
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-                -18%
-              </span>
-            </div>
-            <p class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">142<span class="text-base font-normal text-ink-muted">ms</span></p>
-            <p class="mt-3 text-xs text-ink-muted">p95 · last 24h</p>
-          </article>
-
-          <!-- Eval pass rate -->
-          <article class="rounded-2xl border border-hairline bg-white p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-terracotta-400/40 hover:shadow-card-hover">
-            <div class="flex items-center justify-between">
-              <span class="text-sm text-ink-muted">Eval pass rate</span>
-              <span class="inline-flex items-center gap-1 rounded-md bg-terracotta-50 px-1.5 py-0.5 text-xs font-semibold text-terracotta-600">
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-                +6%
-              </span>
-            </div>
-            <p class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">94%</p>
-            <p class="mt-3 text-xs text-ink-muted">golden-v3 dataset</p>
-          </article>
+        <!-- Row 1: 4 Crisp KPI Stat Cards -->
+        <section class="grid grid-cols-2 gap-3.5 xl:grid-cols-4" aria-label="Key metrics">
+          <div class="nx-card rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-medium text-bone-muted">Compute Spend</p>
+            <p class="tabular-nums mt-2 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl" data-kpi-spend>$12,482.40</p>
+            <p class="tabular-nums mt-1.5 font-mono text-[11px] text-emerald-400" data-kpi-spend-delta>−18.4% <span class="font-sans text-bone-dim">via cache</span></p>
+          </div>
+          <div class="nx-card rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-medium text-bone-muted">Requests Routed</p>
+            <p class="tabular-nums mt-2 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl" data-kpi-req>8.42M</p>
+            <p class="tabular-nums mt-1.5 font-mono text-[11px] text-emerald-400" data-kpi-req-delta>+22.9% <span class="font-sans text-bone-dim">vs prev</span></p>
+          </div>
+          <div class="nx-card rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-medium text-bone-muted">Latency (p95)</p>
+            <p class="tabular-nums mt-2 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl" data-kpi-lat>142 ms</p>
+            <p class="tabular-nums mt-1.5 font-mono text-[11px] text-ember-200" data-kpi-lat-delta>−38 ms <span class="font-sans text-bone-dim">improved</span></p>
+          </div>
+          <div class="nx-card rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-medium text-bone-muted">Cache Hit Rate</p>
+            <p class="tabular-nums mt-2 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl" data-kpi-cache>61.4%</p>
+            <p class="tabular-nums mt-1.5 font-mono text-[11px] text-emerald-400" data-kpi-cache-delta>+$4,120 <span class="font-sans text-bone-dim">saved</span></p>
+          </div>
         </section>
 
-        <!-- Charts: usage + model mix -->
-        <section class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <!-- Usage chart -->
-          <article class="rounded-2xl border border-hairline bg-white p-6 shadow-card lg:col-span-2">
-            <div class="flex items-center justify-between">
+        <!-- Row 2: Interactive Crosshair Chart (8 cols) + Model Mix & Gateways (4 cols) -->
+        <section class="grid gap-4 xl:grid-cols-12">
+          <!-- Interactive Spline Chart -->
+          <div class="nx-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 xl:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="font-display text-lg font-semibold text-ink">Request volume</h2>
-                <p class="text-sm text-ink-muted">Daily requests across all models</p>
+                <h2 class="text-sm font-semibold text-white">Inference Throughput</h2>
+                <p class="mt-0.5 text-xs text-bone-muted">Hover chart to inspect exact daily buckets.</p>
               </div>
-              <div class="flex gap-1 text-xs" role="group" aria-label="Time range">
-                <button type="button" class="rounded-md bg-terracotta-50 px-2.5 py-1 font-semibold text-terracotta-600">30d</button>
-                <button type="button" class="rounded-md px-2.5 py-1 text-ink-muted hover:bg-paper-dark">7d</button>
-                <button type="button" class="rounded-md px-2.5 py-1 text-ink-muted hover:bg-paper-dark">24h</button>
-              </div>
-            </div>
-
-            <!-- SVG area + line chart (recolored to terracotta, draw animation guarded) -->
-            <div class="mt-6">
-              <svg viewBox="0 0 720 240" class="h-56 w-full" role="img" aria-label="Area chart of daily request volume over 30 days, trending upward">
-                <defs>
-                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#E07A5F" stop-opacity="0.18"/>
-                    <stop offset="100%" stop-color="#E07A5F" stop-opacity="0.02"/>
-                  </linearGradient>
-                </defs>
-                <!-- grid lines -->
-                <g class="chart-grid" stroke-width="1">
-                  <line x1="0" y1="40" x2="720" y2="40"/>
-                  <line x1="0" y1="100" x2="720" y2="100"/>
-                  <line x1="0" y1="160" x2="720" y2="160"/>
-                  <line x1="0" y1="220" x2="720" y2="220"/>
-                </g>
-                <!-- area -->
-                <path class="fade-area" d="M0,180 L24,150 L48,174 L72,114 L96,126 L120,150 L72,90 L168,138 L192,108 L216,126 L252,78 L288,30 L312,90 L336,66 L360,138 L384,60 L408,102 L432,18 L454,138 L480,66 L504,90 L528,42 L552,150 L576,54 L600,102 L624,24 L648,114 L672,66 L696,102 L720,66 L720,240 L0,240 Z" fill="url(#areaFill)"/>
-                <!-- line -->
-                <path class="draw-line" style="--dash:1200;" d="M0,180 L24,150 L48,174 L72,114 L96,126 L120,150 L72,90 L168,138 L192,108 L216,126 L252,78 L288,30 L312,90 L336,66 L360,138 L384,60 L408,102 L432,18 L454,138 L480,66 L504,90 L528,42 L552,150 L576,54 L600,102 L624,24 L648,114 L672,66 L696,102 L720,66" fill="none" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- peak marker -->
-                <circle cx="288" cy="30" r="4" fill="#C85D42" stroke="#FFFFFF" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="mt-3 flex justify-between text-xs text-ink-muted">
-              <span>Jul 8</span><span>Jul 22</span><span>Aug 5</span>
-            </div>
-          </article>
-
-          <!-- Model mix -->
-          <article class="rounded-2xl border border-hairline bg-white p-6 shadow-card">
-            <h2 class="font-display text-lg font-semibold text-ink">Model mix</h2>
-            <p class="text-sm text-ink-muted">Requests by provider</p>
-
-            <!-- Stacked horizontal bar -->
-            <div class="mt-5">
-              <div class="flex h-3 w-full overflow-hidden rounded-full" role="img" aria-label="Model mix: Claude 3.5 48%, GPT-4o 31%, Llama 3.1 14%, Self-hosted 7%">
-                <div class="h-full bg-terracotta-400" style="width:48%"></div>
-                <div class="h-full bg-ink-soft" style="width:31%"></div>
-                <div class="h-full bg-sand" style="width:14%"></div>
-                <div class="h-full bg-clay" style="width:7%"></div>
+              <div class="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.03] p-0.5 text-[11px] font-medium" role="tablist" aria-label="Chart metric">
+                <button type="button" data-metric="tokens" aria-selected="true" class="rounded-md bg-white/[0.11] px-2.5 py-1 text-white">Tokens</button>
+                <button type="button" data-metric="spend" aria-selected="false" class="rounded-md px-2.5 py-1 text-bone-muted hover:text-white">Spend</button>
+                <button type="button" data-metric="latency" aria-selected="false" class="rounded-md px-2.5 py-1 text-bone-muted hover:text-white">Latency</button>
               </div>
             </div>
 
-            <!-- Legend / breakdown -->
-            <ul class="mt-5 space-y-3 text-sm">
-              <li class="flex items-center justify-between">
-                <span class="flex items-center gap-2 text-ink-soft"><span class="h-2.5 w-2.5 rounded-full bg-terracotta-400"></span> Claude 3.5</span>
-                <span class="mono text-ink-muted">48%</span>
-              </li>
-              <li class="flex items-center justify-between">
-                <span class="flex items-center gap-2 text-ink-soft"><span class="h-2.5 w-2.5 rounded-full bg-ink-soft"></span> GPT-4o</span>
-                <span class="mono text-ink-muted">31%</span>
-              </li>
-              <li class="flex items-center justify-between">
-                <span class="flex items-center gap-2 text-ink-soft"><span class="h-2.5 w-2.5 rounded-full bg-sand"></span> Llama 3.1</span>
-                <span class="mono text-ink-muted">14%</span>
-              </li>
-              <li class="flex items-center justify-between">
-                <span class="flex items-center gap-2 text-ink-soft"><span class="h-2.5 w-2.5 rounded-full bg-clay"></span> Self-hosted</span>
-                <span class="mono text-ink-muted">7%</span>
-              </li>
-            </ul>
+            <div class="relative mt-6 h-60 w-full select-none" id="chartWrap">
+              <!-- Y-Axis Hints -->
+              <div class="pointer-events-none absolute left-0 top-0 flex h-[calc(100%-1.5rem)] w-8 flex-col justify-between pb-2.5 pt-2 text-right font-mono text-[10px] text-bone-dim">
+                <span data-y-max>12M</span>
+                <span data-y-mid>6M</span>
+                <span>0</span>
+              </div>
 
-            <div class="mt-6 rounded-xl border border-hairline bg-paper-dark p-4">
-              <p class="text-xs text-ink-muted">Cache hit rate</p>
-              <p class="mt-1 font-display text-2xl font-semibold text-ink">62%</p>
-              <p class="mt-1 text-xs font-medium text-terracotta-600">Saving ~$1,240 / mo</p>
+              <!-- Interactive SVG Stage -->
+              <div class="relative ml-10 h-[calc(100%-1.5rem)]" id="chartStage">
+                <svg id="throughputSvg" class="h-full w-full cursor-crosshair overflow-visible" viewBox="0 0 600 180" preserveAspectRatio="none" aria-label="Interactive throughput chart">
+                  <defs>
+                    <linearGradient id="dashArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FF7828" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#FF7828" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                    <line x1="0" y1="15" x2="600" y2="15" vector-effect="non-scaling-stroke"/>
+                    <line x1="0" y1="90" x2="600" y2="90" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+                    <line x1="0" y1="165" x2="600" y2="165" vector-effect="non-scaling-stroke"/>
+                  </g>
+                  <path data-chart-fill d="M0 132 C35 128, 65 122, 100 118 C135 114, 165 96, 200 92 C235 88, 265 104, 300 102 C335 100, 365 78, 400 72 C435 66, 465 54, 500 48 C535 42, 565 30, 600 24 L600 165 L0 165 Z" fill="url(#dashArea)"/>
+                  <path data-chart-line d="M0 132 C35 128, 65 122, 100 118 C135 114, 165 96, 200 92 C235 88, 265 104, 300 102 C335 100, 365 78, 400 72 C435 66, 465 54, 500 48 C535 42, 565 30, 600 24" fill="none" stroke="#FF8D47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                  <line id="chartGuide" x1="400" y1="15" x2="400" y2="165" stroke="rgba(255,141,71,0.4)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" opacity="0"/>
+                </svg>
+
+                <!-- Crisp HTML Point Marker (never distorts oval with preserveAspectRatio="none") -->
+                <div id="chartDot" class="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#EA580C] bg-[#FFF4EC] shadow-[0_0_0_4px_rgba(255,120,40,0.22),0_0_12px_rgba(255,120,40,0.55)] transition-[left,top] duration-150 ease-out" style="left:66.67%; top:40%;"></div>
+
+                <!-- Floating Tooltip -->
+                <div id="chartTip" class="pointer-events-none absolute -top-2 hidden -translate-x-1/2 rounded-lg border border-white/15 bg-[#15110f]/95 px-2.5 py-1.5 font-mono text-[11px] shadow-xl backdrop-blur-md">
+                  <p class="text-bone-muted" data-tip-label>Fri</p>
+                  <p class="tabular-nums font-semibold text-white" data-tip-val>8.4M tokens</p>
+                </div>
+              </div>
+
+              <div class="ml-10 mt-2 flex justify-between font-mono text-[10px] text-bone-dim">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
             </div>
-          </article>
+          </div>
+
+          <!-- Right Side: Model Mix + Twin Copyable Gateway Cards -->
+          <div class="flex flex-col gap-4 xl:col-span-4">
+            <div class="nx-card rounded-2xl p-5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold text-white">Model Mix</h2>
+                <span class="font-mono text-[11px] text-bone-muted">4 active</span>
+              </div>
+              <!-- Stacked Bar -->
+              <div class="mt-4 flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-white/[0.06]">
+                <div class="h-full w-[44%] rounded-l-full bg-ember-400"></div>
+                <div class="h-full w-[31%] bg-ember-200/85"></div>
+                <div class="h-full w-[18%] bg-white/45"></div>
+                <div class="h-full w-[7%] rounded-r-full bg-white/20"></div>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs">
+                <li class="flex items-center justify-between"><span class="flex items-center gap-2 text-bone-soft"><span class="h-2 w-2 rounded-full bg-ember-400"></span>claude-sonnet-4</span><span class="tabular-nums font-mono text-white">44%</span></li>
+                <li class="flex items-center justify-between"><span class="flex items-center gap-2 text-bone-soft"><span class="h-2 w-2 rounded-full bg-ember-200"></span>gpt-4.1-mini</span><span class="tabular-nums font-mono text-white">31%</span></li>
+                <li class="flex items-center justify-between"><span class="flex items-center gap-2 text-bone-soft"><span class="h-2 w-2 rounded-full bg-white/50"></span>gemini-2.5-flash</span><span class="tabular-nums font-mono text-white">18%</span></li>
+                <li class="flex items-center justify-between"><span class="flex items-center gap-2 text-bone-soft"><span class="h-2 w-2 rounded-full bg-white/25"></span>llama-4 (vLLM)</span><span class="tabular-nums font-mono text-white">7%</span></li>
+              </ul>
+            </div>
+
+            <!-- Twin Metallic API Gateway Cards (with working copy button!) -->
+            <div class="nx-cluster-card flex-1 p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-white">Production Key</span>
+                <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-400">LIVE</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <code class="font-mono text-xs tracking-wider text-bone-soft">nx_live_•••• 4158</code>
+                <button type="button" data-copy-key="nx_live_9f8a21c04158" class="rounded-md border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-white transition-transform duration-100 hover:bg-white/15 active:scale-95">Copy</button>
+              </div>
+            </div>
+
+            <div class="nx-cluster-card-cool p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-white">Staging Key</span>
+                <span class="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-bone-soft">STG</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <code class="font-mono text-xs tracking-wider text-bone-soft">nx_test_•••• 7930</code>
+                <button type="button" data-copy-key="nx_test_2b71e4097930" class="rounded-md border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-white transition-transform duration-100 hover:bg-white/15 active:scale-95">Copy</button>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <!-- Recent activity + cost -->
-        <section class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <!-- Recent activity -->
-          <article class="rounded-2xl border border-hairline bg-white p-6 shadow-card lg:col-span-2">
-            <div class="flex items-center justify-between">
-              <h2 class="font-display text-lg font-semibold text-ink">Recent activity</h2>
-              <a href="#" class="text-sm font-medium text-terracotta-600 hover:text-terracotta-700">View all</a>
+        <!-- Row 3: Full-Width Filterable Traces Table -->
+        <section id="traces" class="nx-card overflow-hidden rounded-2xl" aria-label="Recent request traces">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+            <div>
+              <h2 class="text-sm font-semibold text-white">Recent Request Traces</h2>
+              <p class="mt-0.5 text-xs text-bone-muted">Click any row to inspect latency breakdown &amp; payload metadata.</p>
             </div>
-            <ul class="mt-4 divide-y divide-hairline">
-              <li class="flex items-center gap-3 py-3">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-terracotta-50 text-terracotta-600 ring-1 ring-inset ring-terracotta-100">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm text-ink">Eval suite <span class="mono text-ink-soft">golden-v3</span> passed</p>
-                  <p class="text-xs text-ink-muted">2 minutes ago · 94% accuracy</p>
-                </div>
-                <span class="mono rounded-md bg-terracotta-50 px-2 py-0.5 text-xs font-medium text-terracotta-600">pass</span>
-              </li>
-              <li class="flex items-center gap-3 py-3">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-paper-dark text-ink-soft ring-1 ring-inset ring-hairline">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm text-ink">Fallback to <span class="mono text-ink-soft">gpt-4o</span> triggered</p>
-                  <p class="text-xs text-ink-muted">11 minutes ago · provider timeout</p>
-                </div>
-                <span class="mono rounded-md bg-paper-dark px-2 py-0.5 text-xs font-medium text-ink-soft">warn</span>
-              </li>
-              <li class="flex items-center gap-3 py-3">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-terracotta-50 text-terracotta-600 ring-1 ring-inset ring-terracotta-100">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 2 .8 3.5 2 5 1 1.2 1.5 2.4 1.5 4h7c0-1.6.5-2.8 1.5-4 1.2-1.5 2-3 2-5a7 7 0 0 0-7-7Z"/></svg>
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm text-ink">New model <span class="mono text-ink-soft">claude-3.5-sonnet</span> added</p>
-                  <p class="text-xs text-ink-muted">1 hour ago · by Alex Rivera</p>
-                </div>
-                <span class="mono rounded-md bg-paper-dark px-2 py-0.5 text-xs font-medium text-ink-soft">info</span>
-              </li>
-              <li class="flex items-center gap-3 py-3">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-red-50 text-red-600 ring-1 ring-inset ring-red-100">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm text-ink">Guardrail <span class="mono text-ink-soft">pii</span> blocked a request</p>
-                  <p class="text-xs text-ink-muted">3 hours ago · redacted output</p>
-                </div>
-                <span class="mono rounded-md bg-red-50 px-2 py-0.5 text-xs font-medium text-red-600">block</span>
-              </li>
-              <li class="flex items-center gap-3 py-3">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-terracotta-50 text-terracotta-600 ring-1 ring-inset ring-terracotta-100">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm text-ink">Deploy <span class="mono text-ink-soft">prompt-v12</span> promoted to production</p>
-                  <p class="text-xs text-ink-muted">5 hours ago · by Maya Chen</p>
-                </div>
-                <span class="mono rounded-md bg-terracotta-50 px-2 py-0.5 text-xs font-medium text-terracotta-600">pass</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Cost analytics -->
-          <article class="rounded-2xl border border-hairline bg-white p-6 shadow-card">
-            <h2 class="font-display text-lg font-semibold text-ink">Cost analytics</h2>
-            <p class="text-sm text-ink-muted">This month</p>
-            <p class="mt-4 font-display text-3xl font-semibold tracking-tight text-ink">$2,184</p>
-            <p class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-terracotta-600">
-              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-              18% vs last month
-            </p>
-
-            <!-- Mini bar breakdown -->
-            <div class="mt-5 flex h-2.5 w-full overflow-hidden rounded-full" role="img" aria-label="Cost breakdown: inference $1,420, embeddings $312">
-              <div class="h-full bg-terracotta-400" style="width:82%"></div>
-              <div class="h-full bg-sand" style="width:18%"></div>
+            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter traces">
+              <button type="button" data-trace-filter="all" aria-selected="true" class="rounded-full bg-white/[0.12] px-3 py-1 text-[11px] font-medium text-white">All</button>
+              <button type="button" data-trace-filter="cache" aria-selected="false" class="rounded-full px-3 py-1 text-[11px] font-medium text-bone-muted hover:text-white">Cache hit</button>
+              <button type="button" data-trace-filter="passed" aria-selected="false" class="rounded-full px-3 py-1 text-[11px] font-medium text-bone-muted hover:text-white">Passed</button>
+              <button type="button" data-trace-filter="blocked" aria-selected="false" class="rounded-full px-3 py-1 text-[11px] font-medium text-bone-muted hover:text-white">Blocked</button>
             </div>
+          </div>
 
-            <div class="mt-5 space-y-3 text-sm">
-              <div class="flex items-center justify-between">
-                <span class="flex items-center gap-2 text-ink-soft"><span class="h-2.5 w-2.5 rounded-full bg-terracotta-400"></span> Inference</span>
-                <span class="mono text-ink">$1,420</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="flex items-center gap-2 text-ink-soft"><span class="h-2.5 w-2.5 rounded-full bg-sand"></span> Embeddings</span>
-                <span class="mono text-ink">$312</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-ink-soft">Cache (saved)</span>
-                <span class="mono text-terracotta-600">-$1,240</span>
-              </div>
-              <div class="flex items-center justify-between border-t border-hairline pt-3">
-                <span class="font-medium text-ink">Estimated</span>
-                <span class="mono font-semibold text-ink">$1,492</span>
-              </div>
-            </div>
-            <a href="#" class="mt-6 block rounded-lg border border-hairline bg-paper-dark py-2.5 text-center text-sm font-medium text-ink transition-colors hover:bg-sand">View detailed report</a>
-          </article>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[680px] text-left text-xs">
+              <thead>
+                <tr class="border-b border-white/[0.06] font-mono text-[10px] uppercase tracking-[0.1em] text-bone-dim">
+                  <th class="px-5 py-3 font-medium">Model / Route</th>
+                  <th class="px-5 py-3 font-medium">Status</th>
+                  <th class="px-5 py-3 font-medium">Latency</th>
+                  <th class="px-5 py-3 font-medium">Tokens</th>
+                  <th class="px-5 py-3 font-medium text-right">Cost</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/[0.05]" id="traceRows">
+                <tr data-status="cache" data-trace-json='{"id":"tr_91a8","route":"assistant/prod","model":"claude-sonnet-4","ttft":"38ms","total":"118ms","cache":"hit (0.97)","tokens":1840,"cost":"$0.000"}' class="cursor-pointer transition-colors hover:bg-white/[0.04]">
+                  <td class="px-5 py-3.5"><p class="font-medium text-white">claude-sonnet-4</p><p class="font-mono text-[11px] text-bone-dim">assistant/prod · tr_91a8</p></td>
+                  <td class="px-5 py-3.5"><span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-400">cache hit</span></td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">118 ms</td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">1,840</td>
+                  <td class="tabular-nums px-5 py-3.5 text-right font-mono text-emerald-400">$0.000</td>
+                </tr>
+                <tr data-status="passed" data-trace-json='{"id":"tr_91a4","route":"summary/batch","model":"gpt-4.1-mini","ttft":"94ms","total":"241ms","cache":"miss","tokens":48210,"cost":"$1.420"}' class="cursor-pointer transition-colors hover:bg-white/[0.04]">
+                  <td class="px-5 py-3.5"><p class="font-medium text-white">gpt-4.1-mini</p><p class="font-mono text-[11px] text-bone-dim">summary/batch · tr_91a4</p></td>
+                  <td class="px-5 py-3.5"><span class="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white">200 OK</span></td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">241 ms</td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">48,210</td>
+                  <td class="tabular-nums px-5 py-3.5 text-right font-mono text-bone-soft">$1.420</td>
+                </tr>
+                <tr data-status="passed" data-trace-json='{"id":"ev_482","route":"ci/pull-request-914","model":"eval-suite-v3","ttft":"—","total":"14.2s","cache":"n/a","tokens":92400,"cost":"$0.880","score":"94.8%"}' class="cursor-pointer transition-colors hover:bg-white/[0.04]">
+                  <td class="px-5 py-3.5"><p class="font-medium text-white">Eval suite #482</p><p class="font-mono text-[11px] text-bone-dim">PR #914 · main · ev_482</p></td>
+                  <td class="px-5 py-3.5"><span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-400">94.8% pass</span></td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">14.2 s</td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">92,400</td>
+                  <td class="tabular-nums px-5 py-3.5 text-right font-mono text-bone-soft">$0.880</td>
+                </tr>
+                <tr data-status="passed" data-trace-json='{"id":"tr_919c","route":"extract/invoice","model":"gemini-2.5-flash","ttft":"41ms","total":"96ms","cache":"miss","tokens":21120,"cost":"$0.380"}' class="cursor-pointer transition-colors hover:bg-white/[0.04]">
+                  <td class="px-5 py-3.5"><p class="font-medium text-white">gemini-2.5-flash</p><p class="font-mono text-[11px] text-bone-dim">extract/invoice · tr_919c</p></td>
+                  <td class="px-5 py-3.5"><span class="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white">200 OK</span></td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">96 ms</td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">21,120</td>
+                  <td class="tabular-nums px-5 py-3.5 text-right font-mono text-bone-soft">$0.380</td>
+                </tr>
+                <tr data-status="blocked" data-trace-json='{"id":"gr_401","route":"support/eu-west","model":"policy-guard","ttft":"12ms","total":"12ms","rule":"pii-email-redaction","action":"blocked"}' class="cursor-pointer transition-colors hover:bg-white/[0.04]">
+                  <td class="px-5 py-3.5"><p class="font-medium text-white">Guardrail block</p><p class="font-mono text-[11px] text-bone-dim">PII redaction · eu-west · gr_401</p></td>
+                  <td class="px-5 py-3.5"><span class="rounded-full bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] text-rose-400">blocked</span></td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">12 ms</td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-dim">—</td>
+                  <td class="tabular-nums px-5 py-3.5 text-right font-mono text-rose-400">$0.000</td>
+                </tr>
+                <tr data-status="cache" data-trace-json='{"id":"tr_918f","route":"search/rerank","model":"llama-4 (vLLM)","ttft":"22ms","total":"64ms","cache":"hit (0.95)","tokens":940,"cost":"$0.000"}' class="cursor-pointer transition-colors hover:bg-white/[0.04]">
+                  <td class="px-5 py-3.5"><p class="font-medium text-white">llama-4 (vLLM)</p><p class="font-mono text-[11px] text-bone-dim">search/rerank · tr_918f</p></td>
+                  <td class="px-5 py-3.5"><span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-400">cache hit</span></td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">64 ms</td>
+                  <td class="tabular-nums px-5 py-3.5 font-mono text-bone-soft">940</td>
+                  <td class="tabular-nums px-5 py-3.5 text-right font-mono text-emerald-400">$0.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
       </main>
     </div>
   </div>
 
+  <!-- Apple-Style Eval Suite Modal Sheet (Ref #5 golden horizon banner) -->
+  <div id="evalModal" class="nx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="evalModalTitle" aria-hidden="true">
+    <div class="nx-modal-sheet">
+      <div class="relative h-40 overflow-hidden">
+        <img src="../assets/images/modal-horizon.jpg" alt="" class="h-full w-full object-cover object-center">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171514] via-transparent to-transparent" aria-hidden="true"></div>
+      </div>
+      <div class="px-6 pb-6 pt-3">
+        <h2 id="evalModalTitle" class="font-display text-xl font-semibold tracking-tight text-white">Production Eval Suite</h2>
+        <p class="mt-2 text-sm leading-relaxed text-bone-muted">
+          Verifies your active model route against 240 golden prompts before promoting traffic across global edge clusters.
+        </p>
+        <p class="mt-5 text-xs font-semibold text-white">What You'll Be Assessed On</p>
+        <ul class="mt-3.5 space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            <div><p class="font-medium text-bone">Accuracy &amp; Faithfulness</p><p class="text-xs text-bone-muted">Zero hallucinated citations against source context.</p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            <div><p class="font-medium text-bone">Latency Budget</p><p class="text-xs text-bone-muted">p95 time-to-first-token stays below 180ms.</p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            <div><p class="font-medium text-bone">Schema Conformance</p><p class="text-xs text-bone-muted">Strict JSON output validation across fallbacks.</p></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-bone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            <div><p class="font-medium text-bone">Policy Guardrails</p><p class="text-xs text-bone-muted">PII scrubbing and prompt-injection safety gates.</p></div>
+          </li>
+        </ul>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <button type="button" data-close-modal class="nx-btn-glass !w-full !py-2.5">Close</button>
+          <button type="button" data-run-eval class="nx-btn-white !w-full !py-2.5">Run this suite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Trace Inspector Drawer -->
+  <div id="traceDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="traceDrawerTitle">
+    <div id="traceBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <aside class="absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-white/10 bg-[#110e0c] p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
+        <div>
+          <h2 id="traceDrawerTitle" class="font-display text-lg font-semibold text-white">Trace Inspector</h2>
+          <p id="traceDrawerMeta" class="mt-0.5 font-mono text-[11px] text-bone-muted">Select a request trace</p>
+        </div>
+        <button type="button" id="traceClose" class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-bone-muted transition-colors hover:bg-white/10 hover:text-white active:scale-95" aria-label="Close trace inspector">✕</button>
+      </div>
+      <div id="traceSummary" class="mt-4 grid grid-cols-3 gap-2">
+        <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-bone-dim">Latency</p>
+          <p id="traceStatLat" class="tabular-nums mt-1 font-mono text-xs font-medium text-white">—</p>
+        </div>
+        <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-bone-dim">Tokens</p>
+          <p id="traceStatTok" class="tabular-nums mt-1 font-mono text-xs font-medium text-white">—</p>
+        </div>
+        <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+          <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-bone-dim">Cost</p>
+          <p id="traceStatCost" class="tabular-nums mt-1 font-mono text-xs font-medium text-emerald-400">—</p>
+        </div>
+      </div>
+      <div class="mt-5 flex-1 overflow-y-auto">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-bone-muted">Telemetry payload</p>
+        <pre id="traceJson" class="mt-2.5 overflow-x-auto rounded-xl border border-white/10 bg-void p-4 font-mono text-xs leading-relaxed text-ember-100"></pre>
+      </div>
+      <div class="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+        <button type="button" id="traceDismissBtn" class="rounded-lg px-3 py-2 text-xs font-medium text-bone-muted hover:bg-white/[0.05] hover:text-white">Close</button>
+        <button type="button" id="traceCopy" class="nx-btn-glass !rounded-lg !px-4 !py-2 !text-xs">Copy JSON</button>
+      </div>
+    </aside>
+  </div>
+
   <script>
-    // Mobile sidebar toggle (scoped)
-    (function () {
-      var sidebar = document.getElementById('appSidebar');
-      var backdrop = document.getElementById('sidebarBackdrop');
-      var openBtn = document.getElementById('sidebarOpen');
-      var closeBtn = document.getElementById('sidebarClose');
-      if (!sidebar || !openBtn) return;
+    (() => {
+      // Mobile sidebar
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebarOpen')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebarClose')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
 
-      function setOpen(open) {
-        if (open) {
-          sidebar.classList.remove('sidebar-closed');
-          if (backdrop) backdrop.classList.remove('hidden');
-          openBtn.setAttribute('aria-expanded', 'true');
-          if (backdrop) backdrop.setAttribute('aria-hidden', 'false');
-        } else {
-          sidebar.classList.add('sidebar-closed');
-          if (backdrop) backdrop.classList.add('hidden');
-          openBtn.setAttribute('aria-expanded', 'false');
-          if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
+      // Cmd/Ctrl+K focuses search (zero latency, no animation!)
+      const searchInput = document.getElementById('dashSearch');
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput?.focus();
         }
-      }
-
-      openBtn.addEventListener('click', function () {
-        setOpen(sidebar.classList.contains('sidebar-closed'));
-      });
-      if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
-      if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
-
-      // Reset on resize to desktop
-      window.addEventListener('resize', function () {
-        if (window.innerWidth >= 1024) {
-          if (backdrop) backdrop.classList.add('hidden');
-          openBtn.setAttribute('aria-expanded', 'false');
+        if (e.key === 'Escape') {
+          setModal(false);
+          closeTrace();
+          toggleSidebar(false);
         }
       });
 
-      // Chart draw animation: set dash lengths from path length (guarded)
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce) {
-        document.querySelectorAll('.draw-line').forEach(function (path) {
-          try {
-            var len = path.getTotalLength();
-            path.style.setProperty('--dash', String(len));
-            path.style.strokeDasharray = String(len);
-          } catch (e) { /* getTotalLength may fail in some browsers; CSS fallback applies */ }
+      // Modal sheet
+      const modal = document.getElementById('evalModal');
+      const setModal = (open) => {
+        modal?.classList.toggle('is-open', open);
+        modal?.setAttribute('aria-hidden', String(!open));
+        document.body.classList.toggle('modal-open', open);
+      };
+      document.querySelectorAll('[data-open-modal]').forEach((b) => b.addEventListener('click', () => setModal(true)));
+      document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', () => setModal(false)));
+      modal?.addEventListener('click', (e) => { if (e.target === modal) setModal(false); });
+      document.querySelector('[data-run-eval]')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        b.textContent = 'Running…';
+        setTimeout(() => { b.textContent = 'Suite passed ✓'; setTimeout(() => { setModal(false); b.textContent = 'Run this suite'; }, 600); }, 550);
+      });
+
+      // Trace inspector drawer
+      const drawer = document.getElementById('traceDrawer');
+      const traceJson = document.getElementById('traceJson');
+      const traceMeta = document.getElementById('traceDrawerMeta');
+      const traceStatLat = document.getElementById('traceStatLat');
+      const traceStatTok = document.getElementById('traceStatTok');
+      const traceStatCost = document.getElementById('traceStatCost');
+      const closeTrace = () => drawer?.classList.add('hidden');
+      document.querySelectorAll('#traceRows tr').forEach((row) => row.addEventListener('click', () => {
+        const raw = row.dataset.traceJson || '{}';
+        const data = JSON.parse(raw);
+        if (traceJson) traceJson.textContent = JSON.stringify(data, null, 2);
+        if (traceMeta) traceMeta.textContent = `${data.model || 'route'} · ${data.id || ''}`;
+        if (traceStatLat) traceStatLat.textContent = data.total || '—';
+        if (traceStatTok) traceStatTok.textContent = typeof data.tokens === 'number' ? data.tokens.toLocaleString() : '—';
+        if (traceStatCost) {
+          traceStatCost.textContent = data.cost || '$0.000';
+          traceStatCost.className = data.action === 'blocked'
+            ? 'tabular-nums mt-1 font-mono text-xs font-medium text-rose-400'
+            : 'tabular-nums mt-1 font-mono text-xs font-medium text-emerald-400';
+        }
+        drawer?.classList.remove('hidden');
+      }));
+      document.getElementById('traceClose')?.addEventListener('click', closeTrace);
+      document.getElementById('traceDismissBtn')?.addEventListener('click', closeTrace);
+      document.getElementById('traceBackdrop')?.addEventListener('click', closeTrace);
+      document.getElementById('traceCopy')?.addEventListener('click', async (e) => {
+        try { await navigator.clipboard.writeText(traceJson?.textContent || ''); } catch {}
+        e.currentTarget.textContent = 'Copied ✓';
+        setTimeout(() => { e.currentTarget.textContent = 'Copy JSON'; }, 1200);
+      });
+
+      // Copy API key pills
+      document.querySelectorAll('[data-copy-key]').forEach((btn) => btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.copyKey); } catch {}
+        const prev = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('border-emerald-400/50', 'text-emerald-300');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('border-emerald-400/50', 'text-emerald-300');
+        }, 1300);
+      }));
+
+      // Filter traces + search
+      let activeStatus = 'all';
+      const filterRows = () => {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        document.querySelectorAll('#traceRows tr').forEach((row) => {
+          const okStatus = activeStatus === 'all' || row.dataset.status === activeStatus;
+          const okQuery = !q || row.textContent.toLowerCase().includes(q);
+          row.hidden = !(okStatus && okQuery);
         });
-      }
+      };
+      const tBtns = Array.from(document.querySelectorAll('[data-trace-filter]'));
+      tBtns.forEach((b) => b.addEventListener('click', () => {
+        activeStatus = b.dataset.traceFilter;
+        tBtns.forEach((o) => {
+          const a = o === b;
+          o.setAttribute('aria-selected', String(a));
+          o.className = a ? 'rounded-full bg-white/[0.12] px-3 py-1 text-[11px] font-medium text-white' : 'rounded-full px-3 py-1 text-[11px] font-medium text-bone-muted hover:text-white';
+        });
+        filterRows();
+      }));
+      searchInput?.addEventListener('input', filterRows);
+
+      // Interactive chart data & mouse crosshair
+      const kpis = {
+        '7d': { spend: '$3,120.80', sd: '−12.1%', req: '2.04M', rd: '+9.1%', lat: '138 ms', ld: '−14 ms', cache: '63.2%', cd: '+$980' },
+        '30d': { spend: '$12,482.40', sd: '−18.4%', req: '8.42M', rd: '+22.9%', lat: '142 ms', ld: '−38 ms', cache: '61.4%', cd: '+$4,120' },
+        '90d': { spend: '$36,910.15', sd: '−21.0%', req: '24.6M', rd: '+41.6%', lat: '146 ms', ld: '−52 ms', cache: '59.8%', cd: '+$12,400' },
+      };
+      const metrics = {
+        tokens: { max: '12M', mid: '6M', unit: 'tokens', pts: [132, 118, 92, 102, 72, 48, 24], labels: ['5.2M','6.1M','7.8M','7.1M','8.4M','10.2M','11.8M'] },
+        spend: { max: '$2.4k', mid: '$1.2k', unit: 'spend', pts: [110, 128, 98, 86, 62, 74, 42], labels: ['$1.1k','$940','$1.4k','$1.5k','$1.8k','$1.7k','$2.1k'] },
+        latency: { max: '240ms', mid: '120ms', unit: 'p95', pts: [48, 62, 74, 88, 96, 112, 124], labels: ['188ms','172ms','159ms','148ms','142ms','131ms','124ms'] },
+      };
+      let activeMetric = 'tokens';
+      const svg = document.getElementById('throughputSvg');
+      const dot = document.getElementById('chartDot');
+      const guide = document.getElementById('chartGuide');
+      const tip = document.getElementById('chartTip');
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const xs = [0, 100, 200, 300, 400, 500, 600];
+
+      const smoothPath = (pts) => {
+        let d = `M${xs[0]} ${pts[0]}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const x0 = xs[i], y0 = pts[i], x1 = xs[i + 1], y1 = pts[i + 1];
+          const mx = (x0 + x1) / 2;
+          d += ` C${mx} ${y0}, ${mx} ${y1}, ${x1} ${y1}`;
+        }
+        return d;
+      };
+
+      const positionDot = (idx) => {
+        const m = metrics[activeMetric];
+        dot.style.left = `${(xs[idx] / 600) * 100}%`;
+        dot.style.top = `${(m.pts[idx] / 180) * 100}%`;
+      };
+
+      const renderChart = () => {
+        const m = metrics[activeMetric];
+        const path = smoothPath(m.pts);
+        document.querySelector('[data-chart-line]').setAttribute('d', path);
+        document.querySelector('[data-chart-fill]').setAttribute('d', `${path} L600 165 L0 165 Z`);
+        document.querySelector('[data-y-max]').textContent = m.max;
+        document.querySelector('[data-y-mid]').textContent = m.mid;
+        positionDot(4);
+      };
+
+      renderChart();
+
+      svg?.addEventListener('pointermove', (e) => {
+        const rect = svg.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const idx = Math.round(ratio * 6);
+        const m = metrics[activeMetric];
+        positionDot(idx);
+        guide.setAttribute('x1', xs[idx]); guide.setAttribute('x2', xs[idx]); guide.setAttribute('opacity', '1');
+        const pct = (idx / 6) * 100;
+        tip.style.left = `${Math.max(8, Math.min(92, pct))}%`;
+        tip.classList.remove('hidden');
+        document.querySelector('[data-tip-label]').textContent = days[idx];
+        document.querySelector('[data-tip-val]').textContent = m.labels[idx];
+      });
+      svg?.addEventListener('pointerleave', () => {
+        guide.setAttribute('opacity', '0');
+        tip.classList.add('hidden');
+        positionDot(4);
+      });
+
+      const rBtns = Array.from(document.querySelectorAll('[data-range]'));
+      rBtns.forEach((btn) => btn.addEventListener('click', () => {
+        const k = kpis[btn.dataset.range];
+        if (!k) return;
+        document.querySelector('[data-kpi-spend]').textContent = k.spend;
+        document.querySelector('[data-kpi-spend-delta]').innerHTML = `${k.sd} <span class="font-sans text-bone-dim">via cache</span>`;
+        document.querySelector('[data-kpi-req]').textContent = k.req;
+        document.querySelector('[data-kpi-req-delta]').innerHTML = `${k.rd} <span class="font-sans text-bone-dim">vs prev</span>`;
+        document.querySelector('[data-kpi-lat]').textContent = k.lat;
+        document.querySelector('[data-kpi-lat-delta]').innerHTML = `${k.ld} <span class="font-sans text-bone-dim">improved</span>`;
+        document.querySelector('[data-kpi-cache]').textContent = k.cache;
+        document.querySelector('[data-kpi-cache-delta]').innerHTML = `${k.cd} <span class="font-sans text-bone-dim">saved</span>`;
+        rBtns.forEach((o) => {
+          const a = o === btn;
+          o.setAttribute('aria-selected', String(a));
+          o.className = a ? 'rounded-md bg-white/[0.12] px-3 py-1 text-white' : 'rounded-md px-3 py-1 text-bone-muted transition-colors hover:text-white';
+        });
+      }));
+
+      const mBtns = Array.from(document.querySelectorAll('[data-metric]'));
+      mBtns.forEach((btn) => btn.addEventListener('click', () => {
+        activeMetric = btn.dataset.metric;
+        mBtns.forEach((o) => {
+          const a = o === btn;
+          o.setAttribute('aria-selected', String(a));
+          o.className = a ? 'rounded-md bg-white/[0.11] px-2.5 py-1 text-white' : 'rounded-md px-2.5 py-1 text-bone-muted hover:text-white';
+        });
+        renderChart();
+      }));
     })();
   </script>
 </body>

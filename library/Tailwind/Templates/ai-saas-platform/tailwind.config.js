@@ -1,54 +1,66 @@
 export default {
-  "content": {
-    "relative": true,
-    "files": [
+  content: {
+    relative: true,
+    files: [
       "./pages/**/*.html",
-      "./components/**/*.html"
+      "./components/**/*.html",
+      "./preview.html"
     ]
   },
-  "theme": {
-    "extend": {
-      "colors": {
-        "paper": "#F9F7F4",
-        "paper-dark": "#F3EFEA",
-        "ink": "#1C1917",
-        "ink-soft": "#44403C",
-        "ink-muted": "#78716C",
-        "terracotta": {
-          "50": "#FDF2EF",
-          "100": "#FBE5DE",
-          "200": "#F6C8BC",
-          "300": "#EEA898",
-          "400": "#E07A5F",
-          "500": "#C85D42",
-          "600": "#A84A34",
-          "700": "#8A3D2C",
-          "800": "#6E3226",
-          "900": "#4E251C"
+  theme: {
+    extend: {
+      colors: {
+        void: "#050403",
+        obsidian: "#080605",
+        surface: {
+          DEFAULT: "#0F0C0A",
+          2: "#16110E",
+          3: "#1E1814"
         },
-        "sand": "#E8E2D9",
-        "clay": "#D6CCC2"
+        bone: {
+          DEFAULT: "#F5F2EE",
+          soft: "#C9BFB6",
+          muted: "#958A82",
+          dim: "#6B615A"
+        },
+        ember: {
+          50: "#FFF4EC",
+          100: "#FFE3CE",
+          200: "#FFC39A",
+          300: "#FF9B5A",
+          400: "#FF7828",
+          500: "#EA580C",
+          600: "#C8460A",
+          700: "#9E350B",
+          800: "#75270B",
+          900: "#471606"
+        },
+        emerald: {
+          400: "#34D399",
+          500: "#10B981"
+        },
+        rose: {
+          400: "#FB7185",
+          500: "#E11D48"
+        }
       },
-      "fontFamily": {
-        "display": [
-          "Fraunces",
-          "serif"
-        ],
-        "sans": [
-          "Inter",
-          "system-ui",
-          "sans-serif"
-        ]
+      fontFamily: {
+        display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
       },
-      "boxShadow": {
-        "card": "0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.06)",
-        "card-hover": "0 4px 8px rgba(28,25,23,0.08), 0 12px 32px rgba(28,25,23,0.1)",
-        "soft": "0 8px 30px rgba(28,25,23,0.08)"
+      borderRadius: {
+        xl: "0.75rem",
+        "2xl": "1.125rem",
+        "3xl": "1.5rem",
+        "4xl": "2rem"
       },
-      "borderRadius": {
-        "xl": "0.75rem",
-        "2xl": "1rem",
-        "3xl": "1.5rem"
+      boxShadow: {
+        glass: "inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 36px -12px rgba(0,0,0,0.75)",
+        "glass-hover": "inset 0 1px 0 rgba(255,255,255,0.16), 0 20px 48px -16px rgba(0,0,0,0.85)",
+        ember: "inset 0 1px 0 rgba(255,236,220,0.45), 0 10px 30px -8px rgba(234,88,12,0.58)",
+        "ember-lg": "0 0 0 1px rgba(255,120,40,0.42), 0 24px 64px -20px rgba(234,88,12,0.45)",
+        sheet: "inset 0 1px 0 rgba(255,255,255,0.12), 0 32px 96px -20px rgba(0,0,0,0.9)"
       }
     }
   }

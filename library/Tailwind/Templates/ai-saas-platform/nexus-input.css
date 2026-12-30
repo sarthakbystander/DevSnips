@@ -1,0 +1,520 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Nexus AI — Obsidian Ember Design System
+   Crafted with Apple fluid-interface principles:
+   - Instant pointer-down response, critically damped transitions
+   - Size-specific optical tracking & leading
+   - Translucent layered glass + specular top rims
+   - Triple accessibility signals (reduced motion, transparency, contrast)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --nx-void: #050403;
+  --nx-obsidian: #080605;
+  --nx-surface: #0f0c0a;
+  --nx-surface-2: #16110e;
+  --nx-surface-3: #1e1814;
+  --nx-border: rgba(255, 255, 255, 0.08);
+  --nx-border-strong: rgba(255, 255, 255, 0.16);
+  --nx-rim: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --nx-bone: #f5f2ee;
+  --nx-soft: #c9bfb6;
+  --nx-muted: #958a82;
+  --nx-ember: #ff7828;
+  --nx-ember-deep: #d94f14;
+  --nx-ember-glow: rgba(255, 110, 32, 0.42);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--nx-void);
+    color: var(--nx-bone);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--nx-void);
+    color: var(--nx-bone);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(255, 120, 40, 0.32);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff8c42;
+    outline-offset: 2px;
+  }
+}
+
+/* Optical display gradient headline (white -> warm silver) */
+.nx-display-title {
+  letter-spacing: -0.038em;
+  line-height: 1.02;
+  background: linear-gradient(180deg, #ffffff 18%, #cfc5bc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Translucent floating chrome */
+.nx-navbar {
+  background: rgba(8, 6, 5, 0.56);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.nx-navbar.is-scrolled {
+  background: rgba(8, 6, 5, 0.84);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.nx-pill-nav {
+  background: rgba(16, 13, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 40px -16px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Atmospheric textures */
+.nx-dot-field {
+  background-image: radial-gradient(rgba(255, 214, 186, 0.13) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.nx-hex-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 98l28-16V50M0 50v32l28 16' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 48px 84px;
+}
+
+.nx-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+
+/* Signature sculptural full-bleed ember hero atmosphere */
+.nx-hero-stage {
+  background:
+    radial-gradient(62% 48% at 50% -4%, rgba(255, 110, 32, 0.24) 0%, rgba(160, 56, 12, 0.08) 48%, transparent 78%),
+    linear-gradient(180deg, #0b0705 0%, #070504 64%, #050403 100%);
+}
+
+.nx-horizon-bloom {
+  background:
+    radial-gradient(72% 100% at 50% 108%, #fff1dc 0%, #ff9d4d 18%, #e2530d 42%, rgba(120, 32, 6, 0.42) 68%, transparent 88%),
+    linear-gradient(180deg, transparent 0%, rgba(255, 108, 28, 0.18) 100%);
+}
+
+.nx-footer-ember {
+  background:
+    radial-gradient(56% 120% at 82% -10%, #ffd4a3 0%, #ff7b29 22%, #c9440a 48%, rgba(36, 14, 6, 0.2) 78%, transparent 100%),
+    radial-gradient(45% 85% at 14% -20%, rgba(255, 112, 36, 0.38) 0%, transparent 72%),
+    #0b0806;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 212, 0.22), 0 24px 80px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* Sculpted Apple-design surfaces */
+.nx-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(22, 17, 14, 0.92) 0%, rgba(11, 9, 8, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 40px -20px rgba(0, 0, 0, 0.85);
+  transition: border-color 220ms var(--ease-out), transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.nx-card-ember {
+  position: relative;
+  background:
+    radial-gradient(85% 65% at 85% 15%, rgba(255, 128, 44, 0.28) 0%, rgba(168, 56, 10, 0.08) 50%, transparent 82%),
+    linear-gradient(180deg, rgba(24, 17, 12, 0.94) 0%, rgba(10, 8, 7, 0.98) 100%);
+  border: 1px solid rgba(255, 138, 66, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 218, 186, 0.26),
+    0 0 0 1px rgba(255, 118, 36, 0.14),
+    0 24px 64px -24px rgba(234, 88, 12, 0.42);
+}
+
+.nx-glass-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 56px -22px rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nx-card-interactive:hover {
+    border-color: rgba(255, 148, 82, 0.32);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 26px 56px -22px rgba(0, 0, 0, 0.92);
+  }
+}
+
+/* Eyebrow pill */
+.nx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #e2d9d0;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Sculpted tactile buttons — instant pointer-down feedback */
+.nx-btn-ember,
+.nx-btn-glass,
+.nx-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 0.6875rem 1.375rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.nx-btn-ember {
+  color: #fffaf5;
+  background: linear-gradient(180deg, #ff8338 0%, #d44c11 100%);
+  border: 1px solid rgba(255, 198, 160, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 226, 0.52),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 10px 28px -8px rgba(234, 88, 12, 0.6);
+}
+
+.nx-btn-glass {
+  color: #f3eee9;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nx-btn-white {
+  color: #0b0908;
+  background: #efede9;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px -10px rgba(0, 0, 0, 0.7);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nx-btn-ember:hover {
+    background: linear-gradient(180deg, #ff904d 0%, #e05618 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 236, 0.62),
+      0 14px 36px -8px rgba(234, 88, 12, 0.72);
+  }
+  .nx-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  .nx-btn-white:hover {
+    background: #ffffff;
+  }
+}
+
+.nx-btn-ember:active,
+.nx-btn-glass:active,
+.nx-btn-white:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
+/* Recessed inputs (Ref #4) */
+.nx-input {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f2ee;
+  padding: 0.8125rem 1.05rem;
+  font-size: 0.9375rem;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.nx-input::placeholder {
+  color: #7d736b;
+}
+
+.nx-input:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nx-input:focus {
+  outline: none;
+  border-color: rgba(255, 132, 56, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(255, 120, 40, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Accordion (Ref #1 illuminated open border) */
+.nx-faq-item {
+  background: rgba(14, 11, 9, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+.nx-faq-item.is-open {
+  border-color: rgba(255, 148, 86, 0.58);
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(255, 112, 36, 0.12), transparent 72%),
+    rgba(18, 13, 10, 0.98);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 198, 0.22), 0 16px 40px -20px rgba(234, 88, 12, 0.38);
+}
+
+/* Toggle pill (Ref #3) */
+.nx-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 3rem;
+  height: 1.625rem;
+  border-radius: 9999px;
+  padding: 0.1875rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+.nx-toggle[aria-checked="true"] {
+  background: #ff7828;
+  border-color: rgba(255, 200, 160, 0.5);
+}
+
+.nx-toggle-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+  transform: translateX(0);
+  transition: transform 240ms var(--ease-spring);
+}
+
+.nx-toggle[aria-checked="true"] .nx-toggle-thumb {
+  transform: translateX(1.375rem);
+}
+
+/* Apple-style modal sheet (Ref #5) */
+.nx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(4, 3, 3, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.nx-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nx-modal-sheet {
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #171514;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 36px 96px -18px rgba(0, 0, 0, 0.92);
+  transform: scale(0.95) translateY(8px);
+  filter: blur(4px);
+  opacity: 0;
+  transition: transform 320ms var(--ease-sheet), opacity 240ms var(--ease-out), filter 240ms var(--ease-out);
+}
+
+.nx-modal-backdrop.is-open .nx-modal-sheet {
+  transform: scale(1) translateY(0);
+  filter: blur(0);
+  opacity: 1;
+}
+
+/* Dim/recess background workspace when modal opens */
+.nx-workspace-shell {
+  transition: transform 360ms var(--ease-sheet), filter 300ms var(--ease-out);
+}
+
+body.modal-open .nx-workspace-shell {
+  transform: scale(0.985);
+  filter: blur(3px) brightness(0.75);
+}
+
+/* Dashboard metallic glass cluster cards (Ref #2) */
+.nx-cluster-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background:
+    radial-gradient(110% 100% at 88% 12%, rgba(255, 134, 60, 0.24) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(16, 13, 11, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+}
+
+.nx-cluster-card-cool {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background:
+    radial-gradient(110% 100% at 85% 15%, rgba(255, 210, 175, 0.14) 0%, transparent 58%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(14, 12, 11, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* Marquee */
+@keyframes nx-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.nx-marquee {
+  animation: nx-marquee 34s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nx-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Scroll reveal (visible by default for safety; animated when JS marks ready) */
+.nx-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+}
+
+.nx-js [data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Docs active rail */
+.doc-link {
+  position: relative;
+}
+
+.doc-link.active {
+  color: #ffb07d;
+  background: rgba(255, 120, 40, 0.09);
+}
+
+.doc-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 2px;
+  border-radius: 9999px;
+  background: #ff7828;
+}
+
+/* Triple Accessibility Signals (Apple Design §14) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nx-js [data-reveal],
+  .nx-modal-sheet,
+  .nx-workspace-shell {
+    transform: none !important;
+    filter: none !important;
+  }
+  .nx-js [data-reveal] { opacity: 1; transition: opacity 180ms ease; }
+  .nx-marquee { animation: none; }
+  .nx-toggle-thumb { transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .nx-navbar,
+  .nx-pill-nav,
+  .nx-glass-card,
+  .nx-eyebrow,
+  .nx-btn-glass,
+  .nx-modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .nx-navbar,
+  .nx-navbar.is-scrolled,
+  .nx-pill-nav {
+    background: #0d0a08 !important;
+    border-color: #574c45 !important;
+  }
+  .nx-glass-card,
+  .nx-card,
+  .nx-faq-item {
+    background: #120e0b !important;
+    border-color: #574c45 !important;
+  }
+  .nx-modal-backdrop {
+    background: rgba(0, 0, 0, 0.88) !important;
+  }
+}
