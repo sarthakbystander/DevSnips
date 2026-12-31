@@ -1,33 +1,18 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SaaS (Tailwind) (Product Workflow Section — Vercel) — Preview</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Workflow Section — Vercel | DevSnips</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fafafa;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
+    :root {color-scheme:light dark}
+    :root.dark, :root[data-theme=dark] {color-scheme:dark}
+    :root.light, :root[data-theme=light] {color-scheme:light}
+    body {margin:0;background:light-dark(#f5f5f5,#181818)}
   </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = {darkMode:"class"}</script>
 </head>
 <body>
 <!--
@@ -36,48 +21,94 @@ Description: Dark numbered workflow with a step rail and a live-swapping code/co
 Author: DevSnips Contributors
 Usage Example: Drop into a "how it works" section. Click a step to swap the right-hand preview.
 -->
-<section class="relative w-full px-6 py-16 sm:py-24" data-workflow="vc">
+<style>
+[data-material="product-workflow"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="product-workflow"], [data-material="product-workflow"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="product-workflow"], [data-material="product-workflow"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="product-workflow"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="product-workflow"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="product-workflow"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="product-workflow"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="product-workflow"] :is(button,a):active {translate:0 1px}
+[data-material="product-workflow"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="product-workflow"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="product-workflow"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="product-workflow"] *, [data-material="product-workflow"] *::before, [data-material="product-workflow"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="product-workflow"]{margin-inline:auto}
+[data-material="product-workflow"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="product-workflow"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="product-workflow"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="product-workflow"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="product-workflow"] [aria-selected=true]{font-weight:700}
+[data-material="product-workflow"]{--wash:light-dark(#0000000a,#ffffff0d)} [data-material="product-workflow"] [class~="bg-[var(--ink)]"]{color:var(--paper)}
+</style>
+<section data-material="product-workflow" class="relative w-full px-6 py-16 sm:py-24" data-workflow="vc">
 
   <div class="mx-auto max-w-6xl">
     <div class="mb-12 max-w-xl">
-      <p class="vc-mono mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-white/50"><span class="vc-dot"></span> How it works</p>
+      <p class="vc-mono mb-3 inline-flex items-center gap-2 rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] px-3 py-1 text-[11px] text-[color:var(--quiet)]"><span class="vc-dot"></span> How it works</p>
       <h2 class="font-g text-[34px] font-semibold leading-[1.05] tracking-tight sm:text-[44px]">From event to resolution<br>in three moves.</h2>
     </div>
 
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr]">
       <!-- Step rail -->
       <ol class="relative space-y-2" role="list">
-        <span class="absolute left-[18px] top-3 bottom-3 hidden w-px bg-white/10 sm:block" aria-hidden="true"></span>
+        <span class="absolute left-[18px] top-3 bottom-3 hidden w-px bg-[color:var(--wash)] sm:block" aria-hidden="true"></span>
 
         <li>
           <button type="button" data-step="1" aria-pressed="true"
-            class="workflow-step group relative flex w-full items-start gap-4 rounded-lg border border-white/10 bg-white/[0.02] p-5 text-left transition-colors hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
-            <span class="step-num font-g flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[13px] font-semibold text-white/70 transition-colors motion-reduce:transition-none">1</span>
+            class="workflow-step group relative flex w-full items-start gap-4 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-5 text-left transition-colors hover:border-[color:var(--rule)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
+            <span class="step-num font-g flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] text-[13px] font-semibold text-[color:var(--quiet)] transition-colors motion-reduce:transition-none">1</span>
             <div class="min-w-0 flex-1">
-              <h3 class="font-g text-[17px] font-semibold text-white">Ingest from anywhere</h3>
-              <p class="font-g mt-1.5 text-[14px] leading-relaxed text-white/50">Stream events from your app, warehouse, or warehouse lake. We coerce schemas on the fly — no migration scripts.</p>
+              <h3 class="font-g text-[17px] font-semibold text-[color:var(--ink)]">Ingest from anywhere</h3>
+              <p class="font-g mt-1.5 text-[14px] leading-relaxed text-[color:var(--quiet)]">Stream events from your app, warehouse, or warehouse lake. We coerce schemas on the fly — no migration scripts.</p>
             </div>
           </button>
         </li>
 
         <li>
           <button type="button" data-step="2" aria-pressed="false"
-            class="workflow-step group relative flex w-full items-start gap-4 rounded-lg border border-white/10 bg-white/[0.02] p-5 text-left transition-colors hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
-            <span class="step-num font-g flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[13px] font-semibold text-white/70 transition-colors motion-reduce:transition-none">2</span>
+            class="workflow-step group relative flex w-full items-start gap-4 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-5 text-left transition-colors hover:border-[color:var(--rule)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
+            <span class="step-num font-g flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] text-[13px] font-semibold text-[color:var(--quiet)] transition-colors motion-reduce:transition-none">2</span>
             <div class="min-w-0 flex-1">
-              <h3 class="font-g text-[17px] font-semibold text-white">Route with rules + AI</h3>
-              <p class="font-g mt-1.5 text-[14px] leading-relaxed text-white/50">Combine deterministic rules and an intent model to assign, tag, and prioritize every event in milliseconds.</p>
+              <h3 class="font-g text-[17px] font-semibold text-[color:var(--ink)]">Route with rules + AI</h3>
+              <p class="font-g mt-1.5 text-[14px] leading-relaxed text-[color:var(--quiet)]">Combine deterministic rules and an intent model to assign, tag, and prioritize every event in milliseconds.</p>
             </div>
           </button>
         </li>
 
         <li>
           <button type="button" data-step="3" aria-pressed="false"
-            class="workflow-step group relative flex w-full items-start gap-4 rounded-lg border border-white/10 bg-white/[0.02] p-5 text-left transition-colors hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
-            <span class="step-num font-g flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[13px] font-semibold text-white/70 transition-colors motion-reduce:transition-none">3</span>
+            class="workflow-step group relative flex w-full items-start gap-4 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-5 text-left transition-colors hover:border-[color:var(--rule)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
+            <span class="step-num font-g flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] text-[13px] font-semibold text-[color:var(--quiet)] transition-colors motion-reduce:transition-none">3</span>
             <div class="min-w-0 flex-1">
-              <h3 class="font-g text-[17px] font-semibold text-white">Resolve & close the loop</h3>
-              <p class="font-g mt-1.5 text-[14px] leading-relaxed text-white/50">Auto-draft replies, escalate breaches, and write outcomes back to your source system — all audited.</p>
+              <h3 class="font-g text-[17px] font-semibold text-[color:var(--ink)]">Resolve & close the loop</h3>
+              <p class="font-g mt-1.5 text-[14px] leading-relaxed text-[color:var(--quiet)]">Auto-draft replies, escalate breaches, and write outcomes back to your source system — all audited.</p>
             </div>
           </button>
         </li>
@@ -85,17 +116,17 @@ Usage Example: Drop into a "how it works" section. Click a step to swap the righ
 
       <!-- Preview panel -->
       <div class="lg:sticky lg:top-24 lg:self-start">
-        <div class="overflow-hidden rounded-[14px] border border-white/10 bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
-          <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
+        <div class="overflow-hidden rounded-[14px] border border-[color:var(--rule)] bg-[var(--panel)] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
+          <div class="flex items-center justify-between border-b border-[color:var(--rule)] px-4 py-3">
             <div class="flex items-center gap-2">
-              <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[color:var(--wash)]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[color:var(--wash)]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[color:var(--wash)]"></span>
             </div>
-            <span class="vc-mono text-[11px] text-white/40" data-preview-title>step 1 · ingest.ts</span>
+            <span class="vc-mono text-[11px] text-[color:var(--quiet)]" data-preview-title>step 1 · ingest.ts</span>
             <span class="vc-dot"></span>
           </div>
-          <pre class="vc-mono overflow-x-auto p-5 text-[12.5px] leading-relaxed text-white/80"><code data-preview-body>// Stream product events to Flowbase
+          <pre class="vc-mono overflow-x-auto p-5 text-[12.5px] leading-relaxed text-[color:var(--quiet)]"><code data-preview-body>// Stream product events to Flowbase
 import { Flowbase } from "@flowbase/sdk";
 
 const fb = new Flowbase(process.env.FB_KEY);
@@ -109,7 +140,7 @@ await fb.events.ingest({
 // schema coerced automatically ✓
 // backfill enabled by default ✓</code></pre>
         </div>
-        <p class="vc-mono mt-3 text-[11px] text-white/35">preview updates as you select a step</p>
+        <p class="vc-mono mt-3 text-[11px] text-[color:var(--quiet)]">preview updates as you select a step</p>
       </div>
     </div>
   </div>
@@ -167,13 +198,13 @@ console.log(r.auditUrl);
         steps.forEach(s => {
           const active = s.dataset.step === n;
           s.setAttribute('aria-pressed', active ? 'true' : 'false');
-          s.classList.toggle('bg-white/[0.06]', active);
-          s.classList.toggle('border-white/20', active);
+          s.classList.toggle('bg-[color:var(--wash)]', active);
+          s.classList.toggle('border-[color:var(--rule)]', active);
           const num = s.querySelector('.step-num');
           if (num) {
-            num.classList.toggle('bg-[#50e3c2]', active);
-            num.classList.toggle('text-black', active);
-            num.classList.toggle('border-[#50e3c2]', active);
+            num.classList.toggle('bg-[var(--ink)]', active);
+            num.classList.toggle('text-[color:var(--paper)]', active);
+            num.classList.toggle('border-[var(--ink)]', active);
           }
         });
         const p = previews[n];
@@ -185,5 +216,6 @@ console.log(r.auditUrl);
     })();
   </script>
 </section>
+
 </body>
 </html>

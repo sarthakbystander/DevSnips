@@ -1,6 +1,6 @@
 # Branded Footer — Minimal
 
-> Minimal footer: Premium centered footer.
+> A compact brand footer with grouped navigation, keyboard focus and a copyright line.
 
 ![Preview](./preview.html)
 
@@ -29,7 +29,7 @@
 
 1. Copy the markup from `code.html` into your Tailwind CSS project.
 2. Include the corresponding Google Fonts in your document `<head>` if the style requires them.
-3. The snippet is self-contained and copy-paste ready — no build step or JavaScript required.
+3. Use Space Grotesk and DM Mono. The section follows the system theme or an ancestor with data-theme="light" or data-theme="dark".
 
 ## Design language
 

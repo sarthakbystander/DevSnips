@@ -4,29 +4,75 @@ Description: Refined dark monochrome code editor + live output playground with h
 Author: DevSnips Contributors
 Usage Example: Drop into a dark product shell as a live code editor surface. The Run button renders the active file into a sandboxed iframe; tabs switch files.
 -->
-<div class="relative w-full max-w-5xl" data-playground="vc">
+<style>
+[data-material="code-playground"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="code-playground"], [data-material="code-playground"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="code-playground"], [data-material="code-playground"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="code-playground"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="code-playground"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="code-playground"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="code-playground"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="code-playground"] :is(button,a):active {translate:0 1px}
+[data-material="code-playground"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="code-playground"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="code-playground"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="code-playground"] *, [data-material="code-playground"] *::before, [data-material="code-playground"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="code-playground"]{margin-inline:auto}
+[data-material="code-playground"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="code-playground"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="code-playground"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="code-playground"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="code-playground"] [aria-selected=true]{font-weight:700}
+[data-material="code-playground"]{--wash:light-dark(#0000000a,#ffffff0d)} [data-material="code-playground"] [class~="bg-[var(--ink)]"]{color:var(--paper)}
+</style>
+<div data-material="code-playground" class="relative w-full max-w-5xl" data-playground="vc">
 
   <!-- Panel -->
-  <div class="overflow-hidden rounded-[14px] border border-white/10 bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
+  <div class="overflow-hidden rounded-[14px] border border-[color:var(--rule)] bg-[var(--panel)] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
 
     <!-- Header -->
-    <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+    <div class="flex items-center justify-between gap-3 border-b border-[color:var(--rule)] px-5 py-4">
       <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white text-black">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--rule)] bg-[var(--ink)] text-[color:var(--paper)]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 19h20L12 2z"/></svg>
         </div>
         <div class="leading-tight">
-          <p class="font-g text-[13px] font-medium text-white">Playground</p>
-          <p class="vc-mono mt-0.5 text-[11px] text-white/40">
+          <p class="font-g text-[13px] font-medium text-[color:var(--ink)]">Playground</p>
+          <p class="vc-mono mt-0.5 text-[11px] text-[color:var(--quiet)]">
             <span class="vc-dot"></span>sandbox · v2
           </p>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
-        <button type="button" aria-label="Reset code" class="pg-reset flex h-8 w-8 items-center justify-center rounded-md text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
+        <button type="button" aria-label="Reset code" class="pg-reset flex h-8 w-8 items-center justify-center rounded-md text-[color:var(--quiet)] transition-colors hover:bg-[color:var(--wash)] hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4" /></svg>
         </button>
-        <button type="button" class="pg-run flex shrink-0 items-center gap-2 rounded-md border border-white/10 bg-white px-4 py-2 font-g text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 motion-reduce:transition-none enabled:active:scale-[0.97]">
+        <button type="button" class="pg-run flex shrink-0 items-center gap-2 rounded-md border border-[color:var(--rule)] bg-[var(--ink)] px-4 py-2 font-g text-[13px] font-medium text-[color:var(--paper)] transition-colors hover:bg-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
           Run
         </button>
@@ -34,30 +80,30 @@ Usage Example: Drop into a dark product shell as a live code editor surface. The
     </div>
 
     <!-- File tabs -->
-    <div class="flex items-stretch overflow-x-auto border-b border-white/[0.07] bg-[#0a0a0a]" role="tablist" aria-label="Editor files">
-      <button type="button" role="tab" aria-selected="true" data-tab="html" class="pg-tab flex items-center gap-2 border-b-2 border-white px-4 py-2.5 vc-mono text-[12px] text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
+    <div class="flex items-stretch overflow-x-auto border-b border-[color:var(--rule)] bg-[var(--panel)]" role="tablist" aria-label="Editor files">
+      <button type="button" role="tab" aria-selected="true" data-tab="html" class="pg-tab flex items-center gap-2 border-b-2 border-[var(--ink)] px-4 py-2.5 vc-mono text-[12px] text-[color:var(--ink)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
         <span class="h-2 w-2 rounded-full bg-[#ff4fa3]"></span>index.html
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="js" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 vc-mono text-[12px] text-white/50 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
-        <span class="h-2 w-2 rounded-full bg-[#50e3c2]"></span>app.js
+      <button type="button" role="tab" aria-selected="false" data-tab="js" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 vc-mono text-[12px] text-[color:var(--quiet)] transition-colors hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
+        <span class="h-2 w-2 rounded-full bg-[var(--ink)]"></span>app.js
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="css" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 vc-mono text-[12px] text-white/50 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
-        <span class="h-2 w-2 rounded-full bg-[#00c2ff]"></span>styles.css
+      <button type="button" role="tab" aria-selected="false" data-tab="css" class="pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 vc-mono text-[12px] text-[color:var(--quiet)] transition-colors hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] focus-visible:ring-inset motion-reduce:transition-none enabled:active:scale-[0.97]">
+        <span class="h-2 w-2 rounded-full bg-[var(--ink)]"></span>styles.css
       </button>
-      <span class="ml-auto self-center pr-4 vc-mono text-[11px] text-white/30">UTF-8 · LF</span>
+      <span class="ml-auto self-center pr-4 vc-mono text-[11px] text-[color:var(--quiet)]">UTF-8 · LF</span>
     </div>
 
     <!-- Editor + Output -->
     <div class="grid grid-cols-1 lg:grid-cols-2">
 
       <!-- Editor -->
-      <div class="border-b border-white/[0.07] lg:border-b-0 lg:border-r">
-        <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-2">
-          <p class="vc-mono text-[11px] uppercase tracking-wider text-white/35">Editor</p>
-          <p class="pg-status vc-mono text-[11px] uppercase tracking-wider text-white/35">Ready</p>
+      <div class="border-b border-[color:var(--rule)] lg:border-b-0 lg:border-r">
+        <div class="flex items-center justify-between border-b border-[color:var(--rule)] px-4 py-2">
+          <p class="vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">Editor</p>
+          <p class="pg-status vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">Ready</p>
         </div>
-        <div class="flex h-[360px] bg-[#0a0a0a]">
-          <pre class="pg-lines select-none border-r border-white/[0.07] px-3 py-3 text-right vc-mono text-[13px] leading-[1.5] text-white/25" aria-hidden="true">1
+        <div class="flex h-[360px] bg-[var(--panel)]">
+          <pre class="pg-lines select-none border-r border-[color:var(--rule)] px-3 py-3 text-right vc-mono text-[13px] leading-[1.5] text-[color:var(--quiet)]" aria-hidden="true">1
 2
 3
 4
@@ -70,7 +116,7 @@ Usage Example: Drop into a dark product shell as a live code editor surface. The
 11
 12</pre>
           <textarea
-            class="pg-code w-full resize-none bg-[#0a0a0a] px-4 py-3 vc-mono text-[13px] leading-[1.5] text-white/90 placeholder:text-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/20 focus-visible:ring-inset"
+            class="pg-code w-full resize-none bg-[var(--panel)] px-4 py-3 vc-mono text-[13px] leading-[1.5] text-[color:var(--quiet)] placeholder:text-[color:var(--quiet)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] focus-visible:ring-inset"
             spellcheck="false"
             autocomplete="off"
             autocapitalize="off"
@@ -82,14 +128,14 @@ Usage Example: Drop into a dark product shell as a live code editor surface. The
 
       <!-- Output -->
       <div>
-        <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-2">
-          <p class="vc-mono text-[11px] uppercase tracking-wider text-white/35">Output</p>
-          <p class="pg-render-time vc-mono text-[11px] uppercase tracking-wider text-white/35">— ms</p>
+        <div class="flex items-center justify-between border-b border-[color:var(--rule)] px-4 py-2">
+          <p class="vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">Output</p>
+          <p class="pg-render-time vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">— ms</p>
         </div>
-        <div class="h-[360px] bg-[#050505] p-2">
+        <div class="h-[360px] bg-[var(--panel)] p-2">
           <iframe
             title="Rendered output"
-            class="pg-output h-full w-full rounded-md border border-white/10 bg-white"
+            class="pg-output h-full w-full rounded-md border border-[color:var(--rule)] bg-[var(--ink)]"
             sandbox="allow-scripts"
             srcdoc="<!DOCTYPE html><html><head><meta charset=&quot;utf-8&quot;><style>body{font-family:system-ui,sans-serif;padding:16px;margin:0;color:#111}</style></head><body><p style=&quot;opacity:.5&quot;>Press <b>Run</b> to render.</p></body></html>"
           ></iframe>
@@ -98,18 +144,18 @@ Usage Example: Drop into a dark product shell as a live code editor surface. The
     </div>
 
     <!-- Footer / status -->
-    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] px-5 py-3">
-      <p class="vc-mono text-[11px] text-white/50">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--rule)] px-5 py-3">
+      <p class="vc-mono text-[11px] text-[color:var(--quiet)]">
         <span class="pg-count">0</span> chars · <span class="pg-lines-count">0</span> lines
       </p>
-      <p class="vc-mono text-[11px] text-white/30">runtime: browser sandbox</p>
+      <p class="vc-mono text-[11px] text-[color:var(--quiet)]">runtime: browser sandbox</p>
     </div>
   </div>
 
   <style>
     [data-playground="vc"] .vc-mono { font-family: 'Geist Mono', ui-monospace, monospace; }
     [data-playground="vc"] .font-g { font-family: 'Geist', sans-serif; }
-    [data-playground="vc"] .vc-dot { display: inline-block; height: 6px; width: 6px; border-radius: 9999px; background: #50e3c2; margin-right: 5px; box-shadow: 0 0 8px #50e3c2; vertical-align: middle; }
+    [data-playground="vc"] .vc-dot { display: inline-block; height: 6px; width: 6px; border-radius: 9999px; background: var(--ink); margin-right: 5px; box-shadow: 0 0 8px var(--ink); vertical-align: middle; }
     [data-playground="vc"] .pg-code { tab-size: 2; }
     [data-playground="vc"] .pg-code::-webkit-scrollbar { width: 8px; height: 8px; }
     [data-playground="vc"] .pg-code::-webkit-scrollbar-track { background: transparent; }
@@ -124,7 +170,7 @@ Usage Example: Drop into a dark product shell as a live code editor surface. The
 
       var files = {
         html: '<div class="card">\n  <h1>Hello, DevSnips</h1>\n  <p>Edit the HTML, then hit Run.</p>\n  <button onclick="bump()">Clicked 0 times</button>\n</div>',
-        js: 'var n = 0;\nfunction bump() {\n  n += 1;\n  var b = document.querySelector("button");\n  b.textContent = "Clicked " + n + " times";\n  b.style.background = n % 2 ? "#50e3c2" : "#00c2ff";\n}',
+        js: 'var n = 0;\nfunction bump() {\n  n += 1;\n  var b = document.querySelector("button");\n  b.textContent = "Clicked " + n + " times";\n  b.style.background = n % 2 ? "var(--ink)" : "var(--ink)";\n}',
         css: '.card {\n  font-family: system-ui, sans-serif;\n  padding: 24px;\n  max-width: 320px;\n  border: 1px solid #eaeaea;\n  border-radius: 12px;\n}\nh1 { margin: 0 0 8px; font-size: 20px; }\nbutton {\n  margin-top: 12px; border: 1px solid #000;\n  border-radius: 8px; padding: 8px 14px; cursor: pointer;\n}'
       };
 
@@ -167,8 +213,8 @@ Usage Example: Drop into a dark product shell as a live code editor surface. The
           var on = t.dataset.tab === tab;
           t.setAttribute('aria-selected', on ? 'true' : 'false');
           t.className = on
-            ? 'pg-tab flex items-center gap-2 border-b-2 border-white px-4 py-2.5 vc-mono text-[12px] text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-inset'
-            : 'pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 vc-mono text-[12px] text-white/50 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-inset';
+            ? 'pg-tab flex items-center gap-2 border-b-2 border-[var(--ink)] px-4 py-2.5 vc-mono text-[12px] text-[color:var(--ink)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] focus-visible:ring-inset'
+            : 'pg-tab flex items-center gap-2 border-b-2 border-transparent px-4 py-2.5 vc-mono text-[12px] text-[color:var(--quiet)] transition-colors hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] focus-visible:ring-inset';
         });
       }
 

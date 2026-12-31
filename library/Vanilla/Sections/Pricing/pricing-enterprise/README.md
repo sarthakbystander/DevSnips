@@ -4,7 +4,7 @@ Enterprise CTA panel with feature checklist.
 
 **Technology:** Vanilla HTML/CSS/JS  
 **Category:** sections / pricing  
-**Design:** Neo-Brutalist (flat colors, hard shadows, bold borders)  
+**Design:** Monochrome ASCII Material
 **Responsive:** Mobile-first (320px → 1920px)  
 **Dark mode:** via `prefers-color-scheme`  
 

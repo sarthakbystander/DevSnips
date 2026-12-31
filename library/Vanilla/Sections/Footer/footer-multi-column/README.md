@@ -4,7 +4,7 @@ Multi-column footer with brand + 4 link groups.
 
 **Technology:** Vanilla HTML/CSS/JS  
 **Category:** sections / footer  
-**Design:** Neo-Brutalist (flat colors, hard shadows, bold borders)  
+**Design:** Monochrome ASCII Material
 **Responsive:** Mobile-first (320px → 1920px)  
 **Dark mode:** via `prefers-color-scheme`  
 

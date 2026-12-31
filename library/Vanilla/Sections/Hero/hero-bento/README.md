@@ -4,7 +4,7 @@ Bento-grid hero summarizing multiple value props at once.
 
 **Technology:** Vanilla HTML/CSS/JS  
 **Category:** sections / hero  
-**Design:** Neo-Brutalist (flat colors, hard shadows, bold borders)  
+**Design:** Monochrome ASCII Material
 **Responsive:** Mobile-first (320px → 1920px)  
 **Dark mode:** via `prefers-color-scheme`  
 

@@ -1,33 +1,18 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SaaS (Tailwind) (Pricing Comparison Table — Vercel) — Preview</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing Comparison Table — Vercel | DevSnips</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fafafa;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
+    :root {color-scheme:light dark}
+    :root.dark, :root[data-theme=dark] {color-scheme:dark}
+    :root.light, :root[data-theme=light] {color-scheme:light}
+    body {margin:0;background:light-dark(#f5f5f5,#181818)}
   </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = {darkMode:"class"}</script>
 </head>
 <body>
 <!--
@@ -36,120 +21,167 @@ Description: Dark comparison matrix with sticky plan header, grouped feature row
 Author: DevSnips Contributors
 Usage Example: Drop into a pricing/compare section. Swap plan names and feature rows as needed.
 -->
-<section class="relative w-full px-6 py-16 sm:py-24" data-compare="vc">
+<style>
+[data-material="pricing-comparison"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="pricing-comparison"], [data-material="pricing-comparison"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="pricing-comparison"], [data-material="pricing-comparison"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="pricing-comparison"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="pricing-comparison"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="pricing-comparison"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="pricing-comparison"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="pricing-comparison"] :is(button,a):active {translate:0 1px}
+[data-material="pricing-comparison"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="pricing-comparison"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="pricing-comparison"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="pricing-comparison"] *, [data-material="pricing-comparison"] *::before, [data-material="pricing-comparison"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="pricing-comparison"]{margin-inline:auto}
+[data-material="pricing-comparison"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="pricing-comparison"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="pricing-comparison"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="pricing-comparison"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="pricing-comparison"] [aria-selected=true]{font-weight:700}
+[data-material="pricing-comparison"]{--wash:light-dark(#0000000a,#ffffff0d)} [data-material="pricing-comparison"] [class~="bg-[var(--ink)]"]{color:var(--paper)}
+</style>
+<section data-material="pricing-comparison" class="relative w-full px-6 py-16 sm:py-24" data-compare="vc">
 
   <div class="mx-auto max-w-6xl">
     <div class="mb-10 max-w-xl">
-      <p class="vc-mono mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-white/50"><span class="vc-dot"></span> Compare plans</p>
+      <p class="vc-mono mb-3 inline-flex items-center gap-2 rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] px-3 py-1 text-[11px] text-[color:var(--quiet)]"><span class="vc-dot"></span> Compare plans</p>
       <h2 class="font-g text-[34px] font-semibold leading-[1.05] tracking-tight sm:text-[44px]">Every feature, side by side.</h2>
     </div>
 
-    <div class="overflow-x-auto rounded-[14px] border border-white/10 bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
+    <div class="overflow-x-auto rounded-[14px] border border-[color:var(--rule)] bg-[var(--panel)] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
       <table class="w-full min-w-[720px] border-collapse text-left">
         <caption class="sr-only">Plan comparison</caption>
         <thead>
-          <tr class="border-b border-white/10">
-            <th scope="col" class="vc-mono sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[11px] font-medium uppercase tracking-wider text-white/40">Features</th>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="col" class="vc-mono sticky left-0 z-10 bg-[var(--panel)] p-5 text-[11px] font-medium uppercase tracking-wider text-[color:var(--quiet)]">Features</th>
             <th scope="col" class="p-5">
-              <p class="font-g text-[15px] font-semibold text-white">Starter</p>
-              <p class="vc-mono mt-1 text-[12px] text-white/45">$0 /mo</p>
+              <p class="font-g text-[15px] font-semibold text-[color:var(--ink)]">Starter</p>
+              <p class="vc-mono mt-1 text-[12px] text-[color:var(--quiet)]">$0 /mo</p>
             </th>
             <th scope="col" class="p-5">
-              <span class="vc-mono mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#50e3c2]/30 bg-[#50e3c2]/10 px-2 py-0.5 text-[10px] text-[#50e3c2]"><span class="vc-dot"></span> Popular</span>
-              <p class="font-g text-[15px] font-semibold text-white">Scale</p>
-              <p class="vc-mono mt-1 text-[12px] text-white/45">$49 /mo</p>
+              <span class="vc-mono mb-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--ink)]/30 bg-[var(--ink)]/10 px-2 py-0.5 text-[10px] text-[color:var(--ink)]"><span class="vc-dot"></span> Popular</span>
+              <p class="font-g text-[15px] font-semibold text-[color:var(--ink)]">Scale</p>
+              <p class="vc-mono mt-1 text-[12px] text-[color:var(--quiet)]">$49 /mo</p>
             </th>
             <th scope="col" class="p-5">
-              <p class="font-g text-[15px] font-semibold text-white">Enterprise</p>
-              <p class="vc-mono mt-1 text-[12px] text-white/45">Custom</p>
+              <p class="font-g text-[15px] font-semibold text-[color:var(--ink)]">Enterprise</p>
+              <p class="vc-mono mt-1 text-[12px] text-[color:var(--quiet)]">Custom</p>
             </th>
           </tr>
-          <tr class="border-b border-white/[0.07]">
-            <th class="sticky left-0 z-10 bg-[#0a0a0a] p-5"></th>
-            <th class="p-5"><a href="#" class="vc-mono inline-flex w-fit rounded-lg border border-white/10 bg-white px-4 py-2 text-[12px] font-medium text-black transition-colors hover:bg-white/90 motion-reduce:transition-none">Start free</a></th>
-            <th class="p-5"><a href="#" class="vc-mono inline-flex w-fit rounded-lg bg-[#50e3c2] px-4 py-2 text-[12px] font-medium text-black transition-colors hover:bg-[#50e3c2]/90 motion-reduce:transition-none">Start trial</a></th>
-            <th class="p-5"><a href="#" class="vc-mono inline-flex w-fit rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-[12px] font-medium text-white transition-colors hover:border-white/20 motion-reduce:transition-none">Talk to sales</a></th>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th class="sticky left-0 z-10 bg-[var(--panel)] p-5"></th>
+            <th class="p-5"><a href="#" class="vc-mono inline-flex w-fit rounded-lg border border-[color:var(--rule)] bg-[var(--ink)] px-4 py-2 text-[12px] font-medium text-[color:var(--paper)] transition-colors hover:bg-[var(--ink)] motion-reduce:transition-none">Start free</a></th>
+            <th class="p-5"><a href="#" class="vc-mono inline-flex w-fit rounded-lg bg-[var(--ink)] px-4 py-2 text-[12px] font-medium text-[color:var(--paper)] transition-colors hover:bg-[var(--ink)]/90 motion-reduce:transition-none">Start trial</a></th>
+            <th class="p-5"><a href="#" class="vc-mono inline-flex w-fit rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] px-4 py-2 text-[12px] font-medium text-[color:var(--ink)] transition-colors hover:border-[color:var(--rule)] motion-reduce:transition-none">Talk to sales</a></th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-white/[0.07]">
+        <tbody class="divide-y divide-[color:var(--rule)]">
 
           <!-- group: Core -->
-          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[#0a0a0a] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-white/40">Core</th></tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">Events / day</th>
-            <td class="vc-mono p-5 text-[13px] text-white/70">1,000</td>
-            <td class="vc-mono p-5 text-[13px] text-white">1,000,000</td>
-            <td class="vc-mono p-5 text-[13px] text-white">Unlimited</td>
+          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[var(--panel)] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-[color:var(--quiet)]">Core</th></tr>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">Events / day</th>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--quiet)]">1,000</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">1,000,000</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">Unlimited</td>
           </tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">Seats</th>
-            <td class="p-5"><svg class="h-4 w-4 text-white/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
-            <td class="vc-mono p-5 text-[13px] text-white">10</td>
-            <td class="vc-mono p-5 text-[13px] text-white">Unlimited</td>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">Seats</th>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">10</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">Unlimited</td>
           </tr>
 
           <!-- group: Automation -->
-          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[#0a0a0a] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-white/40">Automation</th></tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">AI triage</th>
-            <td class="p-5"><svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[var(--panel)] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-[color:var(--quiet)]">Automation</th></tr>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">AI triage</th>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
           </tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">Workflow automations</th>
-            <td class="vc-mono p-5 text-[13px] text-white/70">3</td>
-            <td class="vc-mono p-5 text-[13px] text-white">Unlimited</td>
-            <td class="vc-mono p-5 text-[13px] text-white">Unlimited</td>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">Workflow automations</th>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--quiet)]">3</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">Unlimited</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">Unlimited</td>
           </tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">SLA engine</th>
-            <td class="p-5"><svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">SLA engine</th>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
           </tr>
 
           <!-- group: Security -->
-          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[#0a0a0a] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-white/40">Security</th></tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">SAML SSO</th>
-            <td class="p-5"><svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[var(--panel)] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-[color:var(--quiet)]">Security</th></tr>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">SAML SSO</th>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
           </tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">SCIM provisioning</th>
-            <td class="p-5"><svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">SCIM provisioning</th>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
           </tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">Audit log export</th>
-            <td class="p-5"><svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
-            <td class="p-5"><svg class="h-4 w-4 text-[#50e3c2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">Audit log export</th>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
+            <td class="p-5"><svg class="h-4 w-4 text-[color:var(--ink)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg></td>
           </tr>
 
           <!-- group: Support -->
-          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[#0a0a0a] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-white/40">Support</th></tr>
-          <tr class="border-b border-white/[0.07]">
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">Support channels</th>
-            <td class="vc-mono p-5 text-[13px] text-white/70">Community</td>
-            <td class="vc-mono p-5 text-[13px] text-white">Priority email</td>
-            <td class="vc-mono p-5 text-[13px] text-white">Dedicated CSM</td>
+          <tr><th colspan="4" scope="colgroup" class="vc-mono sticky left-0 bg-[var(--panel)] px-5 py-2.5 text-[11px] font-medium uppercase tracking-wider text-[color:var(--quiet)]">Support</th></tr>
+          <tr class="border-b border-[color:var(--rule)]">
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">Support channels</th>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--quiet)]">Community</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">Priority email</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">Dedicated CSM</td>
           </tr>
           <tr>
-            <th scope="row" class="font-g sticky left-0 z-10 bg-[#0a0a0a] p-5 text-[13px] font-medium text-white/90">Uptime SLA</th>
-            <td class="vc-mono p-5 text-[13px] text-white/40">—</td>
-            <td class="vc-mono p-5 text-[13px] text-white">99.9%</td>
-            <td class="vc-mono p-5 text-[13px] text-[#50e3c2]">99.99%</td>
+            <th scope="row" class="font-g sticky left-0 z-10 bg-[var(--panel)] p-5 text-[13px] font-medium text-[color:var(--quiet)]">Uptime SLA</th>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--quiet)]">—</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">99.9%</td>
+            <td class="vc-mono p-5 text-[13px] text-[color:var(--ink)]">99.99%</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="vc-mono mt-4 text-[11px] text-white/35">All plans include unlimited integrations and export to CSV. Prices in USD.</p>
+    <p class="vc-mono mt-4 text-[11px] text-[color:var(--quiet)]">All plans include unlimited integrations and export to CSV. Prices in USD.</p>
   </div>
 </section>
+
 </body>
 </html>

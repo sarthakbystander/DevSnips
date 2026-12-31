@@ -4,87 +4,123 @@ Description: Refined Vercel-inspired analytics dashboard with KPI stat cards, a 
 Author: DevSnips Contributors
 Usage Example: Drop into a dark product shell as an analytics overview. The range selector updates KPI values, deltas, and the chart in preview.html.
 -->
-<div class="relative w-full" data-dash="vc">
+<style>
+[data-material="dashboard-overview"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="dashboard-overview"], [data-material="dashboard-overview"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="dashboard-overview"], [data-material="dashboard-overview"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="dashboard-overview"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="dashboard-overview"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="dashboard-overview"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="dashboard-overview"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="dashboard-overview"] :is(button,a):active {translate:0 1px}
+[data-material="dashboard-overview"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="dashboard-overview"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="dashboard-overview"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="dashboard-overview"] *, [data-material="dashboard-overview"] *::before, [data-material="dashboard-overview"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="dashboard-overview"]{margin-inline:auto}
+[data-material="dashboard-overview"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="dashboard-overview"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="dashboard-overview"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="dashboard-overview"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="dashboard-overview"] [aria-selected=true]{font-weight:700}
+[data-material="dashboard-overview"]{--wash:light-dark(#0000000a,#ffffff0d)} [data-material="dashboard-overview"] [class~="bg-[var(--ink)]"]{color:var(--paper)}
+</style>
+<div data-material="dashboard-overview" class="relative w-full" data-dash="vc">
   <style>
-    [data-dash="vc"] { --vc-grid: rgba(255,255,255,.06); --vc-prev-line: rgba(255,255,255,.25); --vc-baseline: rgba(255,255,255,.1); --vc-point: #0a0a0a; }
-    [data-dash="vc"][data-theme="light"] { --vc-grid: rgba(24,24,27,.1); --vc-prev-line: rgba(24,24,27,.28); --vc-baseline: rgba(24,24,27,.16); --vc-point: #ffffff; }
-    [data-dash="vc"][data-theme="light"] [class*="bg-[#0a0a0a]"] { background-color:#ffffff !important; }
-    [data-dash="vc"][data-theme="light"] [class*="bg-white/"] { background-color:rgba(24,24,27,.035) !important; }
-    [data-dash="vc"][data-theme="light"] [class*="border-white/"] { border-color:rgba(24,24,27,.14) !important; }
-    [data-dash="vc"][data-theme="light"] [class~="text-white"] { color:#18181b !important; }
-    [data-dash="vc"][data-theme="light"] [class*="text-white/"] { color:#71717a !important; }
-    [data-dash="vc"][data-theme="light"] [class~="bg-white"] { background-color:#18181b !important; color:#ffffff !important; }
-    [data-dash="vc"][data-theme="light"] [class~="text-black"] { color:#ffffff !important; }
-    [data-dash="vc"][data-theme="light"] { color-scheme:light; }
-    [data-dash="vc"][data-theme="dark"] { color-scheme:dark; }
+    [data-dash="vc"] {--vc-grid:var(--rule);--vc-prev-line:var(--quiet);--vc-baseline:var(--rule);--vc-point:var(--panel)}
   </style>
 
   <!-- Panel -->
-  <div class="overflow-hidden rounded-[14px] border border-white/10 bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
+  <div class="overflow-hidden rounded-[14px] border border-[color:var(--rule)] bg-[var(--panel)] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
     <!-- top radial glow -->
-    <div class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-40 [background:radial-gradient(60%_100%_at_50%_0%,rgba(80,227,194,0.10),transparent_70%)]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-40 [background:radial-gradient(60%_100%_at_50%_0%,rgba(128,128,128,0.10),transparent_70%)]" aria-hidden="true"></div>
 
     <!-- Header / toolbar -->
-    <div class="relative flex flex-col gap-4 border-b border-white/[0.07] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div class="relative flex flex-col gap-4 border-b border-[color:var(--rule)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white text-black">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--rule)] bg-[var(--ink)] text-[color:var(--paper)]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 17l5-6 4 4 4-6 5 5" /></svg>
         </div>
         <div class="leading-tight">
-          <p class="font-g text-[15px] font-semibold text-white">Overview</p>
-          <p class="vc-mono mt-1 text-[11px] text-white/40">
+          <p class="font-g text-[15px] font-semibold text-[color:var(--ink)]">Overview</p>
+          <p class="vc-mono mt-1 text-[11px] text-[color:var(--quiet)]">
             <span class="vc-dot"></span>live · updated 2m ago
           </p>
         </div>
       </div>
 
-      <div role="group" aria-label="Time range" class="flex w-fit items-center rounded-lg border border-white/10 bg-white/[0.03] p-0.5">
-        <button type="button" data-range="7" class="vc-range rounded-md px-3 py-1.5 font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">7d</button>
-        <button type="button" data-range="30" class="vc-range rounded-md px-3 py-1.5 font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">30d</button>
-        <button type="button" data-range="90" class="vc-range rounded-md px-3 py-1.5 font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">90d</button>
+      <div role="group" aria-label="Time range" class="flex w-fit items-center rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-0.5">
+        <button type="button" data-range="7" class="vc-range rounded-md px-3 py-1.5 font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">7d</button>
+        <button type="button" data-range="30" class="vc-range rounded-md px-3 py-1.5 font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">30d</button>
+        <button type="button" data-range="90" class="vc-range rounded-md px-3 py-1.5 font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">90d</button>
       </div>
     </div>
 
     <!-- KPI cards -->
-    <div class="grid grid-cols-1 gap-px border-b border-white/[0.07] bg-white/[0.04] sm:grid-cols-2 lg:grid-cols-4">
-      <div class="bg-[#0a0a0a] p-5" data-kpi="revenue">
+    <div class="grid grid-cols-1 gap-px border-b border-[color:var(--rule)] bg-[color:var(--wash)] sm:grid-cols-2 lg:grid-cols-4">
+      <div class="bg-[var(--panel)] p-5" data-kpi="revenue">
         <div class="flex items-center justify-between">
-          <p class="vc-mono text-[11px] uppercase tracking-wider text-white/40">Revenue</p>
-          <svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1v23M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+          <p class="vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">Revenue</p>
+          <svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1v23M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
         </div>
-        <p class="mt-3 font-g text-2xl font-semibold text-white" data-kpi-value>$48,210</p>
+        <p class="mt-3 font-g text-2xl font-semibold text-[color:var(--ink)]" data-kpi-value>$48,210</p>
         <p class="vc-mono mt-1.5 flex items-center gap-1 text-[11px]" data-kpi-delta>
-          <span class="text-[#50e3c2]">▲ +12.4%</span><span class="text-white/35">vs prev</span>
+          <span class="text-[color:var(--ink)]">▲ +12.4%</span><span class="text-[color:var(--quiet)]">vs prev</span>
         </p>
       </div>
-      <div class="bg-[#0a0a0a] p-5" data-kpi="users">
+      <div class="bg-[var(--panel)] p-5" data-kpi="users">
         <div class="flex items-center justify-between">
-          <p class="vc-mono text-[11px] uppercase tracking-wider text-white/40">Active Users</p>
-          <svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></svg>
+          <p class="vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">Active Users</p>
+          <svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></svg>
         </div>
-        <p class="mt-3 font-g text-2xl font-semibold text-white" data-kpi-value>18,402</p>
+        <p class="mt-3 font-g text-2xl font-semibold text-[color:var(--ink)]" data-kpi-value>18,402</p>
         <p class="vc-mono mt-1.5 flex items-center gap-1 text-[11px]" data-kpi-delta>
-          <span class="text-[#50e3c2]">▲ +8.1%</span><span class="text-white/35">vs prev</span>
+          <span class="text-[color:var(--ink)]">▲ +8.1%</span><span class="text-[color:var(--quiet)]">vs prev</span>
         </p>
       </div>
-      <div class="bg-[#0a0a0a] p-5" data-kpi="mrr">
+      <div class="bg-[var(--panel)] p-5" data-kpi="mrr">
         <div class="flex items-center justify-between">
-          <p class="vc-mono text-[11px] uppercase tracking-wider text-white/40">MRR</p>
-          <svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 14l3-3 3 3 5-6" /></svg>
+          <p class="vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">MRR</p>
+          <svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 14l3-3 3 3 5-6" /></svg>
         </div>
-        <p class="mt-3 font-g text-2xl font-semibold text-white" data-kpi-value>$12,640</p>
+        <p class="mt-3 font-g text-2xl font-semibold text-[color:var(--ink)]" data-kpi-value>$12,640</p>
         <p class="vc-mono mt-1.5 flex items-center gap-1 text-[11px]" data-kpi-delta>
-          <span class="text-[#50e3c2]">▲ +5.7%</span><span class="text-white/35">vs prev</span>
+          <span class="text-[color:var(--ink)]">▲ +5.7%</span><span class="text-[color:var(--quiet)]">vs prev</span>
         </p>
       </div>
-      <div class="bg-[#0a0a0a] p-5" data-kpi="churn">
+      <div class="bg-[var(--panel)] p-5" data-kpi="churn">
         <div class="flex items-center justify-between">
-          <p class="vc-mono text-[11px] uppercase tracking-wider text-white/40">Churn</p>
-          <svg class="h-4 w-4 text-white/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /></svg>
+          <p class="vc-mono text-[11px] uppercase tracking-wider text-[color:var(--quiet)]">Churn</p>
+          <svg class="h-4 w-4 text-[color:var(--quiet)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /></svg>
         </div>
-        <p class="mt-3 font-g text-2xl font-semibold text-white" data-kpi-value>2.1%</p>
+        <p class="mt-3 font-g text-2xl font-semibold text-[color:var(--ink)]" data-kpi-value>2.1%</p>
         <p class="vc-mono mt-1.5 flex items-center gap-1 text-[11px]" data-kpi-delta>
-          <span class="text-[#50e3c2]">▼ -0.3pp</span><span class="text-white/35">good</span>
+          <span class="text-[color:var(--ink)]">▼ -0.3pp</span><span class="text-[color:var(--quiet)]">good</span>
         </p>
       </div>
     </div>
@@ -92,68 +128,68 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
     <!-- Chart + activity -->
     <div class="grid grid-cols-1 lg:grid-cols-3">
       <!-- Chart -->
-      <div class="border-b border-white/[0.07] p-5 sm:p-6 lg:col-span-2 lg:border-b-0 lg:border-r lg:border-white/[0.07]">
+      <div class="border-b border-[color:var(--rule)] p-5 sm:p-6 lg:col-span-2 lg:border-b-0 lg:border-r lg:border-[color:var(--rule)]">
         <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-g text-[14px] font-medium text-white">Revenue Trend</p>
-            <p class="vc-mono mt-1 text-[11px] text-white/40">last <span data-range-label>30 days</span></p>
+            <p class="font-g text-[14px] font-medium text-[color:var(--ink)]">Revenue Trend</p>
+            <p class="vc-mono mt-1 text-[11px] text-[color:var(--quiet)]">last <span data-range-label>30 days</span></p>
           </div>
           <div class="flex items-center gap-4">
-            <span class="flex items-center gap-1.5 vc-mono text-[11px] text-white/55">
-              <span class="inline-block h-2 w-2 rounded-full bg-[#50e3c2]"></span>Revenue
+            <span class="flex items-center gap-1.5 vc-mono text-[11px] text-[color:var(--quiet)]">
+              <span class="inline-block h-2 w-2 rounded-full bg-[var(--ink)]"></span>Revenue
             </span>
-            <span class="flex items-center gap-1.5 vc-mono text-[11px] text-white/55">
-              <span class="inline-block h-2 w-2 rounded-full bg-white/30"></span>Prev period
+            <span class="flex items-center gap-1.5 vc-mono text-[11px] text-[color:var(--quiet)]">
+              <span class="inline-block h-2 w-2 rounded-full bg-[color:var(--wash)]"></span>Prev period
             </span>
           </div>
         </div>
         <div class="relative">
           <svg data-chart viewBox="0 0 640 240" preserveAspectRatio="none" class="h-56 w-full sm:h-64" role="img" aria-label="Revenue trend chart"></svg>
-          <div class="mt-2 flex items-center justify-between vc-mono text-[10px] text-white/35" data-chart-axis></div>
+          <div class="mt-2 flex items-center justify-between vc-mono text-[10px] text-[color:var(--quiet)]" data-chart-axis></div>
         </div>
       </div>
 
       <!-- Activity feed -->
       <div class="p-5 sm:p-6">
         <div class="mb-4 flex items-center justify-between">
-          <p class="font-g text-[14px] font-medium text-white">Recent Activity</p>
-          <button type="button" class="vc-mono text-[11px] text-white/40 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">All</button>
+          <p class="font-g text-[14px] font-medium text-[color:var(--ink)]">Recent Activity</p>
+          <button type="button" class="vc-mono text-[11px] text-[color:var(--quiet)] transition-colors hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">All</button>
         </div>
         <ul class="space-y-3" data-activity>
-          <li class="flex gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.05] motion-reduce:transition-none">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#50e3c2]/10 text-[#50e3c2]">
+          <li class="flex gap-3 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-3 transition-colors hover:bg-[color:var(--wash)] motion-reduce:transition-none">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[color:var(--rule)] bg-[var(--ink)]/10 text-[color:var(--ink)]">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="font-g text-[13px] text-white/90">New customer upgrade</p>
-              <p class="vc-mono mt-0.5 text-[11px] text-white/35">acme-co · pro · 2m</p>
+              <p class="font-g text-[13px] text-[color:var(--quiet)]">New customer upgrade</p>
+              <p class="vc-mono mt-0.5 text-[11px] text-[color:var(--quiet)]">acme-co · pro · 2m</p>
             </div>
           </li>
-          <li class="flex gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.05] motion-reduce:transition-none">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/70">
+          <li class="flex gap-3 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-3 transition-colors hover:bg-[color:var(--wash)] motion-reduce:transition-none">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[color:var(--rule)] bg-[color:var(--wash)] text-[color:var(--quiet)]">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="font-g text-[13px] text-white/90">Payout processed</p>
-              <p class="vc-mono mt-0.5 text-[11px] text-white/35">stripe · $4,820 · 38m</p>
+              <p class="font-g text-[13px] text-[color:var(--quiet)]">Payout processed</p>
+              <p class="vc-mono mt-0.5 text-[11px] text-[color:var(--quiet)]">stripe · $4,820 · 38m</p>
             </div>
           </li>
-          <li class="flex gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.05] motion-reduce:transition-none">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/70">
+          <li class="flex gap-3 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-3 transition-colors hover:bg-[color:var(--wash)] motion-reduce:transition-none">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[color:var(--rule)] bg-[color:var(--wash)] text-[color:var(--quiet)]">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="font-g text-[13px] text-white/90">Churn alert resolved</p>
-              <p class="vc-mono mt-0.5 text-[11px] text-white/35">quark.io · 1h</p>
+              <p class="font-g text-[13px] text-[color:var(--quiet)]">Churn alert resolved</p>
+              <p class="vc-mono mt-0.5 text-[11px] text-[color:var(--quiet)]">quark.io · 1h</p>
             </div>
           </li>
-          <li class="flex gap-3 rounded-lg border border-white/[0.07] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.05] motion-reduce:transition-none">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/70">
+          <li class="flex gap-3 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] p-3 transition-colors hover:bg-[color:var(--wash)] motion-reduce:transition-none">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[color:var(--rule)] bg-[color:var(--wash)] text-[color:var(--quiet)]">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
             </span>
             <div class="min-w-0 flex-1">
-              <p class="font-g text-[13px] text-white/90">New trial signup</p>
-              <p class="vc-mono mt-0.5 text-[11px] text-white/35">loop-labs · 3h</p>
+              <p class="font-g text-[13px] text-[color:var(--quiet)]">New trial signup</p>
+              <p class="vc-mono mt-0.5 text-[11px] text-[color:var(--quiet)]">loop-labs · 3h</p>
             </div>
           </li>
         </ul>
@@ -172,10 +208,10 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
           current: [42, 55, 48, 71, 66, 80, 95],
           previous: [38, 47, 52, 60, 58, 70, 82],
           kpis: {
-            revenue: { value: '$11,420', delta: '▲ +9.2%', color: '#50e3c2' },
-            users: { value: '4,820', delta: '▲ +6.4%', color: '#50e3c2' },
-            mrr: { value: '$12,640', delta: '▲ +5.7%', color: '#50e3c2' },
-            churn: { value: '2.1%', delta: '▼ -0.3pp', color: '#50e3c2', note: 'good' }
+            revenue: { value: '$11,420', delta: '▲ +9.2%', color: 'var(--ink)' },
+            users: { value: '4,820', delta: '▲ +6.4%', color: 'var(--ink)' },
+            mrr: { value: '$12,640', delta: '▲ +5.7%', color: 'var(--ink)' },
+            churn: { value: '2.1%', delta: '▼ -0.3pp', color: 'var(--ink)', note: 'good' }
           }
         },
         30: {
@@ -183,10 +219,10 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
           current: [320, 410, 380, 510],
           previous: [280, 360, 340, 460],
           kpis: {
-            revenue: { value: '$48,210', delta: '▲ +12.4%', color: '#50e3c2' },
-            users: { value: '18,402', delta: '▲ +8.1%', color: '#50e3c2' },
-            mrr: { value: '$12,640', delta: '▲ +5.7%', color: '#50e3c2' },
-            churn: { value: '2.1%', delta: '▼ -0.3pp', color: '#50e3c2', note: 'good' }
+            revenue: { value: '$48,210', delta: '▲ +12.4%', color: 'var(--ink)' },
+            users: { value: '18,402', delta: '▲ +8.1%', color: 'var(--ink)' },
+            mrr: { value: '$12,640', delta: '▲ +5.7%', color: 'var(--ink)' },
+            churn: { value: '2.1%', delta: '▼ -0.3pp', color: 'var(--ink)', note: 'good' }
           }
         },
         90: {
@@ -194,10 +230,10 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
           current: [1480, 1720, 1610],
           previous: [1260, 1520, 1450],
           kpis: {
-            revenue: { value: '$142,080', delta: '▲ +18.6%', color: '#50e3c2' },
-            users: { value: '52,140', delta: '▲ +14.2%', color: '#50e3c2' },
-            mrr: { value: '$13,920', delta: '▲ +9.3%', color: '#50e3c2' },
-            churn: { value: '1.9%', delta: '▼ -0.4pp', color: '#50e3c2', note: 'good' }
+            revenue: { value: '$142,080', delta: '▲ +18.6%', color: 'var(--ink)' },
+            users: { value: '52,140', delta: '▲ +14.2%', color: 'var(--ink)' },
+            mrr: { value: '$13,920', delta: '▲ +9.3%', color: 'var(--ink)' },
+            churn: { value: '1.9%', delta: '▼ -0.4pp', color: 'var(--ink)', note: 'good' }
           }
         }
       };
@@ -231,7 +267,7 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
           if (valEl) valEl.textContent = k.value;
           if (dEl) {
             var note = k.note === 'good' ? 'good' : 'vs prev';
-            dEl.innerHTML = '<span style="color:' + k.color + '">' + k.delta + '</span><span class="text-white/35">' + note + '</span>';
+            dEl.innerHTML = '<span style="color:' + k.color + '">' + k.delta + '</span><span class="text-[color:var(--quiet)]">' + note + '</span>';
           }
         });
 
@@ -258,16 +294,16 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
           svg += '<line x1="' + padX + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + gy.toFixed(1) + '" stroke="var(--vc-grid)" stroke-width="1"/>';
         }
         // defs gradient
-        svg += '<defs><linearGradient id="vcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#50e3c2" stop-opacity="0.35"/><stop offset="100%" stop-color="#50e3c2" stop-opacity="0"/></linearGradient></defs>';
+        svg += '<defs><linearGradient id="vcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--ink)" stop-opacity="0.35"/><stop offset="100%" stop-color="var(--ink)" stop-opacity="0"/></linearGradient></defs>';
         // previous line
         svg += '<path d="' + prevPath + '" fill="none" stroke="var(--vc-prev-line)" stroke-width="1.5" stroke-dasharray="3 3"/>';
         // current area
         svg += '<path d="' + areaPath + '" fill="url(#vcArea)"/>';
         // current line
-        svg += '<path d="' + curPath + '" fill="none" stroke="#50e3c2" stroke-width="2" stroke-linecap="round"/>';
+        svg += '<path d="' + curPath + '" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>';
         // points
         curPts.forEach(function (p) {
-          svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="var(--vc-point)" stroke="#50e3c2" stroke-width="2"/>';
+          svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="var(--vc-point)" stroke="var(--ink)" stroke-width="2"/>';
         });
         // baseline
         svg += '<line x1="' + padX + '" y1="' + (H - padB) + '" x2="' + (W - padX) + '" y2="' + (H - padB) + '" stroke="var(--vc-baseline)" stroke-width="1"/>';
@@ -277,9 +313,9 @@ Usage Example: Drop into a dark product shell as an analytics overview. The rang
 
         buttons.forEach(function (b) {
           var active = b.dataset.range === String(range);
-          b.classList.toggle('bg-white', active);
-          b.classList.toggle('text-black', active);
-          b.classList.toggle('text-white/55', !active);
+          b.classList.toggle('bg-[var(--ink)]', active);
+          b.classList.toggle('text-[color:var(--paper)]', active);
+          b.classList.toggle('text-[color:var(--quiet)]', !active);
           if (active) b.setAttribute('aria-pressed', 'true'); else b.removeAttribute('aria-pressed');
         });
       }

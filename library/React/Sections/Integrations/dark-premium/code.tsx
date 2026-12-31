@@ -1,23 +1,6 @@
 import { useId } from "react";
 
-/**
- * DevSnips React Integrations - Dark Premium direction (connected-ecosystem).
- *
- * An asymmetric connected-ecosystem composition on a pinned dark canvas (
- * the section-level dark mapping; design tokens §4.3). A central product
- * node names the product; six integration nodes orbit it in two ruled ringss.
- *
- * Each node is a real item with the node's name and category, so the semantic
- * reading order stays intact. Hairline connection lines - 1px, muted -
- * are drawn from the central product node toward the section edges, purely
- * decorative (`aria-hidden` SVG),and never overlap text.
- *
- * The section pins `data-theme="dark"` on its own root and consumes the same
- * semantic tokens in both page themes - a theme mapping, not a hard-coded
- * dark page. Surfaces lift exactly one step above the canvas with a 1px
- * border, no shadow, no glow, no mesh. One accent:the connect action
- * (design tokens §3.6).
- */
+/** Uses the system palette unless a parent supplies an explicit theme. */
 
 export type IntegrationMarkKind =
   |"square"
@@ -152,11 +135,63 @@ export function IntegrationsSection({
   const outer = nodes.filter((node) => node.ring === RING_ONE);
   const inner = nodes.filter((node) => node.ring === RING_TWO);
   return (
-    <section
-      data-theme="dark"
-      aria-labelledby={headingId}
-      className="bg-[var(--ds-color-background)] font-[var(--ds-font-sans)] text-[var(--ds-color-foreground)]"
+    <section data-material="react-integrations-dark-premium" aria-labelledby={headingId}
+      className="bg-[var(--ds-color-background)] font-[family-name:var(--ds-font-sans)] text-[var(--ds-color-foreground)]"
     >
+      <style>{`[data-material="react-integrations-dark-premium"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="react-integrations-dark-premium"], [data-material="react-integrations-dark-premium"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="react-integrations-dark-premium"], [data-material="react-integrations-dark-premium"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="react-integrations-dark-premium"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="react-integrations-dark-premium"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="react-integrations-dark-premium"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="react-integrations-dark-premium"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="react-integrations-dark-premium"] :is(button,a):active {translate:0 1px}
+[data-material="react-integrations-dark-premium"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="react-integrations-dark-premium"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="react-integrations-dark-premium"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+[data-material="react-integrations-dark-premium"] {
+  --ds-font-sans: 'Space Grotesk',system-ui,sans-serif;
+  --ds-font-mono: var(--mono);
+  --ds-radius-xs:4px; --ds-radius-sm:6px; --ds-radius-md:9px; --ds-radius-lg:14px; --ds-radius-full:999px;
+  --ds-color-background:var(--paper); --ds-color-foreground:var(--ink);
+  --ds-color-primary:var(--ink); --ds-color-primary-foreground:var(--paper);
+  --ds-color-muted-foreground:var(--quiet); --ds-color-accent:var(--ink);
+  --ds-color-border:var(--rule); --ds-color-border-strong:var(--quiet); --ds-color-border-subtle:var(--rule);
+  --ds-color-surface:var(--panel); --ds-color-surface-elevated:var(--panel);
+  --ds-color-surface-hover:light-dark(#ececec,#333); --ds-color-surface-subtle:var(--paper);
+  --ds-color-focus-ring:var(--ink); --ds-color-input:var(--rule);
+  --ds-color-link:var(--ink); --ds-color-link-hover:var(--quiet);
+  --ds-color-destructive:light-dark(#a52736,#ff9ba5); --ds-color-success:light-dark(#236245,#91d6b0);
+}
+[data-material="react-integrations-dark-premium"] :is(.uppercase,.tabular-nums){font-family:var(--mono)}
+[data-material="react-integrations-dark-premium"] :is(a,button)[class*="inline-flex"][class*="rounded"]{min-height:49px;box-shadow:var(--lift);border-radius:9px}
+[data-material="react-integrations-dark-premium"] [class*="bg-[var(--ds-color-surface)]"][class*="rounded"]{box-shadow:var(--lift)}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="react-integrations-dark-premium"] *, [data-material="react-integrations-dark-premium"] *::before, [data-material="react-integrations-dark-premium"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}`}</style>
       <div className="mx-auto max-w-[1280px] px-4 py-[clamp(4rem,3rem+4vw,6rem)] sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase leading-[1.3] tracking-[0.05em] text-[var(--ds-color-muted-foreground)]">
@@ -179,7 +214,7 @@ export function IntegrationsSection({
               <ConnectionLines />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
                 <div className="rounded-[var(--ds-radius-md)] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface-elevated)] p-5 text-center sm:col-span-2 lg:col-span-2">
-                  <p className="font-[var(--ds-font-mono)] text-xs uppercase leading-[1.3] tracking-[0.05em] text-[var(--ds-color-muted-foreground)]">
+                  <p className="font-[family-name:var(--ds-font-mono)] text-xs uppercase leading-[1.3] tracking-[0.05em] text-[var(--ds-color-muted-foreground)]">
                     {productLabel}
                   </p>
                   <p className="mt-2 text-xl font-semibold leading-[1.3] tracking-[-0.01em]">

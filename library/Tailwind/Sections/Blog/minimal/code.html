@@ -3,17 +3,66 @@ Snippet Name: Blog — Minimal
 Description: Editorial index-style journal list with hairline dividers and tabular dates.
 Author: DevSnips Contributors
 -->
-<section class="relative w-full py-20 sm:py-28 px-5 sm:px-6 lg:px-8 text-neutral-900" data-section="minimal">
+<style>
+[data-material="blog-minimal"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="blog-minimal"], [data-material="blog-minimal"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="blog-minimal"], [data-material="blog-minimal"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="blog-minimal"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="blog-minimal"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="blog-minimal"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="blog-minimal"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="blog-minimal"] :is(button,a):active {translate:0 1px}
+[data-material="blog-minimal"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="blog-minimal"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="blog-minimal"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+[data-material="blog-minimal"] :is(button[type=submit],a.inline-flex[class*="px-"]){min-height:49px;border-radius:9px;box-shadow:var(--lift);font-size:15px;font-weight:700}
+[data-material="blog-minimal"] :is(input,textarea)::placeholder{color:var(--quiet)}
+[data-material="blog-minimal"] :is(button,input,textarea,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="blog-minimal"] time{font:400 .8125rem var(--mono);white-space:nowrap}
+[data-material="blog-minimal"] article>div:first-child{flex-wrap:wrap}
+[data-material="blog-minimal"] article:focus-within h3,[data-material="blog-minimal"] article:hover h3{text-decoration:underline;text-underline-offset:.2em}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="blog-minimal"] *, [data-material="blog-minimal"] *::before, [data-material="blog-minimal"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+</style>
+<section data-material="blog-minimal" class="relative w-full py-14 sm:py-20 px-5 sm:px-6 lg:px-8 text-[color:var(--ink)]" data-section="minimal">
   <div class="mx-auto max-w-5xl">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-neutral-200">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[color:var(--rule)]">
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-neutral-600">Journal</p>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">Engineering &amp; design notes</h2>
+        <p class="font-mono text-xs uppercase tracking-wider text-[color:var(--quiet)]">Journal</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[color:var(--ink)]">Engineering &amp; design notes</h2>
       </div>
-      <a href="/blog" class="text-sm font-medium underline underline-offset-4 text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current">
+      <a href="/blog" class="text-sm font-medium underline underline-offset-4 text-[color:var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current">
         Browse archive
       </a>
     </div>
-    <div><article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-neutral-200 items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-neutral-600"><time class="tabular-nums">2026-10-14</time><span>·</span><span>Architecture</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-neutral-900">Zero-copy streaming across 18 edge regions</h3><p class="mt-1.5 text-sm leading-relaxed text-neutral-600">How we cut P99 tail latency by 64% using ring-buffered worker isolates.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-neutral-600 tabular-nums">7 min read</div></article><article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-neutral-200 items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-neutral-600"><time class="tabular-nums">2026-10-08</time><span>·</span><span>Design Systems</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-neutral-900">Why concentric radii matter in dense UIs</h3><p class="mt-1.5 text-sm leading-relaxed text-neutral-600">Matching outer shells and inner trays to eliminate optical corner pinching.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-neutral-600 tabular-nums">5 min read</div></article><article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-neutral-200 items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-neutral-600"><time class="tabular-nums">2026-09-29</time><span>·</span><span>Reliability</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-neutral-900">Anatomy of a 3-second atomic rollback</h3><p class="mt-1.5 text-sm leading-relaxed text-neutral-600">Designing immutable deployment manifests that never leave stale assets behind.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-neutral-600 tabular-nums">6 min read</div></article><article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-neutral-200 items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-neutral-600"><time class="tabular-nums">2026-09-18</time><span>·</span><span>Engineering</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-neutral-900">Replacing ad-hoc spinners with optimistic UI</h3><p class="mt-1.5 text-sm leading-relaxed text-neutral-600">Practical patterns for instant feedback without hiding real network errors.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-neutral-600 tabular-nums">4 min read</div></article></div>
+    <div>
+      <article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-[color:var(--rule)] items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-[color:var(--quiet)]"><time class="tabular-nums">2026-10-14</time><span>·</span><span>Architecture</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-[color:var(--ink)]">Zero-copy streaming across 18 edge regions</h3><p class="mt-1.5 text-sm leading-relaxed text-[color:var(--quiet)]">How we cut P99 tail latency by 64% using ring-buffered worker isolates.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-[color:var(--quiet)] tabular-nums">7 min read</div></article>
+      <article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-[color:var(--rule)] items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-[color:var(--quiet)]"><time class="tabular-nums">2026-10-08</time><span>·</span><span>Design Systems</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-[color:var(--ink)]">Why concentric radii matter in dense UIs</h3><p class="mt-1.5 text-sm leading-relaxed text-[color:var(--quiet)]">Matching outer shells and inner trays to eliminate optical corner pinching.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-[color:var(--quiet)] tabular-nums">5 min read</div></article>
+      <article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-[color:var(--rule)] items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-[color:var(--quiet)]"><time class="tabular-nums">2026-09-29</time><span>·</span><span>Reliability</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-[color:var(--ink)]">Anatomy of a 3-second atomic rollback</h3><p class="mt-1.5 text-sm leading-relaxed text-[color:var(--quiet)]">Designing immutable deployment manifests that never leave stale assets behind.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-[color:var(--quiet)] tabular-nums">6 min read</div></article>
+      <article class="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 border-b border-[color:var(--rule)] items-baseline"><div class="md:col-span-3 flex items-center gap-3 font-mono text-xs text-[color:var(--quiet)]"><time class="tabular-nums">2026-09-18</time><span>·</span><span>Engineering</span></div><div class="md:col-span-7"><h3 class="text-lg font-semibold text-[color:var(--ink)]">Replacing ad-hoc spinners with optimistic UI</h3><p class="mt-1.5 text-sm leading-relaxed text-[color:var(--quiet)]">Practical patterns for instant feedback without hiding real network errors.</p></div><div class="md:col-span-2 md:text-right font-mono text-xs text-[color:var(--quiet)] tabular-nums">4 min read</div></article></div>
   </div>
 </section>

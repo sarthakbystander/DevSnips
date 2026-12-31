@@ -1,33 +1,18 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Product (Tailwind) (AI Chat Interface — Vercel) — Preview</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chat Interface — Vercel | DevSnips</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0b;
-      color: #fafafa;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-    }
+    :root {color-scheme:light dark}
+    :root.dark, :root[data-theme=dark] {color-scheme:dark}
+    :root.light, :root[data-theme=light] {color-scheme:light}
+    body {margin:0;background:light-dark(#f5f5f5,#181818)}
   </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = {darkMode:"class"}</script>
 </head>
 <body>
 <!--
@@ -36,30 +21,76 @@ Description: Refined dark monochrome chat panel with a subtle conic glow, hairli
 Author: DevSnips Contributors
 Usage Example: Drop into a dark product shell as an AI assistant surface. Prompt chips and input bar are fully wired in preview.html.
 -->
-<div class="relative mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 sm:py-16" data-chat="vc">
+<style>
+[data-material="ai-chat-interface"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="ai-chat-interface"], [data-material="ai-chat-interface"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="ai-chat-interface"], [data-material="ai-chat-interface"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="ai-chat-interface"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="ai-chat-interface"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="ai-chat-interface"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="ai-chat-interface"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="ai-chat-interface"] :is(button,a):active {translate:0 1px}
+[data-material="ai-chat-interface"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="ai-chat-interface"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="ai-chat-interface"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="ai-chat-interface"] *, [data-material="ai-chat-interface"] *::before, [data-material="ai-chat-interface"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="ai-chat-interface"]{margin-inline:auto}
+[data-material="ai-chat-interface"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="ai-chat-interface"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="ai-chat-interface"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="ai-chat-interface"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="ai-chat-interface"] [aria-selected=true]{font-weight:700}
+[data-material="ai-chat-interface"]{--wash:light-dark(#0000000a,#ffffff0d)} [data-material="ai-chat-interface"] [class~="bg-[var(--ink)]"]{color:var(--paper)}
+</style>
+<div data-material="ai-chat-interface" class="relative mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 sm:py-16" data-chat="vc">
 
   <!-- Conic glow backdrop -->
   <div class="pointer-events-none absolute -inset-px -z-10 rounded-[14px] opacity-60 [background:radial-gradient(60%_60%_at_50%_0%,rgba(255,255,255,0.10),transparent_70%)]" aria-hidden="true"></div>
 
   <!-- Panel -->
-  <div class="overflow-hidden rounded-[14px] border border-white/10 bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
+  <div class="overflow-hidden rounded-[14px] border border-[color:var(--rule)] bg-[var(--panel)] shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.9)]">
 
     <!-- Header -->
-    <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+    <div class="flex items-center justify-between gap-3 border-b border-[color:var(--rule)] px-5 py-4">
       <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white text-black">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--rule)] bg-[var(--ink)] text-[color:var(--paper)]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 19h20L12 2z"/></svg>
         </div>
         <div class="leading-tight">
-          <p class="font-g text-[13px] font-medium text-white">DevSnips Assistant</p>
-          <p class="vc-mono mt-0.5 text-[11px] text-white/40">
+          <p class="font-g text-[13px] font-medium text-[color:var(--ink)]">DevSnips Assistant</p>
+          <p class="vc-mono mt-0.5 text-[11px] text-[color:var(--quiet)]">
             <span class="vc-dot"></span> Ready · v2
           </p>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
-        <button type="button" class="vc-mono hidden rounded-md px-2.5 py-1.5 text-[11px] text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white sm:block focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">History</button>
-        <button type="button" aria-label="New chat" class="flex h-8 w-8 items-center justify-center rounded-md text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
+        <button type="button" class="vc-mono hidden rounded-md px-2.5 py-1.5 text-[11px] text-[color:var(--quiet)] transition-colors hover:bg-[color:var(--wash)] hover:text-[color:var(--ink)] sm:block focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">History</button>
+        <button type="button" aria-label="New chat" class="flex h-8 w-8 items-center justify-center rounded-md text-[color:var(--quiet)] transition-colors hover:bg-[color:var(--wash)] hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         </button>
       </div>
@@ -69,29 +100,29 @@ Usage Example: Drop into a dark product shell as an AI assistant surface. Prompt
     <div class="chat-scroll max-h-[440px] min-h-[340px] space-y-6 overflow-y-auto px-5 py-6" data-chat-messages>
       <!-- User -->
       <div class="flex justify-end">
-        <div class="max-w-[80%] rounded-2xl rounded-br-md border border-white/10 bg-white/[0.06] px-4 py-2.5">
-          <p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-white/35">You</p>
-          <p class="font-g text-[14px] leading-relaxed text-white/90">How do I animate an accordion with the grid-rows trick?</p>
+        <div class="max-w-[80%] rounded-2xl rounded-br-md border border-[color:var(--rule)] bg-[color:var(--wash)] px-4 py-2.5">
+          <p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-[color:var(--quiet)]">You</p>
+          <p class="font-g text-[14px] leading-relaxed text-[color:var(--quiet)]">How do I animate an accordion with the grid-rows trick?</p>
         </div>
       </div>
       <!-- Assistant -->
       <div class="flex justify-start gap-3">
-        <div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white text-black">
+        <div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[color:var(--rule)] bg-[var(--ink)] text-[color:var(--paper)]">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 19h20L12 2z"/></svg>
         </div>
-        <div class="max-w-[82%] rounded-2xl rounded-tl-md border border-white/[0.07] bg-transparent px-4 py-2.5">
-          <p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-white/35">Assistant</p>
-          <p class="font-g text-[14px] leading-relaxed text-white/75">
+        <div class="max-w-[82%] rounded-2xl rounded-tl-md border border-[color:var(--rule)] bg-transparent px-4 py-2.5">
+          <p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-[color:var(--quiet)]">Assistant</p>
+          <p class="font-g text-[14px] leading-relaxed text-[color:var(--quiet)]">
             Wrap the panel in <code class="vc-code">grid-rows-[0fr]</code>, animate to <code class="vc-code">grid-rows-[1fr]</code> with <code class="vc-code">transition-[grid-template-rows]</code>, and nest an <code class="vc-code">overflow-hidden</code> wrapper. The row grows from 0 to auto with zero layout cost.
           </p>
         </div>
       </div>
       <!-- Typing -->
       <div class="flex justify-start gap-3" data-chat-typing>
-        <div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white text-black">
+        <div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[color:var(--rule)] bg-[var(--ink)] text-[color:var(--paper)]">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 19h20L12 2z"/></svg>
         </div>
-        <div class="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-white/[0.07] px-4 py-3">
+        <div class="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-[color:var(--rule)] px-4 py-3">
           <span class="vc-typing-dot"></span>
           <span class="vc-typing-dot" style="animation-delay:.15s"></span>
           <span class="vc-typing-dot" style="animation-delay:.3s"></span>
@@ -100,24 +131,24 @@ Usage Example: Drop into a dark product shell as an AI assistant surface. Prompt
     </div>
 
     <!-- Prompt suggestions -->
-    <div class="flex flex-wrap gap-2 border-t border-white/[0.07] px-5 py-3">
-      <button type="button" class="chat-prompt vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Explain CSS grid</button>
-      <button type="button" class="chat-prompt vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Build a toast</button>
-      <button type="button" class="chat-prompt vc-mono rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/60 transition-colors hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">Refactor my code</button>
+    <div class="flex flex-wrap gap-2 border-t border-[color:var(--rule)] px-5 py-3">
+      <button type="button" class="chat-prompt vc-mono rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] px-3 py-1.5 text-[11px] text-[color:var(--quiet)] transition-colors hover:border-[color:var(--rule)] hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">Explain CSS grid</button>
+      <button type="button" class="chat-prompt vc-mono rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] px-3 py-1.5 text-[11px] text-[color:var(--quiet)] transition-colors hover:border-[color:var(--rule)] hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">Build a toast</button>
+      <button type="button" class="chat-prompt vc-mono rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] px-3 py-1.5 text-[11px] text-[color:var(--quiet)] transition-colors hover:border-[color:var(--rule)] hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">Refactor my code</button>
     </div>
 
     <!-- Input -->
-    <form class="flex items-center gap-2 border-t border-white/[0.07] px-5 py-4" data-chat-form>
+    <form class="flex items-center gap-2 border-t border-[color:var(--rule)] px-5 py-4" data-chat-form>
       <div class="relative flex-1">
         <input
           type="text"
           name="prompt"
           placeholder="Ask anything…"
           aria-label="Message DevSnips Assistant"
-          class="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5 font-g text-[14px] text-white placeholder:text-white/30 focus:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
+          class="w-full rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] px-4 py-2.5 font-g text-[14px] text-[color:var(--ink)] placeholder:text-[color:var(--quiet)] focus:border-[color:var(--rule)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)]"
         />
       </div>
-      <button type="submit" class="flex shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-white px-4 py-2.5 font-g text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <button type="submit" class="flex shrink-0 items-center gap-2 rounded-lg border border-[color:var(--rule)] bg-[var(--ink)] px-4 py-2.5 font-g text-[13px] font-medium text-[color:var(--paper)] transition-colors hover:bg-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
         Send
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </button>
@@ -128,7 +159,7 @@ Usage Example: Drop into a dark product shell as an AI assistant surface. Prompt
     [data-chat="vc"] .vc-mono { font-family: 'Geist Mono', ui-monospace, monospace; }
     [data-chat="vc"] .font-g { font-family: 'Geist', sans-serif; }
     [data-chat="vc"] .vc-code { font-family: 'Geist Mono', monospace; font-size: 12px; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; color: rgba(255,255,255,0.9); }
-    [data-chat="vc"] .vc-dot { display: inline-block; height: 6px; width: 6px; border-radius: 9999px; background: #50e3c2; margin-right: 5px; box-shadow: 0 0 8px #50e3c2; vertical-align: middle; }
+    [data-chat="vc"] .vc-dot { display: inline-block; height: 6px; width: 6px; border-radius: 9999px; background: var(--ink); margin-right: 5px; box-shadow: 0 0 8px var(--ink); vertical-align: middle; }
     [data-chat="vc"] .vc-typing-dot { height: 6px; width: 6px; border-radius: 9999px; background: rgba(255,255,255,0.5); animation: vc-bounce 1.2s infinite ease-in-out; }
     @keyframes vc-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
     [data-chat="vc"] .chat-scroll::-webkit-scrollbar { width: 6px; }
@@ -151,7 +182,7 @@ Usage Example: Drop into a dark product shell as an AI assistant surface. Prompt
         if (!text.trim()) return;
         var row = document.createElement('div');
         row.className = 'flex justify-end';
-        row.innerHTML = '<div class="max-w-[80%] rounded-2xl rounded-br-md border border-white/10 bg-white/[0.06] px-4 py-2.5"><p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-white/35">You</p><p class="font-g text-[14px] leading-relaxed text-white/90"></p></div>';
+        row.innerHTML = '<div class="max-w-[80%] rounded-2xl rounded-br-md border border-[color:var(--rule)] bg-[color:var(--wash)] px-4 py-2.5"><p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-[color:var(--quiet)]">You</p><p class="font-g text-[14px] leading-relaxed text-[color:var(--quiet)]"></p></div>';
         row.querySelector('p:last-child').textContent = text;
         list.appendChild(row);
         list.scrollTop = list.scrollHeight;
@@ -160,7 +191,7 @@ Usage Example: Drop into a dark product shell as an AI assistant surface. Prompt
       function addBot(text) {
         var row = document.createElement('div');
         row.className = 'flex justify-start gap-3';
-        row.innerHTML = '<div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white text-black"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 19h20L12 2z"/></svg></div><div class="max-w-[82%] rounded-2xl rounded-tl-md border border-white/[0.07] bg-transparent px-4 py-2.5"><p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-white/35">Assistant</p><p class="font-g text-[14px] leading-relaxed text-white/75"></p></div>';
+        row.innerHTML = '<div class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[color:var(--rule)] bg-[var(--ink)] text-[color:var(--paper)]"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 19h20L12 2z"/></svg></div><div class="max-w-[82%] rounded-2xl rounded-tl-md border border-[color:var(--rule)] bg-transparent px-4 py-2.5"><p class="vc-mono mb-1 text-[10px] uppercase tracking-wider text-[color:var(--quiet)]">Assistant</p><p class="font-g text-[14px] leading-relaxed text-[color:var(--quiet)]"></p></div>';
         row.querySelector('p:last-child').textContent = text;
         list.appendChild(row);
         list.scrollTop = list.scrollHeight;
@@ -195,5 +226,6 @@ Usage Example: Drop into a dark product shell as an AI assistant surface. Prompt
     })();
   </script>
 </div>
+
 </body>
 </html>

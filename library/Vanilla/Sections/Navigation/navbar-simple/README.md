@@ -4,7 +4,7 @@ Simple sticky navbar with a mobile drawer.
 
 **Technology:** Vanilla HTML/CSS/JS  
 **Category:** sections / navigation  
-**Design:** Neo-Brutalist (flat colors, hard shadows, bold borders)  
+**Design:** Monochrome ASCII Material
 **Responsive:** Mobile-first (320px → 1920px)  
 **Dark mode:** via `prefers-color-scheme`  
 

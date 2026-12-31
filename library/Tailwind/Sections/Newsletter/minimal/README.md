@@ -1,6 +1,6 @@
 # Stat + Newsletter CTA — Minimal
 
-> Minimal newsletter layout: Stat + newsletter.
+> A release newsletter signup with native email validation and a live delivery status.
 
 ![Preview](./preview.html)
 
@@ -29,7 +29,7 @@
 
 1. Copy the markup from `code.html` into your Tailwind CSS project.
 2. Include the corresponding Google Fonts in your document `<head>` if the style requires them.
-3. The snippet is self-contained and copy-paste ready — no build step or JavaScript required.
+3. Use Space Grotesk and DM Mono. The section follows the system theme or an ancestor with data-theme="light" or data-theme="dark".
 
 ## Design language
 
@@ -42,3 +42,5 @@ original, accessible, and production-ready.
 - `code.html` — copy-paste snippet only (no `<head>` / CDN)
 - `metadata.json` — structured metadata
 - `README.md` — this file
+
+Set the form action to your POST endpoint. The included example validates locally and sends no data until configured.

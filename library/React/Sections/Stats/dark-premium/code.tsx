@@ -1,20 +1,6 @@
 import { useId } from "react";
 
-/**
- * DevSnips React Stats — Dark Premium direction.
- *
- * An asymmetric 4/8 editorial split on a pinned dark canvas (§4.3, §10.2):
- * the header block and one quiet link sit left; a single raised telemetry
- * panel sits right, one elevation step above the canvas with a 1px border
- * and no shadow. The panel leads with two featured metrics, then a ruled
- * definition list of secondary latency and delivery numbers.
- *
- * The section pins `data-theme="dark"` on its own root, so it consumes the
- * same semantic tokens in both page themes — a theme mapping, not a
- * hard-coded dark page. One accent, spent exactly twice per §3.6: the
- * uptime figure (the one data highlight) and the link. No glow, no mesh,
- * no gradients.
- */
+/** Uses the system palette unless a parent supplies an explicit theme. */
 
 export interface FeaturedStat {
   value: string;
@@ -75,11 +61,63 @@ export function StatsSection({
 }: StatsSectionProps) {
   const headingId = useId();
   return (
-    <section
-      data-theme="dark"
-      aria-labelledby={headingId}
-      className="bg-[var(--ds-color-background)] font-[var(--ds-font-sans)] text-[var(--ds-color-foreground)]"
+    <section data-material="react-stats-dark-premium" aria-labelledby={headingId}
+      className="bg-[var(--ds-color-background)] font-[family-name:var(--ds-font-sans)] text-[var(--ds-color-foreground)]"
     >
+      <style>{`[data-material="react-stats-dark-premium"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="react-stats-dark-premium"], [data-material="react-stats-dark-premium"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="react-stats-dark-premium"], [data-material="react-stats-dark-premium"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="react-stats-dark-premium"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="react-stats-dark-premium"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="react-stats-dark-premium"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="react-stats-dark-premium"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="react-stats-dark-premium"] :is(button,a):active {translate:0 1px}
+[data-material="react-stats-dark-premium"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="react-stats-dark-premium"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="react-stats-dark-premium"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+[data-material="react-stats-dark-premium"] {
+  --ds-font-sans: 'Space Grotesk',system-ui,sans-serif;
+  --ds-font-mono: var(--mono);
+  --ds-radius-xs:4px; --ds-radius-sm:6px; --ds-radius-md:9px; --ds-radius-lg:14px; --ds-radius-full:999px;
+  --ds-color-background:var(--paper); --ds-color-foreground:var(--ink);
+  --ds-color-primary:var(--ink); --ds-color-primary-foreground:var(--paper);
+  --ds-color-muted-foreground:var(--quiet); --ds-color-accent:var(--ink);
+  --ds-color-border:var(--rule); --ds-color-border-strong:var(--quiet); --ds-color-border-subtle:var(--rule);
+  --ds-color-surface:var(--panel); --ds-color-surface-elevated:var(--panel);
+  --ds-color-surface-hover:light-dark(#ececec,#333); --ds-color-surface-subtle:var(--paper);
+  --ds-color-focus-ring:var(--ink); --ds-color-input:var(--rule);
+  --ds-color-link:var(--ink); --ds-color-link-hover:var(--quiet);
+  --ds-color-destructive:light-dark(#a52736,#ff9ba5); --ds-color-success:light-dark(#236245,#91d6b0);
+}
+[data-material="react-stats-dark-premium"] :is(.uppercase,.tabular-nums){font-family:var(--mono)}
+[data-material="react-stats-dark-premium"] :is(a,button)[class*="inline-flex"][class*="rounded"]{min-height:49px;box-shadow:var(--lift);border-radius:9px}
+[data-material="react-stats-dark-premium"] [class*="bg-[var(--ds-color-surface)]"][class*="rounded"]{box-shadow:var(--lift)}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="react-stats-dark-premium"] *, [data-material="react-stats-dark-premium"] *::before, [data-material="react-stats-dark-premium"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}`}</style>
       <div className="mx-auto max-w-[1280px] px-4 py-[clamp(4rem,3rem+4vw,6rem)] sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -101,7 +139,7 @@ export function StatsSection({
           </div>
 
           <div className="rounded-[var(--ds-radius-md)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface)] p-6 lg:col-span-8 lg:p-8">
-            <p className="font-[var(--ds-font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.05em] text-[var(--ds-color-muted-foreground)]">
+            <p className="font-[family-name:var(--ds-font-mono)] text-xs font-medium uppercase leading-[1.4] tracking-[0.05em] text-[var(--ds-color-muted-foreground)]">
               {panelCaption}
             </p>
             <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[var(--ds-color-border-subtle)] pt-6 sm:grid-cols-2 sm:gap-8">
@@ -120,7 +158,7 @@ export function StatsSection({
                   <p className="mt-2 text-sm leading-5">
                     {stat.label}
                   </p>
-                  <p className="mt-1 font-[var(--ds-font-mono)] text-xs leading-[1.4] text-[var(--ds-color-muted-foreground)]">
+                  <p className="mt-1 font-[family-name:var(--ds-font-mono)] text-xs leading-[1.4] text-[var(--ds-color-muted-foreground)]">
                     {stat.context}
                   </p>
                 </div>
@@ -135,7 +173,7 @@ export function StatsSection({
                   <dt className="text-sm leading-5 text-[var(--ds-color-muted-foreground)]">
                     {rate.label}
                   </dt>
-                  <dd className="font-[var(--ds-font-mono)] text-sm font-medium leading-5 tabular-nums">
+                  <dd className="font-[family-name:var(--ds-font-mono)] text-sm font-medium leading-5 tabular-nums">
                     {rate.value}
                   </dd>
                 </div>

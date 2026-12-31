@@ -1,32 +1,75 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A centered workflow graph with parallel steps, playback controls, progress, and a step inspector. Follow a sample run or inspect each stage independently.">
-  <title>Agent Workflow — Run Inspector · Preview</title>
-  <style>*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mt-2{margin-top:.5rem}.inline{display:inline}.flex{display:flex}.hidden{display:none}.size-4{width:1rem;height:1rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.text-base{font-size:1rem;line-height:1.5rem}.font-semibold{font-weight:600}</style>
+  <title>Agent Workflow — Run Inspector | DevSnips</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <style>
-    body { margin:0; background:#fafafa; }
-    html[data-theme="dark"] body { background:#09090b; }
-    main { display:grid; align-content:center; min-height:100svh; padding:clamp(.5rem,2vw,1.25rem); }
+    :root {color-scheme:light dark}
+    :root.dark, :root[data-theme=dark] {color-scheme:dark}
+    :root.light, :root[data-theme=light] {color-scheme:light}
+    body {margin:0;background:light-dark(#f5f5f5,#181818)}
   </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = {darkMode:"class"}</script>
 </head>
 <body>
-  <main>
 <!--
 Snippet Name: Agent Workflow — Run Inspector
 Author: DevSnips Contributors
 Usage: Include this section in a page with Tailwind CSS. Keep its inline style and script with the markup.
 The sample runs locally. Replace the research brief and timed stages with your run data and status updates.
 -->
-<section class="ds-aw mx-auto w-full max-w-6xl" aria-label="Agent workflow run inspector">
+<style>
+[data-material="agent-workflow"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="agent-workflow"], [data-material="agent-workflow"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="agent-workflow"], [data-material="agent-workflow"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="agent-workflow"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="agent-workflow"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="agent-workflow"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="agent-workflow"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="agent-workflow"] :is(button,a):active {translate:0 1px}
+[data-material="agent-workflow"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="agent-workflow"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="agent-workflow"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="agent-workflow"] *, [data-material="agent-workflow"] *::before, [data-material="agent-workflow"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="agent-workflow"]{margin-inline:auto}
+[data-material="agent-workflow"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="agent-workflow"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="agent-workflow"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="agent-workflow"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="agent-workflow"] [aria-selected=true]{font-weight:700}
+</style>
+<section data-material="agent-workflow" class="ds-aw mx-auto w-full max-w-6xl" aria-label="Agent workflow run inspector">
   <style>
-  .ds-aw { --ink:#20201f; --muted:#5d605b; --field:#f7f7f3; --line:#d9dcd4; --panel:#fff; --focus:#405d43; --strong:#252b25; --primary-text:#fff; --primary-hover:#435447; --control-line:#898f85; --green:#285b40; --green-bg:#e8f2e7; --amber:#80521b; --amber-bg:#faf0dc; container:ds-aw / inline-size; color:var(--ink); color-scheme:light; font:.9375rem/1.5 system-ui,sans-serif; }
-  :where([data-theme="dark"],.dark) .ds-aw {
-    --ink:#edf0eb; --muted:#b1baae; --field:#222823; --line:#435048; --panel:#191d1a; --focus:#a9d7ab; --strong:#d1e5ce; --primary-text:#1a281c; --primary-hover:#bcdaba; --control-line:#7d8c81;
-    --green:#add9b8; --green-bg:#253c30; --amber:#f4d097; --amber-bg:#443520; color-scheme:dark;
-  }
+  .ds-aw { --muted:var(--quiet); --field:var(--paper); --line:var(--rule); --focus:var(--ink); --strong:var(--ink); --primary-text:var(--paper); --primary-hover:var(--quiet); --control-line:var(--quiet);
+    --green:light-dark(#285b40,#add9b8); --green-bg:light-dark(#e8f2e7,#253c30); --amber:light-dark(#80521b,#f4d097); --amber-bg:light-dark(#faf0dc,#443520);container:ds-aw / inline-size;font-size:.9375rem;line-height:1.5; }
   .ds-aw :where(h2,h3,h4,p,dl,dd,pre,ol) { margin:0; }
   .ds-aw .frame { border:1px solid var(--line); border-radius:1rem; overflow:clip; background:var(--panel); }
   .ds-aw .toolbar,.ds-aw .footer { padding:.8rem clamp(.8rem,2.6cqi,1.35rem); }
@@ -244,6 +287,6 @@ The sample runs locally. Replace the research brief and timed stages with your r
   })();
   </script>
 </section>
-  </main>
+
 </body>
 </html>

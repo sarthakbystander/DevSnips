@@ -4,7 +4,53 @@ Description: Restrained premium dark hero with a single slowly-drifting conic/ra
 Author: DevSnips Contributors
 Usage Example: Drop into any app shell as a premium dark landing hero. Pure CSS glow; no images.
 -->
-<section class="relative isolate overflow-hidden border-b border-white/[0.07] bg-[#050505] text-white" data-aurora="vc">
+<style>
+[data-material="aurora-hero"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="aurora-hero"], [data-material="aurora-hero"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="aurora-hero"], [data-material="aurora-hero"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="aurora-hero"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="aurora-hero"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="aurora-hero"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="aurora-hero"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="aurora-hero"] :is(button,a):active {translate:0 1px}
+[data-material="aurora-hero"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="aurora-hero"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="aurora-hero"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="aurora-hero"] *, [data-material="aurora-hero"] *::before, [data-material="aurora-hero"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="aurora-hero"]{margin-inline:auto}
+[data-material="aurora-hero"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="aurora-hero"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="aurora-hero"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="aurora-hero"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="aurora-hero"] [aria-selected=true]{font-weight:700}
+[data-material="aurora-hero"]{--wash:light-dark(#0000000a,#ffffff0d)} [data-material="aurora-hero"] [class~="bg-[var(--ink)]"]{color:var(--paper)}
+</style>
+<section data-material="aurora-hero" class="relative isolate overflow-hidden border-b border-[color:var(--rule)] bg-[var(--panel)] text-[color:var(--ink)]" data-aurora="vc">
 
   <!-- Grid backdrop -->
   <div class="vc-grid-bg pointer-events-none absolute inset-x-0 top-0 h-[620px] opacity-70" aria-hidden="true"></div>
@@ -12,37 +58,37 @@ Usage Example: Drop into any app shell as a premium dark landing hero. Pure CSS 
   <!-- Aurora: single soft conic glow that drifts -->
   <div class="pointer-events-none absolute left-1/2 top-[-18%] -z-10 h-[680px] w-[680px] -translate-x-1/2" aria-hidden="true">
     <div class="vc-aurora absolute inset-0 rounded-full opacity-60 blur-3xl"
-         style="background:conic-gradient(from 180deg at 50% 50%, rgba(80,227,194,0.18), rgba(255,255,255,0.05) 30%, rgba(80,227,194,0.10) 55%, rgba(255,255,255,0.03) 80%, rgba(80,227,194,0.18))"></div>
+         style="background:conic-gradient(from 180deg at 50% 50%, rgba(128,128,128,0.18), rgba(255,255,255,0.05) 30%, rgba(128,128,128,0.10) 55%, rgba(255,255,255,0.03) 80%, rgba(128,128,128,0.18))"></div>
     <div class="absolute inset-0 rounded-full opacity-50 blur-3xl"
          style="background:radial-gradient(60% 60% at 50% 45%, rgba(255,255,255,0.10), transparent 70%)"></div>
   </div>
 
   <!-- Content -->
   <div class="relative mx-auto flex max-w-6xl flex-col items-center px-6 py-28 text-center sm:py-36">
-    <p class="vc-mono mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-white/50">
+    <p class="vc-mono mb-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--rule)] bg-[color:var(--wash)] px-3 py-1 text-[11px] text-[color:var(--quiet)]">
       <span class="vc-dot"></span> Premium / Aurora
     </p>
 
     <h1 class="font-g text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
       Interfaces that
-      <span class="bg-gradient-to-r from-white via-white to-white/40 bg-clip-text text-transparent">drift light.</span>
+      <span class="bg-gradient-to-r from-[var(--ink)] via-[var(--ink)] to-[var(--ink)] bg-clip-text text-transparent">drift light.</span>
     </h1>
 
-    <p class="mt-6 max-w-xl font-g text-[16px] leading-relaxed text-white/50 sm:text-[17px]">
+    <p class="mt-6 max-w-xl font-g text-[16px] leading-relaxed text-[color:var(--quiet)] sm:text-[17px]">
       A refined, monochrome aurora — a single soft glow that breathes across the dark. Hairline borders, generous space, and one teal accent. Pure CSS, reduced-motion safe.
     </p>
 
     <div class="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-      <button type="button" class="vc-mono flex items-center gap-2 rounded-lg border border-white/10 bg-white px-5 py-2.5 text-[13px] font-medium text-black transition-colors hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <button type="button" class="vc-mono flex items-center gap-2 rounded-lg border border-[color:var(--rule)] bg-[var(--ink)] px-5 py-2.5 text-[13px] font-medium text-[color:var(--paper)] transition-colors hover:bg-[var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
         Start building
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </button>
-      <button type="button" class="vc-mono flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-5 py-2.5 text-[13px] text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 motion-reduce:transition-none enabled:active:scale-[0.97]">
+      <button type="button" class="vc-mono flex items-center gap-2 rounded-lg border border-[color:var(--rule)] bg-[color:var(--wash)] px-5 py-2.5 text-[13px] text-[color:var(--quiet)] transition-colors hover:bg-[color:var(--wash)] hover:text-[color:var(--ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rule)] motion-reduce:transition-none enabled:active:scale-[0.97]">
         View snippets
       </button>
     </div>
 
-    <p class="vc-mono mt-10 text-[11px] text-white/30">
+    <p class="vc-mono mt-10 text-[11px] text-[color:var(--quiet)]">
       // 120+ components · 3 design systems · zero dependencies
     </p>
   </div>
@@ -58,7 +104,7 @@ Usage Example: Drop into any app shell as a premium dark landing hero. Pure CSS 
     }
     [data-aurora="vc"] .vc-dot {
       display: inline-block; height: 6px; width: 6px; border-radius: 9999px;
-      background: #50e3c2; box-shadow: 0 0 8px #50e3c2; vertical-align: middle;
+      background: var(--ink); box-shadow: 0 0 8px var(--ink); vertical-align: middle;
     }
     [data-aurora="vc"] .vc-mono { font-family: 'Geist Mono', ui-monospace, monospace; }
     [data-aurora="vc"] .font-g { font-family: 'Geist', sans-serif; }

@@ -4,98 +4,144 @@ Description: Brutalist usage-based pricing with a live usage slider, tier-rate t
 Author: DevSnips Contributors
 Usage Example: Drop into a pricing section. Drag the slider to recompute the monthly estimate live.
 -->
-<section class="relative w-full px-5 py-16 sm:px-8 sm:py-24" data-usage="nb">
+<style>
+[data-material="usage-pricing"] {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f5,#181818);
+  --panel: light-dark(#fff,#222);
+  --ink: light-dark(#222,#e5e5e5);
+  --quiet: light-dark(#595959,#b5b5b5);
+  --rule: light-dark(#d6d6d6,#434343);
+  --lift: inset 0 1px 0 #ffffff15, 0 1px 2px #0001, 0 5px 14px #00000008;
+  --mono: 'DM Mono',ui-monospace,monospace;
+  font-family: 'Space Grotesk',system-ui,sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+:where(.dark,[data-theme="dark"]) [data-material="usage-pricing"], [data-material="usage-pricing"]:is(.dark,[data-theme="dark"]) {color-scheme:dark}
+:where(.light,[data-theme="light"]) [data-material="usage-pricing"], [data-material="usage-pricing"]:is(.light,[data-theme="light"]) {color-scheme:light}
+[data-material="usage-pricing"] :is(h1,h2) {text-wrap:balance;letter-spacing:-.04em}
+[data-material="usage-pricing"] :is(code,kbd,pre,.font-mono,.tabular-nums) {font-family:var(--mono)}
+[data-material="usage-pricing"] :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+[data-material="usage-pricing"] :is(input:not([type=checkbox],[type=radio]),textarea,select) {min-width:0;max-width:100%}
+[data-material="usage-pricing"] :is(button,a):active {translate:0 1px}
+[data-material="usage-pricing"] :is(button,a,input,summary) {transition-duration:240ms}
+[data-material="usage-pricing"]::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  inset:0 0 auto; height:clamp(50px,10vw,112px);
+  background:radial-gradient(currentColor .65px,transparent .9px) 0 0/5px 5px;
+  opacity:.15; mask-image:linear-gradient(to bottom,#000,transparent);
+}
+[data-material="usage-pricing"]::after {
+  content:"08X8S0+010X:"; content:"08X8S0+010X:" / ""; position:absolute; top:12px; right:18px;
+  font:10px/1 var(--mono); letter-spacing:.1em; opacity:.22; pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-material="usage-pricing"] *, [data-material="usage-pricing"] *::before, [data-material="usage-pricing"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;translate:none!important}
+}
+[data-material="usage-pricing"]{margin-inline:auto}
+[data-material="usage-pricing"] :is(.font-sora,.font-archivo,.font-sans){font-family:'Space Grotesk',system-ui,sans-serif}
+[data-material="usage-pricing"] :is(button,a):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[data-material="usage-pricing"] :is(a,button)[class*="inline-flex"][class*="px-5"]{min-height:49px;border-radius:9px;box-shadow:var(--lift)}
+[data-material="usage-pricing"] :is(article,form,[class~="rounded-2xl"][class~="border"]){box-shadow:var(--lift)}
+[data-material="usage-pricing"] [aria-selected=true]{font-weight:700}
+[data-material="usage-pricing"] input[type=range]{accent-color:var(--ink)} [data-material="usage-pricing"] .border{border-radius:9px}
+</style>
+<section data-material="usage-pricing" class="relative w-full px-5 py-16 sm:px-8 sm:py-24" data-usage="nb">
 
   <div class="mx-auto max-w-6xl">
     <!-- Header -->
-    <div class="mb-12 border-b-4 border-black pb-8">
-      <span class="border-2 border-black bg-[#FF4FA3] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_0_#000]">/ metered</span>
+    <div class="mb-12 border-b-4 border-[var(--rule)] pb-8">
+      <span class="border border-[var(--rule)] bg-[var(--ink)] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[color:var(--paper)] shadow-sm">/ metered</span>
       <h2 class="font-archivo mt-5 text-[40px] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-[56px]">Pay for what you use.<br>nothing more.</h2>
-      <p class="font-mono mt-4 max-w-xl text-[13px] font-medium leading-relaxed text-black/70">No seats. No tiers. One rate card, billed to the event. Move the slider to see your number.</p>
+      <p class="font-mono mt-4 max-w-xl text-[13px] font-medium leading-relaxed text-[color:var(--ink)]">No seats. No tiers. One rate card, billed to the event. Move the slider to see your number.</p>
     </div>
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr] lg:items-start">
       <!-- Calculator -->
-      <div class="border-2 border-black bg-white p-6 shadow-[8px_8px_0_0_#000] sm:p-8">
-        <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-black/60">Monthly events</p>
+      <div class="border border-[var(--rule)] bg-[var(--panel)] p-6 shadow-sm sm:p-8">
+        <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-[color:var(--ink)]">Monthly events</p>
         <div class="mt-2 flex items-end gap-2">
           <span class="font-archivo text-5xl font-extrabold tabular-nums" data-usage-value>500,000</span>
-          <span class="font-mono mb-2 text-[12px] font-bold uppercase text-black/50">events</span>
+          <span class="font-mono mb-2 text-[12px] font-bold uppercase text-[color:var(--ink)]">events</span>
         </div>
 
         <!-- Slider -->
         <div class="mt-6">
           <input type="range" min="10000" max="10000000" step="10000" value="500000" data-slider
-            class="h-3 w-full cursor-pointer appearance-none border-2 border-black bg-[#FFE600] accent-black focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FF4FA3]" aria-label="Monthly events">
-          <div class="mt-2 flex justify-between font-mono text-[10px] font-bold uppercase text-black/50">
+            class="h-3 w-full cursor-pointer appearance-none border border-[var(--rule)] bg-[var(--paper)] accent-black focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--ink)]" aria-label="Monthly events">
+          <div class="mt-2 flex justify-between font-mono text-[10px] font-bold uppercase text-[color:var(--ink)]">
             <span>10k</span><span>10M</span>
           </div>
         </div>
 
         <!-- Estimate box -->
-        <div class="mt-8 border-2 border-black bg-black p-5">
+        <div class="mt-8 border border-[var(--rule)] bg-[var(--ink)] text-[color:var(--paper)] p-5">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-white/60">Estimated bill</span>
-            <span class="font-mono text-[11px] font-bold uppercase text-[#00E676]" data-tier-label>tier 2 · band</span>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[color:var(--paper)]/60">Estimated bill</span>
+            <span class="font-mono text-[11px] font-bold uppercase text-[var(--paper)]" data-tier-label>tier 2 · band</span>
           </div>
           <div class="mt-2 flex items-end gap-2">
-            <span class="font-archivo text-5xl font-extrabold tabular-nums text-white" data-estimate>$2,750</span>
-            <span class="font-mono mb-2 text-[12px] font-bold uppercase text-white/40">/mo</span>
+            <span class="font-archivo text-5xl font-extrabold tabular-nums text-[color:var(--paper)]" data-estimate>$2,750</span>
+            <span class="font-mono mb-2 text-[12px] font-bold uppercase text-[color:var(--paper)]/40">/mo</span>
           </div>
           <!-- volume savings bar -->
           <div class="mt-5">
-            <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-white/50">
+            <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-[color:var(--paper)]/50">
               <span>volume savings</span><span data-savings>You save $305/mo</span>
             </div>
-            <div class="mt-2 h-3 w-full border-2 border-white bg-white/10">
-              <div class="h-full bg-[#00E676]" data-savings-bar style="width:30%"></div>
+            <div class="mt-2 h-3 w-full border border-white bg-white/10">
+              <div class="h-full bg-[var(--paper)]" data-savings-bar style="width:30%"></div>
             </div>
           </div>
         </div>
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFE600] px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-[5px_5px_0_0_#000] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_0_#000] motion-reduce:transition-none">Start metered plan</a>
-          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-black bg-white px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-[5px_5px_0_0_#00C2FF] transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_0_#00C2FF] motion-reduce:transition-none">Open cost calculator</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 border border-[var(--rule)] bg-[var(--paper)] px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-sm transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-sm motion-reduce:transition-none">Start metered plan</a>
+          <a href="#" class="inline-flex items-center justify-center gap-2 border border-[var(--rule)] bg-[var(--panel)] px-5 py-3 font-mono text-[12px] font-bold uppercase shadow-sm transition-transform duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-sm motion-reduce:transition-none">Open cost calculator</a>
         </div>
       </div>
 
       <!-- Rate card -->
-      <div class="border-2 border-black bg-[#FFFDF5] shadow-[8px_8px_0_0_#000]">
-        <div class="border-b-2 border-black bg-white px-5 py-3">
+      <div class="border border-[var(--rule)] bg-[var(--paper)] shadow-sm">
+        <div class="border-b-2 border-[var(--rule)] bg-[var(--panel)] px-5 py-3">
           <p class="font-mono text-[11px] font-bold uppercase tracking-wider">/ rate card</p>
         </div>
         <ul class="divide-y-2 divide-black" role="list">
           <li class="flex items-center justify-between px-5 py-4">
             <div>
               <p class="font-archivo text-base font-extrabold uppercase">Tier 1 · 0–100k</p>
-              <p class="font-mono text-[11px] text-black/60">First 100k events / month</p>
+              <p class="font-mono text-[11px] text-[color:var(--ink)]">First 100k events / month</p>
             </div>
-            <span class="font-archivo text-2xl font-extrabold tabular-nums">$0.0085<span class="font-mono text-[11px] font-bold text-black/40">/ea</span></span>
+            <span class="font-archivo text-2xl font-extrabold tabular-nums">$0.0085<span class="font-mono text-[11px] font-bold text-[color:var(--ink)]">/ea</span></span>
           </li>
-          <li class="flex items-center justify-between bg-[#FFE600] px-5 py-4">
+          <li class="flex items-center justify-between bg-[var(--paper)] px-5 py-4">
             <div>
               <p class="font-archivo text-base font-extrabold uppercase">Tier 2 · 100k–1M</p>
-              <p class="font-mono text-[11px] text-black/70">Next 900k events / month</p>
+              <p class="font-mono text-[11px] text-[color:var(--ink)]">Next 900k events / month</p>
             </div>
-            <span class="font-archivo text-2xl font-extrabold tabular-nums">$0.0040<span class="font-mono text-[11px] font-bold text-black/40">/ea</span></span>
+            <span class="font-archivo text-2xl font-extrabold tabular-nums">$0.0040<span class="font-mono text-[11px] font-bold text-[color:var(--ink)]">/ea</span></span>
           </li>
           <li class="flex items-center justify-between px-5 py-4">
             <div>
               <p class="font-archivo text-base font-extrabold uppercase">Tier 3 · 1M–10M</p>
-              <p class="font-mono text-[11px] text-black/60">Next 9M events / month</p>
+              <p class="font-mono text-[11px] text-[color:var(--ink)]">Next 9M events / month</p>
             </div>
-            <span class="font-archivo text-2xl font-extrabold tabular-nums">$0.0019<span class="font-mono text-[11px] font-bold text-black/40">/ea</span></span>
+            <span class="font-archivo text-2xl font-extrabold tabular-nums">$0.0019<span class="font-mono text-[11px] font-bold text-[color:var(--ink)]">/ea</span></span>
           </li>
-          <li class="flex items-center justify-between bg-[#FF4FA3] px-5 py-4 text-white">
+          <li class="flex items-center justify-between bg-[var(--ink)] px-5 py-4 text-[color:var(--paper)]">
             <div>
               <p class="font-archivo text-base font-extrabold uppercase">Tier 4 · 10M+</p>
-              <p class="font-mono text-[11px] text-white/80">Custom volume pricing</p>
+              <p class="font-mono text-[11px] text-[color:var(--paper)]/80">Custom volume pricing</p>
             </div>
             <span class="font-archivo text-2xl font-extrabold uppercase">Let's talk</span>
           </li>
         </ul>
-        <div class="border-t-2 border-black bg-white px-5 py-3">
-          <p class="font-mono text-[11px] font-bold uppercase text-black/50">no seat fees · no minimums · cancel anytime</p>
+        <div class="border-t-2 border-[var(--rule)] bg-[var(--panel)] px-5 py-3">
+          <p class="font-mono text-[11px] font-bold uppercase text-[color:var(--ink)]">no seat fees · no minimums · cancel anytime</p>
         </div>
       </div>
     </div>
